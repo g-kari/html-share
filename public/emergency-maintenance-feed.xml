@@ -12,14 +12,14 @@
     </image>
     <atom:link href="https://share.0g0.xyz/emergency-maintenance-feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Sun, 29 Nov 2026 06:27:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 09:27:00 GMT</lastBuildDate>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年11月28日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
       <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年11月29日 15:27）：17LIVEは2026年11月29日13:00に緊急メンテナンスを終了し、VS機能・グループコールは同日14:00に利用可能に（配信クリップ・AIアシスタント・DM機能、Xアカウントでのログイン、atone決済は利用不可が継続）。大丸松坂屋オンラインストアとスマショピは、アドレス帳の情報882,519件の漏えいを受けて一時閉鎖していたが、脆弱性を改修して11月29日9:00に再開（購入履歴のPDF表示は停止）。じゃんぱらの販売WEBサイトは11月25日から安全性確認・点検のため一時停止中で、再開時期は未定。 前回（2026年11月29日 12:27）：KAGOYA（カゴヤ）は2026年11月29日12:00の更新で、起動が完了した環境は順次復旧している一方、SSH接続やデータベース接続ができない環境も確認され調査・復旧対応が継続中と発表。一部のVPSインスタンスは起動対応が続いている。 前々回（2026年11月29日 09:27）：17LIVEは終了予定が2026年11月29日13:00頃へ再度延長され、全サービス停止が継続。KAGOYA（カゴヤ）は11月28日15:20頃のデータセンター電源設備障害で一部サービスが停止し、電源設備は復旧、11月29日01:40時点で一部のVPSを除きサーバー起動が完了し正常性確認が継続中。TSUTAYAはプレミアムNEXTのWeb利用が12月1日10:00に再開予定と判明（本体サイトの復旧日時は未定のまま）。</description>
-      <pubDate>Sun, 29 Nov 2026 06:27:00 GMT</pubDate>
-      <dcterms:modified>2026-11-29T06:27:00.000Z</dcterms:modified>
+      <description>最新の更新（2026年11月29日 18:27）：食べチョク（ビビッドガーデン）は緊急メンテナンスで全機能が停止中と公式サイトで確認（2026年11月29日18:29）。再開時期は決まり次第知らせるとされ、注文済み商品は生産者から順次発送されるが届けが遅れる場合があり、発送前は本件によるキャンセルが可能。開始日時と理由は公式画面では示されていない。 前回（2026年11月29日 15:27）：17LIVEは2026年11月29日13:00に緊急メンテナンスを終了し、VS機能・グループコールは同日14:00に利用可能に（配信クリップ・AIアシスタント・DM機能、Xアカウントでのログイン、atone決済は利用不可が継続）。大丸松坂屋オンラインストアとスマショピは、アドレス帳の情報882,519件の漏えいを受けて一時閉鎖していたが、脆弱性を改修して11月29日9:00に再開（購入履歴のPDF表示は停止）。じゃんぱらの販売WEBサイトは11月25日から安全性確認・点検のため一時停止中で、再開時期は未定。 前々回（2026年11月29日 12:27）：KAGOYA（カゴヤ）は2026年11月29日12:00の更新で、起動が完了した環境は順次復旧している一方、SSH接続やデータベース接続ができない環境も確認され調査・復旧対応が継続中と発表。一部のVPSインスタンスは起動対応が続いている。</description>
+      <pubDate>Sun, 29 Nov 2026 09:27:00 GMT</pubDate>
+      <dcterms:modified>2026-11-29T09:27:00.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
