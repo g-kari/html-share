@@ -7,7 +7,18 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Mon, 30 Nov 2026 01:36:56 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 03:31:21 GMT</lastBuildDate>
+    <item>
+      <title>緊急メンテナンス続報まとめ（2026年11月30日時点）：継続中・一部復旧・復旧済み</title>
+      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
+      <description>最新の更新（2026年11月30日 12:27）：RUNNET（ランネット）は第一報（2026年11月29日付）で不正アクセスによる会員情報漏えいの可能性を公表し、対象は最大14,097人。本日2026年11月30日、e-moshicomとスポーツタウンWALKERは11時前後、RUNNET本体は15時前後に一部機能を制限して再開予定（実施は未確認）。17LIVEは利用できない機能の内訳を公式の14:00更新どおりに補完（ガチャ機能・イチナナショッピング・アーミーメンバーの検索も利用不可）。大丸松坂屋の出典は公式発表（dmdepart.jp）で本番確認済み。 前回（2026年11月30日 09:27）：KAGOYA（カゴヤ）は2026年11月29日18:45の更新で、一部のマネージド専用サーバー・専用サーバー3G・カゴヤクラウドVPSで接続できない場合が続き、その他のプランでもSSH・データベース接続ができない事象が残ると発表（障害中に受信したメールは消失せず遅れて届く場合がある）。東京ドームシティアプリは2026年11月27日からセキュリティ強化の予防措置として緊急メンテナンスで全サービスを一時停止中と新規追加（被害は確認されておらず、再開は目途が立ち次第案内、12月1日開始予定のスタンプラリーは期間変更）。 前々回（2026年11月29日 18:27）：食べチョク（ビビッドガーデン）は緊急メンテナンスで全機能が停止中と公式サイトで確認（2026年11月29日18:29）。再開時期は決まり次第知らせるとされ、注文済み商品は生産者から順次発送されるが届けが遅れる場合があり、発送前は本件によるキャンセルが可能。開始日時と理由は公式画面では示されていない。</description>
+      <pubDate>Mon, 30 Nov 2026 03:31:21 GMT</pubDate>
+      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
+      <dcterms:modified>2026-11-30T03:31:21.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
+    </item>
     <item>
       <title>ChatGPT・Claudeのメモリ機能と業務利用のリスク</title>
       <link>https://share.0g0.xyz/ai-memory-business-guide</link>
@@ -16,17 +27,6 @@
       <pubDate>Mon, 30 Nov 2026 01:36:56 GMT</pubDate>
       <dcterms:created>2026-11-28T04:57:54.000Z</dcterms:created>
       <dcterms:modified>2026-11-30T01:36:56.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>緊急メンテナンス続報まとめ（2026年11月28日時点）：継続中・一部復旧・復旧済み</title>
-      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年11月30日 09:27）：KAGOYA（カゴヤ）は2026年11月29日18:45の更新で、一部のマネージド専用サーバー・専用サーバー3G・カゴヤクラウドVPSで接続できない場合が続き、その他のプランでもSSH・データベース接続ができない事象が残ると発表（障害中に受信したメールは消失せず遅れて届く場合がある）。東京ドームシティアプリは2026年11月27日からセキュリティ強化の予防措置として緊急メンテナンスで全サービスを一時停止中と新規追加（被害は確認されておらず、再開は目途が立ち次第案内、12月1日開始予定のスタンプラリーは期間変更）。 前回（2026年11月29日 18:27）：食べチョク（ビビッドガーデン）は緊急メンテナンスで全機能が停止中と公式サイトで確認（2026年11月29日18:29）。再開時期は決まり次第知らせるとされ、注文済み商品は生産者から順次発送されるが届けが遅れる場合があり、発送前は本件によるキャンセルが可能。開始日時と理由は公式画面では示されていない。 前々回（2026年11月29日 15:27）：17LIVEは2026年11月29日13:00に緊急メンテナンスを終了し、VS機能・グループコールは同日14:00に利用可能に（配信クリップ・AIアシスタント・DM機能、Xアカウントでのログイン、atone決済は利用不可が継続）。大丸松坂屋オンラインストアとスマショピは、アドレス帳の情報882,519件の漏えいを受けて一時閉鎖していたが、脆弱性を改修して11月29日9:00に再開（購入履歴のPDF表示は停止）。じゃんぱらの販売WEBサイトは11月25日から安全性確認・点検のため一時停止中で、再開時期は未定。</description>
-      <pubDate>Mon, 30 Nov 2026 00:45:13 GMT</pubDate>
-      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-11-30T00:45:13.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
