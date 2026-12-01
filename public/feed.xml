@@ -7,15 +7,15 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Mon, 30 Nov 2026 06:32:15 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:32:25 GMT</lastBuildDate>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年11月30日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
       <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年11月30日 15:27）：RUNNET（ランネット）は2026年11月30日に再開。e-moshicomはログインが必要な機能を含め全サービス再開を発表し、RUNNET本体も一部機能を制限して再開したことを公式トップページで確認（一部機能制限の内訳とスポーツタウンWALKER・TATTAの再開は未確認）。KAGOYA（カゴヤ）は11月30日13:30の更新で、未復旧の環境は徐々に減少しているが残る環境は個別確認しながら復旧対応中のため時間を要していると発表。食べチョクは購入の停止は続くが、ログインしての注文内容の確認と問い合わせが利用可能になり部分再開。 前回（2026年11月30日 12:27）：RUNNET（ランネット）は第一報（2026年11月29日付）で不正アクセスによる会員情報漏えいの可能性を公表し、対象は最大14,097人。本日2026年11月30日、e-moshicomとスポーツタウンWALKERは11時前後、RUNNET本体は15時前後に一部機能を制限して再開予定（実施は未確認）。17LIVEは利用できない機能の内訳を公式の14:00更新どおりに補完（ガチャ機能・イチナナショッピング・アーミーメンバーの検索も利用不可）。大丸松坂屋の出典は公式発表（dmdepart.jp）で本番確認済み。 前々回（2026年11月30日 09:27）：KAGOYA（カゴヤ）は2026年11月29日18:45の更新で、一部のマネージド専用サーバー・専用サーバー3G・カゴヤクラウドVPSで接続できない場合が続き、その他のプランでもSSH・データベース接続ができない事象が残ると発表（障害中に受信したメールは消失せず遅れて届く場合がある）。東京ドームシティアプリは2026年11月27日からセキュリティ強化の予防措置として緊急メンテナンスで全サービスを一時停止中と新規追加（被害は確認されておらず、再開は目途が立ち次第案内、12月1日開始予定のスタンプラリーは期間変更）。</description>
-      <pubDate>Mon, 30 Nov 2026 06:32:15 GMT</pubDate>
+      <description>最新の更新（2026年12月1日 09:27）：NHK文化センターは2026年11月28日夜にサイバー攻撃の連絡を受けウェブサイトの公開を停止し、11月29日に受講者約121万人分（保管していた全件）の個人情報漏えいを確認したと発表（対策と安全確認が完了するまでサイトは閉鎖）と新規追加。RUNNET（ランネット）は11月30日17:00時点の続報で、停止が続く機能（SNSログイン、Amazon Pay決済、記録証のアップロード、MyRunnetアプリなど）の内訳と、TATTA・スポーツタウンWALKER・応援ナビの再開、次の案内が12月2日17:00目安であることが判明。 前回（2026年11月30日 15:27）：RUNNET（ランネット）は2026年11月30日に再開。e-moshicomはログインが必要な機能を含め全サービス再開を発表し、RUNNET本体も一部機能を制限して再開したことを公式トップページで確認（一部機能制限の内訳とスポーツタウンWALKER・TATTAの再開は未確認）。KAGOYA（カゴヤ）は11月30日13:30の更新で、未復旧の環境は徐々に減少しているが残る環境は個別確認しながら復旧対応中のため時間を要していると発表。食べチョクは購入の停止は続くが、ログインしての注文内容の確認と問い合わせが利用可能になり部分再開。 前々回（2026年11月30日 12:27）：RUNNET（ランネット）は第一報（2026年11月29日付）で不正アクセスによる会員情報漏えいの可能性を公表し、対象は最大14,097人。本日2026年11月30日、e-moshicomとスポーツタウンWALKERは11時前後、RUNNET本体は15時前後に一部機能を制限して再開予定（実施は未確認）。17LIVEは利用できない機能の内訳を公式の14:00更新どおりに補完（ガチャ機能・イチナナショッピング・アーミーメンバーの検索も利用不可）。大丸松坂屋の出典は公式発表（dmdepart.jp）で本番確認済み。</description>
+      <pubDate>Tue, 01 Dec 2026 00:32:25 GMT</pubDate>
       <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-11-30T06:32:15.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-01T00:32:25.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
