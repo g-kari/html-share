@@ -7,15 +7,15 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 01 Dec 2026 06:31:35 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 09:30:29 GMT</lastBuildDate>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月1日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
       <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月1日 15:27）：KAGOYAは2026年12月1日13:30の更新で、復旧対応中のプランが専用サーバー 3G 202／302、専用サーバー 4G 022（一部）、KAGOYA CLOUD VPS（一部）に絞られ、その他のサービスはサーバー復旧完了と発表。食べチョクは11月30日23:50更新の公式発表で、11月27日にソフトウェアの脆弱性を突いた不正アクセスによる個人情報漏えいを確認したと公表（生産者情報と一部購入者情報は取得を確認、対象人数は精査中、新しい環境で生産者向け機能から復旧中）。17LIVEは11月30日18:00の更新でアーミーメンバーの検索が利用可能になり、利用できない機能は非表示の5機能とXアカウントでのログインのみに縮小。 前回（2026年12月1日 12:27）：ロフトは不正アクセスの痕跡でロフトネットストアとMoMA Design Store オンラインストアを停止中（11月30日18時更新でプラスポイントデー停止等を公表）と新規追加。日本漢字能力検定協会（漢検）は一部サービスを停止し団体専用ページで合否結果が確認できない（第1報）と新規追加。JLPT公式サイトは不正アクセスの形跡で一時停止中（12月6日の試験に影響なし）と新規追加。シャープCOCORO ENERGYは第2報で12月14日からの段階再開予定を公表。TSUTAYAプレミアムNEXTは再開予定時刻を過ぎ対象ページの通常表示を確認。SHARP COCORO HOME／AIR APPは11月30日に緊急メンテナンスが完了。 前々回（2026年12月1日 09:27）：NHK文化センターは2026年11月28日夜にサイバー攻撃の連絡を受けウェブサイトの公開を停止し、11月29日に受講者約121万人分（保管していた全件）の個人情報漏えいを確認したと発表（対策と安全確認が完了するまでサイトは閉鎖）と新規追加。RUNNET（ランネット）は11月30日17:00時点の続報で、停止が続く機能（SNSログイン、Amazon Pay決済、記録証のアップロード、MyRunnetアプリなど）の内訳と、TATTA・スポーツタウンWALKER・応援ナビの再開、次の案内が12月2日17:00目安であることが判明。</description>
-      <pubDate>Tue, 01 Dec 2026 06:31:35 GMT</pubDate>
+      <description>最新の更新（2026年12月1日 18:27）：バッファローは2026年12月1日の更新で、最後に残っていたFREESPOT Webサイトが「対応完了」となり、PHP脆弱性対応で停止していたWebサイト・サービスはすべて対応完了になった。ただし商品側では個人向けNAS・HDDのLS520D／LS510D系と法人向けのLS520DNB／LS510DNB系が「確認中」のままで、案件全体の終了宣言は出ていない。 前回（2026年12月1日 15:27）：KAGOYAは2026年12月1日13:30の更新で、復旧対応中のプランが専用サーバー 3G 202／302、専用サーバー 4G 022（一部）、KAGOYA CLOUD VPS（一部）に絞られ、その他のサービスはサーバー復旧完了と発表。食べチョクは11月30日23:50更新の公式発表で、11月27日にソフトウェアの脆弱性を突いた不正アクセスによる個人情報漏えいを確認したと公表（生産者情報と一部購入者情報は取得を確認、対象人数は精査中、新しい環境で生産者向け機能から復旧中）。17LIVEは11月30日18:00の更新でアーミーメンバーの検索が利用可能になり、利用できない機能は非表示の5機能とXアカウントでのログインのみに縮小。 前々回（2026年12月1日 12:27）：ロフトは不正アクセスの痕跡でロフトネットストアとMoMA Design Store オンラインストアを停止中（11月30日18時更新でプラスポイントデー停止等を公表）と新規追加。日本漢字能力検定協会（漢検）は一部サービスを停止し団体専用ページで合否結果が確認できない（第1報）と新規追加。JLPT公式サイトは不正アクセスの形跡で一時停止中（12月6日の試験に影響なし）と新規追加。シャープCOCORO ENERGYは第2報で12月14日からの段階再開予定を公表。TSUTAYAプレミアムNEXTは再開予定時刻を過ぎ対象ページの通常表示を確認。SHARP COCORO HOME／AIR APPは11月30日に緊急メンテナンスが完了。</description>
+      <pubDate>Tue, 01 Dec 2026 09:30:29 GMT</pubDate>
       <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-12-01T06:31:35.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-01T09:30:29.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
