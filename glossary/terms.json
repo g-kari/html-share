@@ -766,6 +766,36 @@
       ],
       "category": "土台の技術",
       "description": "OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。"
+    },
+    {
+      "aliases": [],
+      "category": "AI基盤",
+      "description": "Googleがクラウドサービスで提供するAIモデル。複数ファイルにわたるコードの編集など、いくつかの手順を伴う作業に使われます。",
+      "id": "gemini-4-neon",
+      "term": "Gemini 4 Neon"
+    },
+    {
+      "aliases": [],
+      "category": "AI基盤",
+      "description": "GoogleがApache 2.0で公開したGemma 4のモデル。モデル重みを取得して、自分のコンピューターで実行できます。",
+      "id": "gemma-4-12b",
+      "term": "Gemma 4 12B"
+    },
+    {
+      "aliases": [
+        "Antigravity"
+      ],
+      "category": "開発ツール",
+      "description": "GoogleのAI開発ツール。使うモデルに加えて、ファイル編集やテスト実行などの作業環境を提供します。",
+      "id": "google-antigravity",
+      "term": "Google Antigravity"
+    },
+    {
+      "aliases": [],
+      "category": "AI基盤",
+      "description": "Google DeepMindの研究用の仕組み。ソフトウェアが決められた性質を満たすか、人と複数のAIエージェントで証明します。",
+      "id": "alphaproof-code",
+      "term": "AlphaProof Code"
     }
   ],
   "version": 1
