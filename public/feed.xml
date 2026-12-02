@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 02 Dec 2026 10:16:12 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 17:39:03 GMT</lastBuildDate>
+    <item>
+      <title>Next.jsのGoルートをCloudflare Workersで動かす</title>
+      <link>https://share.0g0.xyz/next-go-routes-cloudflare-workers</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/next-go-routes-cloudflare-workers</guid>
+      <description>GoルートとGo ProxyをWASMにしてCloudflare Workersで動作確認。ビルドから公開テストまでと、Next.js本体・OpenNextでは何が未検証かを解説します。</description>
+      <pubDate>Wed, 02 Dec 2026 17:39:03 GMT</pubDate>
+      <dcterms:created>2026-12-02T17:39:03.000Z</dcterms:created>
+      <dcterms:modified>2026-12-02T17:39:03.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月2日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
