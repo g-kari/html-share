@@ -733,55 +733,39 @@
       "term": "Encrypted Client Hello"
     },
     {
+      "id": "ego-lite",
+      "term": "ego lite",
+      "aliases": [
+        "ego(lite)",
+        "エゴライト"
+      ],
+      "category": "開発ツール",
+      "description": "人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザ。エージェントはタスクごとの専用Spaceで動き、人間のタブを奪わない。開発はCitro Labs。"
+    },
+    {
+      "id": "ego-browser",
+      "term": "ego-browser",
       "aliases": [],
-      "category": "AI基盤",
-      "description": "OpenAIのサイバーセキュリティ向けプログラムの総称。自社のアプリケーションにある悪用可能な欠陥の発見や、防御が機能するかのテストに使うモデルを、提供形態ごとに分けて提供する。",
-      "id": "daybreak",
-      "term": "Daybreak"
+      "category": "開発ツール",
+      "description": "ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。"
     },
     {
+      "id": "cua-driver",
+      "term": "Cua Driver",
       "aliases": [
-        "Bedrock"
+        "Cua"
       ],
-      "category": "AI基盤",
-      "description": "AWSの生成AI基盤サービス。複数の提供元の基盤モデルをAPIで利用でき、エージェント構築や知識ベースなどの機能も備える。",
-      "id": "amazon-bedrock",
-      "term": "Amazon Bedrock"
+      "category": "開発ツール",
+      "description": "AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。"
     },
     {
+      "id": "accessibility-tree",
+      "term": "アクセシビリティツリー",
       "aliases": [
-        "Forward Deployed Engineering",
-        "FDE"
+        "アクセシビリティ ツリー"
       ],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "提供元のエンジニアが顧客の現場や環境に入り、顧客と並んで課題の解決と導入を進める進め方。",
-      "id": "forward-deployed-engineering",
-      "term": "フォワードデプロイエンジニアリング"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ",
-      "description": "AWSのコード脆弱性に関する仕組み。顧客のAWS環境の証拠と結び付けて、悪用可能な脆弱性の優先順位付けや修正案の提示を行う。",
-      "id": "aws-continuum",
-      "term": "AWS Continuum"
-    },
-    {
-      "aliases": [
-        "侵入テスト"
-      ],
-      "category": "セキュリティ",
-      "description": "対象のシステムへ攻撃側の手順で実際に侵入を試み、悪用可能な欠陥や防御の弱点を確かめるテスト。",
-      "id": "penetration-testing",
-      "term": "ペネトレーションテスト"
-    },
-    {
-      "aliases": [
-        "レッドチーム"
-      ],
-      "category": "セキュリティ",
-      "description": "攻撃者の視点で対象を実際に攻め、防御が機能するかを確認する演習や評価の進め方。",
-      "id": "red-teaming",
-      "term": "レッドチーミング"
+      "category": "土台の技術",
+      "description": "OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。"
     }
   ],
   "version": 1
