@@ -7,15 +7,24 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 02 Dec 2026 18:54:59 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 23:02:41 GMT</lastBuildDate>
+    <item>
+      <title>重要技術アップデート｜AI・開発ツール・MCP</title>
+      <link>https://share.0g0.xyz/technology-updates</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/technology-updates</guid>
+      <description>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</description>
+      <pubDate>Wed, 02 Dec 2026 23:02:41 GMT</pubDate>
+      <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
+      <dcterms:modified>2026-12-02T23:02:41.000Z</dcterms:modified>
+    </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Wed, 02 Dec 2026 18:54:59 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 20:14:09 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-02T18:54:59.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-02T20:14:09.000Z</dcterms:modified>
     </item>
     <item>
       <title>Gemini 4 Neonは開発にどう使う？</title>
@@ -589,15 +598,6 @@
       <pubDate>Sun, 15 Nov 2026 18:17:07 GMT</pubDate>
       <dcterms:created>2026-11-15T15:37:27.000Z</dcterms:created>
       <dcterms:modified>2026-11-15T18:17:07.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>重要技術アップデート｜AI・開発ツール・MCP</title>
-      <link>https://share.0g0.xyz/technology-updates</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/technology-updates</guid>
-      <description>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</description>
-      <pubDate>Sun, 15 Nov 2026 00:01:29 GMT</pubDate>
-      <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
-      <dcterms:modified>2026-11-15T00:01:29.000Z</dcterms:modified>
     </item>
     <item>
       <title>緊急メンテナンス一覧｜2026年10月21日前後・公式告知と再開予定</title>
