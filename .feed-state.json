@@ -281,6 +281,11 @@
       "published": "2026-10-21T10:03:01.000Z",
       "updated": "2026-10-27T08:59:28.000Z"
     },
+    "gemini-4-neon-coding.html": {
+      "fingerprint": "3dd7aa05f1a23be14b8098c4f717452300ea6200e1573792fd26c5f53043db58",
+      "published": "2026-12-02T17:51:57.000Z",
+      "updated": "2026-12-02T17:58:01.000Z"
+    },
     "gemini-agent-2026-10.html": {
       "fingerprint": "717292b8f4bedd072947c9f568b184cdbd3e53a056ca6fac511895f6f728e811",
       "published": "2026-10-09T01:43:48.000Z",
@@ -297,9 +302,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "a5a79677e548ed1d19fdb42fbf98f5bae894fcc6261962de99178dd76b2dba7c",
+      "fingerprint": "dc209073080239b63c133f48e89aab86e1acbe5367a824a540a7be772be60fd6",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-02T18:25:56.000Z"
+      "updated": "2026-12-02T18:54:59.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
