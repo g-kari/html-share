@@ -15,35 +15,35 @@
 <meta property="og:image:alt" content="ego lite：SpaceとProfileの違い">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://share.0g0.xyz/assets/ego-lite-ogp-v2.png">
 <meta name="twitter:image:alt" content="ego lite：SpaceとProfileの違い">
-<!-- html-share: social metadata -->
+<style>.report{line-height:1.78}.report h1{line-height:1.25;text-wrap:balance}.report h2{line-height:1.4}.report section{padding-bottom:1rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}.report section:last-child{border-bottom:0}.report p{max-width:75ch}.report .date{font-size:.9rem}.report .toc{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;margin:1.4rem 0}.report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.report table td,.report table th{padding:.55rem .65rem;text-align:left;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 24%,transparent);vertical-align:top}.report caption{text-align:left;font-size:.95rem;padding:.35rem 0}.report .table-scroll{overflow-x:auto;max-width:100%;margin:.8rem 0}.report .table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.report figure{margin:1rem 0;max-width:900px}.report figure img{display:block;width:100%;height:auto}.report figcaption{padding-top:.5rem;font-size:.9rem}.report a{overflow-wrap:anywhere}.report :target{scroll-margin-top:2rem}</style>
+  <!-- html-share: social metadata -->
   <meta property="og:site_name" content="HTML Share">
-  <meta name="twitter:title" content="ego liteとは：AIエージェント専用のSpaceで、人間と並行して動くChromiumブラウザ">
-  <meta name="twitter:description" content="AIエージェントが人間のタブを奪わず、専用のSpaceで並行して動くブラウザ「ego lite」。Space分離とJS一括実行の仕組み、Cua Driverとの役割分担、Chromeからの移行を公式資料で整理します。">
+  <meta name="twitter:title" content="ego lite：SpaceとProfileはどう違う？">
+  <meta name="twitter:description" content="ego liteの作業分離とログイン共有の違い、Cua Driverとの使い分け、ベンチマークと試す際の注意点を公式資料で整理。">
   <!-- /html-share: social metadata -->
-<!-- html-share: rss discovery -->
+  <!-- html-share: rss discovery -->
   <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
   <!-- /html-share: rss discovery -->
-<style>.report{line-height:1.78}.report h1{line-height:1.25;text-wrap:balance}.report h2{line-height:1.4}.report section{padding-bottom:1rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}.report section:last-child{border-bottom:0}.report p{max-width:75ch}.report .date{font-size:.9rem}.report .toc{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;margin:1.4rem 0}.report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.report table td,.report table th{padding:.55rem .65rem;text-align:left;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 24%,transparent);vertical-align:top}.report caption{text-align:left;font-size:.95rem;padding:.35rem 0}.report .table-scroll{overflow-x:auto;max-width:100%;margin:.8rem 0}.report .table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.report figure{margin:1rem 0;max-width:900px}.report figure img{display:block;width:100%;height:auto}.report figcaption{padding-top:.5rem;font-size:.9rem}.report a{overflow-wrap:anywhere}.report :target{scroll-margin-top:2rem}</style>
 </head><body><div class="wrap">
 <nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><div><a href="/">一覧</a> <a href="/feed.xml">RSS</a></div></nav>
 <main class="report"><header><h1>ego lite：SpaceとProfileはどう違う？</h1><p class="date">確認日：<time datetime="2026-12-02">2026年12月2日</time>（日本時間）</p><p>作業中のタブは分けられます。ただし、同じProfileならログイン状態を共有します。</p></header>
 <nav class="toc" aria-label="記事内"><a href="#about">SpaceとProfile</a><a href="#speed">ベンチマーク</a><a href="#cua">Cua Driver</a><a href="#migration">試し方</a><a href="#pricing">データの扱い</a><a href="#sources">出典</a></nav>
 
-<section aria-labelledby="about"><h2 id="about">何を分けられるブラウザか</h2><p>ego liteは、人とAIエージェントが同じChromiumベースのブラウザを使う製品です。<strong>Spaceは作業ページを分けるもの。ログイン状態を分けるにはProfileを使います。</strong> 同じProfile内のSpaceでは、エージェントが既存のログイン状態で操作できます。Spaceを権限分離として扱わないでください。<sup><a href="#ego-s1">[1]</a> <a href="#ego-s2">[2]</a></sup></p>
+<section aria-labelledby="about"><h2 id="about">何を分けられるブラウザか</h2><p><a class="gloss" href="/glossary#term-ego-lite" title="人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザ。エージェントはタスクごとの専用Spaceで動き、人間のタブを奪わない。開発はCitro Labs。">ego lite</a>は、人とAIエージェントが同じChromiumベースのブラウザを使う製品です。<strong>Spaceは作業ページを分けるもの。ログイン状態を分けるにはProfileを使います。</strong> 同じProfile内のSpaceでは、エージェントが既存のログイン状態で操作できます。Spaceを権限分離として扱わないでください。<sup><a href="#ego-s1">[1]</a> <a href="#ego-s2">[2]</a></sup></p>
 <figure><img src="/assets/ego-lite-profile-explainer-v2.webp" width="1672" height="941" alt="普段使いと検証用のProfileを分け、検証用の同じProfile内に作業Aと作業Bを置く構成例"><figcaption>同じProfileの作業Aと作業Bは、同じサイトのログイン状態を共有できます。普段使いのProfileは分けた構成例です。</figcaption></figure></section>
 <section aria-labelledby="problems"><h2 id="problems">どの場面に向くか</h2><p>人が普段のタブで作業しながら、別のSpaceでAIに資料を読ませる、といった使い方に向きます。ブラウザ拡張、クラウドブラウザ、開発用CLIにも別プロファイルやバッチ処理を使える場合があり、方式だけでフォーカス、セッションの扱い、速度は決まりません。公開ページを読むだけなら、既存のログインを共有しない設定から試す方が安全です。</p></section>
 <section aria-labelledby="mechanism"><h2 id="mechanism">Space、Profile、ego-browserの役割</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="ego liteの部品の比較"><table><caption>何が分かれ、何が共有されるか</caption><thead><tr><th scope="col">部品</th><th scope="col">役割</th><th scope="col">注意点</th></tr></thead><tbody>
 <tr><th scope="row">Space</th><td>作業ページのまとまり</td><td>同じProfileではログイン共有。権限の壁ではない</td></tr>
 <tr><th scope="row">Profile</th><td>ログイン状態を分ける単位</td><td>エージェントが対象Profileを使っているか、サイト側のアカウント表示でも確認する</td></tr>
-<tr><th scope="row">ego-browser</th><td>エージェントがブラウザを使うためのスキル・CLI。複数操作をまとめて実行できる</td><td>必要なローカル権限は実行環境ごとに確認する</td></tr>
+<tr><th scope="row"><a class="gloss" href="/glossary#term-ego-browser" title="ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。">ego-browser</a></th><td>エージェントがブラウザを使うための<a class="gloss" href="/glossary#term-agent-skills" title="エージェントに特定の仕事の手順や知識を与えるための公開標準。SKILL.mdを中心に、指示・スクリプト・参考資料を1つのフォルダ（スキル）にまとめる。">スキル</a>・CLI。複数操作をまとめて実行できる</td><td>必要なローカル権限は実行環境ごとに確認する</td></tr>
 <tr><th scope="row">Snapshot</th><td>ページ要素をテキストで観測する仕組み</td><td>既定は表示範囲。画面遷移後は参照IDを読み直す。canvasなどは画像確認が必要な場合がある</td></tr></tbody></table></div>
 <p>開発元は、macOSで5操作中に別アプリが前面にあったことと、別々のSpaceでローカル処理2件の実行が重なったことを確認しています。常にフォーカスを奪わないこと、Windowsで同じ結果になること、同時実行数の上限を示す試験ではありません。埋め込みフレームとopen shadow rootに対応した例も、特定バージョンでの合成テストです。<sup><a href="#ego-s1">[1]</a> <a href="#ego-s3">[3]</a> <a href="#ego-s4">[4]</a></sup></p></section>
 <section aria-labelledby="speed"><h2 id="speed">ベンチマーク：実測秒数で比べる</h2>
 <p>開発元が2026年8月19日に公表した比較では、実在サイトの31タスクを同じエージェント、GPT-5.6 Sol、採点条件で実行し、ego-browserは29件で満点（93.5%）でした。<sup><a href="#ego-s5">[5]</a></sup></p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="開発元比較での平均所要時間"><table><caption>開発元が掲載した平均所要時間。一部の比較対象を抜粋。</caption><thead><tr><th scope="col">ツール</th><th scope="col">平均所要時間</th></tr></thead><tbody><tr><th scope="row">ego-browser</th><td>398秒</td></tr><tr><th scope="row">agent-browser</th><td>605秒</td></tr><tr><th scope="row">chrome-devtools-cli</th><td>587秒</td></tr></tbody></table></div>
 <p>掲載値から計算した所要時間の短縮は、agent-browser比で約34%、chrome-devtools-cli比で約32%です。開発元が示す「何%速いか」とは分母が違います。既知の操作をまとめればモデルとの往復を減らせますが、そのまま同じ速さや料金になるとは限りません。現行のWindows版や個別サイトでの実測ではありません。</p></section>
-<section aria-labelledby="cua"><h2 id="cua">Cua Driverとの使い分け</h2><p>Webページの作業をSpaceで分けたいならego lite、ブラウザ以外のデスクトップアプリも対象ならCua Driverが候補です。Cua DriverはアプリのUI構造やスクリーンショットを使い、ブラウザでは別の経路も選べます。背後で操作できるかはOS・アプリ・操作によります。前面に出す再試行は操作ごとに明示して行い、操作が届いたことと、目的の画面状態になったことは別に確かめます。Windowsは対話用デスクトップセッションが必要で、LinuxのWaylandは背景キー入力などに制約があります。<sup><a href="#ego-s6">[6]</a></sup></p></section>
+<section aria-labelledby="cua"><h2 id="cua">Cua Driverとの使い分け</h2><p>Webページの作業をSpaceで分けたいならego lite、ブラウザ以外のデスクトップアプリも対象なら<a class="gloss" href="/glossary#term-cua-driver" title="AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。">Cua Driver</a>が候補です。Cua DriverはアプリのUI構造やスクリーンショットを使い、ブラウザでは別の経路も選べます。背後で操作できるかはOS・アプリ・操作によります。前面に出す再試行は操作ごとに明示して行い、操作が届いたことと、目的の画面状態になったことは別に確かめます。Windowsは対話用デスクトップセッションが必要で、LinuxのWaylandは背景キー入力などに制約があります。<sup><a href="#ego-s6">[6]</a></sup></p></section>
 <section aria-labelledby="migration"><h2 id="migration">最初は普段のログインを移さず試す</h2><ol>
 <li>公式配布・対応OSを確認し、試す前に組織の端末・データ方針を確認する。</li>
 <li>検証用Profileを作り、公開ページの要約など、変更を伴わない作業から試す。表示されるProfileとサイトのアカウントを見比べる。</li>
@@ -53,7 +53,7 @@
 <ul><li><strong>料金・OS：</strong>公式案内ではブラウザは無料。macOS・Windowsに対応し、Linuxはロードマップです。使うAIサービス・モデルの料金は別です。GitHubリポジトリのMIT表記は、配布バイナリのライセンスと同じという意味ではありません。<sup><a href="#ego-s8">[8]</a></sup></li>
 <li><strong>外部AIへの送信：</strong>ブラウザデータを端末に保存することと、AIが観測したページ内容・操作結果を外部のAIサービスに送らないことは別です。接続先の利用規約・保持設定を確認してください。</li>
 <li><strong>提供元の収集設定：</strong>Citroのプライバシーポリシーは、所定の改善設定がオフの場合、通常の連携で該当ページ内容を同社は受領しないと説明しています。任意の検索・閲覧改善や候補表示の設定は別で、URLや検索関連情報が扱われる場合があります。<sup><a href="#ego-s9">[9]</a></sup></li></ul></section>
-<section aria-labelledby="impressions"><h2 id="impressions">体験談と検証できた事実の境界</h2><p>browser-useやOrcaとの実接続、バックグラウンド時の描画が常に続くか、Chromeとのメモリ使用量差は未確認です。動作確認やベンチマークは開発元の試験であり、この記事で端末にインストールして独立に再現した結果ではありません。</p></section>
+<section aria-labelledby="impressions"><h2 id="impressions">体験談と検証できた事実の境界</h2><p>browser-useや<a class="gloss" href="/glossary#term-orca" title="複数のコーディングエージェントを、タスクごとのGitワークツリーで並行実行するための無料のオープンソースのデスクトップアプリ。エージェント開発環境（ADE）を名乗ります。運営はStably。">Orca</a>との実接続、バックグラウンド時の描画が常に続くか、Chromeとのメモリ使用量差は未確認です。動作確認やベンチマークは開発元の試験であり、この記事で端末にインストールして独立に再現した結果ではありません。</p></section>
 <section aria-labelledby="notes"><h2 id="notes">導入判断</h2><p>タブを分ければ十分ならSpace、ログインも分けたいならProfile。端末や外部AIに渡せないデータなら、どちらも権限分離の代わりにせず、管理者が許可した環境を使ってください。</p></section>
 <section aria-labelledby="sources"><h2 id="sources">一次資料</h2><ol>
 <li id="ego-s1"><a href="https://lite.ego.app/document/en/docs/product-introduce">公式製品概要</a></li>
