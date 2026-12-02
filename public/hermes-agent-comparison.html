@@ -193,7 +193,7 @@
 <div class="warning"><strong>コンテナーだけで、外部操作は無害になりません。</strong><br>中に渡したAPIキーや共有ファイル、サービス側で許可した権限には影響できます。公式資料も、コンテナーへ渡した環境変数の秘密情報は読み出し・外部送信されうると注意しています。コマンド承認は、送信・購入・アカウント変更などすべてを判断する万能な承認機構ではありません。</div>
 <p class="source">根拠：<a href="https://hermes-agent.nousresearch.com/docs/user-guide/security">隔離と環境変数の注意</a>。外部操作の影響に関する説明は、この境界からの安全設計上の判断です。</p>
 <ul><li><strong>権限は小さく：</strong>最初は公開情報の調査と、試験用フォルダーだけ</li><li><strong>読み取りと書き込みを分ける：</strong>送信・削除・公開・支払いは別の承認地点を作る</li><li><strong>第三者の技能も確認：</strong>文章だけでなく同梱スクリプト・接続先・必要権限を見る</li><li><strong>障害に備える：</strong>記憶・技能・設定・会話をバックアップし、戻せるか試す</li></ul>
-<p class="small">上の4点は本レポートの運用提案です。製品の防御機能を実際に侵入テストした結果ではありません。プロンプト注入の検査や危険パターン検知には限界があります。</p>
+<p class="small">上の4点は本レポートの運用提案です。製品の防御機能を実際に<a class="gloss" href="/glossary#term-penetration-testing" title="対象のシステムへ攻撃側の手順で実際に侵入を試み、悪用可能な欠陥や防御の弱点を確かめるテスト。">侵入テスト</a>した結果ではありません。プロンプト注入の検査や危険パターン検知には限界があります。</p>
 <p class="source">関連資料：<a href="https://hermes-agent.nousresearch.com/docs/user-guide/security">文脈ファイル検査の限界</a>、<a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/skills">技能の配布・検査</a>、<a href="https://hermes-agent.nousresearch.com/docs/user-guide/local-models">ローカルモデル</a></p>
 </section>
 
