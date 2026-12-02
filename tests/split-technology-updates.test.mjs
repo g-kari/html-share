@@ -67,7 +67,9 @@ test('current technology source preserves all authored records, facts, official 
       assert.match(archive, new RegExp(`rel="canonical" href="https://share.0g0.xyz${row.archive}"`));
       assert.match(archive, /application\/rss\+xml/);
     }
-    assert.match(result.files.get('technology-updates/history.html'), /終了日未発表/);
+    const fullHistory = [...result.files].filter(([name]) => /^technology-updates\/history(?:\/|\.html)/.test(name)).map(([, html]) => html).join('\n');
+    assert.match(fullHistory, /終了日未発表/);
+    assert.match(result.files.get('technology-updates/history.html'), /Codex CLIの実行前チェック/);
     assert.equal(await readFile(path.join(root, TECHNOLOGY_SOURCE_PATH), 'utf8'), current);
     const second = await generateSplitTechnologyUpdates(root);
     assert.deepEqual(second.files, result.files);

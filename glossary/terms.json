@@ -917,6 +917,16 @@
       "description": "Google DeepMindの研究用の仕組み。ソフトウェアが決められた性質を満たすか、人と複数のAIエージェントで証明します。",
       "id": "alphaproof-code",
       "term": "AlphaProof Code"
+    },
+    {
+      "aliases": [
+        "compatibility_date",
+        "Cloudflare Workersの互換性日付"
+      ],
+      "category": "コンピュート",
+      "description": "Cloudflare Workersで、いつまでに導入された既定の実行環境の変更を採用するかを決める設定。日付を変えた場合は、変更点を調べて検証してから再デプロイする。",
+      "id": "workers-compatibility-date",
+      "term": "Workers互換性日付"
     }
   ],
   "version": 1

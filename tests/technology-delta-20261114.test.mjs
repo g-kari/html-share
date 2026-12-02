@@ -15,8 +15,8 @@ const ids = [
   'deepgram-nova3-japanese-20261112',
 ];
 test('November 14 delta keeps records, cards and official sources aligned', () => {
-  assert.equal(data.records.length, 115);
-  assert.equal(data.changes.length, 20);
+  assert.equal(data.records.length, 117);
+  assert.equal(data.changes.length, 21);
   for (const id of ids) {
     const matches = data.records.filter(r => r.id === id);
     assert.equal(matches.length, 1, id);
@@ -48,4 +48,21 @@ test('November 14 compatibility and billing exceptions stay explicit', () => {
   assert.match(body(ids[5]), /自動的には移行しない/);
   assert.match(body(ids[6]), /単一言語モデル（ja）/);
   assert.match(body(ids[6]), /self-hosted環境は自動更新ではなく/);
+});
+
+test('December 3 delta preserves operation boundaries and primary links', () => {
+  const ids = ['codex-01730-required-hooks', 'workers-fetch-redirect-error-20261128'];
+  assert.deepEqual(data.records.slice(0, 2).map(r => r.id), ids);
+  const change = data.changes.find(c => c.date === '2026-12-03');
+  assert.deepEqual(change.record_ids, ids);
+  assert.ok(doc.querySelector('#history').textContent.includes(change.summary));
+  for (const r of data.records.slice(0, 2)) {
+    const card = doc.getElementById(r.id);
+    assert.equal(card.querySelector('h3').textContent, r.title);
+    assert.deepEqual([...card.querySelectorAll('.facts li')].map(x => x.textContent), r.facts);
+    assert.deepEqual([...card.querySelectorAll('.sources a')].map(x => [x.textContent, x.href]), r.sources);
+  }
+  assert.match(data.records[0].facts.join(' '), /すでに起きた操作は取り消しません/);
+  assert.match(data.records[1].facts.join(' '), /既定は follow のまま/);
+  assert.ok(doc.querySelector('img[src="/assets/technology-updates-checkpoints-20261203-v1.png"]'));
 });

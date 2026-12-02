@@ -15,6 +15,8 @@ const keys = (record, kind) => automaticTags(record).filter((item) => item.kind 
 const record = (title, lead = "", category = "agent", extra = {}) => ({ title, lead, category, ...extra });
 
 const existingProducts = {
+  "codex-01730-required-hooks": ["codex"],
+  "workers-fetch-redirect-error-20261128": ["cloudflare-workers"],
   "claude-code-21325-bash-permission-defaults": ["claude-code"],
   "codex-01690-project-trust-plan-handoff": ["codex"],
   "unity-hub4-cli1-automation-migration": ["unity-cli"],
@@ -156,6 +158,8 @@ test("all authored records have deterministic product/domain/change dimensions",
 
 test("current change tags distinguish pricing, fixes, public weights, GA, beta and correction", () => {
   const expected = {
+    "codex-01730-required-hooks": ["update"],
+    "workers-fetch-redirect-error-20261128": ["compatibility", "security"],
     "claude-code-21325-bash-permission-defaults": ["fix", "security"],
     "codex-01690-project-trust-plan-handoff": ["fix"],
     "unity-hub4-cli1-automation-migration": ["compatibility", "security"],
