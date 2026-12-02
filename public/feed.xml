@@ -7,15 +7,15 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 02 Dec 2026 09:31:38 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 10:16:12 GMT</lastBuildDate>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月2日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
       <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
       <description>最新の更新（2026年12月2日 18:27）：Allmの訪問看護・介護向け業務支援サービス「Team」は、外部ソフトウェアの重大な脆弱性への予防措置で2026年10月21日から停止が続き、2026年12月2日10:00時点の続報で再開見込みが12月以降から2027年2月上旬へ延期された（データ流出の形跡は確認されていない）と新規追加。RUNNETは12月2日付の再開案内で記録証のアップロードが再開したが、記録証の閲覧は対象外でSNSログイン・Amazon Pay決済などは停止継続。 前回（2026年12月2日 15:27）：CBTソリューションズ（CBTS）の試験申込・受験システムが2026年11月28日の不正アクセスで9試験のID・パスワードが書き換えられ、11月29日から緊急メンテナンスで停止した後、2026年12月2日12時ごろに復旧したと新規追加（復旧済み）。ニュース検定ではマイページ閲覧で約53万2300件の個人情報が漏洩し、残り8試験（合計約68万件）は書き換えのみで閲覧・持ち出しは現時点で確認されていない。 前々回（2026年12月2日 12:27）：109シネマズ（東急レクリエーション）は不正アクセスのおそれで2026年12月1日にオンラインチケット販売を停止し公式サイトの機能もほぼ停止（復旧は未定、12月2日は劇場窓口と自動券売機で当日のチケットのみ販売）と新規追加。メディカルノートは不正アクセスで12月1日00:00から全サービスを一時停止し、病院Web予約システムの患者情報1万2428件とMedical Note IDのメールアドレス約57.7万件に漏えいのおそれ（Web予約は復旧のめどなし）と新規追加。カンフェティは11月30日のアナウンスで停止期間の延長を発表（再開の目処がつき次第案内）。RUNNETは12月1日のお知らせでMyRunnetアプリが再開し（記録証の閲覧を除く）、停止中機能の一覧が更新され、経路の特定・遮断と問題のあったシステムの切り離しが発表された。</description>
-      <pubDate>Wed, 02 Dec 2026 09:31:38 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 10:16:12 GMT</pubDate>
       <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-12-02T09:31:38.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-02T10:16:12.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
