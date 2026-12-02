@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.jsのGoルートをCloudflare Workersで動かす</title>
+<meta name="description" content="GoルートとGo ProxyをWASMにしてCloudflare Workersで動作確認。ビルドから公開テストまでと、Next.js本体・OpenNextでは何が未検証かを解説します。">
+<link rel="canonical" href="https://share.0g0.xyz/next-go-routes-cloudflare-workers">
+<meta property="og:image" content="https://share.0g0.xyz/assets/next-go-routes-cloudflare-workers-ogp-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1731">
+<meta property="og:image:height" content="909">
+<meta property="og:image:alt" content="Next.jsのGoソースをWASMへコンパイルし、Cloudflare Workersで使う構成">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/next-go-routes-cloudflare-workers-ogp-v1.png">
+<meta name="twitter:image:alt" content="Next.jsのGoソースをWASMへコンパイルし、Cloudflare Workersで使う構成">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.wrap{max-width:1056px}.article-go .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;padding-inline-start:1.4rem}.article-go figure img{width:100%;height:auto;display:block}.article-go td,.article-go th{overflow-wrap:anywhere}.article-go pre{overflow:auto}.article-go :focus-visible{outline:3px solid var(--accent);outline-offset:4px}.article-go summary{cursor:pointer;padding-block:.45rem}
+@media(max-width:640px){.article-go .flow{grid-template-columns:1fr;gap:.45rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sitebar" aria-label="サイト"><a class="brand" href="/">HTML Share</a><a href="/">記事一覧</a><a href="/feed.xml">RSS</a></nav>
+<main id="main" class="article-go"><article>
+<header class="top"><h1>Next.jsのGoルートをCloudflare Workersで動かす</h1><p>GoのルートとProxyをWebAssemblyにコンパイルし、Cloudflare Workersに載せました。コンテナなしで、直接アクセスと旧URLの内部書き換えがどちらも動きました。今回確認したのは小さな商品APIです。Next.js本体をそのまま載せたわけではありません。 新規の小さなAPIなら、まずWorkersのTypeScriptを選びます。GoとWASMを使う理由があるのは、既存のGoコードを再利用する価値があり、処理をWorkers内に置きたいときです。</p><p class="meta">検証：2026年12月3日（日本時間）</p></header>
+<p><a href="https://next-go-catalog-poc-20261203.0g0.workers.dev/api/go/items/42">商品デモ</a> ／ <a href="https://next-go-catalog-poc-20261203.0g0.workers.dev/old/items/42">旧URLのデモ</a> ／ <a href="https://github.com/g-kari/next-go-catalog-poc">公開ソース</a></p>
+<nav class="toc" aria-label="目次"><ol><li><a href="#native">Next.jsのGoルートが出力するもの</a></li><li><a href="#bridge">GoソースからWorkersの応答まで</a></li><li><a href="#verify">商品カタログで確認したこと</a></li><li><a href="#limits">実運用に持ち込む前の確認</a></li><li><a href="#benefit">採用の判断</a></li><li><a href="#alternatives">OpenNextとAWS Amplifyの使い分け</a></li></ol></nav>
+<section aria-labelledby="native"><h2 id="native">Next.jsのGoルートが出力するもの</h2><p>Next.jsの実験機能は、TurbopackのビルドでGoソースをコンパイルします。App Routerの <code>route.go</code> は <code>APP_ROUTE</code>、<code>proxy.go</code> は <code>MIDDLEWARE</code> としてアダプターに渡ります。両方とも <code>runtime: 'go'</code> で、<code>filePath</code> はHTTPサーバーとして起動するネイティブ実行ファイルを指します。</p>
+<p>Goコンパイル基盤は #99980、ルートは #100130、Proxyは #101464 でcanaryに統合されました。後続の #101985 では、本番ビルドのGoルートは実行ファイルを共有します。ルートごとの出力情報は別々です。</p>
+<p>#100130の説明文には <code>goTarget</code> による実行ターゲットの指定が登場します。一方、同PRのマージ済み資料と確認したcanaryの起動仕様は、ビルドホストのOSとCPU向けにCGOを無効にして出力し、Goルートのクロスコンパイルには対応しないと記載しています。利用者向けの <code>goTarget</code> と <code>js/wasm</code> の組み合わせは確認できなかったため、移植の前提にしていません。</p>
+<figure class="compare"><table><thead><tr><th>ビルド</th><th>成果物と呼び出し方</th></tr></thead><tbody><tr><th scope="row">Next.js標準</th><td>ネイティブ実行ファイルを起動し、HTTPで呼ぶ</td></tr><tr><th scope="row">今回のPoC</th><td>ソースから生成したWASMをWorkerに読み込ませ、関数を呼ぶ</td></tr></tbody></table><figcaption>作るファイルと、それを呼び出す側が異なります。</figcaption></figure></section>
+<section aria-labelledby="bridge"><h2 id="bridge">GoソースからWorkersの応答まで</h2><p>Cloudflare Workersは <code>PORT</code> でネイティブHTTPプロセスを起動する環境ではありません。このPoCはGoの元ソースを <code>GOOS=js GOARCH=wasm</code> でビルドしました。WebAssembly（WASM）は、ここではWorkersが読み込める形式のプログラムです。JavaScriptがWASMと、同じGo配布物の <code>wasm_exec.js</code> を読み込みます。</p>
+<p>JavaScriptの <code>fetch</code> ハンドラがURLを判定し、メソッド・URL・商品IDをGoへ渡します。Go側で <code>*http.Request</code> を作り、動的パラメーターを <code>SetPathValue</code> で設定します。Goの <code>http.ResponseWriter</code> に書き出された結果をJavaScriptへ戻し、Workersの <code>Response</code> に変換します。</p>
+<p>商品ルートは <code>func GET(w http.ResponseWriter, r *http.Request)</code>、旧URLを処理する関数は <code>func Proxy(w http.ResponseWriter, r *http.Request)</code> です。ProxyはNext.jsのGo SDKの <code>proxy.Rewrite</code> を呼びます。Workerはその指示を受け、同じオリジンの許可した商品ルートだけに進みます。ブラウザーのURLは変わりません。</p>
+<p>PoCには固定のパスマッチャーを使いました。<code>[id]</code> を含むディレクトリ名はGoのimportパスに使えなかったため、ビルド時に元の <code>route.go</code> を <code>generated/items</code> へコピーしてコンパイルします。生成先のファイルを手で編集する必要はありません。</p>
+<figure><img src="/assets/next-go-routes-cloudflare-workers-flow-v1.png" width="2172" height="724" alt="GoのソースからWASMを生成し、Workersがfetchで受けたリクエストをGoの処理へ渡す流れ" loading="lazy"><figcaption>Goのコードを元ソースからWASMへコンパイルします。WorkersがHTTPを受け、JavaScriptを介してGoの処理を呼びます。図は構成の説明で、実行画面ではありません。</figcaption></figure><figure><ol class="flow"><li><strong>Workerの<code>fetch</code></strong><br>要求されたURLを判定</li><li><strong>旧URLの場合</strong><br>Go Proxyが内部の行き先を指定</li><li><strong>Goルート</strong><br>商品IDを使ってJSONを生成</li></ol><figcaption>通常URLは真ん中を通らず、同じGoの商品ルートへ進みます。</figcaption></figure></section>
+<section aria-labelledby="verify"><h2 id="verify">商品カタログで確認したこと</h2><p>公開した検証用Workerにアクセスし、通常URLと旧URLのどちらでもHTTP 200と商品42のJSONを確認しました。通常URLには <code>x-catalog-runtime: go-wasm</code> が付きます。旧URLには <code>x-catalog-proxy: go</code> も付き、Go Proxyを通ったと確認できます。</p>
+<p>ローカルのworkerdでは、GET、旧URLの書き換え、HEADの空本文、OPTIONSの204、未対応メソッドの405、不明なパスの404を検査しました。並行4クライアントによる8リクエストでも、指定した商品IDがそれぞれ返りました。公開先で確認した範囲は通常URLと旧URLの2本です。</p>
+<p>Go 1.27.3で生成したWASMは7,579,358バイトでした。配備時にCloudflare APIが報告したスクリプト起動時間は16 msです。これは利用者が見る初回の応答時間や、リクエストごとのCPU使用時間とは別の値です。</p>
+<details><summary>2つのURLは何が違う？ 確認コマンドを開く</summary><pre><code>curl -isS https://next-go-catalog-poc-20261203.0g0.workers.dev/api/go/items/42
+curl -isS https://next-go-catalog-poc-20261203.0g0.workers.dev/old/items/42</code></pre><p>どちらも商品42のJSONです。旧URLだけに付く <code>x-catalog-proxy: go</code> で経路を見分けられます。</p></details><h3 id="reproduce">手元で再現する</h3><p>Goとworkerdが入った環境で、公開リポジトリを取得して次を実行します。</p><pre><code>git clone https://github.com/g-kari/next-go-catalog-poc.git
+cd next-go-catalog-poc
+./build.sh
+workerd serve workerd.capnp</code></pre><p>別のターミナルから <code>python3 smoke.py http://127.0.0.1:9817</code> を実行します。</p></section>
+<section aria-labelledby="limits"><h2 id="limits">実運用に持ち込む前の確認</h2><p>今回のGo処理に外部通信、データベース、バックグラウンド処理はありません。Goの処理がJavaScriptのコールバックから戻る前に、同じイベントループで終わる非同期I/Oを待つと、処理が止まることがあります。外部I/Oが必要なら、Workersの <code>fetch</code> やバインディングをリクエスト単位で渡す形から検証します。</p>
+<p>GoのヒープとJavaScript側のコピーは同じ実行環境のメモリを使います。WASMを読み込めても、実データを使ったときのCPU・メモリ・初回の待ち時間は別に測る必要があります。標準Goで目標を満たせない場合は、同じテストをTinyGoでも実行し、サイズと互換性を比較します。</p>
+<p>Next.jsのビルド出力を自動で取り込む処理、OpenNextとの接続、ストリーミング、リクエスト本文、Cookieと複数ヘッダーの互換性、外部I/Oは未検証です。次の段階では、同じ入力を <code>next start</code> とWorkersへ送り、ルーティング、Proxyの順序、応答の差を調べます。</p>
+<figure><table><thead><tr><th>検証した</th><th>次に検証する</th></tr></thead><tbody><tr><td>固定パス、動的ID、同一オリジンへの書き換え</td><td>Next.jsのルート選択との一致、Proxyの処理順</td></tr><tr><td>合成データのみ、短い同期処理</td><td>本文、複数Cookie、ストリーム、外部I/O、性能</td></tr></tbody></table><figcaption>PoCで確認した条件と、アプリを載せ替える前に確認する条件。</figcaption></figure></section>
+<section aria-labelledby="benefit"><h2 id="benefit">採用の判断</h2>
+<p>メリットはGoで書けることだけではありません。すでにGoで実装した計算や入力検査などを、別のサーバーにHTTPで取りに行かず、Workers内で実行できます。Goコードを書き直す手間と、別サービスを配備・監視する手間を減らせる可能性があります。GoのライブラリがWASMで動き、外部I/Oにあまり依存しないことが前提です。</p>
+<p>一方、数行で済むルートをゼロから作るなら、TypeScriptの方が構成は単純です。今回のWASMは約7.2 MiBで、JavaScriptとGoの橋渡しに加え、リクエストやレスポンスの扱いを自分で合わせる必要があります。既存のGoアプリがDBやネットワーク、OSの機能を広く使うなら、Goをネイティブで動かす別サービスの方が移植の手間を減らせます。</p>
+<figure><table><thead><tr><th>作りたいもの</th><th>まず試す方法</th></tr></thead><tbody><tr><td>新規の小さなAPI</td><td>WorkersのTypeScript</td></tr><tr><td>既存のGo処理をWorkers内で再利用</td><td>GoとWASM。小さく互換性を検証</td></tr><tr><td>外部I/Oが多い既存Goサービス</td><td>Goをネイティブで実行し、HTTPでつなぐ</td></tr></tbody></table><figcaption>既存コードをどれだけ再利用できるか、別サービスを持てるかで判断します。</figcaption></figure>
+<p>このPoCは動作を確かめるためのものです。TypeScript版やネイティブGo版との速度・費用の比較はしていません。採用するなら、同じ処理を使って初回と通常時の応答時間、CPU、メモリ、運用の手間を比べます。</p></section>
+<section aria-labelledby="alternatives"><h2 id="alternatives">OpenNextとAWS Amplifyの使い分け</h2><p>Cloudflare Workersで既存のNext.jsアプリも配信するなら、Reactのサーバー描画や通常のJSルートをOpenNextに任せ、対象のパスだけ自作のGoアダプターへ渡す構成が候補です。OpenNextでは独自のWorkerからNext.jsを呼び出せます。Go出力の公式対応や、このPoCとの接続は確認していません。</p>
+<p>通常のNext.jsを運用するだけならAWS Amplifyも候補です。新しいAWS Amplifyの対応表にはSSRとNext.js 16.2以降の <code>proxy.ts</code> が記載されています。<code>route.go</code> や <code>proxy.go</code> のネイティブ出力を同じ仕組みで管理・起動できることは、同表からは確認できません。単にGoのAPIが必要なら、Next.jsをAmplifyに、GoをLambdaなどに分ける方が構成を把握しやすくなります。Amplifyへの配備は試していません。</p>
+<figure><table><thead><tr><th>目的</th><th>選択肢</th></tr></thead><tbody><tr><td>既存Next.jsをWorkersで運用</td><td>OpenNext。Goは自作の橋渡しが候補</td></tr><tr><td>Next.jsとGo APIを運用</td><td>Amplifyと別のGoバックエンド</td></tr><tr><td>Goの処理をWorkers内で実行</td><td>今回のようにWASM化。対応範囲を絞って試す</td></tr></tbody></table><figcaption>Goをどこで動かす必要があるかで、選ぶ方法が変わります。</figcaption></figure></section>
+<section aria-labelledby="sources"><h2 id="sources">出典</h2><ul><li><a href="https://github.com/vercel/next.js/pull/99980">TurbopackのGoコンパイラ</a></li><li><a href="https://github.com/vercel/next.js/pull/100130">route.go</a></li><li><a href="https://github.com/vercel/next.js/pull/101464">proxy.go</a></li><li><a href="https://github.com/vercel/next.js/pull/101985">共有実行ファイル</a></li><li><a href="https://github.com/vercel/next.js/blob/71dc43cd15162a4a66f9ddc38997ec95c6125295/docs/01-app/03-api-reference/07-adapters/08-invoking-entrypoints.mdx">Go実行ファイルの起動仕様（確認時のcanary）</a></li><li><a href="https://developers.cloudflare.com/workers/runtime-apis/webassembly/">WorkersのWasm API</a></li><li><a href="https://developers.cloudflare.com/workers/platform/limits/">Workersの実行制限</a></li><li><a href="https://pkg.go.dev/syscall/js">GoのJavaScript連携</a></li><li><a href="https://opennext.js.org/cloudflare/howtos/custom-worker">OpenNextのカスタムWorker</a></li><li><a href="https://docs.aws.amazon.com/amplify/latest/userguide/ssr-supported-features.html">AWS AmplifyのSSR対応表</a></li></ul></section>
+</article></main>
+</div>
+<script type="module" src="/assets/site.js"></script>
+</body>
+</html>
