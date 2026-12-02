@@ -131,6 +131,11 @@
       "published": "2026-11-24T11:47:34.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "aws-reinvent-2026-ergo.html": {
+      "fingerprint": "ea649033bf0c2fff91982bb1ce94884cbe94cb259212c6bab2bdca6ef48e31fc",
+      "published": "2026-12-02T17:53:14.000Z",
+      "updated": "2026-12-02T17:54:47.000Z"
+    },
     "aws-security-november-2026.html": {
       "fingerprint": "f9d8a6944241303814fba57f99626f63259d78b2e265f37dc4b175d6c5aa648b",
       "published": "2026-11-24T11:47:34.000Z",
@@ -292,9 +297,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "a12625ca63e8d8b9e01262b74dc5ddff5d0a9f7bccafed683d9c044393ef0e94",
+      "fingerprint": "a5a79677e548ed1d19fdb42fbf98f5bae894fcc6261962de99178dd76b2dba7c",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-02T01:09:28.000Z"
+      "updated": "2026-12-02T18:25:56.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
