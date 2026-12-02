@@ -766,6 +766,80 @@
       ],
       "category": "土台の技術",
       "description": "OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。"
+    },
+    {
+      "aliases": [
+        "Ergo 1.0"
+      ],
+      "category": "AI・開発",
+      "description": "Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。",
+      "id": "amazon-ergo",
+      "term": "Amazon Ergo"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "Trainium3とSRAMを用いたチップを組み合わせてAI推論を行う、AWSのシステム。",
+      "id": "trainium3sr",
+      "term": "Trainium3SR"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "自然言語で記述したルールを判定できる形にし、AIエージェントの動きを制御するAWSのサービス。",
+      "id": "aws-greenlight",
+      "term": "AWS Greenlight"
+    },
+    {
+      "aliases": [
+        "Bedrock Gateway"
+      ],
+      "category": "AI・開発",
+      "description": "モデルへのリクエストを集約し、利用者などの単位で費用上限を設けるAmazon Bedrockの機能。",
+      "id": "amazon-bedrock-gateway",
+      "term": "Amazon Bedrock Gateway"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "メモリ、スキル、予定をチームで共有できるKiroの作業環境。",
+      "id": "kiro-crew",
+      "term": "Kiro Crew"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "データや業務用語の関係をグラフにし、AIエージェントが関連情報をたどれるようにするAWSのサービス。",
+      "id": "aws-context",
+      "term": "AWS Context"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。",
+      "id": "aws-continuum",
+      "term": "AWS Continuum"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "文書作成やデータの分析などを支援するAWSのAI業務環境。",
+      "id": "aws-quick",
+      "term": "AWS Quick"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。",
+      "id": "amazon-connect-customer",
+      "term": "Amazon Connect Customer"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。",
+      "id": "aws-project-c2",
+      "term": "Project C2"
     }
   ],
   "version": 1

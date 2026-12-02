@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS re:Invent 2026：Amazon Ergoと開発者向けの主要発表</title>
+<meta name="description" content="AWS re:Invent 2026の主要発表を公式資料で確認。Amazon Ergoの料金、試し方、重みの利用条件と、Bedrock Gatewayなどの提供状況を整理します。">
+<link rel="canonical" href="https://share.0g0.xyz/aws-reinvent-2026-ergo">
+<meta property="og:image" content="https://share.0g0.xyz/assets/aws-reinvent-2026-ergo-ogp-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="AWS re:Invent 2026とAmazon Ergo。開発者がコードを確認し、クラウド上の推論チップを利用するイラスト">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/aws-reinvent-2026-ergo-ogp-v1.png">
+<meta name="twitter:image:alt" content="AWS re:Invent 2026とAmazon Ergo。開発者がコードを確認し、クラウド上の推論チップを利用するイラスト">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.ergo-page{width:min(100% - 2rem,72rem);margin-inline:auto;padding-block:2.25rem;line-height:1.75;overflow-wrap:anywhere}
+.ergo-page p,.ergo-page ul{max-width:75ch}.ergo-page h1,.ergo-page h2{line-height:1.28;text-wrap:balance}
+.ergo-page h1{font-size:clamp(1.9rem,4.5vw,3.2rem)}.ergo-page h2{margin-top:2rem}
+.ergo-page nav ul{display:flex;flex-wrap:wrap;column-gap:1.5rem;row-gap:.5rem;padding-left:0;list-style:none}
+.ergo-page li{margin-block:.5rem}.ergo-page figure{margin:1.5rem 0;max-width:49rem}
+.ergo-page img{max-width:100%;height:auto;display:block}.ergo-page figcaption{margin-top:.6rem;font-size:.92rem}
+.ergo-page a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+</style>
+</head>
+<body>
+<main class="ergo-page"><article>
+<header><p><time datetime="2026-12-02">2026年12月2日</time> · 公式資料の確認まとめ</p><h1>AWS re:Invent 2026：Amazon Ergoと開発者向けの主要発表</h1></header>
+<nav aria-label="目次"><ul><li><a href="#try">Ergoを試す</a></li><li><a href="#cost">料金</a></li><li><a href="#control">費用・権限の管理</a></li><li><a href="#announcements">その他の発表</a></li></ul></nav>
+<p>Amazonが、コードを書くAIモデル「Amazon Ergo 1.0」を発表しました。コードの修正やテストを何段階も進める仕事が主な用途です。KiroとAmazon Bedrockで試せるほか、モデルの重みも公開されています。ただし、重みを取得できることと、手元のPCで快適に動かせることは別です。</p>
+<p>発表の出典は<a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">Amazon公式のAbout Amazon</a>です。以下は2026年12月2日更新の第3日まとめとAWSの製品資料を照合した整理です。</p>
+<h2 id="try">Amazon Ergo：利用方法の選び方</h2>
+<p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html">Bedrockのモデルカード</a>では公開日は12月1日です。入力・出力はテキストで、入力と出力を合わせて扱える文脈は最大100万トークンです。モデルには合計1.1兆のパラメーターがあり、1トークンの処理では一部の専門ネットワークを選んで約550億を使います。約550億は毎回動く部分の規模で、モデル全体の保存や配置に必要な重みの量ではありません。</p>
+<ul>
+<li>Kiro：すでに使っているなら、練習用のリポジトリで同じ小さな修正を別モデルと比べるのが手軽です。</li>
+<li>Amazon Bedrock：APIで試し、成功した修正1件あたりの料金と所要時間を測る場合に向いています。東京からもGlobalプロファイルで呼べますが、処理が日本国内に限られるわけではありません。リージョン内だけでの推論には対応しません。</li>
+<li>自前運用：Hugging Faceで重みを入手できます。機材費と運用費を見積もってから検討してください。独自の<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html">利用許諾と利用ポリシー</a>があります。グループ合算の総収益が連続する12か月で2,000万米ドルを超え、第三者へモデルをAPIなどで提供する事業に組み込む場合は別契約が必要です。社内利用と、モデル提供事業ではない自社製品への組み込みはこの条項の対象外です。</li>
+</ul>
+<h2 id="cost">トークン単価と修正1件の費用は違う</h2>
+<p>Bedrock Globalの標準料金は、100万トークンあたり入力1米ドル、出力3米ドルです。米国内クロスリージョンは入力1.10米ドル、出力3.30米ドルです。キャッシュの読み書きなどは別単価です。</p>
+<p>例えば入力10万・出力2万トークンをGlobalで処理すると、キャッシュや外部ツールの料金を含めず0.16米ドルです。同じ消費量の試行が合計3回なら0.48米ドルになります。比較では、モデルの単価だけでなく、テストに通った割合、やり直し、レビューにかかった時間も含めてください。</p>
+<p><a href="https://www.aboutamazon.com/amazon-ergo">Amazonによると</a>、Bedrock上のTrainium3では出力が毎秒400トークンを超えます。これはAmazonの公表値で、手元の環境や自分のコード修正全体の速さを保証する値ではありません。</p>
+<h2 id="control">エージェントを動かす前に、費用と実行を分けて管理する</h2>
+<p>Bedrock Gatewayは、利用者・グループ・IAMロールに金額上限を設定し、上限に達するとモデルに送る前に要求を止めます。Bedrockのスマートルーティングは同じモデル系列の中から要求に合う候補を選びます。<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/">どちらも参加制限付きプレビュー</a>です。任意のモデル間で切り替えられるとは確認できていません。</p>
+<p><a href="https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents">AWS Greenlight</a>は、組織が自然言語で書いたルールを、機械的に判定できる形へ変換するプレビューです。判定の対象は定義したルールです。ルールや権限の設定、人間による承認、監査を置き換えるものではありません。</p>
+<figure><img src="/assets/aws-reinvent-2026-ergo-flow-v1.png" width="1672" height="941" alt="左から、開発者が依頼、クラウドが候補モデルを選択、別の担当者がテスト結果を点検する流れ" loading="lazy" decoding="async"><figcaption>開発ツールがモデルを呼び、候補モデルの選択を行い、結果は人が確認する構成例です。各製品の画面や、一つの製品だけで全工程が完結することを示す図ではありません。（生成イラスト）</figcaption></figure>
+<h2 id="announcements">ほかの主な発表と提供状況</h2>
+<ul>
+<li><a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">Trainium3SR</a>：Trainium3とSRAMを使う新チップを組み合わせた推論向けシステムです。Graviton5の6種類のインスタンスとNitro v7も発表されました。Trainium4は2027年の投入計画です。NVIDIA Vera Rubinベースの<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-p7-verarubin-rubin-available/">EC2 P7系</a>は一般提供が発表されました。</li>
+<li><a href="https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries">AthenaとDuckDB</a>：S3のデータをDuckDB SQLで扱える新しいAthenaはプレビューです。EMRとRedshiftへの展開も告知されていますが、Athenaのプレビューと同じ提供状態ではありません。</li>
+<li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS Context</a>：業務の用語やデータの関係をグラフにし、エージェントが関連情報をたどれるようにするサービスです。一般提供と、対象サービスでのグラフ作成・保存の無料化が発表されました。周辺サービスの利用まで無料という意味ではありません。</li>
+<li><a href="https://www.aboutamazon.com/news/aws/what-is-aws-amplify">AWS Amplify</a>：アプリの公開に必要な機能と支出管理をまとめた新しい提供形態を発表。新料金や機能の対象は製品ページで確認してください。</li>
+<li><a href="https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise">Kiro Crew</a>：チームでメモリ・スキル・予定を共有し、レビューなどを分担できる仕組みが発表されました。KiroからErgoを使えることとは別の発表です。</li>
+<li><a href="https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss">Project C2</a>：AIと自動推論を組み合わせたソフトウェアの欠陥検出の取り組みです。<a href="https://www.aboutamazon.com/amazon-ergo">Amazonによると</a>公開ソフトウェア22件で800件超のバグを発見しました。限られた顧客から展開します。</li>
+<li><a href="https://www.aboutamazon.com/news/aws/aws-continuum-end-to-end-security-ai-agents">AWS Continuum</a>：ソフトウェア供給網、稼働アプリの脅威への対処、環境内のAIエージェント保護が強化されます。個別機能の提供状況はそれぞれの告知を参照してください。</li>
+<li><a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work">AWS Quick</a>：業務文書の作成支援、業種別対応、HPとの協業、Kiro連携を発表。<a href="https://www.aboutamazon.com/news/aws/amazon-connect-new-agentic-ai-capabilities">Amazon Connect Customer</a>：問い合わせの解決までの支援や、人へ引き継ぐべき場面を見分ける機能を発表しました。</li>
+</ul>
+<h2 id="check">まず確認すること</h2>
+<p>個人で試すならKiro、チームの費用を把握するならBedrockで、同じ安全なサンプル課題を使って比べます。本番データを渡す前に処理リージョン、ログ設定、モデルとツールへの権限を確認してください。プレビューを使う場合は、対象アカウントと利用条件も確認します。</p>
+</article></main></body></html>
