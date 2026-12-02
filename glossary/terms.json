@@ -712,6 +712,57 @@
       "description": "AIのプロジェクト単位で保持されるメモリ。案件ごとに参照範囲を分けるための単位で、製品ごとに分離の設定方法が異なる。",
       "id": "project-memory",
       "term": "プロジェクトメモリ"
+    },
+    {
+      "aliases": [],
+      "category": "AI基盤",
+      "description": "OpenAIのサイバーセキュリティ向けプログラムの総称。自社のアプリケーションにある悪用可能な欠陥の発見や、防御が機能するかのテストに使うモデルを、提供形態ごとに分けて提供する。",
+      "id": "daybreak",
+      "term": "Daybreak"
+    },
+    {
+      "aliases": [
+        "Bedrock"
+      ],
+      "category": "AI基盤",
+      "description": "AWSの生成AI基盤サービス。複数の提供元の基盤モデルをAPIで利用でき、エージェント構築や知識ベースなどの機能も備える。",
+      "id": "amazon-bedrock",
+      "term": "Amazon Bedrock"
+    },
+    {
+      "aliases": [
+        "Forward Deployed Engineering",
+        "FDE"
+      ],
+      "category": "実証と導入条件に出てくる用語",
+      "description": "提供元のエンジニアが顧客の現場や環境に入り、顧客と並んで課題の解決と導入を進める進め方。",
+      "id": "forward-deployed-engineering",
+      "term": "フォワードデプロイエンジニアリング"
+    },
+    {
+      "aliases": [],
+      "category": "セキュリティ",
+      "description": "AWSのコード脆弱性に関する仕組み。顧客のAWS環境の証拠と結び付けて、悪用可能な脆弱性の優先順位付けや修正案の提示を行う。",
+      "id": "aws-continuum",
+      "term": "AWS Continuum"
+    },
+    {
+      "aliases": [
+        "侵入テスト"
+      ],
+      "category": "セキュリティ",
+      "description": "対象のシステムへ攻撃側の手順で実際に侵入を試み、悪用可能な欠陥や防御の弱点を確かめるテスト。",
+      "id": "penetration-testing",
+      "term": "ペネトレーションテスト"
+    },
+    {
+      "aliases": [
+        "レッドチーム"
+      ],
+      "category": "セキュリティ",
+      "description": "攻撃者の視点で対象を実際に攻め、防御が機能するかを確認する演習や評価の進め方。",
+      "id": "red-teaming",
+      "term": "レッドチーミング"
     }
   ],
   "version": 1
