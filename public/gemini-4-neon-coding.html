@@ -19,15 +19,27 @@
 .neon figure{margin:1.2rem 0}.neon figure img{display:block;width:100%;height:auto;border:1px solid currentColor}.neon figcaption{padding:.55rem 0;font-size:.95rem}.neon-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0;padding:0;list-style:none;border-block:1px solid currentColor}.neon-map>li{padding:.7rem .9rem}.neon-map>li+li{border-inline-start:1px solid currentColor}.neon details{padding:.6rem 0;border-block-start:1px solid currentColor}.neon summary{cursor:pointer}.neon-table{overflow:auto}.neon table{width:100%;border-collapse:collapse}.neon th,.neon td{text-align:left;vertical-align:top;padding:.55rem;border-block-end:1px solid currentColor}.neon th[scope=row]{width:39%}
 @media(max-width:39rem){.neon-map{grid-template-columns:minmax(0,1fr)}.neon-map>li+li{border-inline-start:0;border-block-start:1px solid currentColor}}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:title" content="Gemini 4 Neonは開発にどう使う？">
+  <meta property="og:description" content="Gemini 4 Neonの使い方と、公開された評価結果の読み方を解説します。手元で動かせるGemma 4 12Bや、コードの性質を証明するAlphaProof Codeとの違いも整理します。">
+  <meta property="og:url" content="https://share.0g0.xyz/gemini-4-neon-coding">
+  <meta name="twitter:title" content="Gemini 4 Neonは開発にどう使う？">
+  <meta name="twitter:description" content="Gemini 4 Neonの使い方と、公開された評価結果の読み方を解説します。手元で動かせるGemma 4 12Bや、コードの性質を証明するAlphaProof Codeとの違いも整理します。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body><main class="wrap neon">
 <nav class="sitebar" aria-label="サイト"><a href="/">html-share</a><a href="/">記事一覧</a><a href="/feed.xml">RSS</a></nav>
 <header><h1>Gemini 4 Neonは開発にどう使う？</h1>
-<p>Googleが2026年11月18日に発表したGemini 4 Neonは、Googleのサービスを通じて使うAIモデルです。すでにあるコードの修正や、複数のファイルにまたがる変更を任せる候補です。モデルをダウンロードして自分のPCで動かしたいなら、別製品のGemma 4 12Bを検討します。</p>
+<p>Googleが2026年11月18日に発表した<a class="gloss" href="/glossary#term-gemini-4-neon" title="Googleがクラウドサービスで提供するAIモデル。複数ファイルにわたるコードの編集など、いくつかの手順を伴う作業に使われます。">Gemini 4 Neon</a>は、Googleのサービスを通じて使うAIモデルです。すでにあるコードの修正や、複数のファイルにまたがる変更を任せる候補です。モデルをダウンロードして自分のPCで動かしたいなら、別製品の<a class="gloss" href="/glossary#term-gemma-4-12b" title="GoogleがApache 2.0で公開したGemma 4のモデル。モデル重みを取得して、自分のコンピューターで実行できます。">Gemma 4 12B</a>を検討します。</p>
 <p>公式情報の確認日：2026年12月3日（日本時間）。この記事ではモデルを実行していません。</p></header>
 <nav aria-label="目次"><a href="#workflow">使い方</a> ／ <a href="#benchmarks">成績の読み方</a> ／ <a href="#choices">似た名前の違い</a> ／ <a href="#try">試す手順</a> ／ <a href="#sources">出典</a></nav>
 <section aria-labelledby="workflow"><h2 id="workflow">コードを直すとき、Neonはどこで働く？</h2>
-<p>Google Antigravityのような開発ツールで使う場合、Neonは渡されたコードや指示をもとに変更案を作ります。ファイルを読んだりテストを実行したりできる範囲は、開発ツールとその権限に依存します。同じモデル名でも、チャット画面だけで使うときと、開発ツールから使うときはできることが違います。</p>
+<p><a class="gloss" href="/glossary#term-google-antigravity" title="GoogleのAI開発ツール。使うモデルに加えて、ファイル編集やテスト実行などの作業環境を提供します。">Google Antigravity</a>のような開発ツールで使う場合、Neonは渡されたコードや指示をもとに変更案を作ります。ファイルを読んだりテストを実行したりできる範囲は、開発ツールとその権限に依存します。同じモデル名でも、チャット画面だけで使うときと、開発ツールから使うときはできることが違います。</p>
 <figure><img src="/assets/gemini-4-neon-workflow-v1.png" width="2172" height="724" alt="左から順に、手元でコードと依頼を選ぶ、クラウド側が処理する、人が戻ってきた変更案を確認する" decoding="async"><figcaption>クラウド型の作業を簡略化した図です。実際に送る情報や実行できる操作は、利用するツールの設定で変わります。</figcaption></figure>
 <p>Googleの発表では、開発者はGemini APIの有料枠を使えます。Google AI ProまたはUltraの利用者には、GeminiアプリとAntigravityからの提供も案内されています。組織向けにはGemini for businessで提供されます。契約ごとの料金やモデル一覧は変わるため、利用するサービスで確認してください。アプリの契約とAPIの課金は別に確認します。</p></section>
 <section aria-labelledby="benchmarks"><h2 id="benchmarks">公開成績は自分の開発でも再現する？</h2>
@@ -42,7 +54,7 @@
 <ul class="neon-map">
 <li><strong>Gemini 4 Neon</strong><br>Googleのサービスを使って、実装や修正を手伝ってもらうモデル。Neonをダウンロードして動かすためのモデル重みは、公式発表からは確認できません。</li>
 <li><strong>Gemma 4 12B</strong><br>モデル重み（AIを動かすための学習済みデータ）を取得して、自分の環境で動かせるモデル。Googleは2026年6月3日にApache 2.0で公開しました。Neonのローカル版ではありません。</li>
-<li><strong>AlphaProof Code</strong><br>人が何を証明するかを決め、複数のAIエージェントがその証明を組み立てる研究用の仕組み。Google DeepMindが2026年11月10日に発表しました。コードを書くチャット用モデルとは別です。</li>
+<li><strong><a class="gloss" href="/glossary#term-alphaproof-code" title="Google DeepMindの研究用の仕組み。ソフトウェアが決められた性質を満たすか、人と複数のAIエージェントで証明します。">AlphaProof Code</a></strong><br>人が何を証明するかを決め、複数のAIエージェントがその証明を組み立てる研究用の仕組み。Google DeepMindが2026年11月10日に発表しました。コードを書くチャット用モデルとは別です。</li>
 </ul>
 <details><summary>「オープンモデルなら、コードを外に送らない」で合ってる？</summary><p>モデルを手元で実行するだけなら、モデルへの入力を外部サービスへ送る必要はありません。ただし使う開発ツールがクラウド連携や外部検索を行う場合は別です。「重みが公開されているか」と「実際に外部へ送信するか」は分けて確認します。</p></details></section>
 <section aria-labelledby="try"><h2 id="try">乗り換える前に、手持ちの課題を1つ試す</h2>

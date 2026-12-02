@@ -7,15 +7,24 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 02 Dec 2026 18:25:56 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 18:54:59 GMT</lastBuildDate>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Wed, 02 Dec 2026 18:25:56 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 18:54:59 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-02T18:25:56.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-02T18:54:59.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Gemini 4 Neonは開発にどう使う？</title>
+      <link>https://share.0g0.xyz/gemini-4-neon-coding</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/gemini-4-neon-coding</guid>
+      <description>Gemini 4 Neonの使い方と、公開された評価結果の読み方を解説します。手元で動かせるGemma 4 12Bや、コードの性質を証明するAlphaProof Codeとの違いも整理します。</description>
+      <pubDate>Wed, 02 Dec 2026 17:58:01 GMT</pubDate>
+      <dcterms:created>2026-12-02T17:51:57.000Z</dcterms:created>
+      <dcterms:modified>2026-12-02T17:58:01.000Z</dcterms:modified>
     </item>
     <item>
       <title>AWS re:Invent 2026：Amazon Ergoと開発者向けの主要発表</title>
