@@ -1,145 +1,68 @@
 <!doctype html>
-<html lang="ja">
-<head>
+<html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GPT-6.2 CyberとAWS提携の拡大：DaybreakのモデルがAmazon Bedrockに広がる</title>
-<meta name="description" content="OpenAIが2026年12月2日に発表したGPT-6.2 CyberとAWS提携の拡大を、OpenAI公式記事と公式X投稿で確認します。Daybreak Red/Blueの構成、最大2,500万ドルのクレジット支援、AWS Continuumとの接続、共同フォワードデプロイエンジニアリングと未確認の点を分けます。">
+<title>OpenAIとAWS：Daybreakの料金・提供状況とGPT-6.2 Cyber</title>
+<meta name="description" content="提供中のDaybreak 3モデルと近日提供のGPT-6.2 Cyberを分け、Bedrockの料金、推論リージョン、支援条件を公式資料で整理。">
 <link rel="canonical" href="https://share.0g0.xyz/openai-gpt62-cyber-aws">
 <link rel="stylesheet" href="/assets/site.css">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="GPT-6.2 CyberとAWS提携の拡大：DaybreakのモデルがAmazon Bedrockに広がる">
-<meta property="og:description" content="GPT-6.2 Cyberの早期アクセス、Daybreak Red/Blueの構成、最大2,500万ドルのクレジット支援、AWS Continuumとの接続を公式資料で確認します。">
+<meta property="og:type" content="article"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="OpenAIとAWS：Daybreakの料金・提供状況とGPT-6.2 Cyber">
+<meta property="og:description" content="提供中のDaybreak 3モデルと近日提供のGPT-6.2 Cyberを分け、Bedrockの料金、推論リージョン、支援条件を公式資料で整理。">
 <meta property="og:url" content="https://share.0g0.xyz/openai-gpt62-cyber-aws">
-<meta property="og:image" content="https://share.0g0.xyz/assets/openai-gpt62-cyber-ogp-v1.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="GPT-6.2 CyberとAWS提携の拡大、DaybreakのモデルがAmazon Bedrockに広がる">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://share.0g0.xyz/assets/openai-gpt62-cyber-ogp-v1.png">
-<meta name="twitter:image:alt" content="GPT-6.2 CyberとAWS提携の拡大、DaybreakのモデルがAmazon Bedrockに広がる">
-<style>
-:root{--accent:#c8102e;--accent-dark:#ff4d4f}
-.fig{margin:1.25rem 0;max-inline-size:46rem}
-.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:0}
-.fig figcaption{font-size:.9rem;margin-top:.55rem}
-</style>
-  <!-- html-share: social metadata -->
+<meta property="og:image" content="https://share.0g0.xyz/assets/openai-gpt62-cyber-ogp-v2.png">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1734"><meta property="og:image:height" content="907">
+<meta property="og:image:alt" content="OpenAIとAWS：DaybreakとGPT-6.2 Cyber">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://share.0g0.xyz/assets/openai-gpt62-cyber-ogp-v2.png">
+<meta name="twitter:image:alt" content="OpenAIとAWS：DaybreakとGPT-6.2 Cyber">
+<!-- html-share: social metadata -->
   <meta property="og:site_name" content="HTML Share">
   <meta name="twitter:title" content="GPT-6.2 CyberとAWS提携の拡大：DaybreakのモデルがAmazon Bedrockに広がる">
   <meta name="twitter:description" content="GPT-6.2 Cyberの早期アクセス、Daybreak Red/Blueの構成、最大2,500万ドルのクレジット支援、AWS Continuumとの接続を公式資料で確認します。">
   <!-- /html-share: social metadata -->
-  <!-- html-share: rss discovery -->
+<!-- html-share: rss discovery -->
   <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
   <!-- /html-share: rss discovery -->
-</head>
-<body>
-<div class="wrap">
-<nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><nav><a href="/">一覧</a><a href="/feed.xml">RSS</a></nav></nav>
-<header class="top">
-<div class="kicker">AIとクラウドセキュリティ</div>
-<h1>GPT-6.2 CyberとAWS提携の拡大：DaybreakのモデルがAmazon Bedrockに広がる</h1>
-<p class="meta">確認日：2026年12月2日<br>一次資料はOpenAI公式記事「OpenAI and AWS expand partnership at re:Invent」（2026-12-02）と、OpenAI公式のX投稿（2026-12-02）です。</p>
-</header>
+<style>.report{line-height:1.78}.report h1{line-height:1.25;text-wrap:balance}.report h2{line-height:1.4}.report section{padding-bottom:1rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}.report section:last-child{border-bottom:0}.report p{max-width:75ch}.report .date{font-size:.9rem}.report .toc{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;margin:1.4rem 0}.report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.report table td,.report table th{padding:.55rem .65rem;text-align:left;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 24%,transparent);vertical-align:top}.report caption{text-align:left;font-size:.95rem;padding:.35rem 0}.report .table-scroll{overflow-x:auto;max-width:100%;margin:.8rem 0}.report .table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.report figure{margin:1rem 0;max-width:900px}.report figure img{display:block;width:100%;height:auto}.report figcaption{padding-top:.5rem;font-size:.9rem}.report a{overflow-wrap:anywhere}.report :target{scroll-margin-top:2rem}</style>
+</head><body><div class="wrap">
+<nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><div><a href="/">一覧</a> <a href="/feed.xml">RSS</a></div></nav>
+<main class="report"><header><h1>OpenAIとAWS：Daybreakの料金・提供状況とGPT-6.2 Cyber</h1><p class="date">確認日：<time datetime="2026-12-02">2026年12月2日</time>（日本時間）</p><p>Bedrockで提供中なのは既存のGPT-6系3モデルです。GPT-6.2 Cyberは近日提供と発表されています。</p></header>
+<nav class="toc" aria-label="記事内"><a href="#models">提供モデル・料金</a><a href="#credits">クレジット</a><a href="#continuum">Continuum</a><a href="#impact">導入前の確認</a><a href="#sources">出典</a></nav>
 
-<div class="summary3">
-<div class="ttl">要点</div>
-<ol>
-<li>OpenAIはAWSの年次イベントre:Inventに合わせて、AWSとの提携拡大を発表しました。中心はサイバーセキュリティ向けの新モデルGPT-6.2 Cyberで、サイバー作業での性能強化とトークン利用の効率化を掲げます。対象顧客はOpenAI API、Codex、<a class="gloss" href="/glossary#term-amazon-bedrock" title="AWSの生成AI基盤サービス。複数の提供元の基盤モデルをAPIで利用でき、エージェント構築や知識ベースなどの機能も備える。">Amazon Bedrock</a>経由で早期アクセスでき、Bedrockへの提供は近日とされています。</li>
-<li><a class="gloss" href="/glossary#term-daybreak" title="OpenAIのサイバーセキュリティ向けプログラムの総称。自社のアプリケーションにある悪用可能な欠陥の発見や、防御が機能するかのテストに使うモデルを、提供形態ごとに分けて提供する。">Daybreak</a>の提供形態は2つあります。Daybreak RedではGPT-6 Cyber、Daybreak BlueではGPT-6 SolとGPT-6 Lunaが、対象のAWS顧客向けに利用可能になりました。用途は自社のアプリケーションにある悪用可能な欠陥の発見と、防御が機能するかのテストです。</li>
-<li>基幹サービス分野の対象顧客には、OpenAIが資金を出すAWSクレジットを最大2,500万ドル用意します。1社あたり50,000ドルで、対象はAmazon Bedrock上のDaybreakモデルです。クレジットの有効期限は2027年3月31日です。</li>
-<li>コードの脆弱性を扱う<a class="gloss" href="/glossary#term-aws-continuum" title="AWSのコード脆弱性に関する仕組み。顧客のAWS環境の証拠と結び付けて、悪用可能な脆弱性の優先順位付けや修正案の提示を行う。">AWS Continuum</a>とDaybreakの接続も発表されました。顧客のAWS環境の証拠で悪用可能性を確かめて優先順位を付け、修正案をCodexで自社のコードに合わせてテストする流れです。あわせて、両社のエンジニアが顧客の環境に入る共同<a class="gloss" href="/glossary#term-forward-deployed-engineering" title="提供元のエンジニアが顧客の現場や環境に入り、顧客と並んで課題の解決と導入を進める進め方。">フォワードデプロイエンジニアリング</a>も始まります。</li>
-</ol>
-</div>
-
-<nav class="toc">
-<div class="ttl">目次</div>
-<ol>
-<li><a href="#overview">発表の全体像</a></li>
-<li><a href="#models">GPT-6.2 CyberとDaybreakの構成</a></li>
-<li><a href="#credits">クレジット支援の中身</a></li>
-<li><a href="#continuum">AWS Continuumとの接続：検出から修正までの流れ</a></li>
-<li><a href="#fde">共同フォワードデプロイエンジニアリング</a></li>
-<li><a href="#impact">セキュリティ実務への影響</a></li>
-<li><a href="#limits">未確認の点</a></li>
-<li><a href="#sources">資料と出典</a></li>
-</ol>
-</nav>
-
-<h2 id="overview">発表の全体像</h2>
-<p>発表は3つの柱でできています。防御側のAIモデルをAmazon Bedrockで使えるようにすること、対象顧客へのクレジット支援、顧客の環境に入って導入を支援する共同エンジニアリングです。OpenAIはBedrock上でOpenAIのモデルが6か月足らずの間に、ほかのどの提供元よりも速く伸びたとしています。</p>
-<p>周辺の更新も同じ記事で触れられています。先月にはAWS Marketplace経由でChatGPT Enterpriseを買えるようになりました。開発者はAstraなどのフロンティアモデルで構築でき、CodexもBedrockで使えます。長い作業でも文脈を保つエージェントを作るためのAmazon Bedrock Managed Agents for OpenAIは、パブリックプレビューとして提供されています。AWSのエンジニアリングチームは社内ツールの構築とコード変更のレビューにCodexを使っているとされています。</p>
-<figure class="fig">
-<img src="/assets/openai-gpt62-overview-v1.png" alt="発表の全体像。防御モデル、クレジット支援、共同エンジニアリングの3つの柱と、ChatGPT EnterpriseのMarketplace販売、Managed Agentsのパブリックプレビューなどの周辺の更新">
-<figcaption>図：発表の全体像。柱は防御モデルの提供、クレジット支援、共同エンジニアリングの3つ。</figcaption>
-</figure>
-
-<h2 id="models">GPT-6.2 CyberとDaybreakの構成</h2>
-<p>DaybreakはOpenAIのサイバーセキュリティ向けプログラムです。今回の発表時点で対象のAWS顧客が使えるのは、Daybreak RedのGPT-6 Cyberと、Daybreak BlueのGPT-6 Sol、GPT-6 Lunaです。公式記事では悪用可能な欠陥を自社のアプリケーションで見つけ、防御をテストするために使うものと説明されています。</p>
-<p>GPT-6.2 Cyberはその次のモデルです。公式記事ではBedrockへ近日提供とされ、サイバー作業での性能が強くなり、トークンの利用が効率的になると書かれています。X投稿では、対象顧客がOpenAI API、Codex、Amazon Bedrock経由で早期アクセスを得るとされています。具体的な性能数値や提供開始日は、どちらの資料にも書かれていません。</p>
-<figure class="fig">
-<img src="/assets/openai-gpt62-models-v1.png" alt="Daybreakの構成。Daybreak RedはGPT-6 Cyber、Daybreak BlueはGPT-6 SolとGPT-6 Lunaで、どちらも対象のAWS顧客向けに利用可能。GPT-6.2 Cyberは早期アクセスの段階で、Bedrockへの提供は近日">
-<figcaption>図：Daybreakの構成とGPT-6.2 Cyberの位置付け。RedとBlueは利用可能、GPT-6.2 Cyberは早期アクセスと近日提供の段階。</figcaption>
-</figure>
-
-<h2 id="credits">クレジット支援の中身</h2>
-<p>クレジットはDaybreakを使い始める組織への支援です。OpenAIが資金を出し、基幹サービス分野の対象AWS顧客に、合計で最大2,500万ドル分を用意します。1社あたりの額は50,000ドルで、使い道はAmazon Bedrock上の対象Daybreakモデルの利用です。有効期限は2027年3月31日です。</p>
-<p>申し込みはOpenAIのパートナーページにある関心表明のフォームから行います。どの業種が基幹サービス分野に当たるか、審査の基準がどうなっているかは、公式記事には書かれていません。</p>
-<figure class="fig">
-<img src="/assets/openai-gpt62-credits-v1.png" alt="クレジット支援の中身。合計は最大2,500万ドル、1社あたり50,000ドル、対象は基幹サービス分野の対象AWS顧客で使い道はBedrock上の対象Daybreakモデル、有効期限は2027年3月31日">
-<figcaption>図：クレジット支援の中身。金額、対象、期限は公式記事に明記されている。</figcaption>
-</figure>
-
-<h2 id="continuum">AWS Continuumとの接続：検出から修正までの流れ</h2>
-<p>AWS Continuumはコードの脆弱性を扱うAWSの仕組みです。今回の接続ではContinuumの検出結果とDaybreakを結び、どの脆弱性から先に対応すべきかを決め、修正を出荷前にテストできるようにします。</p>
-<p>優先順位の付け方が要点です。Continuumは顧客のAWS環境にあるネットワーク経路やアクセス権限といった証拠を使い、その脆弱性が実際に悪用可能かを先に確かめます。公開されたサービスにあり顧客記録へ届く欠陥は即時の修正が要りますが、隔離されたテスト環境で到達できない同じ欠陥は順番が下がります。リスクが計画中の開発作業を止めるに値するかを、証拠で判断する狙いです。</p>
-<p>Continuumの利用者は検出結果とその裏付けの証拠を、Daybreak経由でCodexへ持ち込めます。Continuumが修正案を出す場合は、その案を対象のコードに合わせて直し、顧客が依拠する振る舞いを保ったまま脆弱性が閉じるかをテストできます。マージの前に、なぜその修正が要るのかと、テストで何が示されたかの両方を確認できます。</p>
-<p>初期の共同設計パートナーであるRobinhoodのCISO、Evan McHenry氏はContinuumの検出と修正案にDaybreakの独立したレビューを組み合わせることで修正の質が上がったと評価しています。Notionのプラットフォームセキュリティ責任者Jacob Brackett氏はContinuumの検出結果をDaybreakへ持ち込むことで影響の大きい脆弱性の優先順位を付け、パッチを速くマージできたと述べています。</p>
-<figure class="fig">
-<img src="/assets/openai-gpt62-continuum-flow-v1.png" alt="AWS ContinuumとDaybreakの流れ。検出、悪用可能性の検証、優先順位付け、Codexへ持ち込み、修正案の適合とテスト、開発者によるマージ判断の6段階">
-<figcaption>図：検出から修正までの流れ。証拠で悪用可能性を確かめてから優先順位を付け、最後は開発者が判断する。</figcaption>
-</figure>
-
-<h2 id="fde">共同フォワードデプロイエンジニアリング</h2>
-<p>もう1つの柱は人の支援です。OpenAIは企業のAIプロジェクトを本番へ進めるために、AWSと共同のエンジニアリングプログラムを始めます。クラウド提供元とAIラボが共同で人員を出し、顧客自身の環境の中でフォワードデプロイエンジニアリングを提供する形は、両社が初めてだとしています。</p>
-<p>担当はAWS、OpenAI、OpenAI Deployment Companyのフォワードデプロイエンジニア（FDE）です。顧客と並んで働き、顧客自身のAWS環境の中で、そのデータ、システム、管理策を使いながら、価値の高い業務課題に取り組みます。</p>
-<figure class="fig">
-<img src="/assets/openai-gpt62-fde-v1.png" alt="共同フォワードデプロイエンジニアリング。AWS、OpenAI、OpenAI Deployment Companyのフォワードデプロイエンジニアが、顧客自身のAWS環境の中で働く">
-<figcaption>図：共同フォワードデプロイエンジニアリング。3組織のエンジニアが顧客の環境に入る。</figcaption>
-</figure>
-
-<h2 id="impact">セキュリティ実務への影響</h2>
-<p>防御側の使い方として公式記事が挙げる実例は、JPMorgan Chaseです。同行はAmazon Bedrock上のOpenAI Cyberモデルを、<a class="gloss" href="/glossary#term-red-teaming" title="攻撃者の視点で対象を実際に攻め、防御が機能するかを確認する演習や評価の進め方。">レッドチーミング</a>と<a class="gloss" href="/glossary#term-penetration-testing" title="対象のシステムへ攻撃側の手順で実際に侵入を試み、悪用可能な欠陥や防御の弱点を確かめるテスト。">ペネトレーションテスト</a>に使っています。狙いは弱点の候補を見つけてから対応を評価するまでを速くすることです。何を変えるかは同行のセキュリティチームが決めると明記されています。</p>
-<p>今回の流れは検出、優先順位付け、修正案の作成とテストまでをAIとクラウド側の証拠でつなぎ、最後の判断を人の側に残す形です。Continuumとの接続でも、マージの可否は開発者が証拠とテスト結果を見て決めます。悪用可能な欠陥を見つける能力自体は攻撃側にも防御側にも働くため、防御側が先に自社環境で使い、到達可能性の証拠と結び付けて直す速度が、実務上の差になります。</p>
-<figure class="fig">
-<img src="/assets/openai-gpt62-impact-v1.png" alt="セキュリティ実務への影響。防御側の活用としてJPMorgan Chaseのレッドチーミングとペネトレーションテスト、能力向上が意味すること、判断の置き場所">
-<figcaption>図：実務への影響。活用は防御側の作業に向けられ、最後の判断は人の側に残る。</figcaption>
-</figure>
-
-<h2 id="limits">未確認の点</h2>
-<p>公式資料で確認できなかった点は次のとおりです。この記事では、公式に書かれた範囲を超えて書いていません。</p>
-<ul>
-<li>基幹サービス分野の範囲：どの業種が対象になるかは、公式記事にもX投稿にも列挙されていません。</li>
-<li>GPT-6.2 Cyberの提供時期：Bedrockへの提供は近日とされ、具体的な日付は示されていません。早期アクセスの開始時期も同様です。</li>
-<li>GPT-6.2 Cyberの性能：サイバー作業での性能強化とトークン効率の改善が掲げられていますが、ベンチマークなどの数値は示されていません。</li>
-<li>クレジットの審査基準：1社あたり50,000ドルと有効期限は示されていますが、対象顧客の判定基準や審査の進み方は書かれていません。</li>
-<li>料金：GPT-6.2 CyberやDaybreak各モデルの利用料金は、公式記事に書かれていません。</li>
-</ul>
-<figure class="fig">
-<img src="/assets/openai-gpt62-limits-v1.png" alt="未確認の点の一覧。基幹サービス分野の範囲、GPT-6.2 Cyberの提供時期、GPT-6.2 Cyberの性能、クレジットの審査基準、料金">
-<figcaption>図：未確認として残る点。対象範囲と時期、性能の条件面は公式の続報待ち。</figcaption>
-</figure>
-
-<h2 id="sources">資料と出典</h2>
-<ul>
-<li>OpenAI公式記事「OpenAI and AWS expand partnership at re:Invent」（2026-12-02）https://openai.com/index/openai-aws-reinvent-2026/（提携拡大の全体、Daybreak Red/Blueの構成、GPT-6.2 Cyberの近日提供、クレジットの金額と期限、AWS Continuumとの接続、共同フォワードデプロイエンジニアリング）</li>
-<li>OpenAI公式X投稿（2026-12-02）https://x.com/OpenAI/status/2127922309256388620（GPT-6.2 Cyberの発表、早期アクセスの経路（OpenAI API、Codex、Amazon Bedrock）、クレジット申請への案内）</li>
-</ul>
-<p>関連：<a href="/wiz-codex-integration">WizとOpenAI Codexの連携</a>（<a class="gloss" href="/glossary#term-daybreak-defense-factory" title="OpenAIのDaybreakにおける防御側の仕組み。エージェントが脆弱性を調査して修正案（パッチ）を用意し、開発者のレビューとテストを経て取り込む流れを担う。">Daybreak Defense Factory</a>へ既存ツールの検出結果を持ち込む連携）</p>
-
-</div>
-<script type="module" src="/assets/site.js"></script>
-</body>
-</html>
+<section aria-labelledby="overview"><h2 id="overview">何が使えて、何がまだ使えないか</h2>
+<p>OpenAIとAWSは2026年12月1日付の発表で、サイバー防御向けのDaybreakをAmazon Bedrockで拡大しました。<strong>対象顧客に提供中なのは既存のGPT-6系3モデル。GPT-6.2 Cyberは別モデルで、BedrockとOpenAIで「近日提供」です。</strong> 12月2日（日本時間）に一次資料を再確認しました。<sup><a href="#aws-s1">[1]</a> <a href="#aws-s2">[2]</a></sup></p>
+</section>
+<section aria-labelledby="models"><h2 id="models">モデル別の提供状況と料金</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Daybreakモデルの料金表"><table><caption>Bedrock Standard Global、米ドル／100万トークン。各欄はキャッシュなしの入力／出力。入力272Kトークン以下と超で区分。<sup><a href="#aws-s4">[4]</a></sup></caption>
+<thead><tr><th scope="col">プログラム・モデル</th><th scope="col">提供</th><th scope="col">入力272K以下</th><th scope="col">入力272K超</th></tr></thead>
+<tbody><tr><th scope="row">Red · GPT-6 Cyber</th><td>対象顧客向け</td><td>$20 / $100</td><td>$40 / $150</td></tr>
+<tr><th scope="row">Blue · GPT-6 Sol</th><td>対象顧客向け</td><td>$2 / $10</td><td>$4 / $15</td></tr>
+<tr><th scope="row">Blue · GPT-6 Luna</th><td>対象顧客向け</td><td>$0.10 / $0.50</td><td>$0.20 / $0.75</td></tr>
+<tr><th scope="row">GPT-6.2 Cyber</th><td>近日提供と発表</td><td>未確認</td><td>未確認</td></tr></tbody></table></div>
+<p>上の料金は既存モデルのもので、キャッシュには別料金があります。AWSのモデルカード上、既存3モデルは東京・大阪からはBedrock RuntimeのGlobal推論のみ対応しますが、<strong>東京や大阪から呼べることは、日本国内だけで処理することを意味しません。</strong> 国内処理が条件なら、導入前に推論プロファイルと組織のデータ管理要件を照合してください。これはGPT-6.2 Cyberのリージョン確認ではありません。</p>
+<p>GPT-6 Cyberは11月5日に、承認されたRed顧客向けにOpenAI API・Codexで提供が案内されたモデルです。GPT-6.2 Cyberについては性能とトークン効率の向上を発表していますが、この発表に比較数値、具体的な開始日、利用条件はありません。<sup><a href="#aws-s7">[7]</a></sup></p>
+</section>
+<section aria-labelledby="credits"><h2 id="credits">クレジット：1社5万ドル、審査は別</h2>
+<p>対象は、医療、金融、交通、食品、水道、通信、エネルギーなどの基幹サービスを担う一部のAWS顧客です。適格なBedrock上のDaybreak利用に、OpenAIが合計最大2,500万ドル、対象顧客あたり5万ドルのAWSクレジットを用意します。期限は2027年3月31日です。対象業種に入るだけで付与されるわけではありません。<sup><a href="#aws-s1">[1]</a> <a href="#aws-s3">[3]</a></sup></p>
+<p>モデル利用とクレジットは別審査です。対象に選ばれた場合は、クレジット付与前に両社とのワークショップが必要です。<a href="https://openai.com/business/partners/aws/">OpenAIのパートナーページ</a>で対象・条件・関心表明フォームを確認できます。</p>
+</section>
+<section aria-labelledby="continuum"><h2 id="continuum">Continuumで一般提供になった範囲</h2>
+<p>既存のAWS Continuum利用者が、<strong>コードの脆弱性に関する検出結果をOpenAI Daybreakに持ち込む連携</strong>は一般提供です。ベンダーの説明では、クラウド環境の到達性や権限などの根拠で優先度を見直し、修正案を自社コードに合わせてテストし、人がマージを判断できます。AWSはContinuum内部でGPT-6 CyberとGPT-6.2 Cyberを利用する計画も発表しましたが、それは稼働確認とは別です。ContinuumのWebアプリは利用対象を限定したプレビューです。<sup><a href="#aws-s2">[2]</a> <a href="#aws-s5">[5]</a> <a href="#aws-s6">[6]</a></sup></p>
+<figure><img src="/assets/openai-aws-review-explainer-v2.webp" width="1672" height="941" alt="AWSの検出結果を基に優先順位を確かめ、開発者が修正案をレビューする流れ"><figcaption>図はコードの脆弱性に対処する流れ。自動マージや自動配備を示すものではありません。</figcaption></figure>
+</section>
+<section aria-labelledby="fde"><h2 id="fde">共同エンジニアリングはモデル利用と別</h2><p>AWSとOpenAIは、顧客のAWS環境で導入を支援する共同プログラムを発表しました。現場での設計や導入を支える人の支援であり、Bedrockのモデル利用やクレジットに一律に付いてくるものとは確認できません。支援範囲、担当者に渡す権限、データの扱いは導入前に確認してください。<sup><a href="#aws-s1">[1]</a> <a href="#aws-s2">[2]</a></sup></p></section>
+<section aria-labelledby="impact"><h2 id="impact">導入前に確認する3点</h2><ol>
+<li>使いたい機能を特定します。モデルへの直接アクセス、Continuumの検出結果との連携、共同導入支援は別です。</li>
+<li>利用資格・データの処理場所・保持を確認します。既存Redのモデルカードには、保管対象を自社S3と自社KMS鍵で管理するPrivate Safety Processing（パブリックプレビュー）と、AWS管理の保持モード <code>aws_review</code> が記載されています。国内処理・保持なしとは読み替えません。<sup><a href="#aws-s4">[4]</a></sup></li>
+<li>防御対象を自社の許可済み環境に限定します。優先順位の根拠、修正の確認結果、マージの判断者を記録します。</li></ol></section>
+<section aria-labelledby="limits"><h2 id="limits">現時点の未確認事項</h2><p>GPT-6.2 Cyberの開始日、提供リージョン、料金、承認条件、性能の定量比較は未確認です。既存モデルの料金・リージョンは流用しません。今回確認したのは公開文書であり、各組織のアカウントで利用できるかは未検証です。</p></section>
+<section aria-labelledby="sources"><h2 id="sources">一次資料</h2><ol>
+<li id="aws-s1"><a href="https://openai.com/index/openai-aws-reinvent-2026/">OpenAI：re:Invent 提携拡大発表</a>（2026年12月1日）</li>
+<li id="aws-s2"><a href="https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai">Amazon：OpenAIとの提携拡大</a></li>
+<li id="aws-s3"><a href="https://openai.com/business/partners/aws/">OpenAI：AWSパートナー案内と支援要件</a></li>
+<li id="aws-s4">AWSモデルカード：<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-cyber.html">GPT-6 Cyber</a>、<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-sol.html">GPT-6 Sol</a>、<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-daybreak-blue-6-luna.html">GPT-6 Luna</a></li>
+<li id="aws-s5"><a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/">AWS：ContinuumとDaybreakの連携範囲</a></li>
+<li id="aws-s6"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-web-app-gated-preview/">AWS：Continuum Webアプリの限定プレビュー</a></li>
+<li id="aws-s7"><a href="https://openai.com/index/introducing-gpt-6-cyber/">OpenAI：GPT-6 Cyberの発表</a>（2026年11月5日）</li>
+</ol><p>関連：<a href="/wiz-codex-integration">WizとOpenAI Codexの連携</a></p></section>
+</main></div><script type="module" src="/assets/site.js"></script></body></html>
