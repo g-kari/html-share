@@ -28,12 +28,20 @@
 table.el-table{border-collapse:collapse;margin:1rem 0}
 table.el-table th,table.el-table td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:site_name" content="HTML Share">
+  <meta name="twitter:title" content="ego liteとは：AIエージェント専用のSpaceで、人間と並行して動くChromiumブラウザ">
+  <meta name="twitter:description" content="AIエージェントが人間のタブを奪わず、専用のSpaceで並行して動くブラウザ「ego lite」。Space分離とJS一括実行の仕組み、Cua Driverとの役割分担、Chromeからの移行を公式資料で整理します。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <div class="wrap">
 <nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><nav><a href="/">一覧</a><a href="/feed.xml">RSS</a></nav></nav>
 <header class="top">
-  <div class="kicker">AI開発ツール解説 · ego lite</div>
+  <div class="kicker">AI開発ツール解説 · <a class="gloss" href="/glossary#term-ego-lite" title="人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザ。エージェントはタスクごとの専用Spaceで動き、人間のタブを奪わない。開発はCitro Labs。">ego lite</a></div>
   <h1>ego liteとは：AIエージェント専用のSpaceで、人間と並行して動くChromiumブラウザ</h1>
   <p class="meta">
     確認日：2026年12月2日<br>
@@ -45,10 +53,10 @@ table.el-table th,table.el-table td{border:1px solid var(--line);padding:.45rem 
   <div class="ttl">要点</div>
   <ol>
     <li>ego liteは、人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザです。エージェントはタスクごとの専用Space（作業場所）で動き、人間のタブや前面の作業を奪いません。開発はCitro Labs（GitHub組織はcitrolabs）で、ブラウザ本体は無料、対応環境はmacOSとWindowsです。</li>
-    <li>操作の入口はego-browserというスキル兼CLIです。エージェントはページ操作をJavaScriptのスクリプトにまとめ、まとめて1回で実行します。コマンドを1手ずつ往復させる方式と比べ、モデルのターン数とトークン消費を抑える設計だと公式は説明します。</li>
+    <li>操作の入口は<a class="gloss" href="/glossary#term-ego-browser" title="ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。">ego-browser</a>という<a class="gloss" href="/glossary#term-agent-skills" title="エージェントに特定の仕事の手順や知識を与えるための公開標準。SKILL.mdを中心に、指示・スクリプト・参考資料を1つのフォルダ（スキル）にまとめる。">スキル</a>兼CLIです。エージェントはページ操作をJavaScriptのスクリプトにまとめ、まとめて1回で実行します。コマンドを1手ずつ往復させる方式と比べ、モデルのターン数とトークン消費を抑える設計だと公式は説明します。</li>
     <li>ログイン状態は端末の中にあります。初回起動時にChromeなどからセッション、パスワード、拡張機能、ブックマークを移行でき、エージェントはそのログイン状態を同じブラウザの中で使います。クラウドブラウザのようにログイン情報を外部へ預ける形ではありません。</li>
     <li>特定のAI専用ではありません。Claude Code、Codex、Cursor、Gemini CLI、OpenCodeなど、ローカルでコマンドを実行できるエージェントから使えます。CometやDiaのような「自社AI内蔵ブラウザ」とは位置づけが逆で、運転手は利用者自身のエージェントです。</li>
-    <li>ブラウザの外、デスクトップアプリ全般を操作する道具としてはCua Driverがあります。観測にOSのアクセシビリティツリーを使い、ウィンドウを前面に出さずに要素単位で操作します。引用元の投稿は、この2つの併用を勧めています。</li>
+    <li>ブラウザの外、デスクトップアプリ全般を操作する道具としては<a class="gloss" href="/glossary#term-cua-driver" title="AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。">Cua Driver</a>があります。観測にOSの<a class="gloss" href="/glossary#term-accessibility-tree" title="OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。">アクセシビリティツリー</a>を使い、ウィンドウを前面に出さずに要素単位で操作します。引用元の投稿は、この2つの併用を勧めています。</li>
   </ol>
 </div>
 
@@ -141,13 +149,13 @@ table.el-table th,table.el-table td{border:1px solid var(--line);padding:.45rem 
 
 <h2 id="impressions">投稿での感想と、公式で確認できなかった点</h2>
 <p>この記事のきっかけは、Xの投稿2件です。棗（@natsume_aurlia）さんは、ego liteが「めちゃくちゃよかった」としてChromeから乗り換えた感想を書いています。プロファイル、ログイン、拡張がそのまま移せて、中身がChromiumなので普段使いの感覚はほぼ変わらない、browser-useのCLIもそのまま繋がる、という内容です。並列実行については、browser-use単体でも裏タブ操作で画面を奪わないもののChromeのタブ列に混ざるのに対し、ego liteは人間用とAI用のSpaceが分かれ、裏でも描画が回り続けるため並列でもぶつからない、と評価しています。メモリはChromeと大差ない、という感想もありました。</p>
-<p>引用元の余温（@gkxspace）さんは、T3 Code、Orca、Conductorの利用者にもCuaとego liteの併用を強く勧めています。CuaについてはシステムのネイティブなUI構造を読んで、裏で単一のウィンドウを狙って操作できる、と説明しています。この「ネイティブな構造を読む」という点は、Cua Driver公式ドキュメントのアクセシビリティツリーの説明と一致します。</p>
+<p>引用元の余温（@gkxspace）さんは、<a class="gloss" href="/glossary#term-t3-code" title="Claude CodeやCodexなどのコーディングエージェントを、自分のマシンで動かしたまま、デスクトップ・Web・スマホの1つの画面から操作する無料のオープンソースアプリ。運営は米国のT3 Tools。">T3 Code</a>、<a class="gloss" href="/glossary#term-orca" title="複数のコーディングエージェントを、タスクごとのGitワークツリーで並行実行するための無料のオープンソースのデスクトップアプリ。エージェント開発環境（ADE）を名乗ります。運営はStably。">Orca</a>、Conductorの利用者にもCuaとego liteの併用を強く勧めています。CuaについてはシステムのネイティブなUI構造を読んで、裏で単一のウィンドウを狙って操作できる、と説明しています。この「ネイティブな構造を読む」という点は、Cua Driver公式ドキュメントのアクセシビリティツリーの説明と一致します。</p>
 <p>一方、投稿の主張のうち、公式資料で直接確認できなかったものもあります。区別して挙げます。</p>
 <ul>
 <li>browser-useのCLIが「そのまま繋がる」こと。公式は対応先としてbrowser-useを名指ししておらず、「ローカルでコマンド実行できるエージェント全般」という説明です。</li>
 <li>裏のSpaceで「描画がちゃんと回り続ける」こと。公式はバックグラウンドで動き前面を奪わないことまでは説明しますが、描画フレームが継続する旨の明記は確認できませんでした。投稿者の体感として扱います。</li>
 <li>メモリ使用量がChromeと大差ないこと。公式の比較数値はなく、同時実行数はメモリとCPUに依存する、という説明のみです。</li>
-<li>Orcaから叩けること。公式ドキュメントの対応エージェント一覧にOrcaの名前はなく、「自分のエージェントハーネス」向けの接続案内があるのみです。</li>
+<li>Orcaから叩けること。公式ドキュメントの対応エージェント一覧にOrcaの名前はなく、「自分の<a class="gloss" href="/glossary#term-harness" title="LLMに道具の呼び出しや結果の受け渡しを担わせ、エージェントとして動かすための実行基盤。Claude CodeやCodexの中核部分を指します。">エージェントハーネス</a>」向けの接続案内があるのみです。</li>
 </ul>
 
 <h2 id="notes">注意点</h2>

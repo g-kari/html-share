@@ -7,15 +7,24 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 02 Dec 2026 00:58:10 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 01:04:10 GMT</lastBuildDate>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Wed, 02 Dec 2026 00:58:10 GMT</pubDate>
+      <pubDate>Wed, 02 Dec 2026 01:04:10 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-02T00:58:10.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-02T01:04:10.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ego liteとは：AIエージェント専用のSpaceで、人間と並行して動くChromiumブラウザ</title>
+      <link>https://share.0g0.xyz/ego-lite</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ego-lite</guid>
+      <description>ego liteの概要、タスクごとに作業場所を分けるSpaceと、JavaScriptを一括実行するego-browserの仕組み、Cua Driverとの役割分担、Chromeからの移行、料金と対応環境を、公式資料と出典つきで整理します。</description>
+      <pubDate>Wed, 02 Dec 2026 01:03:41 GMT</pubDate>
+      <dcterms:created>2026-12-02T01:03:41.000Z</dcterms:created>
+      <dcterms:modified>2026-12-02T01:03:41.000Z</dcterms:modified>
     </item>
     <item>
       <title>GPT-6.2 CyberとAWS提携の拡大：DaybreakのモデルがAmazon Bedrockに広がる</title>

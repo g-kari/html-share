@@ -246,6 +246,11 @@
       "published": "2026-10-30T08:53:29.000Z",
       "updated": "2026-10-30T08:53:29.000Z"
     },
+    "ego-lite.html": {
+      "fingerprint": "5cfabcfb9e1fe83cf841852db02f646029ba2a4c228b8f6ea976e27ed917a5fc",
+      "published": "2026-12-02T01:03:41.000Z",
+      "updated": "2026-12-02T01:03:41.000Z"
+    },
     "elasticache-redis-valkey-endpoint.html": {
       "fingerprint": "2b08d828861328c2a7a832a2ca3f39171751cee5359215947e9a43dd722a89f2",
       "published": "2026-10-15T08:12:23.000Z",
@@ -287,9 +292,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "4a860da4502dbf6319dfead4b134b835bcae436f7803457fb568caccc37b1db1",
+      "fingerprint": "202278c276f2973aedac934b747855d282e3a961ca327bb855747ba576af1324",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-02T00:58:10.000Z"
+      "updated": "2026-12-02T01:04:10.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
