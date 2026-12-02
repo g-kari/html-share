@@ -59,6 +59,10 @@ Cloudflare Workers Static Assets の HTML handling により、URLは次のよ�
 <meta name="description" content="ページの説明">
 ```
 
+## 記事の品質チェック
+
+新規・更新記事は本文の説明図と基本メタデータを PR の CI で確認します。ローカルで同じチェックをコミット前に有効にする手順は [記事の品質チェック](ARTICLE-QUALITY.md) を参照してください。
+
 ## Automatic index generation
 
 `main` にページ・生成スクリプト・画像などの変更が push されると GitHub Actions が自動で:
