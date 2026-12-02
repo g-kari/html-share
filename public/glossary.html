@@ -78,6 +78,10 @@
   <dd>TLS 1.3 の拡張で、接続先のサーバー名などを含む ClientHello の内側部分を暗号化する仕組み。設定情報は DNS の HTTPS レコードから得ることが多い。</dd>
   <dt id="term-accessibility-tree">アクセシビリティツリー</dt>
   <dd>OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。</dd>
+  <dt id="term-webassembly">WebAssembly</dt>
+  <dd>ブラウザーやその他の対応した実行環境で動かせるバイナリ形式。GoやRustなどのコードを、その環境に合わせてコンパイルする先として使われます。</dd>
+  <dt id="term-workerd">workerd</dt>
+  <dd>Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。</dd>
 </dl>
 <h2>保護の仕組み</h2>
 <dl>
@@ -179,6 +183,10 @@
   <dd>ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。</dd>
   <dt id="term-cua-driver">Cua Driver</dt>
   <dd>AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。</dd>
+  <dt id="term-turbopack">Turbopack</dt>
+  <dd>Next.jsなどで使われるビルドツール。アプリのソースと依存関係を読み、実行や配信に使うファイルを生成します。</dd>
+  <dt id="term-opennext">OpenNext</dt>
+  <dd>Next.jsのビルド出力を、CloudflareやAWSなどの配備先に合わせて変換するためのアダプター群。</dd>
 </dl>
 <h2>AI基盤</h2>
 <dl>
@@ -250,6 +258,10 @@
   <dd>AWS Lambdaで、チェックポイントと自動リトライを持ち、最長1年動ける多段処理を書くための仕組み。途中で待機しても計算料金はかかりません。</dd>
   <dt id="term-machine-image">マシンイメージ</dt>
   <dd>EC2インスタンスを起動するためのテンプレート。OSやソフトウェア一式を含みます。代表例がAmazon Machine Image（AMI）です。</dd>
+  <dt id="term-cloudflare-workers">Cloudflare Workers</dt>
+  <dd>Cloudflareが運用する実行環境で、HTTPリクエストなどに応じてアプリのコードを動かすサービス。</dd>
+  <dt id="term-aws-amplify">AWS Amplify</dt>
+  <dd>AWS上でWebアプリを開発、配備、運用するためのサービス群。フレームワークに対応したホスティング機能があります。</dd>
 </dl>
 <h2>運用・障害対応</h2>
 <dl>
@@ -260,6 +272,29 @@
 <dl>
   <dt id="term-fact-check">ファクトチェック</dt>
   <dd>主張や報道が事実かどうかを、一次資料や複数の出典と照合して確かめる作業。要素ごとに確認済み・未確認・否定できるなどに切り分けて示す。</dd>
+</dl>
+<h2>AI・開発</h2>
+<dl>
+  <dt id="term-amazon-ergo">Amazon Ergo</dt>
+  <dd>Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。</dd>
+  <dt id="term-trainium3sr">Trainium3SR</dt>
+  <dd>Trainium3とSRAMを用いたチップを組み合わせてAI推論を行う、AWSのシステム。</dd>
+  <dt id="term-aws-greenlight">AWS Greenlight</dt>
+  <dd>自然言語で記述したルールを判定できる形にし、AIエージェントの動きを制御するAWSのサービス。</dd>
+  <dt id="term-amazon-bedrock-gateway">Amazon Bedrock Gateway</dt>
+  <dd>モデルへのリクエストを集約し、利用者などの単位で費用上限を設けるAmazon Bedrockの機能。</dd>
+  <dt id="term-kiro-crew">Kiro Crew</dt>
+  <dd>メモリ、スキル、予定をチームで共有できるKiroの作業環境。</dd>
+  <dt id="term-aws-context">AWS Context</dt>
+  <dd>データや業務用語の関係をグラフにし、AIエージェントが関連情報をたどれるようにするAWSのサービス。</dd>
+  <dt id="term-aws-continuum">AWS Continuum</dt>
+  <dd>クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。</dd>
+  <dt id="term-aws-quick">AWS Quick</dt>
+  <dd>文書作成やデータの分析などを支援するAWSのAI業務環境。</dd>
+  <dt id="term-amazon-connect-customer">Amazon Connect Customer</dt>
+  <dd>問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。</dd>
+  <dt id="term-aws-project-c2">Project C2</dt>
+  <dd>AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。</dd>
 </dl>
 <!-- /html-share: glossary terms -->
 

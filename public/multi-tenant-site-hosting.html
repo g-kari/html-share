@@ -114,7 +114,7 @@
         <tbody>
           <tr><td><strong>CloudFront → S3 1バケット（プレフィックス分割）</strong></td><td>低い / 設定が少ない</td><td>信頼できる静的サイト向け</td><td>自社運営の特設サイト群なら最適。複数企業の任意JS公開には単独では不十分。</td></tr>
           <tr><td><strong>CloudFront → S3 複数バケット</strong></td><td>低〜中 / 管理対象増</td><td>バケット単位の権限や保持設定を分離</td><td>企業別にポリシー・課金区分が異なる場合に選択。</td></tr>
-          <tr><td><strong>CloudFront → Amplify → S3</strong></td><td>中 / 配信層・デプロイ層が重複しやすい</td><td>Git連携やフレームワーク運用に便利</td><td>主配信がCloudFrontなら一律にAmplifyを挟む必要はない。</td></tr>
+          <tr><td><strong>CloudFront → <a class="gloss" href="/glossary#term-aws-amplify" title="AWS上でWebアプリを開発、配備、運用するためのサービス群。フレームワークに対応したホスティング機能があります。">Amplify</a> → S3</strong></td><td>中 / 配信層・デプロイ層が重複しやすい</td><td>Git連携やフレームワーク運用に便利</td><td>主配信がCloudFrontなら一律にAmplifyを挟む必要はない。</td></tr>
           <tr><td><strong>企業別ドメイン + CloudFront 共通設定 + S3/API/実行環境</strong></td><td>中 / 自動化の設計が必要</td><td>静的・API・SSRを段階的に提供</td><td><strong>複数企業向けサービスの本命。</strong>オリジン・実行環境・認可も分離する。</td></tr>
         </tbody>
       </table>

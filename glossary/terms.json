@@ -768,6 +768,127 @@
       "description": "OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。"
     },
     {
+      "aliases": [
+        "WASM",
+        "Wasm"
+      ],
+      "category": "土台の技術",
+      "description": "ブラウザーやその他の対応した実行環境で動かせるバイナリ形式。GoやRustなどのコードを、その環境に合わせてコンパイルする先として使われます。",
+      "id": "webassembly",
+      "term": "WebAssembly"
+    },
+    {
+      "aliases": [],
+      "category": "コンピュート",
+      "description": "Cloudflareが運用する実行環境で、HTTPリクエストなどに応じてアプリのコードを動かすサービス。",
+      "id": "cloudflare-workers",
+      "term": "Cloudflare Workers"
+    },
+    {
+      "aliases": [],
+      "category": "土台の技術",
+      "description": "Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。",
+      "id": "workerd",
+      "term": "workerd"
+    },
+    {
+      "aliases": [],
+      "category": "開発ツール",
+      "description": "Next.jsなどで使われるビルドツール。アプリのソースと依存関係を読み、実行や配信に使うファイルを生成します。",
+      "id": "turbopack",
+      "term": "Turbopack"
+    },
+    {
+      "aliases": [],
+      "category": "開発ツール",
+      "description": "Next.jsのビルド出力を、CloudflareやAWSなどの配備先に合わせて変換するためのアダプター群。",
+      "id": "opennext",
+      "term": "OpenNext"
+    },
+    {
+      "aliases": [
+        "Amplify"
+      ],
+      "category": "コンピュート",
+      "description": "AWS上でWebアプリを開発、配備、運用するためのサービス群。フレームワークに対応したホスティング機能があります。",
+      "id": "aws-amplify",
+      "term": "AWS Amplify"
+    },
+    {
+      "aliases": [
+        "Ergo 1.0"
+      ],
+      "category": "AI・開発",
+      "description": "Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。",
+      "id": "amazon-ergo",
+      "term": "Amazon Ergo"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "Trainium3とSRAMを用いたチップを組み合わせてAI推論を行う、AWSのシステム。",
+      "id": "trainium3sr",
+      "term": "Trainium3SR"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "自然言語で記述したルールを判定できる形にし、AIエージェントの動きを制御するAWSのサービス。",
+      "id": "aws-greenlight",
+      "term": "AWS Greenlight"
+    },
+    {
+      "aliases": [
+        "Bedrock Gateway"
+      ],
+      "category": "AI・開発",
+      "description": "モデルへのリクエストを集約し、利用者などの単位で費用上限を設けるAmazon Bedrockの機能。",
+      "id": "amazon-bedrock-gateway",
+      "term": "Amazon Bedrock Gateway"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "メモリ、スキル、予定をチームで共有できるKiroの作業環境。",
+      "id": "kiro-crew",
+      "term": "Kiro Crew"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "データや業務用語の関係をグラフにし、AIエージェントが関連情報をたどれるようにするAWSのサービス。",
+      "id": "aws-context",
+      "term": "AWS Context"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。",
+      "id": "aws-continuum",
+      "term": "AWS Continuum"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "文書作成やデータの分析などを支援するAWSのAI業務環境。",
+      "id": "aws-quick",
+      "term": "AWS Quick"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。",
+      "id": "amazon-connect-customer",
+      "term": "Amazon Connect Customer"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。",
+      "id": "aws-project-c2",
+      "term": "Project C2"
+    },
+    {
       "aliases": [],
       "category": "AI基盤",
       "description": "Googleがクラウドサービスで提供するAIモデル。複数ファイルにわたるコードの編集など、いくつかの手順を伴う作業に使われます。",
