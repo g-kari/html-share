@@ -769,6 +769,53 @@
     },
     {
       "aliases": [
+        "WASM",
+        "Wasm"
+      ],
+      "category": "土台の技術",
+      "description": "ブラウザーやその他の対応した実行環境で動かせるバイナリ形式。GoやRustなどのコードを、その環境に合わせてコンパイルする先として使われます。",
+      "id": "webassembly",
+      "term": "WebAssembly"
+    },
+    {
+      "aliases": [],
+      "category": "コンピュート",
+      "description": "Cloudflareが運用する実行環境で、HTTPリクエストなどに応じてアプリのコードを動かすサービス。",
+      "id": "cloudflare-workers",
+      "term": "Cloudflare Workers"
+    },
+    {
+      "aliases": [],
+      "category": "土台の技術",
+      "description": "Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。",
+      "id": "workerd",
+      "term": "workerd"
+    },
+    {
+      "aliases": [],
+      "category": "開発ツール",
+      "description": "Next.jsなどで使われるビルドツール。アプリのソースと依存関係を読み、実行や配信に使うファイルを生成します。",
+      "id": "turbopack",
+      "term": "Turbopack"
+    },
+    {
+      "aliases": [],
+      "category": "開発ツール",
+      "description": "Next.jsのビルド出力を、CloudflareやAWSなどの配備先に合わせて変換するためのアダプター群。",
+      "id": "opennext",
+      "term": "OpenNext"
+    },
+    {
+      "aliases": [
+        "Amplify"
+      ],
+      "category": "コンピュート",
+      "description": "AWS上でWebアプリを開発、配備、運用するためのサービス群。フレームワークに対応したホスティング機能があります。",
+      "id": "aws-amplify",
+      "term": "AWS Amplify"
+    },
+    {
+      "aliases": [
         "Ergo 1.0"
       ],
       "category": "AI・開発",
