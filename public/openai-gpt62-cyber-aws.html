@@ -26,6 +26,14 @@
 .fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:0}
 .fig figcaption{font-size:.9rem;margin-top:.55rem}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:site_name" content="HTML Share">
+  <meta name="twitter:title" content="GPT-6.2 CyberとAWS提携の拡大：DaybreakのモデルがAmazon Bedrockに広がる">
+  <meta name="twitter:description" content="GPT-6.2 Cyberの早期アクセス、Daybreak Red/Blueの構成、最大2,500万ドルのクレジット支援、AWS Continuumとの接続を公式資料で確認します。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <div class="wrap">
@@ -39,10 +47,10 @@
 <div class="summary3">
 <div class="ttl">要点</div>
 <ol>
-<li>OpenAIはAWSの年次イベントre:Inventに合わせて、AWSとの提携拡大を発表しました。中心はサイバーセキュリティ向けの新モデルGPT-6.2 Cyberで、サイバー作業での性能強化とトークン利用の効率化を掲げます。対象顧客はOpenAI API、Codex、Amazon Bedrock経由で早期アクセスでき、Bedrockへの提供は近日とされています。</li>
-<li>Daybreakの提供形態は2つあります。Daybreak RedではGPT-6 Cyber、Daybreak BlueではGPT-6 SolとGPT-6 Lunaが、対象のAWS顧客向けに利用可能になりました。用途は自社のアプリケーションにある悪用可能な欠陥の発見と、防御が機能するかのテストです。</li>
+<li>OpenAIはAWSの年次イベントre:Inventに合わせて、AWSとの提携拡大を発表しました。中心はサイバーセキュリティ向けの新モデルGPT-6.2 Cyberで、サイバー作業での性能強化とトークン利用の効率化を掲げます。対象顧客はOpenAI API、Codex、<a class="gloss" href="/glossary#term-amazon-bedrock" title="AWSの生成AI基盤サービス。複数の提供元の基盤モデルをAPIで利用でき、エージェント構築や知識ベースなどの機能も備える。">Amazon Bedrock</a>経由で早期アクセスでき、Bedrockへの提供は近日とされています。</li>
+<li><a class="gloss" href="/glossary#term-daybreak" title="OpenAIのサイバーセキュリティ向けプログラムの総称。自社のアプリケーションにある悪用可能な欠陥の発見や、防御が機能するかのテストに使うモデルを、提供形態ごとに分けて提供する。">Daybreak</a>の提供形態は2つあります。Daybreak RedではGPT-6 Cyber、Daybreak BlueではGPT-6 SolとGPT-6 Lunaが、対象のAWS顧客向けに利用可能になりました。用途は自社のアプリケーションにある悪用可能な欠陥の発見と、防御が機能するかのテストです。</li>
 <li>基幹サービス分野の対象顧客には、OpenAIが資金を出すAWSクレジットを最大2,500万ドル用意します。1社あたり50,000ドルで、対象はAmazon Bedrock上のDaybreakモデルです。クレジットの有効期限は2027年3月31日です。</li>
-<li>コードの脆弱性を扱うAWS ContinuumとDaybreakの接続も発表されました。顧客のAWS環境の証拠で悪用可能性を確かめて優先順位を付け、修正案をCodexで自社のコードに合わせてテストする流れです。あわせて、両社のエンジニアが顧客の環境に入る共同フォワードデプロイエンジニアリングも始まります。</li>
+<li>コードの脆弱性を扱う<a class="gloss" href="/glossary#term-aws-continuum" title="AWSのコード脆弱性に関する仕組み。顧客のAWS環境の証拠と結び付けて、悪用可能な脆弱性の優先順位付けや修正案の提示を行う。">AWS Continuum</a>とDaybreakの接続も発表されました。顧客のAWS環境の証拠で悪用可能性を確かめて優先順位を付け、修正案をCodexで自社のコードに合わせてテストする流れです。あわせて、両社のエンジニアが顧客の環境に入る共同<a class="gloss" href="/glossary#term-forward-deployed-engineering" title="提供元のエンジニアが顧客の現場や環境に入り、顧客と並んで課題の解決と導入を進める進め方。">フォワードデプロイエンジニアリング</a>も始まります。</li>
 </ol>
 </div>
 
@@ -103,7 +111,7 @@
 </figure>
 
 <h2 id="impact">セキュリティ実務への影響</h2>
-<p>防御側の使い方として公式記事が挙げる実例は、JPMorgan Chaseです。同行はAmazon Bedrock上のOpenAI Cyberモデルを、レッドチーミングとペネトレーションテストに使っています。狙いは弱点の候補を見つけてから対応を評価するまでを速くすることです。何を変えるかは同行のセキュリティチームが決めると明記されています。</p>
+<p>防御側の使い方として公式記事が挙げる実例は、JPMorgan Chaseです。同行はAmazon Bedrock上のOpenAI Cyberモデルを、<a class="gloss" href="/glossary#term-red-teaming" title="攻撃者の視点で対象を実際に攻め、防御が機能するかを確認する演習や評価の進め方。">レッドチーミング</a>と<a class="gloss" href="/glossary#term-penetration-testing" title="対象のシステムへ攻撃側の手順で実際に侵入を試み、悪用可能な欠陥や防御の弱点を確かめるテスト。">ペネトレーションテスト</a>に使っています。狙いは弱点の候補を見つけてから対応を評価するまでを速くすることです。何を変えるかは同行のセキュリティチームが決めると明記されています。</p>
 <p>今回の流れは検出、優先順位付け、修正案の作成とテストまでをAIとクラウド側の証拠でつなぎ、最後の判断を人の側に残す形です。Continuumとの接続でも、マージの可否は開発者が証拠とテスト結果を見て決めます。悪用可能な欠陥を見つける能力自体は攻撃側にも防御側にも働くため、防御側が先に自社環境で使い、到達可能性の証拠と結び付けて直す速度が、実務上の差になります。</p>
 <figure class="fig">
 <img src="/assets/openai-gpt62-impact-v1.png" alt="セキュリティ実務への影響。防御側の活用としてJPMorgan Chaseのレッドチーミングとペネトレーションテスト、能力向上が意味すること、判断の置き場所">
@@ -129,7 +137,7 @@
 <li>OpenAI公式記事「OpenAI and AWS expand partnership at re:Invent」（2026-12-02）https://openai.com/index/openai-aws-reinvent-2026/（提携拡大の全体、Daybreak Red/Blueの構成、GPT-6.2 Cyberの近日提供、クレジットの金額と期限、AWS Continuumとの接続、共同フォワードデプロイエンジニアリング）</li>
 <li>OpenAI公式X投稿（2026-12-02）https://x.com/OpenAI/status/2127922309256388620（GPT-6.2 Cyberの発表、早期アクセスの経路（OpenAI API、Codex、Amazon Bedrock）、クレジット申請への案内）</li>
 </ul>
-<p>関連：<a href="/wiz-codex-integration">WizとOpenAI Codexの連携</a>（Daybreak Defense Factoryへ既存ツールの検出結果を持ち込む連携）</p>
+<p>関連：<a href="/wiz-codex-integration">WizとOpenAI Codexの連携</a>（<a class="gloss" href="/glossary#term-daybreak-defense-factory" title="OpenAIのDaybreakにおける防御側の仕組み。エージェントが脆弱性を調査して修正案（パッチ）を用意し、開発者のレビューとテストを経て取り込む流れを担う。">Daybreak Defense Factory</a>へ既存ツールの検出結果を持ち込む連携）</p>
 
 </div>
 <script type="module" src="/assets/site.js"></script>

@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 02 Dec 2026 00:53:42 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:58:10 GMT</lastBuildDate>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Wed, 02 Dec 2026 00:58:10 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-02T00:58:10.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>GPT-6.2 CyberとAWS提携の拡大：DaybreakのモデルがAmazon Bedrockに広がる</title>
+      <link>https://share.0g0.xyz/openai-gpt62-cyber-aws</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/openai-gpt62-cyber-aws</guid>
+      <description>OpenAIが2026年12月2日に発表したGPT-6.2 CyberとAWS提携の拡大を、OpenAI公式記事と公式X投稿で確認します。Daybreak Red/Blueの構成、最大2,500万ドルのクレジット支援、AWS Continuumとの接続、共同フォワードデプロイエンジニアリングと未確認の点を分けます。</description>
+      <pubDate>Wed, 02 Dec 2026 00:55:53 GMT</pubDate>
+      <dcterms:created>2026-12-02T00:55:53.000Z</dcterms:created>
+      <dcterms:modified>2026-12-02T00:55:53.000Z</dcterms:modified>
+    </item>
     <item>
       <title>CVE監視 第6号（2026年12月2日）：WordPress コア更新中のコード実行と OpenSSL 4系の2件</title>
       <link>https://share.0g0.xyz/cve-watch-2026-12-02</link>
@@ -47,15 +65,6 @@
       <dcterms:modified>2026-11-28T05:03:05.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Sat, 28 Nov 2026 05:02:19 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-11-28T05:02:19.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第5号（2026年11月28日）：NGINX map 正規表現マッチのヒープオーバーフロー</title>
