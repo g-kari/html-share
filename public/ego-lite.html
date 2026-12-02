@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ego liteとは：AIエージェント専用のSpaceで、人間と並行して動くChromiumブラウザ</title>
+<meta name="description" content="ego liteの概要、タスクごとに作業場所を分けるSpaceと、JavaScriptを一括実行するego-browserの仕組み、Cua Driverとの役割分担、Chromeからの移行、料金と対応環境を、公式資料と出典つきで整理します。">
+<link rel="canonical" href="https://share.0g0.xyz/ego-lite">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="ego liteとは：AIエージェント専用のSpaceで、人間と並行して動くChromiumブラウザ">
+<meta property="og:description" content="AIエージェントが人間のタブを奪わず、専用のSpaceで並行して動くブラウザ「ego lite」。Space分離とJS一括実行の仕組み、Cua Driverとの役割分担、Chromeからの移行を公式資料で整理します。">
+<meta property="og:url" content="https://share.0g0.xyz/ego-lite">
+<meta property="og:image" content="https://share.0g0.xyz/assets/ego-lite-ogp-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ego liteとは。AIエージェント専用のSpaceで、人間と並行して動くブラウザ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/ego-lite-ogp-v1.png">
+<meta name="twitter:image:alt" content="ego liteとは。AIエージェント専用のSpaceで、人間と並行して動くブラウザ">
+<style>
+:root{--accent:#c8102e;--accent-dark:#ff4d4f}
+.el-figure{margin:1.25rem 0;max-inline-size:44rem}
+.el-figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:0}
+.el-figure figcaption{font-size:.9rem;margin-top:.55rem}
+table.el-table{border-collapse:collapse;margin:1rem 0}
+table.el-table th,table.el-table td{border:1px solid var(--line);padding:.45rem .8rem;text-align:left}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><nav><a href="/">一覧</a><a href="/feed.xml">RSS</a></nav></nav>
+<header class="top">
+  <div class="kicker">AI開発ツール解説 · ego lite</div>
+  <h1>ego liteとは：AIエージェント専用のSpaceで、人間と並行して動くChromiumブラウザ</h1>
+  <p class="meta">
+    確認日：2026年12月2日<br>
+    一次資料：<a href="https://github.com/citrolabs/ego-lite">GitHubリポジトリ（README）</a>／<a href="https://lite.ego.app/document/">ego lite公式ドキュメント</a>／<a href="https://cua.ai/docs/cua-driver">Cua Driver公式ドキュメント</a>。きっかけはXの投稿2件で、投稿者の感想と公式で確認できた事実は分けて書きます。
+  </p>
+</header>
+
+<div class="summary3">
+  <div class="ttl">要点</div>
+  <ol>
+    <li>ego liteは、人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザです。エージェントはタスクごとの専用Space（作業場所）で動き、人間のタブや前面の作業を奪いません。開発はCitro Labs（GitHub組織はcitrolabs）で、ブラウザ本体は無料、対応環境はmacOSとWindowsです。</li>
+    <li>操作の入口はego-browserというスキル兼CLIです。エージェントはページ操作をJavaScriptのスクリプトにまとめ、まとめて1回で実行します。コマンドを1手ずつ往復させる方式と比べ、モデルのターン数とトークン消費を抑える設計だと公式は説明します。</li>
+    <li>ログイン状態は端末の中にあります。初回起動時にChromeなどからセッション、パスワード、拡張機能、ブックマークを移行でき、エージェントはそのログイン状態を同じブラウザの中で使います。クラウドブラウザのようにログイン情報を外部へ預ける形ではありません。</li>
+    <li>特定のAI専用ではありません。Claude Code、Codex、Cursor、Gemini CLI、OpenCodeなど、ローカルでコマンドを実行できるエージェントから使えます。CometやDiaのような「自社AI内蔵ブラウザ」とは位置づけが逆で、運転手は利用者自身のエージェントです。</li>
+    <li>ブラウザの外、デスクトップアプリ全般を操作する道具としてはCua Driverがあります。観測にOSのアクセシビリティツリーを使い、ウィンドウを前面に出さずに要素単位で操作します。引用元の投稿は、この2つの併用を勧めています。</li>
+  </ol>
+</div>
+
+<nav class="toc">
+  <div class="ttl">目次</div>
+  <ol>
+    <li><a href="#about">ego liteとは</a></li>
+    <li><a href="#problems">AIにブラウザを触らせると困ること</a></li>
+    <li><a href="#mechanism">仕組み：Space分離とego-browser</a></li>
+    <li><a href="#speed">速さの主張とベンチマーク</a></li>
+    <li><a href="#cua">Cua Driverとの役割分担</a></li>
+    <li><a href="#migration">乗り換えと導入の流れ</a></li>
+    <li><a href="#pricing">料金・対応環境・データの扱い</a></li>
+    <li><a href="#impressions">投稿での感想と、公式で確認できなかった点</a></li>
+    <li><a href="#notes">注意点</a></li>
+    <li><a href="#sources">資料と出典</a></li>
+  </ol>
+</nav>
+
+<h2 id="about">ego liteとは</h2>
+<p>ego liteは、「あなたとAIエージェントが並行して使うブラウザ」をうたうChromiumブラウザです。公式ドキュメントの言い方は「ego(lite) is a Chromium browser for macOS and Windows that you and your AI agents use together」で、人間はChromeと同じ感覚で閲覧し、エージェントは同じブラウザの中で調べもの、フォーム入力、データ収集、Webアプリのテストなどを担います。</p>
+<p>既存の道具との違いは、ブラウザそのものが共有前提で作られている点です。browser-useのようなツールは「ブラウザを駆動するための橋」で、駆動先のブラウザは別に要ります。ego liteは駆動先と橋の両方を1つの製品にまとめ、エージェントは後述のSpaceの中で動きます。</p>
+<p>GitHubリポジトリ（citrolabs/ego-lite）はMITライセンスで、ブラウザ本体は別途無料でダウンロードする形です。リポジトリのスターは2026年12月2日の確認時点で約2万6千でした。</p>
+<figure class="el-figure">
+<img src="/assets/ego-lite-overview-v1.png" width="1600" height="900" loading="lazy" alt="ego liteの全体像。1つのChromiumブラウザの中に人間のSpaceとタスクごとのエージェントSpaceが分かれて入り、ログイン状態、Cookie、拡張機能、ブックマークを土台として共有する">
+<figcaption>図：ego liteの全体像。人間とエージェントは同じブラウザを使い、作業場所はSpaceで分かれます。</figcaption>
+</figure>
+
+<h2 id="problems">AIにブラウザを触らせると困ること</h2>
+<p>エージェントにブラウザ操作を任せる方法はこれまでもありましたが、方式ごとに困りごとがありました。ego liteの公式ドキュメントも、競合を「ブラウザ拡張」「クラウドブラウザ」「AIアプリ内蔵ブラウザ」「ブラウザCLI」「AIブラウザ」の5種類に分けて比較しています。ここでは困りごとが分かりやすい3方式を挙げます。</p>
+<p>1つ目は、拡張機能で人間のChromeを操作する方式です。エージェントは人間が見ているウィンドウの中で動くため、作業中のタブを使われたり、ウィンドウの前面を奪われたりします。短い作業なら便利でも、長いタスクを裏で走らせながら自分も作業する、という形には向きません。</p>
+<p>2つ目は、Playwright系などのCLIで外部から駆動する方式です。多くの場合、コマンドを送って結果を読み、次のコマンドを送る、という往復を繰り返します。1手ごとにモデルのターンを使うため、複雑な作業ほど時間がかかり、費用も増えます。ログイン状態も、別プロファイルや別ブラウザでは引き継ぎにくいのが普通です。</p>
+<p>3つ目は、クラウドブラウザです。ブラウザが提供元のサーバーで動くため、自分のアカウントを使うにはパスワードやCookieを外部へ預ける形になります。ブラウザ時間への課金もあり、見慣れないIPアドレスからのアクセスでCAPTCHAやセキュリティ確認が増えることも公式ドキュメントが指摘します。</p>
+<figure class="el-figure">
+<img src="/assets/ego-lite-problems-v1.png" width="1600" height="900" loading="lazy" alt="従来方式の困りごと。拡張機能方式はタブと前面を奪う、CLI方式は往復が多く遅く高くなる、クラウドブラウザはログイン情報を外部へ預ける">
+<figcaption>図：従来の3方式で起きがちな問題。ego liteは「ブラウザ自体を共有前提で作る」ことで、これらをまとめて避ける設計です。</figcaption>
+</figure>
+
+<h2 id="mechanism">仕組み：Space分離とego-browser</h2>
+<p>中心の仕組みはSpaceです。Spaceは、エージェントにタスク用のページ群を持たせる仕組みで、公式ドキュメントは「新しいウィンドウでも、2つ目のChromeプロファイルでも、ヘッドレスブラウザでもない」と明記します。すべてのSpaceは同じego liteブラウザの中で動き、エージェントはそこにあるログイン状態を使えます。Spaceは通常タスクごとに1つ作り、同時にいくつ動かせるかはマシンのメモリとCPUに依存します。人間はSpaceを開いて中の様子を見たり、作業を引き継いだり、止めたりできます。</p>
+<p>エージェントとの接続はego-browserが担います。ego-browserはスキル兼CLIで、エージェントは短いNode.jsスクリプトを書き、ego-browserがそのスクリプト全体を1回の呼び出しで実行します。ページの読み取りにはSnapshotを使います。Snapshotはページを構造化したテキストで、各要素に <code>@3</code> のような短い参照が付き、エージェントは <code>page.fill('@3', ...)</code> の形で要素を指定して操作します。Snapshotは改変したChromiumエンジンの内側で生成され、公式ドキュメントにはcross-originのiframeやopen shadow rootを扱えたテスト例が載っています。一方で、canvasのような描画はスクリーンショットが必要になる場合があるとも書かれています。</p>
+<figure class="el-figure">
+<img src="/assets/ego-lite-layers-v1.png" width="1600" height="940" loading="lazy" alt="ego liteのレイヤー構成。AIエージェント、ego-browser、ego lite（SpaceとSnapshot）、Webサイトの順につながる">
+<figcaption>図：ego liteのレイヤー構成。考えるのはエージェント、渡すのはego-browser、実行の場はego liteです。</figcaption>
+</figure>
+<p>実行の流れは、指示を受けてSpaceを作り、スクリプトを一括実行し、Snapshotで観測して次を決め、結果を報告する、という形です。人間の閲覧は別のSpaceで続くため、エージェントの作業中にウィンドウが勝手に開いたり、見ているタブが切り替わったりしません。ログインや本人確認が要る場面では、Spaceを開いて人間がその場面だけ引き継ぐ使い方を公式ドキュメントは想定しています。</p>
+<figure class="el-figure">
+<img src="/assets/ego-lite-flow-v1.png" width="1600" height="900" loading="lazy" alt="タスク実行の流れ。指示、Space作成、JavaScriptの一括実行、観測と判断、報告の5段階。その間、人間は自分のSpaceで作業を続ける">
+<figcaption>図：タスク実行の流れ。人間の作業はエージェントの実行中も止まりません。</figcaption>
+</figure>
+
+<h2 id="speed">速さの主張とベンチマーク</h2>
+<p>ego-browserの設計上の主張は、「CLIではなくコード」という点にあります。ブラウザCLI方式では、エージェントは1手ずつコマンドを送り、結果を読んで次を決めるため、タスク全体でモデルのターン数が増えます。ego-browserでは、開く、読む、クリックする、入力する、といった既知の手順を1本のスクリプトに組めるため、判断が要る所だけ観測に戻れば済み、ターン数とトークン消費が減る、という説明です。あわせてSnapshotがコンパクトなことも効くとされています。</p>
+<p>数値の裏づけとして公式が公開しているのが、Real-World Benchというベンチマークです。実在のWebサイトでの複雑なブラウザ自動化タスク31件を、ego-browserと他のブラウザツール4製品（Browser Harness、playwright-cli、chrome-devtools-cli、agent-browser）で実行し、同じエージェント、同じモデル（gpt-5.6-sol）、同じ審査基準で比べたところ、ego-browserが他のツールより47〜63%速く、完全成功率93.5%で5製品中最高だったとREADMEとドキュメントに書かれています。実施主体は開発元自身であり、第三者による検証ではありません。読む際は、条件つきの開発元ベンチマークとして扱うのが妥当です。</p>
+<figure class="el-figure">
+<img src="/assets/ego-lite-roundtrip-v1.png" width="1600" height="900" loading="lazy" alt="CLI往復方式とJS一括方式の比較。往復方式はコマンドと結果確認を繰り返し、一括方式は複数操作を1本のスクリプトに組んでまとめて返す">
+<figcaption>図：往復の回数の違いが、そのままターン数と所要時間の違いになります。</figcaption>
+</figure>
+
+<h2 id="cua">Cua Driverとの役割分担</h2>
+<p>引用元の投稿が併せて勧めているのが、Cua Driverです。Cua Driverは、AIエージェントが自分のPC上のアプリを使うための「UIレイヤー」で、クリック、文字入力、スクロール、ブラウザのタブ移動などを担います。ブラウザの中だけが対象のego liteに対し、Cua Driverの対象はデスクトップアプリ全般です。</p>
+<p>仕組みの要点は2つあります。1つ目は観測の方法です。Cua Driverは対象ウィンドウのアクセシビリティツリー（OSが持つ、役割やラベルつきのUI部品の構造）とスクリーンショットを1回の呼び出しで返します。操作は原則として要素単位で指定し、裏づけはOSの仕組み（macOSのAccessibility API、WindowsのUI Automation、LinuxのAT-SPI）を使います。2つ目は実行の段取りです。まず要素をバックグラウンドで操作し、だめならピクセル指定のバックグラウンド操作、ブラウザのタブならCDP経由のDOM操作、最後に前面化、という段階を上がります。バックグラウンド操作ではウィンドウを前面に出さず、実物のポインタも動かさず、エージェント専用のカーソルを重ねて表示します。操作が効いたかどうかは、アクセシビリティで読み戻して確認できた場合にだけ「確認済み」と報告する設計です。</p>
+<p>接続方法はMCP、CLI、SDKがあり、Claude Code、Codex、Cursorなどに対応します。対応環境はmacOS 14以降、Windows 10/11/Server、Linuxの64ビットデスクトップ（一部制限あり。とくにWaylandでは制限が大きいと公式ドキュメントが明記します）。権限は起動時にランチャーが固定し、エージェントが後から広げることはできません。</p>
+<p>役割分担をまとめると、Webページの中の作業はego lite、ブラウザの外のデスクトップアプリはCua Driver、という分け方になります。どちらも「人間の作業を止めず、裏で動く」ことが前提で、運転手になるエージェントは共通です。なお、Cua DriverにもブラウザのタブをCDPで操作する段があるため、境界は完全な二分ではありません。</p>
+<figure class="el-figure">
+<img src="/assets/ego-lite-cua-v1.png" width="1600" height="900" loading="lazy" alt="ego liteとCua Driverの役割分担。ego liteはブラウザの中、Cua Driverはデスクトップアプリ全体を担当し、どちらも裏で動く">
+<figcaption>図：ego liteとCua Driverの役割分担。対象の範囲が違います。</figcaption>
+</figure>
+
+<h2 id="migration">乗り換えと導入の流れ</h2>
+<p>導入は3通りあります。アプリをダウンロードして入れる方法、<code>npx skills add citrolabs/ego-lite</code> でego-browserスキルだけを入れる方法、そしてエージェントにセットアップを任せる方法です。アプリを入れると、ego-browserスキルがマシン上の各エージェントのスキル置き場へ自動で入ります。</p>
+<p>初回起動時の案内で、他のブラウザからデータを移せます。公式ドキュメントによると、移行できるのはセッション、ブックマーク、パスワード、拡張機能などで、選んだブラウザのログイン状態やCookie、Chromeプロファイルが引き継がれます。macOSでは移行の途中でキーチェーンのパスワード入力を求められることがあり、複数回出る場合もあると注意書きがあります。移行したデータは自分のコンピューターの中に置かれます。</p>
+<p>接続後はエージェント側で <code>/ego-browser</code> と打ってスキルを有効にし、自然言語で頼むだけです。公式クイックスタートは、エージェント側の権限設定をFull accessにすることを勧めています。これはego-browserがローカルのアプリを起動するために要る権限ですが、範囲は広いので、導入時に何を許可するかは確認しておくべき点です（「注意点」も参照）。</p>
+<figure class="el-figure">
+<img src="/assets/ego-lite-migration-v1.png" width="1600" height="860" loading="lazy" alt="導入の流れ。アプリを入れる、データを移す、スキルを読み込む、最初のタスク、の4段階">
+<figcaption>図：導入の流れ。Chromeからの移行を前提に、手順は短くまとまっています。</figcaption>
+</figure>
+
+<h2 id="pricing">料金・対応環境・データの扱い</h2>
+<table class="el-table">
+<tr><th>項目</th><th>内容</th></tr>
+<tr><td>料金</td><td>ブラウザ本体は無料（公式ドキュメントに「Price: 0 USD」「Always free」と明記）。エージェントとモデルの利用料は別途、各契約のまま</td></tr>
+<tr><td>ライセンス</td><td>GitHubリポジトリはMIT。ブラウザ本体は別途の無料ダウンロードという位置づけ</td></tr>
+<tr><td>対応環境</td><td>macOS、Windows。Linuxはロードマップ（README）</td></tr>
+<tr><td>対応エージェント</td><td>Claude Code、Codex、Cursor、Continue、Gemini CLI、Hermes Agent、OpenClaw、OpenCode、カスタムエージェントなど。ローカルでコマンド実行できることが前提で、Webチャットからは操作できない</td></tr>
+<tr><td>データの置き場所</td><td>ブラウザデータと移行したログイン情報は端末内。READMEは、収集する情報を製品シグナル（デフォルトブラウザに設定したか等）に絞ると説明</td></tr>
+<tr><td>CAPTCHA</td><td>回避はしない（公式ドキュメント）。自分の回線とVPN・プロキシ設定に従うため、クラウドブラウザより出にくいという説明</td></tr>
+</table>
+<p>Cua Driver側の対応環境は、macOS 14以降（Accessibilityと画面収録の許可が必要）、Windows 10/11/Server、Linux 64ビット（一部制限あり）です。</p>
+
+<h2 id="impressions">投稿での感想と、公式で確認できなかった点</h2>
+<p>この記事のきっかけは、Xの投稿2件です。棗（@natsume_aurlia）さんは、ego liteが「めちゃくちゃよかった」としてChromeから乗り換えた感想を書いています。プロファイル、ログイン、拡張がそのまま移せて、中身がChromiumなので普段使いの感覚はほぼ変わらない、browser-useのCLIもそのまま繋がる、という内容です。並列実行については、browser-use単体でも裏タブ操作で画面を奪わないもののChromeのタブ列に混ざるのに対し、ego liteは人間用とAI用のSpaceが分かれ、裏でも描画が回り続けるため並列でもぶつからない、と評価しています。メモリはChromeと大差ない、という感想もありました。</p>
+<p>引用元の余温（@gkxspace）さんは、T3 Code、Orca、Conductorの利用者にもCuaとego liteの併用を強く勧めています。CuaについてはシステムのネイティブなUI構造を読んで、裏で単一のウィンドウを狙って操作できる、と説明しています。この「ネイティブな構造を読む」という点は、Cua Driver公式ドキュメントのアクセシビリティツリーの説明と一致します。</p>
+<p>一方、投稿の主張のうち、公式資料で直接確認できなかったものもあります。区別して挙げます。</p>
+<ul>
+<li>browser-useのCLIが「そのまま繋がる」こと。公式は対応先としてbrowser-useを名指ししておらず、「ローカルでコマンド実行できるエージェント全般」という説明です。</li>
+<li>裏のSpaceで「描画がちゃんと回り続ける」こと。公式はバックグラウンドで動き前面を奪わないことまでは説明しますが、描画フレームが継続する旨の明記は確認できませんでした。投稿者の体感として扱います。</li>
+<li>メモリ使用量がChromeと大差ないこと。公式の比較数値はなく、同時実行数はメモリとCPUに依存する、という説明のみです。</li>
+<li>Orcaから叩けること。公式ドキュメントの対応エージェント一覧にOrcaの名前はなく、「自分のエージェントハーネス」向けの接続案内があるのみです。</li>
+</ul>
+
+<h2 id="notes">注意点</h2>
+<ul>
+<li>エージェントは利用者の実ログインをそのまま使います。ログインが必要な社内ツールやSaaSにAPIなしで入れる便利さと、エージェントに渡る権限の広さは表裏一体です。公式ドキュメント自身、変更を伴う操作の前に、ページに表示されたアカウントと組織を確認するよう勧めています。</li>
+<li>ブラウザがローカルにあっても、エージェントが読んだページ内容はモデルのコンテキストに入ります。「データが端末から出ない」と「内容がモデルへ送られない」は別の話です。</li>
+<li>公式クイックスタートはエージェントの権限をFull accessにするよう勧めています。ローカルアプリの起動に要る権限ですが、導入時は許可範囲を理解して設定してください。</li>
+<li>Linux版は未提供で、ロードマップ上の扱いです。タスクの成功を自動で再利用ワークフロー化する「経験の蓄積」は限定ベータで、すべての成功が自動保存されるわけではないと公式ドキュメントが注意しています。</li>
+<li>ベンチマークの数値は開発元自身の実施によるものです。タスク条件が変われば結果も変わります。</li>
+</ul>
+
+<h2 id="sources">資料と出典</h2>
+<ul>
+<li>ego lite GitHubリポジトリ（README）：<a href="https://github.com/citrolabs/ego-lite">https://github.com/citrolabs/ego-lite</a></li>
+<li>ego lite公式ドキュメント「What is ego(lite)」：<a href="https://lite.ego.app/document/en/docs/product-introduce">https://lite.ego.app/document/en/docs/product-introduce</a></li>
+<li>ego lite公式ドキュメント「Quick start」：<a href="https://lite.ego.app/document/">https://lite.ego.app/document/</a></li>
+<li>Cua Driver公式ドキュメント：<a href="https://cua.ai/docs/cua-driver">https://cua.ai/docs/cua-driver</a></li>
+<li>Cua Driver公式ドキュメント「How Cua Driver works」：<a href="https://cua.ai/docs/cua-driver/concepts/how-cua-driver-works">https://cua.ai/docs/cua-driver/concepts/how-cua-driver-works</a></li>
+<li>きっかけの投稿：棗（@natsume_aurlia）さん <a href="https://x.com/natsume_aurlia/status/2127859277595656667">https://x.com/natsume_aurlia/status/2127859277595656667</a>／余温（@gkxspace）さん <a href="https://x.com/gkxspace/status/2127375467552587921">https://x.com/gkxspace/status/2127375467552587921</a></li>
+</ul>
+<p>確認日：2026年12月2日。製品の仕様と対応状況は更新が速いため、導入前に公式ドキュメントの最新版を確認してください。</p>
+
+</div>
+</body>
+</html>
