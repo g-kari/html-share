@@ -27,8 +27,8 @@
 2. `<title>` を必ず付ける
 3. 可能なら `<meta name="description" ...>` も付ける
 4. 内容から短く意味のある英数字slugを決める
-5. `public/<slug>.html` として `main` に commit
-6. `public/index.html` は手編集しない
+5. 新規記事・本文更新は [AGENTS.md「用語辞書と自動リンク」](AGENTS.md#用語辞書と自動リンク) に従って辞書を照合し、必要な変更を記事と同じ通常PRへ入れる。PRに確認結果を記録する
+6. 記事を `public/<slug>.html` として通常PRに含め、CIとレビューを確認して `main` に反映する。`public/index.html` や用語集の生成領域は手編集しない
 7. build hook / GitHub Actions がページ一覧・RSS・OGP・Twitterカードを自動生成する
 8. 公開URLとして `https://share.0g0.xyz/<slug>` を返す
 
