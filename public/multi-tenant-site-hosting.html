@@ -74,7 +74,7 @@
         <div class="arch-box control"><strong>公開パイプライン</strong><span>アップロード → ビルド・検査 → プレビュー → 承認・切替</span></div>
       </div>
       <div class="arch-arrow" aria-hidden="true">↓　構成・成果物の登録　↓</div>
-      <div class="arch-box edge"><strong>CloudFront（公開サイトの入口）</strong><span>ドメイン・TLS / WAF / キャッシュ / オリジン振り分け</span></div>
+      <div class="arch-box edge"><strong>CloudFront（公開サイトの入口）</strong><span>ドメイン・<a class="gloss" href="/glossary#term-tls" title="ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。">TLS</a> / WAF / キャッシュ / オリジン振り分け</span></div>
       <div class="arch-arrow" aria-hidden="true">↓　コンテンツに応じて振り分け　↓</div>
       <div class="arch-lanes">
         <div class="lane"><b>静的サイト</b><small>S3 / tenants/{企業ID}/{サイトID}/…</small><small>HTML・CSS・JS・画像</small></div>
