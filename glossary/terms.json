@@ -1087,6 +1087,34 @@
       "description": "今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。",
       "id": "harvest-now-decrypt-later",
       "term": "Harvest Now, Decrypt Later"
+    },
+    {
+      "aliases": [
+        "Transport Layer Security"
+      ],
+      "category": "セキュリティ",
+      "description": "ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。",
+      "id": "tls",
+      "term": "TLS"
+    },
+    {
+      "aliases": [
+        "デジタル署名",
+        "Digital signature"
+      ],
+      "category": "セキュリティ",
+      "description": "配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。",
+      "id": "digital-signature",
+      "term": "電子署名"
+    },
+    {
+      "aliases": [
+        "X25519MLKEM768"
+      ],
+      "category": "セキュリティ",
+      "description": "従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。",
+      "id": "hybrid-key-exchange",
+      "term": "ハイブリッド鍵交換"
     }
   ],
   "version": 1
