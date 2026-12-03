@@ -65,6 +65,22 @@ openssl s_client -connect origin.example.com:443 \
 <p>接続先は、自分で管理する検証用の元サーバーに置き換えてください。Cloudflareを経由するホスト名をここに入れると、元サーバーではなく前段を検査することがあります。ハンドシェイクが成功して指定した鍵交換方式が表示されれば、その接続での対応を確認できます。方式名自体が認識されなければ、まず検査側のOpenSSLを確認します。鍵交換の成功は、<a class="gloss" href="/glossary#term-digital-signature" title="配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。">電子署名</a>も耐量子方式に替わったという意味ではありません。<sup><a href="#s7">[7]</a> <a href="#s11">[11]</a> <a href="#s13">[13]</a></sup></p>
 </details>
 <p>移行は、使われている場所を洗い出し、長く秘密にしたいデータを扱う経路から優先し、接続相手と互換性を確かめる順に進めます。ブラウザー、古い端末、アプリ、社内プロキシのように、両側の対応を見ます。<sup><a href="#s6">[6]</a></sup></p>
+<h3 id="aws-alb">AWS ALBでTLSを終端している場合</h3>
+<p><strong>ALBでTLSを終端しているなら、ブラウザーからALBまでの耐量子鍵交換のために、アプリを改修したり、アプリ側に証明書を入れたりする必要はありません。</strong> AWSのApplication Load Balancer（ALB）がブラウザーとのHTTPS接続を受け、アプリへの通信を中継します。ブラウザーと通信の鍵を作るのはALBです。</p>
+<figure aria-labelledby="alb-route-caption">
+<ol class="route" aria-label="ブラウザーからALBまで"><li>ブラウザー</li><li>ALB（TLSを終端）</li></ol>
+<ol class="route" aria-label="ALBからアプリまで"><li>ALB</li><li>アプリ（HTTPまたは別のHTTPS）</li></ol>
+<ol class="route" aria-label="CloudFrontが前段にある場合"><li>ブラウザー</li><li>CloudFront</li><li>ALB</li></ol>
+<figcaption id="alb-route-caption">上から、ALBが受ける区間、ALBからアプリへの区間、CloudFrontを前段に置く場合。矢印ごとに設定を確認します。</figcaption>
+</figure>
+<dl class="use-list">
+<div><dt>ブラウザー → ALB</dt><dd>証明書をALBに設定するだけでは、鍵交換は耐量子方式になりません。ALBのHTTPSリスナーで、たとえば <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code> を使います。対応クライアントで実際にTLS 1.3のハイブリッド鍵交換が成立したか確認します。鍵交換の耐量子対応と、証明書の署名の耐量子対応は別です。</dd></div>
+<div><dt>ALB → アプリ</dt><dd>ターゲットグループがHTTPなら、この区間にTLSはありません。内部通信も暗号化するなら、ターゲットグループをHTTPSにして別のTLS接続にします。この区間も耐量子化するには、ALB側で適用されるバックエンド用ポリシーに加え、ターゲットでHTTPSを受けるTLS実装も対応している必要があります。バックエンド用ポリシーは個別に選べず、リスナーのポリシーに応じてAWSが決めます。</dd></div>
+<div><dt>CloudFrontが前段にある場合</dt><dd>ブラウザーからCloudFrontまでと、CloudFrontからALBまでは別区間です。前者はCloudFrontの閲覧者向けTLS、後者はCloudFrontのオリジン設定とALBのHTTPSリスナーを確認します。ALBのポリシーだけでは両方が耐量子対応になったとは言えません。AWSの対応状況表ではCloudFrontからオリジンへの耐量子鍵交換は準備中です（2026年12月3日確認）。</dd></div>
+</dl>
+<p><strong>最初に見るのは、既存ALBのHTTPSリスナーのTLSポリシーと、ターゲットグループがHTTPかHTTPSかです。</strong> AWSコンソールでは対象ALBの「リスナーとルール」でHTTPSリスナーのセキュリティポリシーを確認し、転送先のターゲットグループで「プロトコル」を見ます。コンソールでポリシーを指定せずに作る新規リスナーの既定値はPQ対応ですが、CLIやCloudFormationなどの既定値は <code>ELBSecurityPolicy-2016-08</code> です。どちらも既存リスナーに設定されている値を示すものではありません。</p>
+<p>ALBの接続ログを利用しているなら、対象の接続で <code>tls_protocol</code> が <code>TLSv1.3</code>、<code>tls_keyexchange</code> が <code>X25519MLKEM768</code> などのハイブリッド方式になっているかで確認できます。CloudFront経由の接続だけをそのログで見ても、ブラウザーからCloudFrontまでの方式は分かりません。</p>
+<p>AWS公式資料：<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">ALBのTLSポリシーと鍵交換グループ</a>、<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html">ターゲットグループ</a>、<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-connection-logs.html">ALBの接続ログ</a>、<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html">CloudFrontの閲覧者向けTLS</a>、<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-cloudfront-to-custom-origin.html">CloudFrontとオリジン間のHTTPS</a>、<a href="https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/">AWSサービスの耐量子鍵交換の対応状況</a>。</p>
 </section>
 
 <section aria-labelledby="standards"><h2 id="standards">通信の鍵と、アプリの署名は別物</h2>
