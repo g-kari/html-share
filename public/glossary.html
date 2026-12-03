@@ -84,6 +84,8 @@
   <dd>Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。</dd>
   <dt id="term-bind-mount">バインドマウント</dt>
   <dd>ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。</dd>
+  <dt id="term-on-premises">オンプレミス</dt>
+  <dd>システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。</dd>
 </dl>
 <h2>保護の仕組み</h2>
 <dl>
@@ -103,6 +105,8 @@
   <dd>実際に処理を行う部分に対して、何をどう動かすかを決める部分のこと。</dd>
   <dt id="term-signature-verification">署名検証</dt>
   <dd>配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。</dd>
+  <dt id="term-zero-operator-access">ゼロオペレーターアクセス</dt>
+  <dd>基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。</dd>
 </dl>
 <h2>実証と導入条件に出てくる用語</h2>
 <dl>
@@ -228,6 +232,10 @@
   <dd>Google DeepMindの研究用の仕組み。ソフトウェアが決められた性質を満たすか、人と複数のAIエージェントで証明します。</dd>
   <dt id="term-mcp">MCP</dt>
   <dd>AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。</dd>
+  <dt id="term-aws-ai-factories">AWS AI Factories</dt>
+  <dd>AWSが顧客のデータセンター内に専用のAIインフラを構築し、運用まで担う提供形態。顧客は場所と電力を用意し、Amazon Bedrockなどを自社施設内で使える。</dd>
+  <dt id="term-amazon-bedrock">Amazon Bedrock</dt>
+  <dd>AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。</dd>
 </dl>
 <h2>セキュリティ</h2>
 <dl>
@@ -265,6 +273,8 @@
   <dd>汚染された情報がAIのメモリや検索用の保存領域に入り込み、将来の回答や行動を歪める攻撃・現象。OWASP GenAI Security ProjectのASI06で扱われる。</dd>
   <dt id="term-race-condition">レースコンディション</dt>
   <dd>複数の処理が実行の順序やタイミングに依存して動き、想定外の順序で資源へ触れることで起きる不具合。処理の途中の状態へ外部から触れられる場合に、コード実行などへつながることがある。</dd>
+  <dt id="term-data-sovereignty">データ主権</dt>
+  <dd>データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。</dd>
 </dl>
 <h2>コンピュート</h2>
 <dl>
@@ -311,6 +321,8 @@
   <dd>問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。</dd>
   <dt id="term-aws-project-c2">Project C2</dt>
   <dd>AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。</dd>
+  <dt id="term-claude-managed-agents">Claude Managed Agents</dt>
+  <dd>Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。</dd>
 </dl>
 <!-- /html-share: glossary terms -->
 

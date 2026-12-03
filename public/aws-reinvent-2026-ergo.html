@@ -41,7 +41,7 @@
 <main class="ergo-page"><article>
 <header><p><time datetime="2026-12-02">2026年12月2日</time> · 公式資料の確認まとめ</p><h1>AWS re:Invent 2026：Amazon Ergoと開発者向けの主要発表</h1></header>
 <nav aria-label="目次"><ul><li><a href="#try">Ergoを試す</a></li><li><a href="#cost">料金</a></li><li><a href="#control">費用・権限の管理</a></li><li><a href="#announcements">その他の発表</a></li></ul></nav>
-<p>Amazonが、コードを書くAIモデル「<a class="gloss" href="/glossary#term-amazon-ergo" title="Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。">Amazon Ergo</a> 1.0」を発表しました。コードの修正やテストを何段階も進める仕事が主な用途です。KiroとAmazon Bedrockで試せるほか、モデルの重みも公開されています。ただし、重みを取得できることと、手元のPCで快適に動かせることは別です。</p>
+<p>Amazonが、コードを書くAIモデル「<a class="gloss" href="/glossary#term-amazon-ergo" title="Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。">Amazon Ergo</a> 1.0」を発表しました。コードの修正やテストを何段階も進める仕事が主な用途です。Kiroと<a class="gloss" href="/glossary#term-amazon-bedrock" title="AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。">Amazon Bedrock</a>で試せるほか、モデルの重みも公開されています。ただし、重みを取得できることと、手元のPCで快適に動かせることは別です。</p>
 <p>発表の出典は<a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates">Amazon公式のAbout Amazon</a>です。以下は2026年12月2日更新の第3日まとめとAWSの製品資料を照合した整理です。</p>
 <h2 id="try">Amazon Ergo：利用方法の選び方</h2>
 <p><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html">Bedrockのモデルカード</a>では公開日は12月1日です。入力・出力はテキストで、入力と出力を合わせて扱える文脈は最大100万トークンです。モデルには合計1.1兆のパラメーターがあり、1トークンの処理では一部の専門ネットワークを選んで約550億を使います。約550億は毎回動く部分の規模で、モデル全体の保存や配置に必要な重みの量ではありません。</p>

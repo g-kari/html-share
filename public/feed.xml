@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 03 Dec 2026 03:40:11 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 05:20:14 GMT</lastBuildDate>
+    <item>
+      <title>Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く</title>
+      <link>https://share.0g0.xyz/claude-on-premises-aws-ai-factories</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/claude-on-premises-aws-ai-factories</guid>
+      <description>AWS AI Factories経由でClaudeが初めて自社データセンターで動かせるように。対象モデル、推論の置き場所、Nitro v7のゼロオペレーターアクセス、料金など未確認点を公式発表で整理。</description>
+      <pubDate>Thu, 03 Dec 2026 05:20:14 GMT</pubDate>
+      <dcterms:created>2026-12-03T05:20:14.000Z</dcterms:created>
+      <dcterms:modified>2026-12-03T05:20:14.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月3日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
