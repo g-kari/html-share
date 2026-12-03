@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 03 Dec 2026 00:31:10 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:56:35 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第7号（2026年12月3日）：Docker MCP Gateway の認証回避など3件、修正は 0.43.1</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-03</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-03</guid>
+      <description>2026年12月2日から3日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の3件はいずれも Docker MCP Gateway で、コンテナモードでの未認証アクセス（CVE-2026-76092、CVSS 9.2）、動的ツール経由のバインドマウント（CVE-2026-76099、CVSS 9.0）、イメージ署名検証の既定無効（CVE-2026-76094、CVSS 7.7）。修正版は共通で 0.43.1。対象版・修正版・成立条件つきで整理した監視の第7号。</description>
+      <pubDate>Thu, 03 Dec 2026 00:56:35 GMT</pubDate>
+      <dcterms:created>2026-12-03T00:56:35.000Z</dcterms:created>
+      <dcterms:modified>2026-12-03T00:56:35.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月3日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>

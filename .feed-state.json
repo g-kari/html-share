@@ -236,6 +236,11 @@
       "published": "2026-12-02T00:53:42.000Z",
       "updated": "2026-12-02T00:53:42.000Z"
     },
+    "cve-watch-2026-12-03.html": {
+      "fingerprint": "c19f472fdfeac5fb13b14eb0b8dcd2df9c5b92b663ccb16d6ba06952f06628d0",
+      "published": "2026-12-03T00:56:35.000Z",
+      "updated": "2026-12-03T00:56:35.000Z"
+    },
     "devsecops-oss.html": {
       "fingerprint": "7f317107f631f85865de795313404d4abc4cdce28fd3fea2dc40f7832d835d9e",
       "published": "2026-11-05T03:13:34.000Z",

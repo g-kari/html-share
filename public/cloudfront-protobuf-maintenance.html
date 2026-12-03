@@ -176,7 +176,7 @@ ErrorCachingMinTTL: 0
   <h3>exactとprefixの境界を明示する</h3>
   <div class="table-wrap"><table><caption>例外ルールの例。実際の許可pathやmethodを決めたものではありません。</caption><thead><tr><th scope="col">例</th><th scope="col">除外する範囲</th><th scope="col">除外しない例</th></tr></thead><tbody>
   <tr><th scope="row">GET / HEAD + /healthz</th><td>pathの完全一致。queryを条件にしない場合は /healthz?detail=1 も同じpath。</td><td>/healthz-admin、/healthz/、POST /healthz。</td></tr>
-  <tr><th scope="row">POST + /webhooks/provider</th><td>指定methodとpathだけ。既存のwebhook署名検証は維持。</td><td>/webhooks/provider-test、GET /webhooks/provider。</td></tr>
+  <tr><th scope="row">POST + /webhooks/provider</th><td>指定methodとpathだけ。既存のwebhook<a class="gloss" href="/glossary#term-signature-verification" title="配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。">署名検証</a>は維持。</td><td>/webhooks/provider-test、GET /webhooks/provider。</td></tr>
   <tr><th scope="row">GET / HEAD + /assets/</th><td>/assets/ 以下のprefix。CloudFront patternなら /assets/*。</td><td>/assets-admin。/assets 自体も必要なら別に完全一致を追加する。</td></tr>
   </tbody></table></div>
   <p><code>startsWith('/api')</code> や <code>/api*</code> は <code>/api-admin</code> 等まで広がり得ます。methodも含めて条件を定義し、OPTIONSが必要なら別途扱います。必要に応じhostnameも条件にし、同じdistributionの別aliasで意図せず例外にならないようにします。gRPCなら <code>/package.Service/Method</code> などRPC path単位で通常gRPC originへ通す設計が候補です。</p>
