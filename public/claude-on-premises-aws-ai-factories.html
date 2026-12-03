@@ -2,19 +2,19 @@
 <html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く</title>
-<meta name="description" content="AWS AI Factories経由でClaudeが初めて自社データセンターで動かせるように。対象モデル、推論の置き場所、Nitro v7のゼロオペレーターアクセス、料金など未確認点を公式発表で整理。">
+<title>Claudeをオンプレミスで使う：AWS AI Factoriesの仕組みと導入条件</title>
+<meta name="description" content="AWS AI FactoriesでClaudeの推論を自社データセンターに置く仕組みを整理。AWSリージョン接続、提供地域、見積もりと設置の目安、Managed Agentsとの違いを一次資料で確認。">
 <link rel="canonical" href="https://share.0g0.xyz/claude-on-premises-aws-ai-factories">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="article"><meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く">
-<meta property="og:description" content="AWS AI Factories経由でClaudeが初めて自社データセンターで動かせるように。対象モデル、推論の置き場所、Nitro v7のゼロオペレーターアクセス、料金など未確認点を公式発表で整理。">
+<meta property="og:title" content="Claudeをオンプレミスで使う：AWS AI Factoriesの仕組みと導入条件">
+<meta property="og:description" content="AWS AI FactoriesでClaudeの推論を自社データセンターに置く仕組みを整理。AWSリージョン接続、提供地域、見積もりと設置の目安、Managed Agentsとの違いを一次資料で確認。">
 <meta property="og:url" content="https://share.0g0.xyz/claude-on-premises-aws-ai-factories">
-<meta property="og:image" content="https://share.0g0.xyz/assets/claude-on-premises-ai-factories-ogp-v1.png">
-<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://share.0g0.xyz/assets/claude-on-premises-ai-factories-ogp-v1.png">
-<meta name="twitter:image:alt" content="Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く">
+<meta property="og:image" content="https://share.0g0.xyz/assets/claude-on-premises-ai-factories-ogp-v2.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Claudeの推論を自社施設で。AWS AI Factories">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://share.0g0.xyz/assets/claude-on-premises-ai-factories-ogp-v2.jpg">
+<meta name="twitter:image:alt" content="Claudeの推論を自社施設で。AWS AI Factories">
 <style>.report{line-height:1.78}.report h1{line-height:1.25;text-wrap:balance}.report h2{line-height:1.4}.report section{padding-bottom:1rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}.report section:last-child{border-bottom:0}.report p{max-width:75ch}.report .date{font-size:.9rem}.report .toc{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;margin:1.4rem 0}.report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.report table td,.report table th{padding:.55rem .65rem;text-align:left;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 24%,transparent);vertical-align:top}.report caption{text-align:left;font-size:.95rem;padding:.35rem 0}.report .table-scroll{overflow-x:auto;max-width:100%;margin:.8rem 0}.report .table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.report figure{margin:1rem 0;max-width:900px}.report figure img{display:block;width:100%;height:auto}.report figure svg{display:block;width:100%;height:auto}.report figcaption{padding-top:.5rem;font-size:.9rem}.report a{overflow-wrap:anywhere}.report :target{scroll-margin-top:2rem}.report .figbox{fill:none;stroke:currentColor;stroke-width:1.5}.report .figbox-accent{fill:none;stroke:#c8102e;stroke-width:2}.report .figtext{fill:currentColor;font-size:15px}.report .figtext-sm{fill:currentColor;font-size:13px}.report .figtext-accent{fill:#c8102e;font-size:15px;font-weight:700}</style>
   <!-- html-share: social metadata -->
   <meta property="og:site_name" content="HTML Share">
@@ -26,13 +26,13 @@
   <!-- /html-share: rss discovery -->
 </head><body><div class="wrap">
 <nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><div><a href="/">一覧</a> <a href="/feed.xml">RSS</a></div></nav>
-<main class="report"><header><h1>Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く</h1><p class="date">確認日：<time datetime="2026-12-03">2026年12月3日</time>（日本時間）。発表は2026年12月2日、AWS re:Invent期間中。</p><p>Claudeが初めて、顧客の自社データセンターの中で動かせるようになりました。推論はデータセンター内で完結し、プロンプトと出力は外に出ません。基盤の構築と運用はAWSが担います。</p></header>
+<main class="report"><header><h1>Claudeをオンプレミスで使う：AWS AI Factoriesの仕組みと導入条件</h1><p class="date">公式発表：<time datetime="2026-12-02">2026年12月2日</time>。確認：<time datetime="2026-12-03">12月3日</time>（日本時間）。</p><p><strong>自社データセンターで動くのはClaudeの推論です。設備の構築と運用はAWSが担います。</strong> 承認された地域で提供が始まりました。AWSリージョンとの接続はあり、外部ツールやログまで自動で施設内に残るわけではありません。<sup><a href="#s3">[3]</a> <a href="#s4">[4]</a></sup></p></header>
 <nav class="toc" aria-label="記事内"><a href="#summary">発表の要点</a><a href="#layers">仕組み（レイヤー）</a><a href="#flow">推論の流れ</a><a href="#security">セキュリティ</a><a href="#models">対象モデルと製品</a><a href="#agents">Managed Agents</a><a href="#status">提供状況と未確認点</a><a href="#sources">出典</a></nav>
 
 <section aria-labelledby="summary"><h2 id="summary">発表の要点</h2>
 <p>2026年12月2日、AWSとAnthropicは提携拡大を発表しました。中心は2点です。<strong>Claude via <a class="gloss" href="/glossary#term-aws-ai-factories" title="AWSが顧客のデータセンター内に専用のAIインフラを構築し、運用まで担う提供形態。顧客は場所と電力を用意し、Amazon Bedrockなどを自社施設内で使える。">AWS AI Factories</a></strong>（Claudeモデルを顧客のデータセンターに置く提供形態）と、<strong><a class="gloss" href="/glossary#term-claude-managed-agents" title="Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。">Claude Managed Agents</a> for <a class="gloss" href="/glossary#term-amazon-bedrock" title="AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。">Amazon Bedrock</a></strong>（AWSが運用するエージェント基盤、プレビュー提供）です。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
-<p>AWS AI Factoriesは、AWSが顧客のデータセンター内に専用のAI基盤を構築し、運用まで担うフルマネージドの仕組みです。顧客は設置場所と電力を用意します。ClaudeはAmazon Bedrock経由で提供され、AWSリージョンで使うときと同じBedrockのAPIで呼び出せます。<sup><a href="#s2">[2]</a></sup></p>
-<p>これまでClaudeは規制や<a class="gloss" href="/glossary#term-data-sovereignty" title="データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。">データ主権</a>の要件でデータを自社データセンターの外に出せない組織では使えませんでした。今回の提供は、その制約がある組織向けです。金融・法律・エネルギー分野の組織が初期の検討例として挙がっています（後述）。</p>
+<p>AWSが顧客のデータセンターに専用基盤を設置して運用します。顧客が用意するのは設置場所、電力、冷却です。アプリはAmazon Bedrockの使い慣れたAPIでClaudeを呼び出します。APIが共通でも、接続先や使える機能は導入構成ごとに確認が必要です。<sup><a href="#s3">[3]</a> <a href="#s4">[4]</a></sup></p>
+<p>向いているのは、規制や契約で推論の処理場所を自社施設内に限る組織です。モデルの重みをダウンロードして手元のGPUで運用する製品でも、既存のBedrock設定を切り替えるだけで使える製品でもありません。<sup><a href="#s3">[3]</a> <a href="#s4">[4]</a></sup></p>
 <figure><svg viewBox="0 0 880 240" role="img" aria-label="従来のAmazon Bedrockでは推論がAWSリージョンで動き、AWS AI Factoriesでは推論が顧客のデータセンターで動くという違いを示す図">
 <rect class="figbox" x="10" y="30" width="410" height="180" rx="6"></rect>
 <text class="figtext" x="30" y="62">従来：Amazon Bedrock</text>
@@ -45,35 +45,37 @@
 <rect class="figbox" x="480" y="84" width="370" height="46" rx="4"></rect>
 <text class="figtext-sm" x="494" y="112">アプリ → Bedrock API → 自社DC内で推論</text>
 <text class="figtext-sm" x="480" y="168">データの処理場所：顧客のデータセンター</text>
-<text class="figtext-sm" x="480" y="192">基盤の構築・運用：AWS（場所と電力は顧客）</text>
+<text class="figtext-sm" x="480" y="192">基盤運用：AWS／場所・電力・冷却：顧客</text>
 </svg><figcaption>変わるのは推論が動く場所です。呼び出し方はどちらの形態でもAmazon BedrockのAPIを使います。</figcaption></figure></section>
 
 <section aria-labelledby="layers"><h2 id="layers">仕組み：どのレイヤーで何が起きるか</h2>
-<p>AI Factoriesの基盤はAIアクセラレータ（AWS TrainiumとNVIDIA GPU）、高速・低遅延のネットワーク、高性能ストレージとデータベース、各種AWSサービスで構成されます。AWSはこの基盤をAWSリージョンと同じセキュリティ・運用基準で管理し、SLAの対象にします。各AI Factoryは、1つの顧客、または政府のソブリンAIプログラムのような顧客が選んだ信頼できるコミュニティ専用です。<sup><a href="#s2">[2]</a></sup></p>
+<p>専用基盤にはAIアクセラレータ、ネットワーク、ストレージなどが含まれます。AWSはTrainiumとNVIDIA GPUを選択肢に挙げていますが、個別のClaudeモデルが使うチップ構成はこの記事では未確認です。設備は顧客または顧客が指定する組織向けで、SLAの適用はAWSサービスごとに異なります。<sup><a href="#s2">[2]</a> <a href="#s4">[4]</a> <a href="#s5">[5]</a></sup></p>
 <figure><svg viewBox="0 0 880 330" role="img" aria-label="利用者のアプリと製品、Amazon BedrockのAPI、AI Factoriesの推論基盤、顧客データセンターという4つの層と、AWSが担う管理の範囲を示すレイヤー図">
 <text class="figtext" x="10" y="24">利用者側</text>
 <rect class="figbox" x="10" y="36" width="620" height="52" rx="4"></rect>
-<text class="figtext-sm" x="24" y="67">アプリ／Claude Code／Claude Cowork／チャット（推論先を設定可能）</text>
+<text class="figtext-sm" x="24" y="67">社内アプリなど（製品ごとの接続条件を確認）</text>
 <rect class="figbox" x="10" y="100" width="620" height="52" rx="4"></rect>
 <text class="figtext-sm" x="24" y="131">Amazon Bedrock API（AWSリージョンと同じAPI）</text>
 <rect class="figbox-accent" x="10" y="164" width="620" height="64" rx="4"></rect>
-<text class="figtext-sm" x="24" y="190">Claudeの推論（Trainium／NVIDIA GPU）</text>
+<text class="figtext-sm" x="24" y="190">Claudeの推論（施設内の専用基盤）</text>
 <text class="figtext-sm" x="24" y="214">土台：AWS Nitro v7（ゼロオペレーターアクセス）</text>
 <rect class="figbox" x="10" y="240" width="620" height="52" rx="4"></rect>
-<text class="figtext-sm" x="24" y="271">顧客のデータセンター（場所と電力は顧客が用意）</text>
+<text class="figtext-sm" x="24" y="271">顧客のデータセンター（場所・電力・冷却を用意）</text>
 <rect class="figbox" x="660" y="36" width="210" height="256" rx="4"></rect>
 <text class="figtext-sm" x="674" y="67">AWSが担う範囲</text>
 <text class="figtext-sm" x="674" y="95">・基盤の構築と運用</text>
 <text class="figtext-sm" x="674" y="119">・リージョンと同じ</text>
 <text class="figtext-sm" x="674" y="139">　セキュリティ・運用基準</text>
-<text class="figtext-sm" x="674" y="163">・SLA対象</text>
+<text class="figtext-sm" x="674" y="163">・サービスごとのSLA</text>
 <text class="figtext-sm" x="674" y="195">ただし推論データへの</text>
 <text class="figtext-sm" x="674" y="215">オペレーターアクセスは</text>
 <text class="figtext-sm" x="674" y="235">Nitro v7で遮断</text>
 </svg><figcaption>上2層が呼び出し側、下2層がデータセンター内の実行側です。AWSは基盤を運用しますが、推論の中身にはアクセスできない設計です。</figcaption></figure></section>
 
 <section aria-labelledby="flow"><h2 id="flow">推論の流れ：データはどこを通るか</h2>
-<p>推論（プロンプトと生成結果の処理）は、顧客のデータセンター内にあるAI基盤とアクセラレータの上で処理され、顧客のセキュリティ境界の内側にとどまります。既定ではプロンプトと出力は<a class="gloss" href="/glossary#term-on-premises" title="システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。">オンプレミス</a>に残ります。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
+<p>Claudeが入力から応答を作る処理は、自社データセンター内のBedrockで行います。AWSとAnthropicは、この推論の入力と出力が既定で施設内にとどまると説明しています。<sup><a href="#s1">[1]</a> <a href="#s3">[3]</a></sup></p>
+<figure><img src="/assets/claude-on-premises-ai-factories-inference-v1.webp" width="1672" height="941" loading="lazy" decoding="async" alt="顧客のデータセンター内で、社内アプリがBedrock経由のClaudeと入力と出力をやり取りし、基盤をAWSが運用する概念図"><figcaption>社内アプリも施設内にある構成例。AWSリージョンとの接続や外部ツールへの通信は省略しています。</figcaption></figure>
+<p>AWSのFAQでは、AI Factoryは選択したAWSリージョンにAWS Global Networkで接続します。したがって「推論は施設内」と「ネットワークは完全に切り離せる」は別です。監査ログ、バックアップ、外部ツール、障害時にリージョンへ接続できない場合の動作は、実際の構成で確認してください。<sup><a href="#s4">[4]</a></sup></p>
 <figure><svg viewBox="0 0 880 210" role="img" aria-label="従業員やアプリがプロンプトを送り、データセンター内のBedrock経由でClaudeが推論し、応答がデータセンター内に返るまでの一連の流れを示す図">
 <rect class="figbox" x="10" y="60" width="180" height="70" rx="4"></rect>
 <text class="figtext-sm" x="24" y="90">1. 従業員／アプリ</text>
@@ -85,25 +87,26 @@
 <text class="figtext" x="412" y="102">→</text>
 <rect class="figbox-accent" x="442" y="60" width="180" height="70" rx="4"></rect>
 <text class="figtext-sm" x="456" y="90">3. Claudeが推論</text>
-<text class="figtext-sm" x="456" y="112">Trainium／GPU上</text>
+<text class="figtext-sm" x="456" y="112">施設内の専用基盤</text>
 <text class="figtext" x="628" y="102">→</text>
 <rect class="figbox" x="658" y="60" width="200" height="70" rx="4"></rect>
 <text class="figtext-sm" x="672" y="90">4. 応答が返る</text>
-<text class="figtext-sm" x="672" y="112">DCの外に出ない</text>
+<text class="figtext-sm" x="672" y="112">アプリへ返る</text>
 <rect class="figbox" x="226" y="160" width="632" height="38" rx="4"></rect>
-<text class="figtext-sm" x="240" y="184">基盤の更新・運用はAWS側の管理経路で行われ、推論データとは分離される</text>
-</svg><figcaption>1から4までのデータの流れはデータセンターの中で完結します。運用のための管理経路と、推論データの経路は分かれています。</figcaption></figure></section>
+<text class="figtext-sm" x="240" y="184">推論の流れのみ。AWSリージョンへの接続などは省略</text>
+</svg><figcaption>この図は施設内で推論する経路を示します。アプリから外部に送るデータまで制限するものではありません。</figcaption></figure></section>
 
 <section aria-labelledby="security"><h2 id="security">セキュリティ：誰がデータを見られないか</h2>
 <ul>
 <li><strong><a class="gloss" href="/glossary#term-zero-operator-access" title="基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。">ゼロオペレーターアクセス</a>：</strong>AWS Nitro v7がTrainiumとNVIDIA GPUに対してゼロオペレーターアクセスを提供します。Amazon Bedrockも推論時のゼロオペレーターアクセスに対応します。<sup><a href="#s2">[2]</a></sup></li>
 <li><strong>学習に使わない：</strong>モデル提供元は顧客コンテンツにアクセスできず、AWSもモデル提供元も顧客コンテンツをモデルの学習に使いません。<sup><a href="#s2">[2]</a></sup></li>
-<li><strong>安全性チェックも顧客側で：</strong>Enterprise Frontier Safeguards（EFS）は、不正利用の検出を顧客が管理する基盤上のデータに対して行う仕組みで、ゼロデータ保持（ZDR）と両立します。100社を超える顧客とAWSを含むクラウドパートナーと開発され、対象顧客向けにパブリックベータ中です。AI Factoriesでも提供されます。BedrockではAWSがセーフガードを運用し、顧客が自分のAmazon S3バケットを接続すると、プロンプトと応答は顧客が管理するストレージ内に残り、AnthropicもAWSも顧客データを保持しません。なおEFSは現時点でClaude Managed Agentsのセッションは対象外です。<sup><a href="#s1">[1]</a></sup></li>
+<li><strong>安全性チェックと保存：</strong>Anthropicは、AWS AI Factories向けにEnterprise Frontier Safeguards（EFS）を提供予定としています。施設内での保存先、審査先、適用条件は未確認です。<sup><a href="#s3">[3]</a> <a href="#s6">[6]</a></sup></li>
+<li><strong>通常のBedrockで試す場合：</strong>AWSの技術資料では、EFS／Enterprise Data Controls（EDC）の公開プレビューに加えたアカウントやプロジェクトでは、ゼロデータ保持（ZDR）がオフになります。<code>aws_review</code>では、入力と出力をEFSなら顧客のS3に顧客のKMS鍵で暗号化して保存し、EDCならAWS管理ストレージに保存します。自動審査は米国バージニア北部とアイルランドで実行されます。このプレビューの扱いを既存のZDR構成や将来のAI Factories版に当てはめないでください。Claude Managed AgentsのセッションもEFSの対象外です。<sup><a href="#s1">[1]</a> <a href="#s7">[7]</a></sup></li>
 </ul>
-<figure><svg viewBox="0 0 880 200" role="img" aria-label="顧客コンテンツに対して、AWSのオペレーターとモデル提供元のどちらもアクセスできず、学習にも使われないことを示す図">
+<figure><svg viewBox="0 0 880 200" role="img" aria-label="Bedrockでの推論時にAWSオペレーターとモデル提供元によるアクセスを制限する仕組みの図">
 <rect class="figbox-accent" x="300" y="60" width="280" height="70" rx="4"></rect>
 <text class="figtext-sm" x="330" y="90">顧客コンテンツ</text>
-<text class="figtext-sm" x="330" y="112">（プロンプト・出力・保存データ）</text>
+<text class="figtext-sm" x="330" y="112">（Bedrock推論時の入力・出力）</text>
 <rect class="figbox" x="10" y="60" width="230" height="70" rx="4"></rect>
 <text class="figtext-sm" x="24" y="90">AWSオペレーター</text>
 <text class="figtext-sm" x="24" y="112">アクセス不可（Nitro v7）</text>
@@ -111,7 +114,7 @@
 <text class="figtext-sm" x="654" y="90">モデル提供元</text>
 <text class="figtext-sm" x="654" y="112">アクセス不可</text>
 <text class="figtext-sm" x="300" y="168">学習への利用：AWS・提供元のどちらも行わない</text>
-</svg><figcaption>「AWSが運用する」と「AWSが中身を見られる」は別です。運用主体とデータへのアクセス権は分けて設計されています。</figcaption></figure></section>
+</svg><figcaption>AWSの説明は推論時のアクセス制限についてです。顧客が保存・転送するデータの扱いは別途確認が必要です。</figcaption></figure></section>
 
 <section aria-labelledby="models"><h2 id="models">対象モデルと製品</h2>
 <div class="table-scroll" role="region" tabindex="0" aria-label="AI Factoriesで使えるClaudeモデル"><table><caption>AI FactoriesのAmazon Bedrockで使えるClaudeモデル（公式発表時点）</caption><thead><tr><th scope="col">モデル</th><th scope="col">提供状況</th></tr></thead><tbody>
@@ -120,7 +123,7 @@
 <tr><th scope="row">Claude Haiku</th><td>提供対象</td></tr>
 <tr><th scope="row">Claude Fable</th><td>提供状況は地域によって異なる</td></tr>
 </tbody></table></div>
-<p>モデルはBedrockのAPIから使うほか、Claude Code（開発）、Claude Cowork（ナレッジワーク）、チャットの各製品も推論先を自社のAI Factory内のBedrockに設定して使えます。<sup><a href="#s2">[2]</a></sup></p>
+<p>AmazonはClaude Code、Claude Cowork、チャットからの利用も紹介しています。ただし、各クライアントの設定方法、対象プラン、すべての機能で施設内の推論先を指定できるかは未確認です。既存のClaude契約だけで使えると判断しないでください。<sup><a href="#s2">[2]</a></sup></p>
 <p>初期の検討例として、トルコの大手銀行Akbank（現地規制への対応とソブリン基盤の構築）、ブラジルの法律テックForlex（顧客の機密情報を自社データセンター内に保持）、ブラジルの国営エネルギー企業Petrobras（技術的実現性と経済性の検討中）が挙げられています。<sup><a href="#s2">[2]</a></sup></p>
 <figure><svg viewBox="0 0 880 170" role="img" aria-label="Akbank、Forlex、Petrobrasの3組織が、それぞれ銀行規制、法律分野の守秘、デジタル主権の観点でAI Factoriesを検討していることを示す図">
 <rect class="figbox" x="10" y="30" width="270" height="110" rx="4"></rect>
@@ -130,16 +133,17 @@
 <rect class="figbox" x="305" y="30" width="270" height="110" rx="4"></rect>
 <text class="figtext-sm" x="319" y="58">Forlex（ブラジル・法律）</text>
 <text class="figtext-sm" x="319" y="84">守秘義務のある顧客情報を</text>
-<text class="figtext-sm" x="319" y="104">自社DC内に保持</text>
+<text class="figtext-sm" x="319" y="104">自社DC内に保持を想定</text>
 <rect class="figbox" x="600" y="30" width="270" height="110" rx="4"></rect>
 <text class="figtext-sm" x="614" y="58">Petrobras（ブラジル・エネルギー）</text>
 <text class="figtext-sm" x="614" y="84">デジタル主権の要件と</text>
 <text class="figtext-sm" x="614" y="104">経済性を検討中</text>
-</svg><figcaption>3組織に共通するのは、データの置き場所に規制や義務の制約があることです。Petrobrasは検討段階と明記されています。</figcaption></figure></section>
+</svg><figcaption>公式発表で紹介された組織。いずれも本番稼働を確認した事例としては扱いません。</figcaption></figure></section>
 
 <section aria-labelledby="agents"><h2 id="agents">同時発表：Claude Managed Agents for Amazon Bedrock</h2>
 <p>もう1つの発表が長時間動くエージェントをAWSが運用する形で使えるClaude Managed Agents for Amazon Bedrockです。パブリックプレビューとして提供が始まりました。エージェントの実行環境と進捗の保存はAWSが担い、利用側は既存のAWSの統制（IAMによるアクセス管理、CloudTrailによる活動記録）の下で使えます。<sup><a href="#s1">[1]</a></sup></p>
-<p>開発者がエージェントを定義すると、Claudeが計画を立て、コードを書いて実行し、ツールを呼びながら長時間のタスクを進めます。メモリストアにより、セッションをまたいで学習を引き継げます。エージェントの入力・出力データはAWS内に保持され、Anthropicとは共有されません。AWSのオペレーターもセッションデータにアクセスできません。<sup><a href="#s2">[2]</a></sup></p>
+<p>開発者がエージェントを定義すると、Claudeが計画を立て、コードを書いて実行し、ツールを呼びながら長時間のタスクを進めます。メモリストアはセッションをまたいで作業の情報を引き継ぐ仕組みです。モデルを追加学習するという意味ではありません。エージェントの入力・出力データはAWS内に保持され、Anthropicとは共有されません。AWSのオペレーターもセッションデータにアクセスできません。<sup><a href="#s2">[2]</a></sup></p>
+<p>Managed Agentsのプレビューには東京リージョンの接続先があります。ただし、接続先が東京でも推論の処理先はモデルの推論プロファイルに依存します。プレビュー自体の追加料金はありませんが、モデルの推論や実行環境、ファイル保存は課金対象です。<sup><a href="#s8">[8]</a></sup></p>
 <figure><svg viewBox="0 0 880 190" role="img" aria-label="開発者がエージェントを定義し、AWS運用の基盤でClaudeが計画、コード実行、ツール呼び出しを繰り返し、結果とメモリがAWS内に残る流れを示す図">
 <rect class="figbox" x="10" y="50" width="190" height="70" rx="4"></rect>
 <text class="figtext-sm" x="24" y="80">開発者</text>
@@ -152,22 +156,27 @@
 <rect class="figbox" x="512" y="50" width="350" height="70" rx="4"></rect>
 <text class="figtext-sm" x="526" y="80">結果とメモリはAWS内に保持</text>
 <text class="figtext-sm" x="526" y="102">IAMでアクセス統制／CloudTrailで記録</text>
-<text class="figtext-sm" x="236" y="156">データはAnthropicと共有されない。統制は利用側のAWSアカウント側にある</text>
-</svg><figcaption>Managed AgentsはAI Factoriesとは別の提供形態です。こちらはAWSの基盤上で動き、データセンターへの設置は伴いません。</figcaption></figure></section>
+<text class="figtext-sm" x="236" y="156">データはAnthropicと共有されない。ツールとコード実行は顧客のAWSアカウント内</text>
+</svg><figcaption>Managed AgentsはAI Factoriesとは別の製品です。Managed Agentsを利用するために、自社データセンターに専用設備を設置する必要はありません。</figcaption></figure></section>
 
 <section aria-labelledby="status"><h2 id="status">提供状況と未確認点</h2>
 <ul>
 <li><strong>始め方：</strong>AWSまたはAnthropicのアカウントチームへの連絡から始まります。一般向けのセルフサインアップは案内されていません。<sup><a href="#s1">[1]</a></sup></li>
-<li><strong>提供形態の区分：</strong>Claude Managed Agentsはパブリックプレビューと明記されています。AI Factories経由のClaude提供については、公式発表本文にGA／プレビューの区分の明記がなく<strong>未確認</strong>です。</li>
-<li><strong>対象地域：</strong>Claude公式のX投稿は「承認された地域（approved geographies）」とだけ述べており、具体的な地域の一覧は公式発表本文では<strong>未確認</strong>です。日本で提供されるかどうかも<strong>未確認</strong>です。</li>
-<li><strong>料金：</strong>公式発表本文に料金の記載はなく<strong>未確認</strong>です。</li>
-<li><strong>導入までの期間と条件：</strong>データセンターの要件や構築期間は、公式発表本文では<strong>未確認</strong>です。</li>
+<li><strong>提供状況：</strong>AI Factories経由のClaudeは承認された地域で利用可能です。Anthropicはアカウントチームへの問い合わせを案内しています。別製品のClaude Managed Agentsは公開プレビューです。<sup><a href="#s1">[1]</a> <a href="#s3">[3]</a></sup></li>
+<li><strong>日本・対応モデル：</strong>日本でのClaude提供可否、利用できるモデルのバージョン、モデル別の対象地域は公開情報では未確認です。Claude Fableは地域によって提供状況が異なります。<sup><a href="#s3">[3]</a> <a href="#s5">[5]</a></sup></li>
+<li><strong>料金：</strong>設置場所、規模、アクセラレータ、既存設備などを踏まえた個別見積もりです。Claudeを含む見積額や最低契約条件は未確認です。<sup><a href="#s4">[4]</a></sup></li>
+<li><strong>設置の目安：</strong>AWSのFAQでは、準備済みの施設をAWSに引き渡してから約3〜6か月です。構成の複雑さや部材の在庫で変わります。施設の準備期間やClaudeの利用開始までを含む納期ではありません。<sup><a href="#s4">[4]</a></sup></li>
 </ul>
-<p>判断の出発点は単純です。データを自社データセンターの外に出せない制約があるかどうか。出せるなら通常のAmazon BedrockやClaude Platform on AWSで足り、出せない場合にAI Factoriesが選択肢になります。</p></section>
+<p>導入を検討するなら、まず「施設内に置く必要があるのは推論だけか、ログや外部ツールの処理も含むか」を整理します。その条件を添えて、提供地域、モデル、リージョン接続が途切れた場合の動作、費用をAWSとAnthropicに確認します。</p></section>
 
 <section aria-labelledby="sources"><h2 id="sources">出典</h2><ol>
 <li id="s1">Anthropic公式記事「<a href="https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws">New ways to build with Claude on AWS</a>」（2026年12月2日公開）</li>
 <li id="s2">Amazon公式記事「<a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">AWS and Anthropic bring Claude on-premises via AI Factories</a>」（2026年12月2日公開）</li>
-<li id="s3">Claude公式X投稿（@claudeai、2026年12月3日）：<a href="https://x.com/claudeai/status/2128280613883162826">Claude is now available on premises through AWS AI Factories</a></li>
+<li id="s3"><a href="https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories">Anthropic：Run Claude on premises via AWS AI Factories</a></li>
+<li id="s4"><a href="https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/faqs/">AWS AI Factories FAQ：設備、接続、導入期間、見積もりとSLA</a></li>
+<li id="s5"><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/">AWS What's New：AI FactoriesでのClaude提供</a></li>
+<li id="s6"><a href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview">Anthropic公式ドキュメント：Enterprise Frontier Safeguards</a></li>
+<li id="s7"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html">AWS公式ドキュメント：BedrockのEFSとEDCの公開プレビュー</a></li>
+<li id="s8"><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html">AWS公式ドキュメント：Claude Managed Agentsの提供地域と料金</a></li>
 </ol></section>
 </main></div><script type="module" src="/assets/site.js"></script></body></html>
