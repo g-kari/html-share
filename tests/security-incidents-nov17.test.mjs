@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {decodeHTML} from 'entities';
+import {unwrapGlossaryLinks} from '../scripts/glossary.mjs';
 const html=await readFile(new URL('../public/security-incidents.html',import.meta.url),'utf8');
 const register=JSON.parse(html.match(/<script id="incident-register" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const byId=new Map(register.incidents.map(r=>[r.id,r]));
@@ -71,12 +72,33 @@ test('new November 16 cases separate credentials, information fields and maximum
  const j=byId.get('atlas-jpgu-presenter-20261112');assert.match(j.count,/未公表.*JpGU利用分/);assert.match(j.impact_status,/可能性が高い/);
  const m=byId.get('meetsmore-requests-20261111');assert.match(m.count,/36万6,850件.*可能性.*201アカウント.*合算しない/);assert.match(m.impact,/この区分に含まれない.*不正ログインでは氏名・メール/);assert.match(m.relevance,/外部カレンダーの会議URL.*対象外/);
 });
+function renderedTimeline(card) {
+ const list = card.match(/<ol class="timeline">([\s\S]*?)<\/ol>/)?.[1];
+ if (list === undefined) return [];
+ const row = /<li><time>([^<]*)<\/time> · ([\s\S]*?)<\/li>/g;
+ const entries = [...list.matchAll(row)].map(([,date,body]) => ({
+  date: decodeHTML(date), text: decodeHTML(unwrapGlossaryLinks(body)),
+ }));
+ assert.equal(list.replace(row, '').trim(), '', 'unexpected rendered timeline markup');
+ return entries;
+}
+
+test('timeline extraction restores glossary text without losing order or dates',()=>{
+ const sample='<ol class="timeline"><li><time>2026-11-13</time> · <a class="gloss" href="/glossary#term-on-premises">オンプレミス</a> &amp; 更新</li><li><time>2026-11-16</time> · 調査完了</li></ol>';
+ assert.deepEqual(renderedTimeline(sample), [
+  {date:'2026-11-13',text:'オンプレミス & 更新'},
+  {date:'2026-11-16',text:'調査完了'},
+ ]);
+ assert.throws(()=>renderedTimeline(sample.replace('<time>2026-11-16</time>','')),/unexpected rendered timeline markup/);
+});
+
 test('all changed card prose, timeline and source titles agree with the register',()=>{
  const change=register.changes.find(c=>c.kind==='official_november_17_updates');
  for(const id of change.incident_ids){
-  const r=byId.get(id);const card=decodeHTML(html.match(new RegExp(`<article class="card" id="${id}"[\\s\\S]*?<\\/article>`))[0]);
+  const r=byId.get(id);const rawCard=html.match(new RegExp(`<article class="card" id="${id}"[\\s\\S]*?<\\/article>`))[0];
+  const card=decodeHTML(rawCard);
   for(const k of ['name','brief','cause','count','impact','response','relevance']) assert.ok(card.includes(r[k]),`${id} ${k}`);
   for(const s of r.sources){assert.ok(card.includes(s.title),`${id} source title`);assert.ok(card.includes(s.url),`${id} source url`);}
-  for(const event of r.timeline)assert.ok(card.includes(event.text),`${id} timeline`);
+  assert.deepEqual(renderedTimeline(rawCard), r.timeline.map(({date,text})=>({date,text})), `${id} timeline`);
  }
 });
