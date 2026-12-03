@@ -7,24 +7,24 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 03 Dec 2026 11:03:37 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 11:38:26 GMT</lastBuildDate>
     <item>
       <title>耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか</title>
       <link>https://share.0g0.xyz/joint-statement-post-quantum-cryptography</link>
       <guid isPermaLink="true">https://share.0g0.xyz/joint-statement-post-quantum-cryptography</guid>
       <description>米テック8社の共同声明を、HTTPS・アプリ更新・バックアップの身近な例で解説。Cloudflareと元サーバーの違い、Nginxの確認、米連邦政府の期限を整理。</description>
-      <pubDate>Thu, 03 Dec 2026 11:03:37 GMT</pubDate>
+      <pubDate>Thu, 03 Dec 2026 11:38:26 GMT</pubDate>
       <dcterms:created>2026-12-03T08:33:15.000Z</dcterms:created>
-      <dcterms:modified>2026-12-03T11:03:37.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-03T11:38:26.000Z</dcterms:modified>
     </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 03 Dec 2026 10:43:45 GMT</pubDate>
+      <pubDate>Thu, 03 Dec 2026 11:14:15 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-03T10:43:45.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-03T11:14:15.000Z</dcterms:modified>
     </item>
     <item>
       <title>Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く</title>
