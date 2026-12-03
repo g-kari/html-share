@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 03 Dec 2026 05:20:14 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 08:33:15 GMT</lastBuildDate>
+    <item>
+      <title>米テック8社が共同声明：耐量子計算機暗号への移行加速を支持</title>
+      <link>https://share.0g0.xyz/joint-statement-post-quantum-cryptography</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/joint-statement-post-quantum-cryptography</guid>
+      <description>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleの8社が、NISTの耐量子計算機暗号（PQC）標準への移行を加速する米政府のガイダンスへの支持を共同声明で表明。声明の内容、移行先の標準、米政府側の動きと未確認点を公式資料で整理。</description>
+      <pubDate>Thu, 03 Dec 2026 08:33:15 GMT</pubDate>
+      <dcterms:created>2026-12-03T08:33:15.000Z</dcterms:created>
+      <dcterms:modified>2026-12-03T08:33:15.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Thu, 03 Dec 2026 05:25:01 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-03T05:25:01.000Z</dcterms:modified>
+    </item>
     <item>
       <title>Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く</title>
       <link>https://share.0g0.xyz/claude-on-premises-aws-ai-factories</link>
@@ -27,15 +45,6 @@
       <dcterms:modified>2026-12-03T03:40:11.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 03 Dec 2026 01:01:39 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-03T01:01:39.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第7号（2026年12月3日）：Docker MCP Gateway の認証回避など3件、修正は 0.43.1</title>
