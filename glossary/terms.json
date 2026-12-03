@@ -1000,6 +1000,93 @@
       "description": "Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。",
       "id": "claude-managed-agents",
       "term": "Claude Managed Agents"
+    },
+    {
+      "aliases": [
+        "PQC",
+        "ポスト量子暗号",
+        "Post-Quantum Cryptography"
+      ],
+      "category": "土台の技術",
+      "description": "量子コンピュータでも解読が難しいよう設計された暗号アルゴリズムの総称。NISTが標準化を進め、鍵交換用のML-KEMや署名用のML-DSAなどが標準になっている。",
+      "id": "post-quantum-cryptography",
+      "term": "耐量子計算機暗号"
+    },
+    {
+      "aliases": [
+        "量子計算機"
+      ],
+      "category": "土台の技術",
+      "description": "量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。",
+      "id": "quantum-computer",
+      "term": "量子コンピュータ"
+    },
+    {
+      "aliases": [
+        "米国国立標準技術研究所",
+        "National Institute of Standards and Technology"
+      ],
+      "category": "土台の技術",
+      "description": "米国の国立標準技術研究所。暗号アルゴリズムやセキュリティ基準の標準化を担い、耐量子計算機暗号の標準も策定した。",
+      "id": "nist",
+      "term": "NIST"
+    },
+    {
+      "aliases": [
+        "米国サイバーセキュリティ・インフラストラクチャセキュリティ庁",
+        "Cybersecurity and Infrastructure Security Agency"
+      ],
+      "category": "セキュリティ",
+      "description": "米国土安全保障省の機関で、サイバーセキュリティと重要インフラの保護を担う。セキュリティのガイダンスや注意喚起を公表する。",
+      "id": "cisa",
+      "term": "CISA"
+    },
+    {
+      "aliases": [
+        "FIPS 203"
+      ],
+      "category": "土台の技術",
+      "description": "NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。",
+      "id": "ml-kem",
+      "term": "ML-KEM"
+    },
+    {
+      "aliases": [
+        "FIPS 204"
+      ],
+      "category": "土台の技術",
+      "description": "NISTの耐量子計算機暗号標準の1つで、電子署名の主たる方式。連邦情報処理標準FIPS 204として公開され、格子暗号に基づく。",
+      "id": "ml-dsa",
+      "term": "ML-DSA"
+    },
+    {
+      "aliases": [
+        "FIPS 205"
+      ],
+      "category": "土台の技術",
+      "description": "NISTの耐量子計算機暗号標準の1つで、ハッシュ関数に基づく電子署名の方式。連邦情報処理標準FIPS 205として公開され、ML-DSAの予備と位置づけられている。",
+      "id": "slh-dsa",
+      "term": "SLH-DSA"
+    },
+    {
+      "aliases": [
+        "Shorのアルゴリズム",
+        "Shor's algorithm"
+      ],
+      "category": "土台の技術",
+      "description": "量子コンピュータで大きな数の素因数分解などを高速に解くアルゴリズム。RSA暗号や楕円曲線暗号の安全性の根拠を崩すため、耐量子計算機暗号への移行の理由になっている。",
+      "id": "shor-algorithm",
+      "term": "ショアのアルゴリズム"
+    },
+    {
+      "aliases": [
+        "HNDL",
+        "今集めて、後で解く"
+      ],
+      "category": "セキュリティ",
+      "description": "今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。",
+      "id": "harvest-now-decrypt-later",
+      "term": "Harvest Now, Decrypt Later"
     }
   ],
   "version": 1

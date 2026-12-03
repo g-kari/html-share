@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>米テック8社が共同声明：耐量子計算機暗号への移行加速を支持</title>
+<meta name="description" content="Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleの8社が、NISTの耐量子計算機暗号（PQC）標準への移行を加速する米政府のガイダンスへの支持を共同声明で表明。声明の内容、移行先の標準、米政府側の動きと未確認点を公式資料で整理。">
+<link rel="canonical" href="https://share.0g0.xyz/joint-statement-post-quantum-cryptography">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="米テック8社が共同声明：耐量子計算機暗号への移行加速を支持">
+<meta property="og:description" content="Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleの8社が、NISTの耐量子計算機暗号（PQC）標準への移行を加速する米政府のガイダンスへの支持を共同声明で表明。声明の内容、移行先の標準、米政府側の動きと未確認点を公式資料で整理。">
+<meta property="og:url" content="https://share.0g0.xyz/joint-statement-post-quantum-cryptography">
+<meta property="og:image" content="https://share.0g0.xyz/assets/pqc-joint-statement-ogp-v1.png">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="米テック8社が共同声明：耐量子計算機暗号への移行加速を支持">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://share.0g0.xyz/assets/pqc-joint-statement-ogp-v1.png">
+<meta name="twitter:image:alt" content="米テック8社が共同声明：耐量子計算機暗号への移行加速を支持">
+<style>.report{line-height:1.78}.report h1{line-height:1.25;text-wrap:balance}.report h2{line-height:1.4}.report section{padding-bottom:1rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}.report section:last-child{border-bottom:0}.report p{max-width:75ch}.report .date{font-size:.9rem}.report .toc{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;margin:1.4rem 0}.report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.report table td,.report table th{padding:.55rem .65rem;text-align:left;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 24%,transparent);vertical-align:top}.report caption{text-align:left;font-size:.95rem;padding:.35rem 0}.report .table-scroll{overflow-x:auto;max-width:100%;margin:.8rem 0}.report .table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.report figure{margin:1rem 0;max-width:900px}.report figure img{display:block;width:100%;height:auto}.report figure svg{display:block;width:100%;height:auto}.report figcaption{padding-top:.5rem;font-size:.9rem}.report a{overflow-wrap:anywhere}.report :target{scroll-margin-top:2rem}.report .figbox{fill:none;stroke:currentColor;stroke-width:1.5}.report .figbox-accent{fill:none;stroke:#c8102e;stroke-width:2}.report .figtext{fill:currentColor;font-size:15px}.report .figtext-sm{fill:currentColor;font-size:13px}.report .figtext-accent{fill:#c8102e;font-size:15px;font-weight:700}</style>
+</head><body><div class="wrap">
+<nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><div><a href="/">一覧</a> <a href="/feed.xml">RSS</a></div></nav>
+<main class="report"><header><h1>米テック8社が共同声明：耐量子計算機暗号への移行加速を支持</h1><p class="date">確認日：<time datetime="2026-12-03">2026年12月3日</time>（日本時間）。声明の公開は2026年12月2日。</p><p>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleの8社が、耐量子計算機暗号（PQC）への移行をそろって支持する共同声明を発表しました。声明が支持するのは、NISTのPQC標準への移行を加速するよう組織に促した米政府のガイダンスです。</p></header>
+<nav class="toc" aria-label="記事内"><a href="#summary">発表の要点</a><a href="#statement">声明の中身</a><a href="#background">なぜ今か</a><a href="#standards">移行先の標準</a><a href="#migration">移行の進め方</a><a href="#us">米政府側の動き</a><a href="#unknowns">未確認点</a><a href="#sources">出典</a></nav>
+
+<section aria-labelledby="summary"><h2 id="summary">発表の要点</h2>
+<p>2026年12月2日、Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleの8社は耐量子計算機暗号（PQC）への移行に関する共同声明を発表しました。声明は、米政府が組織に対してNIST（米国国立標準技術研究所）のPQC標準に含まれるアルゴリズムへの移行と移行の加速を促したガイダンスを、8社が強く支持すると述べています。あわせて8社は、組織と政府がインターネット全体でこの移行を実装できるよう支援に取り組んでいるとしています。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
+<p>声明本文は短く、主張はこの2点だけです。各社の製品ごとの対応状況や、移行の期限は書かれていません。この記事では声明の内容と、背景にあるNISTの標準化と米政府の動きを、公式資料で確認できる範囲で整理します。</p>
+<figure><svg viewBox="0 0 880 190" role="img" aria-label="8社が共同声明を出し、米政府のガイダンスへの支持を表明し、そのガイダンスがNISTのPQC標準への移行加速を組織に促している、という関係を示す図">
+<rect class="figbox" x="10" y="55" width="200" height="80" rx="4"></rect>
+<text class="figtext-sm" x="24" y="85">米テック8社</text>
+<text class="figtext-sm" x="24" y="107">Amazon／Anthropic／Apple</text>
+<text class="figtext-sm" x="24" y="125">Cloudflare／Google ほか</text>
+<text class="figtext" x="216" y="102">→</text>
+<rect class="figbox-accent" x="246" y="55" width="170" height="80" rx="4"></rect>
+<text class="figtext-sm" x="260" y="85">共同声明</text>
+<text class="figtext-sm" x="260" y="107">支持と支援を表明</text>
+<text class="figtext" x="422" y="102">→</text>
+<rect class="figbox" x="452" y="55" width="190" height="80" rx="4"></rect>
+<text class="figtext-sm" x="466" y="85">米政府のガイダンス</text>
+<text class="figtext-sm" x="466" y="107">移行の加速を促す</text>
+<text class="figtext" x="648" y="102">→</text>
+<rect class="figbox" x="678" y="55" width="192" height="80" rx="4"></rect>
+<text class="figtext-sm" x="692" y="85">NISTのPQC標準</text>
+<text class="figtext-sm" x="692" y="107">組織が移行先にする</text>
+<text class="figtext-sm" x="246" y="168">声明は新しい義務や期限を作るものではなく、既存の枠組みへの支持表明です</text>
+</svg><figcaption>声明の位置づけです。移行先の標準と進め方はNIST側にあり、8社はその枠組みを支持し、実装を支援すると述べています。</figcaption></figure></section>
+
+<section aria-labelledby="statement"><h2 id="statement">声明の中身</h2>
+<p>声明はAnthropicの公式サイトで公開され、Anthropicの公式Xアカウントも声明へのリンクを2026年12月3日に投稿しました。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
+<p>1点目は支持の表明です。米政府のガイダンスは、組織がNISTのPQC標準のアルゴリズムへ移行し、その移行をできるだけ早く加速することを求めています。8社はこのガイダンスを強く支持するとしています。</p>
+<p>2点目は支援の表明です。8社は、組織と政府がインターネット全体でこの変更を実装することを支援する取り組みを進めていると述べています。</p>
+<p>声明には各社の個別の製品名、対応時期、移行期限は含まれていません。「いつまでに何を変えるか」は声明からは読み取れず、未確認です。</p>
+<figure><svg viewBox="0 0 880 210" role="img" aria-label="声明の主張が、ガイダンスへの支持と、移行実装への支援の2点であり、製品名・対応時期・移行期限は含まれていないことを示す図">
+<rect class="figbox-accent" x="10" y="30" width="420" height="100" rx="4"></rect>
+<text class="figtext-sm" x="24" y="60">主張1：支持</text>
+<text class="figtext-sm" x="24" y="84">米政府のガイダンス（NISTのPQC標準への</text>
+<text class="figtext-sm" x="24" y="104">移行と、その加速）を強く支持する</text>
+<rect class="figbox-accent" x="450" y="30" width="420" height="100" rx="4"></rect>
+<text class="figtext-sm" x="464" y="60">主張2：支援</text>
+<text class="figtext-sm" x="464" y="84">組織と政府がインターネット全体で</text>
+<text class="figtext-sm" x="464" y="104">移行を実装できるよう支援に取り組む</text>
+<rect class="figbox" x="10" y="150" width="860" height="44" rx="4"></rect>
+<text class="figtext-sm" x="24" y="178">声明に含まれていないもの：各社の製品名、対応時期、移行期限</text>
+</svg><figcaption>声明の主張は2点です。具体的な時期や対象製品は声明の外にあり、各社の今後の発表を確認する必要があります。</figcaption></figure></section>
+
+<section aria-labelledby="background"><h2 id="background">なぜ今、移行が求められるのか</h2>
+<p>現在の暗号の中心であるRSA暗号と楕円曲線暗号は、十分に大規模な量子コンピュータが実現すると、ショアのアルゴリズムによって現実的な時間で解読される恐れがあります。量子コンピュータがいつ実用化するかは確定していません。ただし暗号の移行には時間がかかるため、実用化を待ってから移行を始めても遅い、というのが移行を急ぐ理由です。<sup><a href="#s4">[4]</a></sup></p>
+<p>もう1つの理由が「Harvest Now, Decrypt Later（今集めて、後で解く）」です。攻撃者が現在の暗号化通信や暗号化データを収集して保存しておき、将来、解読できる技術が実用化した時点で中身を読む手口を指します。長期間秘密にする必要があるデータは、暗号そのものが破られる前からこのリスクにさらされます。</p>
+<figure><svg viewBox="0 0 880 200" role="img" aria-label="攻撃者が今の暗号化データを収集して保存し、将来、量子コンピュータが実用化した時点で解読するという、Harvest Now, Decrypt Laterの流れを示す図">
+<rect class="figbox" x="10" y="55" width="250" height="80" rx="4"></rect>
+<text class="figtext-sm" x="24" y="85">今</text>
+<text class="figtext-sm" x="24" y="107">暗号化通信・データを</text>
+<text class="figtext-sm" x="24" y="125">収集して保存する</text>
+<text class="figtext" x="266" y="102">→</text>
+<rect class="figbox" x="296" y="55" width="250" height="80" rx="4"></rect>
+<text class="figtext-sm" x="310" y="85">将来</text>
+<text class="figtext-sm" x="310" y="107">大規模な量子コンピュータが</text>
+<text class="figtext-sm" x="310" y="125">実用化する</text>
+<text class="figtext" x="552" y="102">→</text>
+<rect class="figbox-accent" x="582" y="55" width="288" height="80" rx="4"></rect>
+<text class="figtext-sm" x="596" y="85">解読</text>
+<text class="figtext-sm" x="596" y="107">保存しておいたデータを</text>
+<text class="figtext-sm" x="596" y="125">後から読む</text>
+<text class="figtext-sm" x="296" y="172">被害を受けるのは「長期間秘密にする必要があるデータ」。移行は解読が可能になる前までに終える必要があります</text>
+</svg><figcaption>この手口では、暗号が破られるのは将来でも、データの収集は今始まります。保存期間の長いデータほど、移行を前倒しする理由が強くなります。</figcaption></figure></section>
+
+<section aria-labelledby="standards"><h2 id="standards">移行先：NISTのPQC標準</h2>
+<p>NISTは2024年8月、主要な3つのPQC標準を連邦情報処理標準（FIPS）として公開しました。ML-KEM（FIPS 203）は鍵カプセル化の標準で、鍵交換に使います。ML-DSA（FIPS 204）は電子署名の主たる標準です。SLH-DSA（FIPS 205）も電子署名の標準で、ML-DSAとは異なる数学的な仕組みを使うため、ML-DSAに問題が見つかった場合の予備と位置づけられています。<sup><a href="#s4">[4]</a> <a href="#s5">[5]</a></sup></p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="NISTの主要なPQC標準3件"><table><caption>NISTの主要なPQC標準（2024年8月公開）</caption><thead><tr><th scope="col">アルゴリズム</th><th scope="col">標準</th><th scope="col">用途</th><th scope="col">位置づけ</th></tr></thead><tbody>
+<tr><th scope="row">ML-KEM</th><td>FIPS 203</td><td>鍵カプセル化（鍵交換）</td><td>主要標準。格子暗号（旧称CRYSTALS-Kyber）に基づく</td></tr>
+<tr><th scope="row">ML-DSA</th><td>FIPS 204</td><td>電子署名</td><td>主要標準。格子暗号（旧称CRYSTALS-Dilithium）に基づく</td></tr>
+<tr><th scope="row">SLH-DSA</th><td>FIPS 205</td><td>電子署名</td><td>ハッシュベース（旧称SPHINCS+）。ML-DSAの予備</td></tr>
+</tbody></table></div>
+<p>このほかに、電子署名のFalconと、鍵カプセル化のHQCが、追加の標準化候補として選ばれ、標準化が進められています。<sup><a href="#s4">[4]</a></sup></p>
+<p>移行の時期についてはNISTの文書（NIST IR 8547）の移行タイムラインで、量子コンピュータに弱いアルゴリズムが2035年までに非推奨化され、最終的には標準から外されることになっています。リスクの高いシステムはそれより早い移行が求められます。<sup><a href="#s4">[4]</a></sup></p>
+<figure><svg viewBox="0 0 880 300" role="img" aria-label="鍵交換と電子署名という2つの用途の層ごとに、従来のRSA暗号・楕円曲線暗号から、PQC標準のML-KEM、ML-DSA、SLH-DSAへ置き換わる対応を示すレイヤー図">
+<text class="figtext" x="10" y="24">用途の層</text>
+<text class="figtext" x="330" y="24">従来（量子コンピュータに弱い）</text>
+<text class="figtext" x="620" y="24">移行先（PQC標準）</text>
+<rect class="figbox" x="10" y="40" width="280" height="100" rx="4"></rect>
+<text class="figtext-sm" x="24" y="70">鍵交換</text>
+<text class="figtext-sm" x="24" y="94">通信の暗号化鍵を相手と</text>
+<text class="figtext-sm" x="24" y="112">安全に共有する</text>
+<rect class="figbox" x="330" y="40" width="250" height="100" rx="4"></rect>
+<text class="figtext-sm" x="344" y="82">RSA暗号による鍵交換</text>
+<text class="figtext-sm" x="344" y="106">楕円曲線による鍵交換</text>
+<text class="figtext" x="586" y="96">→</text>
+<rect class="figbox-accent" x="620" y="40" width="250" height="100" rx="4"></rect>
+<text class="figtext-sm" x="634" y="82">ML-KEM（FIPS 203）</text>
+<text class="figtext-sm" x="634" y="106">鍵カプセル化</text>
+<rect class="figbox" x="10" y="160" width="280" height="100" rx="4"></rect>
+<text class="figtext-sm" x="24" y="190">電子署名</text>
+<text class="figtext-sm" x="24" y="214">送信者やソフトウェアの</text>
+<text class="figtext-sm" x="24" y="232">正当性を確認する</text>
+<rect class="figbox" x="330" y="160" width="250" height="100" rx="4"></rect>
+<text class="figtext-sm" x="344" y="202">RSA署名</text>
+<text class="figtext-sm" x="344" y="226">楕円曲線署名（ECDSAなど）</text>
+<text class="figtext" x="586" y="216">→</text>
+<rect class="figbox-accent" x="620" y="160" width="250" height="100" rx="4"></rect>
+<text class="figtext-sm" x="634" y="190">ML-DSA（FIPS 204）</text>
+<text class="figtext-sm" x="634" y="214">SLH-DSA（FIPS 205）</text>
+<text class="figtext-sm" x="634" y="238">※SLH-DSAはML-DSAの予備</text>
+</svg><figcaption>置き換えは用途ごとに行います。鍵交換と電子署名では移行先の標準が異なるため、棚卸しも用途ごとに分けて行う必要があります。</figcaption></figure></section>
+
+<section aria-labelledby="migration"><h2 id="migration">移行の進め方</h2>
+<p>NISTと、その傘下のNational Cybersecurity Center of Excellence（NCCoE）の移行プロジェクトが示す進め方は、大きく3つの段階です。<sup><a href="#s4">[4]</a></sup></p>
+<p>第1に、棚卸しです。自分のシステムのどこで、量子コンピュータに弱いアルゴリズムが使われているかを特定します。第2に、優先順位づけです。長期間秘密にする必要があるデータや、リスクの高いシステムから先に移行します。第3に、置き換えです。対象の製品、サービス、プロトコルをPQC対応のものへ更新し、アルゴリズムを置き換えます。</p>
+<p>8社の声明はこの進め方そのものを新しく示したものではありません。声明の役割は政府のガイダンスとNISTの標準という既存の枠組みに対して、大手の基盤提供者がそろって支持と支援を表明した点にあります。</p>
+<figure><svg viewBox="0 0 880 170" role="img" aria-label="棚卸し、優先順位づけ、置き換えという3段階でPQC移行を進める流れを示す図">
+<rect class="figbox" x="10" y="40" width="250" height="80" rx="4"></rect>
+<text class="figtext-sm" x="24" y="70">1. 棚卸し</text>
+<text class="figtext-sm" x="24" y="94">弱いアルゴリズムの利用箇所を特定</text>
+<text class="figtext" x="266" y="86">→</text>
+<rect class="figbox" x="296" y="40" width="250" height="80" rx="4"></rect>
+<text class="figtext-sm" x="310" y="70">2. 優先順位づけ</text>
+<text class="figtext-sm" x="310" y="94">長期保存データ・高リスク系を先に</text>
+<text class="figtext" x="552" y="86">→</text>
+<rect class="figbox-accent" x="582" y="40" width="288" height="80" rx="4"></rect>
+<text class="figtext-sm" x="596" y="70">3. 置き換え</text>
+<text class="figtext-sm" x="596" y="94">製品・プロトコルをPQC対応へ更新</text>
+<text class="figtext-sm" x="296" y="152">2035年までに弱いアルゴリズムはNIST標準から外される見通しです。高リスクのシステムは前倒しが前提です</text>
+</svg><figcaption>移行は、利用箇所の特定から始まります。どこで暗号が使われているか分からなければ、置き換えの計画も立てられません。</figcaption></figure></section>
+
+<section aria-labelledby="us"><h2 id="us">米政府側の動き</h2>
+<p>Anthropicの声明文の中で、米政府のガイダンスへのリンクはCISA（米国サイバーセキュリティ・インフラストラクチャセキュリティ庁）のページに向けられています。そのページは米政府側の共同声明で、次の点に触れています。<sup><a href="#s3">[3]</a></sup></p>
+<p>第1に、トランプ大統領が6月に大統領令14412「Securing the Nation Against Advanced Cryptographic Attacks」に署名し、耐量子計算機暗号への準備態勢への移行を加速したこと。第2に、最新のAIフロンティアモデルが数学の難問を解く能力を示し、暗号への影響が現実の論点になっていること。第3に、現時点の評価では、最近のAIの進歩は現在の暗号に対する差し迫った広範な脅威ではない、という判断です。そのうえで同ページは進歩の速さを踏まえ、産業界と政府が協力してデジタル基盤と暗号を速やかに更新すべきだとしています。</p>
+<p>つまり政府側の声明は危機が差し迫っているという主張ではなく、脅威が現実になる前に基盤を更新しておくという位置づけです。8社の声明はこの政府の方針への支持として読めます。</p>
+<figure><svg viewBox="0 0 880 170" role="img" aria-label="6月の大統領令14412への署名から、CISAの共同声明、12月2日の8社共同声明、12月3日のX投稿までの時系列を示す図">
+<rect class="figbox" x="10" y="40" width="190" height="80" rx="4"></rect>
+<text class="figtext-sm" x="24" y="70">6月</text>
+<text class="figtext-sm" x="24" y="94">大統領令14412に署名</text>
+<text class="figtext" x="206" y="86">→</text>
+<rect class="figbox" x="236" y="40" width="190" height="80" rx="4"></rect>
+<text class="figtext-sm" x="250" y="70">米政府の共同声明</text>
+<text class="figtext-sm" x="250" y="94">CISAのページで公開</text>
+<text class="figtext" x="432" y="86">→</text>
+<rect class="figbox-accent" x="462" y="40" width="190" height="80" rx="4"></rect>
+<text class="figtext-sm" x="476" y="70">12月2日</text>
+<text class="figtext-sm" x="476" y="94">8社が共同声明を公開</text>
+<text class="figtext" x="658" y="86">→</text>
+<rect class="figbox" x="688" y="40" width="182" height="80" rx="4"></rect>
+<text class="figtext-sm" x="702" y="70">12月3日</text>
+<text class="figtext-sm" x="702" y="94">AnthropicがXに投稿</text>
+<text class="figtext-sm" x="236" y="152">政府が方針を示し、基盤提供者が支持を表明するという順序で進んでいます</text>
+</svg><figcaption>大統領令による政府の方針が先にあり、8社の声明はそれへの呼応です。声明同士の前後関係を押さえると、今回の発表の位置づけが分かります。</figcaption></figure></section>
+
+<section aria-labelledby="unknowns"><h2 id="unknowns">未確認点</h2>
+<ul>
+<li>8社それぞれの製品やサービスのPQC対応状況と対応時期は、声明に記載がなく<strong>未確認</strong>です。</li>
+<li>声明が支持するガイダンスの具体的な対象範囲や、組織ごとの移行期限も、声明本文からは<strong>未確認</strong>です。本記事で確認した公式ページの範囲では、組織ごとの具体的な移行期限は示されていませんでした。</li>
+<li>この声明とガイダンスは米国の文脈のもので、日本の組織に直接の義務を定めたものではありません。ただし、8社の製品やサービスを使う組織では、今後の各社の対応発表が自組織の移行計画に影響します。</li>
+</ul>
+</section>
+
+<section aria-labelledby="sources"><h2 id="sources">出典</h2><ol>
+<li id="s1">Anthropic公式記事「<a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement on transition to post-quantum cryptography</a>」（2026年12月2日公開）</li>
+<li id="s2">Anthropic公式X投稿（@AnthropicAI、2026年12月3日）：<a href="https://x.com/AnthropicAI/status/2128328091781226844">https://x.com/AnthropicAI/status/2128328091781226844</a></li>
+<li id="s3">CISA「<a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</a>」</li>
+<li id="s4">NIST CSRC「<a href="https://csrc.nist.gov/projects/post-quantum-cryptography">Post-Quantum Cryptography</a>」</li>
+<li id="s5">NISTニュースリリース「<a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST Releases First 3 Finalized Post-Quantum Encryption Standards</a>」（2024年8月13日）</li>
+</ol></section>
+</main></div><script type="module" src="/assets/site.js"></script></body></html>
