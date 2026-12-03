@@ -41,7 +41,7 @@
 
 <section class="panel" aria-labelledby="before-heading">
 <h2 id="before-heading">実行前に確認すること</h2>
-<p>外部検証先12件と、このサイトの通常HTTPS対照1件へ接続します。対象はTLS用中間CA 6種類×2経路です。秘密鍵の生成・設定変更は行いません。</p>
+<p>外部検証先12件と、このサイトの通常HTTPS対照1件へ接続します。対象は<a class="gloss" href="/glossary#term-tls" title="ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。">TLS</a>用中間CA 6種類×2経路です。秘密鍵の生成・設定変更は行いません。</p>
 <p class="small">外部検証先はDennis Jackson氏らの公開サイト「we-have-a-problem.com」の固定12ホストです。実行するとIPアドレス、User-Agent、TLS接続情報などが先方へ届き、記録される可能性があります。公開元は成功したUser-AgentやJA4の件数を集計すると説明しています。Cookie等を付けない設定で実行し、このHTMLには結果を保存・送信する処理は含めていません。</p>
 <label class="consent"><input id="consent" type="checkbox"><span>検証先への通信と、通常の接続情報が記録される可能性を理解しました。</span></label>
 <div class="actions"><button id="start" type="button" class="primary" disabled>13件の接続確認を開始</button><button id="cancel" type="button" disabled>中止</button></div>

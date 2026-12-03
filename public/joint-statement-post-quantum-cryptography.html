@@ -20,8 +20,8 @@
 </style>
   <!-- html-share: social metadata -->
   <meta property="og:site_name" content="HTML Share">
-  <meta name="twitter:title" content="米テック8社が共同声明：耐量子計算機暗号への移行加速を支持">
-  <meta name="twitter:description" content="Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleの8社が、NISTの耐量子計算機暗号（PQC）標準への移行を加速する米政府のガイダンスへの支持を共同声明で表明。声明の内容、移行先の標準、米政府側の動きと未確認点を公式資料で整理。">
+  <meta name="twitter:title" content="耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか">
+  <meta name="twitter:description" content="米テック8社の共同声明を、HTTPS・アプリ更新・バックアップの身近な例で解説。Cloudflareと元サーバーの違い、Nginxの確認、米連邦政府の期限を整理。">
   <!-- /html-share: social metadata -->
   <!-- html-share: rss discovery -->
   <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
@@ -32,7 +32,7 @@
 <header>
 <h1>耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか</h1>
 <p class="date">確認日：<time datetime="2026-12-03">2026年12月3日</time>（日本時間）。米テック8社の共同声明は12月2日付。</p>
-<p><strong>今の暗号の一部が将来破られる前に、通信の鍵を作る仕組みや、アプリの更新が本物か確かめる仕組みを替えよう。</strong> これが耐量子暗号（PQC）への移行です。米テック8社が移行の加速を支持しました。暗号がすでに破られたという発表でも、今日パスワードを変えろという話でもありません。<sup><a href="#s1">[1]</a> <a href="#s3">[3]</a></sup></p>
+<p><strong>今の暗号の一部が将来破られる前に、通信の鍵を作る仕組みや、アプリの更新が本物か確かめる仕組みを替えよう。</strong> これが耐量子暗号（<a class="gloss" href="/glossary#term-post-quantum-cryptography" title="量子コンピュータでも解読が難しいよう設計された暗号アルゴリズムの総称。NISTが標準化を進め、鍵交換用のML-KEMや署名用のML-DSAなどが標準になっている。">PQC</a>）への移行です。米テック8社が移行の加速を支持しました。暗号がすでに破られたという発表でも、今日パスワードを変えろという話でもありません。<sup><a href="#s1">[1]</a> <a href="#s3">[3]</a></sup></p>
 </header>
 <nav class="toc" aria-label="記事内"><a href="#summary">身近な例</a><a href="#background">なぜ今か</a><a href="#migration">CloudflareとNginx</a><a href="#standards">暗号の役割</a><a href="#statement">8社の声明</a><a href="#us">米政府の期限</a><a href="#unknowns">未確認点</a><a href="#sources">出典</a></nav>
 
@@ -45,24 +45,24 @@
 </section>
 
 <section aria-labelledby="background"><h2 id="background">今日の通信が、数年後にも秘密である必要はある？</h2>
-<p>十分な能力を持つ量子コンピューターが実用化すると、RSAや楕円曲線を使う従来の公開鍵方式が破られるおそれがあります。共同声明は、実際に暗号が破られたとは述べていません。<sup><a href="#s6">[6]</a></sup></p>
-<p>たとえば、公開前の企画書をHTTPSで送ったとします。暗号化された通信の記録だけでは、今日、その企画書は読めません。でも記録が残り、将来その通信の鍵を復元できる技術が実用化すれば、後から読まれるおそれがあります。これが「今集めて、後で解く」（Harvest Now, Decrypt Later）です。銀行の顧客情報や未公開の設計資料など、長く秘密にするデータほど先に確認する理由があります。<sup><a href="#s4">[4]</a> <a href="#s6">[6]</a></sup></p>
+<p>十分な能力を持つ<a class="gloss" href="/glossary#term-quantum-computer" title="量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。">量子コンピュータ</a>ーが実用化すると、RSAや楕円曲線を使う従来の公開鍵方式が破られるおそれがあります。共同声明は、実際に暗号が破られたとは述べていません。<sup><a href="#s6">[6]</a></sup></p>
+<p>たとえば、公開前の企画書をHTTPSで送ったとします。暗号化された通信の記録だけでは、今日、その企画書は読めません。でも記録が残り、将来その通信の鍵を復元できる技術が実用化すれば、後から読まれるおそれがあります。これが「<a class="gloss" href="/glossary#term-harvest-now-decrypt-later" title="今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。">今集めて、後で解く</a>」（Harvest Now, Decrypt Later）です。銀行の顧客情報や未公開の設計資料など、長く秘密にするデータほど先に確認する理由があります。<sup><a href="#s4">[4]</a> <a href="#s6">[6]</a></sup></p>
 <figure><img src="/assets/pqc-joint-statement-archive-v2.webp" width="1672" height="941" loading="lazy" decoding="async" alt="左は暗号化された文書を封を開けずに保存する場面、右は将来その記録が読み取られる可能性を示す概念図。"><figcaption>左：暗号化された通信の記録が残る。右：将来、使われた方式を解ける技術が実用化した場合に読まれるおそれがある。封筒は暗号の比喩で、いま解読できるという意味ではありません。</figcaption></figure>
 </section>
 
 <section aria-labelledby="migration"><h2 id="migration">サイト運営者は、HTTPSを受ける場所から確認する</h2>
-<p>Cloudflareを前段に置くサイトでは、HTTPSを使う区間が2つあります。ブラウザーからCloudflareまでが対応していても、Cloudflareから元サーバーまでが同じ方式とは限りません。従来方式と耐量子方式を組み合わせる方法を、ハイブリッド鍵交換と呼びます。<sup><a href="#s7">[7]</a> <a href="#s8">[8]</a></sup></p>
+<p>Cloudflareを前段に置くサイトでは、HTTPSを使う区間が2つあります。ブラウザーからCloudflareまでが対応していても、Cloudflareから元サーバーまでが同じ方式とは限りません。従来方式と耐量子方式を組み合わせる方法を、<a class="gloss" href="/glossary#term-hybrid-key-exchange" title="従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。">ハイブリッド鍵交換</a>と呼びます。<sup><a href="#s7">[7]</a> <a href="#s8">[8]</a></sup></p>
 <ol class="route" aria-label="HTTPS接続の経路"><li>ブラウザー</li><li>Cloudflare</li><li>元サーバー（Nginxなど）</li></ol>
 <p><strong>区間1：ブラウザー → Cloudflare。</strong> Cloudflareダッシュボードの「Analytics → HTTP Traffic」で実際に使われた鍵交換方式を確認します。古いブラウザーやAPIクライアントが混ざると、従来方式の接続も残ります。<sup><a href="#s8">[8]</a></sup></p>
-<p><strong>区間2：Cloudflare → 元サーバー。</strong> Cloudflareの「SSL/TLS → Overview → Configure → Origin connection &amp; post-quantum encryption」を確認します。公式資料では自動選択が既定で、元サーバーが対応していれば耐量子の鍵交換を優先します。耐量子方式の強制設定は、元サーバーが非対応だと525エラーになります。同じゾーンのCloudflare Workersが外部へ送るTLS 1.3の通信にも適用されるため、<code>fetch()</code> の接続先も検証してください。<sup><a href="#s7">[7]</a> <a href="#s9">[9]</a></sup></p>
+<p><strong>区間2：Cloudflare → 元サーバー。</strong> Cloudflareの「SSL/<a class="gloss" href="/glossary#term-tls" title="ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。">TLS</a> → Overview → Configure → Origin connection &amp; post-quantum encryption」を確認します。公式資料では自動選択が既定で、元サーバーが対応していれば耐量子の鍵交換を優先します。耐量子方式の強制設定は、元サーバーが非対応だと525エラーになります。同じゾーンの<a class="gloss" href="/glossary#term-cloudflare-workers" title="Cloudflareが運用する実行環境で、HTTPリクエストなどに応じてアプリのコードを動かすサービス。">Cloudflare Workers</a>が外部へ送るTLS 1.3の通信にも適用されるため、<code>fetch()</code> の接続先も検証してください。<sup><a href="#s7">[7]</a> <a href="#s9">[9]</a></sup></p>
 <details><summary>NginxとOpenSSLの確認コマンドを見る</summary>
-<p>元サーバーでNginxがHTTPSを受ける場合は、Nginxが使っているOpenSSLのバージョンと、TLS 1.3が有効かを確認します。OpenSSL 3.5は、従来方式とML-KEMを組み合わせた <code>X25519MLKEM768</code> に対応しています。手元の <code>openssl</code> とNginxに組み込まれたライブラリは同じとは限りません。設定を確認するときは、<code>ssl_protocols</code> のTLS 1.3と、<code>ssl_ecdh_curve</code> による鍵交換方式の指定を見ます。OS提供元が配布するパッケージを確認し、設定変更は検証環境から始めます。<sup><a href="#s10">[10]</a> <a href="#s11">[11]</a></sup></p>
+<p>元サーバーでNginxがHTTPSを受ける場合は、Nginxが使っているOpenSSLのバージョンと、TLS 1.3が有効かを確認します。OpenSSL 3.5は、従来方式と<a class="gloss" href="/glossary#term-ml-kem" title="NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。">ML-KEM</a>を組み合わせた <code>X25519MLKEM768</code> に対応しています。手元の <code>openssl</code> とNginxに組み込まれたライブラリは同じとは限りません。設定を確認するときは、<code>ssl_protocols</code> のTLS 1.3と、<code>ssl_ecdh_curve</code> による鍵交換方式の指定を見ます。OS提供元が配布するパッケージを確認し、設定変更は検証環境から始めます。<sup><a href="#s10">[10]</a> <a href="#s11">[11]</a></sup></p>
 <pre><code>nginx -V 2&gt;&amp;1
 openssl version
 openssl s_client -connect origin.example.com:443 \
   -servername origin.example.com -tls1_3 \
   -groups X25519MLKEM768 &lt;/dev/null</code></pre>
-<p>接続先は、自分で管理する検証用の元サーバーに置き換えてください。Cloudflareを経由するホスト名をここに入れると、元サーバーではなく前段を検査することがあります。ハンドシェイクが成功して指定した鍵交換方式が表示されれば、その接続での対応を確認できます。方式名自体が認識されなければ、まず検査側のOpenSSLを確認します。鍵交換の成功は、電子署名も耐量子方式に替わったという意味ではありません。<sup><a href="#s7">[7]</a> <a href="#s11">[11]</a> <a href="#s13">[13]</a></sup></p>
+<p>接続先は、自分で管理する検証用の元サーバーに置き換えてください。Cloudflareを経由するホスト名をここに入れると、元サーバーではなく前段を検査することがあります。ハンドシェイクが成功して指定した鍵交換方式が表示されれば、その接続での対応を確認できます。方式名自体が認識されなければ、まず検査側のOpenSSLを確認します。鍵交換の成功は、<a class="gloss" href="/glossary#term-digital-signature" title="配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。">電子署名</a>も耐量子方式に替わったという意味ではありません。<sup><a href="#s7">[7]</a> <a href="#s11">[11]</a> <a href="#s13">[13]</a></sup></p>
 </details>
 <p>移行は、使われている場所を洗い出し、長く秘密にしたいデータを扱う経路から優先し、接続相手と互換性を確かめる順に進めます。ブラウザー、古い端末、アプリ、社内プロキシのように、両側の対応を見ます。<sup><a href="#s6">[6]</a></sup></p>
 </section>
@@ -73,7 +73,7 @@ openssl s_client -connect origin.example.com:443 \
 <div><dt>鍵を作る：ML-KEM（FIPS 203）</dt><dd>通信する両側が、同じ秘密の値を安全に得るための標準です。TLSではX25519とML-KEM-768を組み合わせた <code>X25519MLKEM768</code> がその一例です。ML-KEMで本文を直接暗号化するわけではありません。</dd></div>
 <div><dt>署名を確かめる：ML-DSA（FIPS 204）、SLH-DSA（FIPS 205）</dt><dd>送信者や配布物の正当性を確かめるための別の標準です。SLH-DSAはML-DSAとは異なる数学的な仕組みを使う選択肢です。</dd></div>
 </dl>
-<p>NIST（米国国立標準技術研究所）はこの3標準を2024年8月に公開しました。<sup><a href="#s5">[5]</a></sup></p>
+<p><a class="gloss" href="/glossary#term-nist" title="米国の国立標準技術研究所。暗号アルゴリズムやセキュリティ基準の標準化を担い、耐量子計算機暗号の標準も策定した。">NIST</a>（米国国立標準技術研究所）はこの3標準を2024年8月に公開しました。<sup><a href="#s5">[5]</a></sup></p>
 </section>
 
 <section aria-labelledby="statement"><h2 id="statement">8社が言ったこと・言っていないこと</h2>

@@ -73,7 +73,7 @@
 <figcaption><span class="tag good">③ 更新後</span><strong>「問題の発行係は信じない」と判断を変更。</strong>該当する証明書を拒否する。その判断をソフトや名簿へ届けるのが、今回の対策。</figcaption>
 </figure>
 </div>
-<p class="note">画像はAI生成の理解用イラスト。色で真偽を判定するわけではない。実際は電子署名・ドメイン名・信頼のつながりなどを計算で確かめる。対策方法も、問題の中間CAの直接拒否や、そこへつながるルートCAの除外など、製品によって違う。</p>
+<p class="note">画像はAI生成の理解用イラスト。色で真偽を判定するわけではない。実際は<a class="gloss" href="/glossary#term-digital-signature" title="配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。">電子署名</a>・ドメイン名・信頼のつながりなどを計算で確かめる。対策方法も、問題の中間CAの直接拒否や、そこへつながるルートCAの除外など、製品によって違う。</p>
 <div class="keyline"><p><strong>覚えるのは1つだけ。</strong><br>壊れたのは「身分証を信用してよいか」の根拠。<br>更新するのは「その身分証を確認する側」。</p></div>
 </section>
 
@@ -100,7 +100,7 @@
 <div class="box danger"><h3>混同しない鍵</h3><p><strong>すべての通信内容を解読する「万能の鍵」ではない。</strong>過去の通信が一括で読めるようになった、とは言えない。</p></div>
 </div>
 <details><summary>詳しい事実はここだけにまとめる</summary>
-<ul class="checks"><li>対象は中間CAの8鍵。TLS通信用6つ、コード署名用2つで、用途は分ける。</li><li>生成は2025年4月30日。問題は2026年10月17日に報告・検証された。</li><li>P-384という暗号方式そのものが破られたのではなく、秘密の数値の選び方が極端に弱かった。</li><li>「eMudhraの全証明書」「全認証局」「全アプリが改ざん済み」に広げて考えない。</li></ul>
+<ul class="checks"><li>対象は中間CAの8鍵。<a class="gloss" href="/glossary#term-tls" title="ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。">TLS</a>通信用6つ、コード署名用2つで、用途は分ける。</li><li>生成は2025年4月30日。問題は2026年10月17日に報告・検証された。</li><li>P-384という暗号方式そのものが破られたのではなく、秘密の数値の選び方が極端に弱かった。</li><li>「eMudhraの全証明書」「全認証局」「全アプリが改ざん済み」に広げて考えない。</li></ul>
 <p class="source"><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2083449#c5">Mozilla公式インシデント記録</a></p>
 </details>
 </section>
