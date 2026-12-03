@@ -927,6 +927,31 @@
       "description": "Cloudflare Workersで、いつまでに導入された既定の実行環境の変更を採用するかを決める設定。日付を変えた場合は、変更点を調べて検証してから再デプロイする。",
       "id": "workers-compatibility-date",
       "term": "Workers互換性日付"
+    },
+    {
+      "id": "mcp",
+      "term": "MCP",
+      "aliases": [
+        "Model Context Protocol"
+      ],
+      "category": "AI基盤",
+      "description": "AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。"
+    },
+    {
+      "id": "bind-mount",
+      "term": "バインドマウント",
+      "aliases": [
+        "bind mount"
+      ],
+      "category": "土台の技術",
+      "description": "ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。"
+    },
+    {
+      "id": "signature-verification",
+      "term": "署名検証",
+      "aliases": [],
+      "category": "保護の仕組み",
+      "description": "配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。"
     }
   ],
   "version": 1
