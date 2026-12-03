@@ -46,7 +46,7 @@
 <p>Cloudflareを前段に置くサイトでは、HTTPSを使う区間が2つあります。ブラウザーからCloudflareまでが対応していても、Cloudflareから元サーバーまでが同じ方式とは限りません。従来方式と耐量子方式を組み合わせる方法を、ハイブリッド鍵交換と呼びます。<sup><a href="#s7">[7]</a> <a href="#s8">[8]</a></sup></p>
 <ol class="route" aria-label="HTTPS接続の経路"><li>ブラウザー</li><li>Cloudflare</li><li>元サーバー（Nginxなど）</li></ol>
 <p><strong>区間1：ブラウザー → Cloudflare。</strong> Cloudflareダッシュボードの「Analytics → HTTP Traffic」で実際に使われた鍵交換方式を確認します。古いブラウザーやAPIクライアントが混ざると、従来方式の接続も残ります。<sup><a href="#s8">[8]</a></sup></p>
-<p><strong>区間2：Cloudflare → 元サーバー。</strong> Cloudflareの「SSL/TLS → Overview → Configure → Origin connection &amp; post-quantum encryption」を確認します。公式資料では自動選択が既定で、元サーバーが対応していれば耐量子の鍵交換を優先します。試験せずに耐量子方式を強制すると、非対応の元サーバーで525エラーが起きます。<sup><a href="#s7">[7]</a> <a href="#s9">[9]</a></sup></p>
+<p><strong>区間2：Cloudflare → 元サーバー。</strong> Cloudflareの「SSL/TLS → Overview → Configure → Origin connection &amp; post-quantum encryption」を確認します。公式資料では自動選択が既定で、元サーバーが対応していれば耐量子の鍵交換を優先します。耐量子方式の強制設定は、元サーバーが非対応だと525エラーになります。同じゾーンのCloudflare Workersが外部へ送るTLS 1.3の通信にも適用されるため、<code>fetch()</code> の接続先も検証してください。<sup><a href="#s7">[7]</a> <a href="#s9">[9]</a></sup></p>
 <details><summary>NginxとOpenSSLの確認コマンドを見る</summary>
 <p>元サーバーでNginxがHTTPSを受ける場合は、Nginxが使っているOpenSSLのバージョンと、TLS 1.3が有効かを確認します。OpenSSL 3.5は、従来方式とML-KEMを組み合わせた <code>X25519MLKEM768</code> に対応しています。手元の <code>openssl</code> とNginxに組み込まれたライブラリは同じとは限りません。設定を確認するときは、<code>ssl_protocols</code> のTLS 1.3と、<code>ssl_ecdh_curve</code> による鍵交換方式の指定を見ます。OS提供元が配布するパッケージを確認し、設定変更は検証環境から始めます。<sup><a href="#s10">[10]</a> <a href="#s11">[11]</a></sup></p>
 <pre><code>nginx -V 2&gt;&amp;1
