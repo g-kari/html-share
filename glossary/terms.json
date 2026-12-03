@@ -1000,6 +1000,13 @@
       "description": "Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。",
       "id": "claude-managed-agents",
       "term": "Claude Managed Agents"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "対象のClaude利用で不正利用を検出しつつ、対象データを顧客管理のストレージに保存する仕組み。対応モデル、提供条件、適用外の機能がある。",
+      "id": "enterprise-frontier-safeguards",
+      "term": "Enterprise Frontier Safeguards"
     }
   ],
   "version": 1
