@@ -952,6 +952,54 @@
       "aliases": [],
       "category": "保護の仕組み",
       "description": "配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。"
+    },
+    {
+      "aliases": [],
+      "category": "AI基盤",
+      "description": "AWSが顧客のデータセンター内に専用のAIインフラを構築し、運用まで担う提供形態。顧客は場所と電力を用意し、Amazon Bedrockなどを自社施設内で使える。",
+      "id": "aws-ai-factories",
+      "term": "AWS AI Factories"
+    },
+    {
+      "aliases": [
+        "Bedrock"
+      ],
+      "category": "AI基盤",
+      "description": "AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。",
+      "id": "amazon-bedrock",
+      "term": "Amazon Bedrock"
+    },
+    {
+      "aliases": [
+        "on-premises"
+      ],
+      "category": "土台の技術",
+      "description": "システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。",
+      "id": "on-premises",
+      "term": "オンプレミス"
+    },
+    {
+      "aliases": [],
+      "category": "セキュリティ",
+      "description": "データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。",
+      "id": "data-sovereignty",
+      "term": "データ主権"
+    },
+    {
+      "aliases": [
+        "Zero Operator Access"
+      ],
+      "category": "保護の仕組み",
+      "description": "基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。",
+      "id": "zero-operator-access",
+      "term": "ゼロオペレーターアクセス"
+    },
+    {
+      "aliases": [],
+      "category": "AI・開発",
+      "description": "Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。",
+      "id": "claude-managed-agents",
+      "term": "Claude Managed Agents"
     }
   ],
   "version": 1
