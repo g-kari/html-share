@@ -16,15 +16,23 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://share.0g0.xyz/assets/claude-on-premises-ai-factories-ogp-v1.png">
 <meta name="twitter:image:alt" content="Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く">
 <style>.report{line-height:1.78}.report h1{line-height:1.25;text-wrap:balance}.report h2{line-height:1.4}.report section{padding-bottom:1rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}.report section:last-child{border-bottom:0}.report p{max-width:75ch}.report .date{font-size:.9rem}.report .toc{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap;margin:1.4rem 0}.report table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.report table td,.report table th{padding:.55rem .65rem;text-align:left;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 24%,transparent);vertical-align:top}.report caption{text-align:left;font-size:.95rem;padding:.35rem 0}.report .table-scroll{overflow-x:auto;max-width:100%;margin:.8rem 0}.report .table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.report figure{margin:1rem 0;max-width:900px}.report figure img{display:block;width:100%;height:auto}.report figure svg{display:block;width:100%;height:auto}.report figcaption{padding-top:.5rem;font-size:.9rem}.report a{overflow-wrap:anywhere}.report :target{scroll-margin-top:2rem}.report .figbox{fill:none;stroke:currentColor;stroke-width:1.5}.report .figbox-accent{fill:none;stroke:#c8102e;stroke-width:2}.report .figtext{fill:currentColor;font-size:15px}.report .figtext-sm{fill:currentColor;font-size:13px}.report .figtext-accent{fill:#c8102e;font-size:15px;font-weight:700}</style>
+  <!-- html-share: social metadata -->
+  <meta property="og:site_name" content="HTML Share">
+  <meta name="twitter:title" content="Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く">
+  <meta name="twitter:description" content="AWS AI Factories経由でClaudeが初めて自社データセンターで動かせるように。対象モデル、推論の置き場所、Nitro v7のゼロオペレーターアクセス、料金など未確認点を公式発表で整理。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head><body><div class="wrap">
 <nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><div><a href="/">一覧</a> <a href="/feed.xml">RSS</a></div></nav>
 <main class="report"><header><h1>Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く</h1><p class="date">確認日：<time datetime="2026-12-03">2026年12月3日</time>（日本時間）。発表は2026年12月2日、AWS re:Invent期間中。</p><p>Claudeが初めて、顧客の自社データセンターの中で動かせるようになりました。推論はデータセンター内で完結し、プロンプトと出力は外に出ません。基盤の構築と運用はAWSが担います。</p></header>
 <nav class="toc" aria-label="記事内"><a href="#summary">発表の要点</a><a href="#layers">仕組み（レイヤー）</a><a href="#flow">推論の流れ</a><a href="#security">セキュリティ</a><a href="#models">対象モデルと製品</a><a href="#agents">Managed Agents</a><a href="#status">提供状況と未確認点</a><a href="#sources">出典</a></nav>
 
 <section aria-labelledby="summary"><h2 id="summary">発表の要点</h2>
-<p>2026年12月2日、AWSとAnthropicは提携拡大を発表しました。中心は2点です。<strong>Claude via AWS AI Factories</strong>（Claudeモデルを顧客のデータセンターに置く提供形態）と、<strong>Claude Managed Agents for Amazon Bedrock</strong>（AWSが運用するエージェント基盤、プレビュー提供）です。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
+<p>2026年12月2日、AWSとAnthropicは提携拡大を発表しました。中心は2点です。<strong>Claude via <a class="gloss" href="/glossary#term-aws-ai-factories" title="AWSが顧客のデータセンター内に専用のAIインフラを構築し、運用まで担う提供形態。顧客は場所と電力を用意し、Amazon Bedrockなどを自社施設内で使える。">AWS AI Factories</a></strong>（Claudeモデルを顧客のデータセンターに置く提供形態）と、<strong><a class="gloss" href="/glossary#term-claude-managed-agents" title="Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。">Claude Managed Agents</a> for <a class="gloss" href="/glossary#term-amazon-bedrock" title="AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。">Amazon Bedrock</a></strong>（AWSが運用するエージェント基盤、プレビュー提供）です。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
 <p>AWS AI Factoriesは、AWSが顧客のデータセンター内に専用のAI基盤を構築し、運用まで担うフルマネージドの仕組みです。顧客は設置場所と電力を用意します。ClaudeはAmazon Bedrock経由で提供され、AWSリージョンで使うときと同じBedrockのAPIで呼び出せます。<sup><a href="#s2">[2]</a></sup></p>
-<p>これまでClaudeは規制やデータ主権の要件でデータを自社データセンターの外に出せない組織では使えませんでした。今回の提供は、その制約がある組織向けです。金融・法律・エネルギー分野の組織が初期の検討例として挙がっています（後述）。</p>
+<p>これまでClaudeは規制や<a class="gloss" href="/glossary#term-data-sovereignty" title="データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。">データ主権</a>の要件でデータを自社データセンターの外に出せない組織では使えませんでした。今回の提供は、その制約がある組織向けです。金融・法律・エネルギー分野の組織が初期の検討例として挙がっています（後述）。</p>
 <figure><svg viewBox="0 0 880 240" role="img" aria-label="従来のAmazon Bedrockでは推論がAWSリージョンで動き、AWS AI Factoriesでは推論が顧客のデータセンターで動くという違いを示す図">
 <rect class="figbox" x="10" y="30" width="410" height="180" rx="6"></rect>
 <text class="figtext" x="30" y="62">従来：Amazon Bedrock</text>
@@ -65,7 +73,7 @@
 </svg><figcaption>上2層が呼び出し側、下2層がデータセンター内の実行側です。AWSは基盤を運用しますが、推論の中身にはアクセスできない設計です。</figcaption></figure></section>
 
 <section aria-labelledby="flow"><h2 id="flow">推論の流れ：データはどこを通るか</h2>
-<p>推論（プロンプトと生成結果の処理）は、顧客のデータセンター内にあるAI基盤とアクセラレータの上で処理され、顧客のセキュリティ境界の内側にとどまります。既定ではプロンプトと出力はオンプレミスに残ります。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
+<p>推論（プロンプトと生成結果の処理）は、顧客のデータセンター内にあるAI基盤とアクセラレータの上で処理され、顧客のセキュリティ境界の内側にとどまります。既定ではプロンプトと出力は<a class="gloss" href="/glossary#term-on-premises" title="システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。">オンプレミス</a>に残ります。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
 <figure><svg viewBox="0 0 880 210" role="img" aria-label="従業員やアプリがプロンプトを送り、データセンター内のBedrock経由でClaudeが推論し、応答がデータセンター内に返るまでの一連の流れを示す図">
 <rect class="figbox" x="10" y="60" width="180" height="70" rx="4"></rect>
 <text class="figtext-sm" x="24" y="90">1. 従業員／アプリ</text>
@@ -88,7 +96,7 @@
 
 <section aria-labelledby="security"><h2 id="security">セキュリティ：誰がデータを見られないか</h2>
 <ul>
-<li><strong>ゼロオペレーターアクセス：</strong>AWS Nitro v7がTrainiumとNVIDIA GPUに対してゼロオペレーターアクセスを提供します。Amazon Bedrockも推論時のゼロオペレーターアクセスに対応します。<sup><a href="#s2">[2]</a></sup></li>
+<li><strong><a class="gloss" href="/glossary#term-zero-operator-access" title="基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。">ゼロオペレーターアクセス</a>：</strong>AWS Nitro v7がTrainiumとNVIDIA GPUに対してゼロオペレーターアクセスを提供します。Amazon Bedrockも推論時のゼロオペレーターアクセスに対応します。<sup><a href="#s2">[2]</a></sup></li>
 <li><strong>学習に使わない：</strong>モデル提供元は顧客コンテンツにアクセスできず、AWSもモデル提供元も顧客コンテンツをモデルの学習に使いません。<sup><a href="#s2">[2]</a></sup></li>
 <li><strong>安全性チェックも顧客側で：</strong>Enterprise Frontier Safeguards（EFS）は、不正利用の検出を顧客が管理する基盤上のデータに対して行う仕組みで、ゼロデータ保持（ZDR）と両立します。100社を超える顧客とAWSを含むクラウドパートナーと開発され、対象顧客向けにパブリックベータ中です。AI Factoriesでも提供されます。BedrockではAWSがセーフガードを運用し、顧客が自分のAmazon S3バケットを接続すると、プロンプトと応答は顧客が管理するストレージ内に残り、AnthropicもAWSも顧客データを保持しません。なおEFSは現時点でClaude Managed Agentsのセッションは対象外です。<sup><a href="#s1">[1]</a></sup></li>
 </ul>
