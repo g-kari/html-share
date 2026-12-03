@@ -50,7 +50,7 @@ table.aws-table td.svc{white-space:nowrap}
 
 <div class="summary3">
   <div class="ttl">要点</div>
-  <ol><li>Decider v2は、テキストを生成せず選択肢ごとの確率を返す判断専用モデルです。Gemma 4ベースの5サイズ（E2B〜31B）、Apache-2.0で、ルーティングやツール選択、ガードレールに使います。</li><li><a class="gloss" href="/glossary#term-strands-box" title="コーディングエージェントをOSレベルのサンドボックスで動かすオープンソース。ファイル、コマンド、ネットワーク、MCPの呼び出しをポリシーで検査します。">Strands Box</a>のCLIがClaude Code、Codex、Kiro CLIにネイティブ対応しました。<code>box run claude</code> で、自分のマシンのエージェントをOSサンドボックスの中で起動できます。</li><li>Boxはファイル・コマンド・ネットワーク・MCPをポリシーで検査し、判定はモデルの外で行います。認証情報は箱の外に置かれ、出口で実キーに差し替わります。</li></ol>
+  <ol><li>Decider v2は、テキストを生成せず選択肢ごとの確率を返す判断専用モデルです。Gemma 4ベースの5サイズ（E2B〜31B）、Apache-2.0で、ルーティングやツール選択、ガードレールに使います。</li><li><a class="gloss" href="/glossary#term-strands-box" title="コーディングエージェントをOSレベルのサンドボックスで動かすオープンソース。ファイル、コマンド、ネットワーク、MCPの呼び出しをポリシーで検査します。">Strands Box</a>のCLIがClaude Code、Codex、Kiro CLIにネイティブ対応しました。<code>box run claude</code> で、自分のマシンのエージェントをOSサンドボックスの中で起動できます。</li><li>Boxはファイル・コマンド・ネットワーク・<a class="gloss" href="/glossary#term-mcp" title="AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。">MCP</a>をポリシーで検査し、判定はモデルの外で行います。認証情報は箱の外に置かれ、出口で実キーに差し替わります。</li></ol>
 </div>
 
 <nav class="toc">

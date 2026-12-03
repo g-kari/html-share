@@ -53,7 +53,7 @@ main{min-width:0;background:var(--paper);padding:32px 34px;border-radius:14px;bo
 <nav class="toc" aria-label="目次"><h2>目次</h2><ol><li><a href="#overview">1. 接続の全体像</a></li><li><a href="#prepare">2. OpenAI側とWindowsの準備</a></li><li><a href="#unity">3. Unityを接続する</a></li><li><a href="#blender">4. Blenderを接続する</a></li><li><a href="#register">5. クラウド側へ登録し、実際に確認する</a></li><li><a href="#stop-and-recover">6. 停止・復旧と一次資料</a></li><li><a href="#sources">一次資料（本文番号と対応）</a></li></ol><p class="code-hint">コマンドは「コピー」で取得できます。長い行は横へスクロールできます。</p></nav>
 <main id="content">
 <section id="overview"><h2>1. 接続の全体像</h2>
-<p class="doc-p">OpenAI公式のSecure MCP Tunnelを使う。Windows PC上のtunnel-clientがOpenAIへ外向きHTTPS接続を作るため、ルーターのポート開放やUnity・Blenderの公開URLは不要。<a class="ref" href="#source-1">[1]</a></p>
+<p class="doc-p">OpenAI公式のSecure <a class="gloss" href="/glossary#term-mcp" title="AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。">MCP</a> Tunnelを使う。Windows PC上のtunnel-clientがOpenAIへ外向きHTTPS接続を作るため、ルーターのポート開放やUnity・Blenderの公開URLは不要。<a class="ref" href="#source-1">[1]</a></p>
 <p class="doc-p">Unity：OpenAI → Unity用Tunnel → PCのtunnel-client → 127.0.0.1:8080/mcp → Unity Editor</p>
 <p class="doc-p">Blender：OpenAI → Blender用Tunnel → PCのtunnel-client → stdio MCPサーバー → localhost:9876のTCP → Blender</p>
 <p class="doc-p">Blenderの9876番はHTTP MCPではない。tunnel-clientにstdioサーバーを起動させる。UnityとBlenderには別々のtunnel_idを割り当て、tunnel-clientは各IDにつき1プロセスにする。<a class="ref" href="#source-2">[2]</a></p>
