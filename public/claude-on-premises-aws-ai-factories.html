@@ -98,7 +98,7 @@
 <ul>
 <li><strong><a class="gloss" href="/glossary#term-zero-operator-access" title="基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。">ゼロオペレーターアクセス</a>：</strong>AWS Nitro v7がTrainiumとNVIDIA GPUに対してゼロオペレーターアクセスを提供します。Amazon Bedrockも推論時のゼロオペレーターアクセスに対応します。<sup><a href="#s2">[2]</a></sup></li>
 <li><strong>学習に使わない：</strong>モデル提供元は顧客コンテンツにアクセスできず、AWSもモデル提供元も顧客コンテンツをモデルの学習に使いません。<sup><a href="#s2">[2]</a></sup></li>
-<li><strong>安全性チェックも顧客側で：</strong>Enterprise Frontier Safeguards（EFS）は、不正利用の検出を顧客が管理する基盤上のデータに対して行う仕組みで、ゼロデータ保持（ZDR）と両立します。100社を超える顧客とAWSを含むクラウドパートナーと開発され、対象顧客向けにパブリックベータ中です。AI Factoriesでも提供されます。BedrockではAWSがセーフガードを運用し、顧客が自分のAmazon S3バケットを接続すると、プロンプトと応答は顧客が管理するストレージ内に残り、AnthropicもAWSも顧客データを保持しません。なおEFSは現時点でClaude Managed Agentsのセッションは対象外です。<sup><a href="#s1">[1]</a></sup></li>
+<li><strong>安全性チェックも顧客側で：</strong>Enterprise Frontier Safeguards（EFS）は、不正利用の検出を顧客が管理する基盤上のデータに対して行う仕組みで、ゼロデータ保持（ZDR）と両立します。100社を超える顧客とAWSを含むクラウドパートナーと開発され、対象顧客向けにパブリックベータ中です。AI Factoriesでも提供されます。BedrockではAWSがセーフガードを運用し、顧客が自分の<a class="gloss" href="/glossary#term-amazon-s3" title="データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。">Amazon S3</a>バケットを接続すると、プロンプトと応答は顧客が管理するストレージ内に残り、AnthropicもAWSも顧客データを保持しません。なおEFSは現時点でClaude Managed Agentsのセッションは対象外です。<sup><a href="#s1">[1]</a></sup></li>
 </ul>
 <figure><svg viewBox="0 0 880 200" role="img" aria-label="顧客コンテンツに対して、AWSのオペレーターとモデル提供元のどちらもアクセスできず、学習にも使われないことを示す図">
 <rect class="figbox-accent" x="300" y="60" width="280" height="70" rx="4"></rect>

@@ -354,6 +354,27 @@
   <dt id="term-claude-managed-agents">Claude Managed Agents</dt>
   <dd>Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。</dd>
 </dl>
+<h2>データ分析</h2>
+<dl>
+  <dt id="term-duckdb">DuckDB</dt>
+  <dd>アプリ内に組み込める分析用データベース。CSVやParquetなどをSQLで絞り込み、集計できる。</dd>
+  <dt id="term-duckdb-wasm">DuckDB-Wasm</dt>
+  <dd>DuckDBをWebAssemblyにした実装。ブラウザ内でCSVなどをSQLで分析できる。</dd>
+  <dt id="term-amazon-athena">Amazon Athena</dt>
+  <dd>Amazon S3などにあるデータを、サーバーを管理せずにSQLで分析できるAWSサービス。</dd>
+  <dt id="term-amazon-redshift">Amazon Redshift</dt>
+  <dd>分析向けにデータを蓄積し、SQLで大規模に集計できるAWSのデータウェアハウス。</dd>
+  <dt id="term-amazon-s3">Amazon S3</dt>
+  <dd>データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。</dd>
+  <dt id="term-apache-parquet">Apache Parquet</dt>
+  <dd>同じ列の値をまとめて保存するファイル形式。必要な列だけを読みやすく、大量データの分析に向く。</dd>
+  <dt id="term-apache-iceberg">Apache Iceberg</dt>
+  <dd>オブジェクトストレージなどに置かれたデータファイルを、一つの表として管理するためのオープンなテーブル形式。</dd>
+  <dt id="term-apache-airflow">Apache Airflow</dt>
+  <dd>処理の順序や実行予定を定義し、複数のタスクを自動実行できるワークフロー管理ツール。</dd>
+  <dt id="term-aws-glue">AWS Glue</dt>
+  <dd>データの一覧管理や、読み込み・整形・書き込みに使うAWSのサービス。</dd>
+</dl>
 <!-- /html-share: glossary terms -->
 
 </div>
