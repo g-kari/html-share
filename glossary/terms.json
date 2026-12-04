@@ -1115,6 +1115,34 @@
       "description": "従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。",
       "id": "hybrid-key-exchange",
       "term": "ハイブリッド鍵交換"
+    },
+    {
+      "aliases": [
+        "symlink"
+      ],
+      "category": "土台の技術",
+      "description": "ファイルやディレクトリへの参照を別のパスで表す仕組み。リンク先をたどって処理するため、リンク先が想定外の場所を指すと、意図しないファイルへのアクセスにつながることがある。",
+      "id": "symlink",
+      "term": "シンボリックリンク"
+    },
+    {
+      "aliases": [
+        "Privilege Escalation"
+      ],
+      "category": "セキュリティ",
+      "description": "利用者やプログラムが、本来持っていない高い権限を取得すること。一般ユーザーの権限から管理者や root の権限へ上がる場合を指すことが多い。",
+      "id": "privilege-escalation",
+      "term": "特権昇格"
+    },
+    {
+      "aliases": [
+        "OS Command Injection",
+        "コマンドインジェクション"
+      ],
+      "category": "セキュリティ",
+      "description": "入力が OS のコマンドとして解釈され、意図しないコマンドが実行される不具合。プログラムが外部コマンドを呼び出す箇所で、入力の検証が不足している場合に起きる。",
+      "id": "os-command-injection",
+      "term": "OSコマンドインジェクション"
     }
   ],
   "version": 1
