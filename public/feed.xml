@@ -7,7 +7,27 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Fri, 04 Dec 2026 00:53:43 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 03:31:20 GMT</lastBuildDate>
+    <item>
+      <title>緊急メンテナンス続報まとめ（2026年12月3日時点）：継続中・一部復旧・復旧済み</title>
+      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
+      <description>最新の更新（2026年12月4日 12:27）：RUNNETは2026年12月3日付のお知らせでAmazon Pay決済が12月3日に再開したと発表（SNSログインは12月2日に再開）。停止継続は大会のクリップ、プレミアム会員の記事閲覧、出場大会結果／自己ベスト表示、MCC記録証表示、お城マラソンのコンテンツ表示、旧ダイアリーデータのダウンロードと記録証の閲覧で、再開日時は未定。 前回（2026年12月3日 15:27）：109シネマズは2026年12月3日の発表で、12月4日から6日上映分の新規チケット販売を劇場窓口を含めて停止し、12月6日までに先行販売予定だった12月7日以降分も販売停止とした（購入済みチケットでの鑑賞は可能、12月7日以降の販売・営業は決定次第案内）。 前々回（2026年12月3日 12:27）：ビューカードは会員サイト「VIEW’s NET」への不正アクセスで個人情報4,838件が漏えいし、VIEW’s NETとアプリは停止中（再開時期は未定、カードでの買い物は通常どおり）と新規追加。トイザらス公式アプリは認証情報が悪用された可能性でポイント関連機能が利用不可（氏名や子どもの名前などが流出したおそれ）と新規追加。109シネマズは最大9万1,364件の個人情報が漏えいした可能性が判明。三井ショッピングパークアプリは2026年11月27日11:00に再開していたことを公式施設ページで確認し、復旧済みへ移動。</description>
+      <pubDate>Fri, 04 Dec 2026 03:31:20 GMT</pubDate>
+      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
+      <dcterms:modified>2026-12-04T03:31:20.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Fri, 04 Dec 2026 01:05:59 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-04T01:05:59.000Z</dcterms:modified>
+    </item>
     <item>
       <title>CVE監視 第8号（2026年12月4日）：Sysbox のホスト侵害と NGINX Unit の特権昇格、Unit は修正なし</title>
       <link>https://share.0g0.xyz/cve-watch-2026-12-04</link>
@@ -27,15 +47,6 @@
       <dcterms:modified>2026-12-03T11:38:26.000Z</dcterms:modified>
     </item>
     <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 03 Dec 2026 11:14:15 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-03T11:14:15.000Z</dcterms:modified>
-    </item>
-    <item>
       <title>Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く</title>
       <link>https://share.0g0.xyz/claude-on-premises-aws-ai-factories</link>
       <guid isPermaLink="true">https://share.0g0.xyz/claude-on-premises-aws-ai-factories</guid>
@@ -43,17 +54,6 @@
       <pubDate>Thu, 03 Dec 2026 05:20:14 GMT</pubDate>
       <dcterms:created>2026-12-03T05:20:14.000Z</dcterms:created>
       <dcterms:modified>2026-12-03T05:20:14.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>緊急メンテナンス続報まとめ（2026年12月3日時点）：継続中・一部復旧・復旧済み</title>
-      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月3日 12:27）：ビューカードは会員サイト「VIEW’s NET」への不正アクセスで個人情報4,838件が漏えいし、VIEW’s NETとアプリは停止中（再開時期は未定、カードでの買い物は通常どおり）と新規追加。トイザらス公式アプリは認証情報が悪用された可能性でポイント関連機能が利用不可（氏名や子どもの名前などが流出したおそれ）と新規追加。109シネマズは最大9万1,364件の個人情報が漏えいした可能性が判明。三井ショッピングパークアプリは2026年11月27日11:00に再開していたことを公式施設ページで確認し、復旧済みへ移動。 前回（2026年12月3日 09:27）：RUNNETは12月2日付再開案内の続報でSNSログインが一部を除き再開（記録証の閲覧とAmazon Pay決済などは停止継続）。109シネマズは12月2日の公式X更新で12月3日もオンラインチケット販売の停止継続を発表し、会員先行・一般のオンライン販売も見送り、12月3日上映分は劇場窓口・自動券売機で販売（12月4日以降の販売方針は決定次第発表）。 前々回（2026年12月2日 18:27）：Allmの訪問看護・介護向け業務支援サービス「Team」は、外部ソフトウェアの重大な脆弱性への予防措置で2026年10月21日から停止が続き、2026年12月2日10:00時点の続報で再開見込みが12月以降から2027年2月上旬へ延期された（データ流出の形跡は確認されていない）と新規追加。RUNNETは12月2日付の再開案内で記録証のアップロードが再開したが、記録証の閲覧は対象外でSNSログイン・Amazon Pay決済などは停止継続。</description>
-      <pubDate>Thu, 03 Dec 2026 03:40:11 GMT</pubDate>
-      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-12-03T03:40:11.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
     <item>
       <title>CVE監視 第7号（2026年12月3日）：Docker MCP Gateway の認証回避など3件、修正は 0.43.1</title>
