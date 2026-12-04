@@ -12,14 +12,14 @@
     </image>
     <atom:link href="https://share.0g0.xyz/emergency-maintenance-feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Fri, 04 Dec 2026 06:27:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 09:27:00 GMT</lastBuildDate>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月3日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
       <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月4日 15:27）：オートバックスセブンのECサイト「オートスタイル」を新規追加（不正アクセスで停止中、再開未定、会員情報最大3万8,510件と配送先情報延べ11万7,170件に漏えいの可能性、不正メール約3万2,700件も確認）。富岳は12月3日の報告で侵入原因の説明が「ソフトウェア脆弱性」から「複数の個別設定の組み合わせ」へ改められ、研究成果の外部流出を示す事実は確認されていないこと、再開時期は示されなかったことを反映。継続中は45件に更新。 前回（2026年12月4日 12:27）：RUNNETは2026年12月3日付のお知らせでAmazon Pay決済が12月3日に再開したと発表（SNSログインは12月2日に再開）。停止継続は大会のクリップ、プレミアム会員の記事閲覧、出場大会結果／自己ベスト表示、MCC記録証表示、お城マラソンのコンテンツ表示、旧ダイアリーデータのダウンロードと記録証の閲覧で、再開日時は未定。 前々回（2026年12月3日 15:27）：109シネマズは2026年12月3日の発表で、12月4日から6日上映分の新規チケット販売を劇場窓口を含めて停止し、12月6日までに先行販売予定だった12月7日以降分も販売停止とした（購入済みチケットでの鑑賞は可能、12月7日以降の販売・営業は決定次第案内）。</description>
-      <pubDate>Fri, 04 Dec 2026 06:27:00 GMT</pubDate>
-      <dcterms:modified>2026-12-04T06:27:00.000Z</dcterms:modified>
+      <description>最新の更新（2026年12月4日 18:27）：NTTデータ「ローンデジタルプラットフォーム」を新規追加（不正アクセスで8金融機関がローン申し込みを停止中、京都銀行の申込者情報1万638件が漏えいし26人分は本人確認書類の画像も含む、再開時期は未定）。RUNNETは大会のクリップ機能が12月4日に再開したことを反映。継続中は46件に更新。 前回（2026年12月4日 15:27）：オートバックスセブンのECサイト「オートスタイル」を新規追加（不正アクセスで停止中、再開未定、会員情報最大3万8,510件と配送先情報延べ11万7,170件に漏えいの可能性、不正メール約3万2,700件も確認）。富岳は12月3日の報告で侵入原因の説明が「ソフトウェア脆弱性」から「複数の個別設定の組み合わせ」へ改められ、研究成果の外部流出を示す事実は確認されていないこと、再開時期は示されなかったことを反映。継続中は45件に更新。 前々回（2026年12月4日 12:27）：RUNNETは2026年12月3日付のお知らせでAmazon Pay決済が12月3日に再開したと発表（SNSログインは12月2日に再開）。停止継続は大会のクリップ、プレミアム会員の記事閲覧、出場大会結果／自己ベスト表示、MCC記録証表示、お城マラソンのコンテンツ表示、旧ダイアリーデータのダウンロードと記録証の閲覧で、再開日時は未定。</description>
+      <pubDate>Fri, 04 Dec 2026 09:27:00 GMT</pubDate>
+      <dcterms:modified>2026-12-04T09:27:00.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
