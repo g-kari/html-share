@@ -1143,6 +1143,85 @@
       "description": "入力が OS のコマンドとして解釈され、意図しないコマンドが実行される不具合。プログラムが外部コマンドを呼び出す箇所で、入力の検証が不足している場合に起きる。",
       "id": "os-command-injection",
       "term": "OSコマンドインジェクション"
+    },
+    {
+      "aliases": [],
+      "category": "データ分析",
+      "description": "アプリ内に組み込める分析用データベース。CSVやParquetなどをSQLで絞り込み、集計できる。",
+      "id": "duckdb",
+      "term": "DuckDB"
+    },
+    {
+      "aliases": [
+        "DuckDB Wasm"
+      ],
+      "category": "データ分析",
+      "description": "DuckDBをWebAssemblyにした実装。ブラウザ内でCSVなどをSQLで分析できる。",
+      "id": "duckdb-wasm",
+      "term": "DuckDB-Wasm"
+    },
+    {
+      "aliases": [
+        "Athena"
+      ],
+      "category": "データ分析",
+      "description": "Amazon S3などにあるデータを、サーバーを管理せずにSQLで分析できるAWSサービス。",
+      "id": "amazon-athena",
+      "term": "Amazon Athena"
+    },
+    {
+      "aliases": [
+        "Redshift"
+      ],
+      "category": "データ分析",
+      "description": "分析向けにデータを蓄積し、SQLで大規模に集計できるAWSのデータウェアハウス。",
+      "id": "amazon-redshift",
+      "term": "Amazon Redshift"
+    },
+    {
+      "aliases": [
+        "S3"
+      ],
+      "category": "データ分析",
+      "description": "データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。",
+      "id": "amazon-s3",
+      "term": "Amazon S3"
+    },
+    {
+      "aliases": [
+        "Parquet"
+      ],
+      "category": "データ分析",
+      "description": "同じ列の値をまとめて保存するファイル形式。必要な列だけを読みやすく、大量データの分析に向く。",
+      "id": "apache-parquet",
+      "term": "Apache Parquet"
+    },
+    {
+      "aliases": [
+        "Iceberg"
+      ],
+      "category": "データ分析",
+      "description": "オブジェクトストレージなどに置かれたデータファイルを、一つの表として管理するためのオープンなテーブル形式。",
+      "id": "apache-iceberg",
+      "term": "Apache Iceberg"
+    },
+    {
+      "aliases": [
+        "Airflow"
+      ],
+      "category": "データ分析",
+      "description": "処理の順序や実行予定を定義し、複数のタスクを自動実行できるワークフロー管理ツール。",
+      "id": "apache-airflow",
+      "term": "Apache Airflow"
+    },
+    {
+      "aliases": [
+        "Glue"
+      ],
+      "category": "データ分析",
+      "description": "データの一覧管理や、読み込み・整形・書き込みに使うAWSのサービス。",
+      "id": "aws-glue",
+      "term": "AWS Glue"
     }
   ],
   "version": 1
