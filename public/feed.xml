@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 03 Dec 2026 11:38:26 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:53:43 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第8号（2026年12月4日）：Sysbox のホスト侵害と NGINX Unit の特権昇格、Unit は修正なし</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-04</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-04</guid>
+      <description>2026年12月3日から4日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の2件。Sysbox の特殊ボリューム同期でのホストファイル操作（CVE-2026-138002、CVSS 7.1、修正は Sysbox CE 0.7.2／EE 0.7.10／Docker Desktop 4.101.0）と、NGINX Unit のツールでのローカル特権昇格（CVE-2026-144468、CVSS 7.0、NGINX Unit には修正版なし、FreeUnit は 1.37.2 で修正）。対象版・修正版・成立条件つきで整理した監視の第8号。</description>
+      <pubDate>Fri, 04 Dec 2026 00:53:43 GMT</pubDate>
+      <dcterms:created>2026-12-04T00:53:43.000Z</dcterms:created>
+      <dcterms:modified>2026-12-04T00:53:43.000Z</dcterms:modified>
+    </item>
     <item>
       <title>耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか</title>
       <link>https://share.0g0.xyz/joint-statement-post-quantum-cryptography</link>
