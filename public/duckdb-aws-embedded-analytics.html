@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DuckDBはAWSで何が変わった？ アプリに組み込むと何ができる？</title><meta name="description" content="Amazon AthenaのDuckDB対応と、RedshiftやGlueとの違い。PythonのCSV集計サンプル、アプリの組み込み例から使い分けを解説。"><link rel="stylesheet" href="/assets/site.css">
+<style>.wrap{max-width:1070px}.matrix,.codegrid,.flow ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.flow ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0}.matrix>div,.flow li{border-top:1px solid var(--line);padding:12px 0}.matrix span,.flow span{display:block;color:var(--muted)}figure img{display:block;width:100%;height:auto}pre{max-width:100%;overflow:auto}p,li{overflow-wrap:anywhere}@media(max-width:690px){.matrix,.codegrid,.flow ol{grid-template-columns:minmax(0,1fr)}}</style>
+<link rel="canonical" href="https://share.0g0.xyz/duckdb-aws-embedded-analytics">
+<meta property="og:image" content="https://share.0g0.xyz/assets/duckdb-aws-ogp-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="DuckDBはAWSで何が変わった？ 手元のファイルとクラウドのデータを対比した図。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/duckdb-aws-ogp-v1.jpg">
+<meta name="twitter:image:alt" content="DuckDBはAWSで何が変わった？ 手元のファイルとクラウドのデータを対比した図。">
+</head><body><main class="wrap"><div class="sitebar"><a class="brand" href="/">HTML Share</a><nav aria-label="サイト内"><a href="/">一覧</a><a href="/feed.xml">RSS</a></nav></div><header class="top">
+<div class="kicker">データ分析 / 2026年12月4日確認</div>
+<h1>DuckDBはAWSで何が変わった？ アプリに組み込むと何ができる？</h1>
+<p class="lead"><strong>東京リージョンで、Amazon AthenaのDuckDBエンジンをプレビューとして使えます。</strong> 一方、手元のCSVを集計するだけならAWSはいりません。DuckDBはアプリの中で動くので、集計専用のサーバーを立てずに始められます。</p>
+<nav class="toc" aria-label="目次"><a href="#aws">AWSで使う</a><a href="#app">アプリに組み込む</a><a href="#sample">最小サンプル</a><a href="#choose">どれを選ぶ？</a></nav>
+</header>
+<section aria-labelledby="aws">
+<h2 id="aws">1. AWSの公式対応は「どこでSQLを実行するか」で分ける</h2>
+<p>DuckDBはCSVやParquetなどのデータをSQLで絞り込み、集計するためのデータベースです。アプリの中で動かせます。re:Invent 2026では、AWSがAthenaの実行エンジンとして採用しました。すべてのAWSサービスが一斉にDuckDBに切り替わったわけではありません。</p>
+<figure><img alt="上段は手元のCSVをアプリ内のDuckDBで集計。下段はS3のデータをAmazon Athenaで集計。" width="1400" height="788" decoding="async" src="/assets/duckdb-aws-flow-v1.jpg"><figcaption>同じ集計でも実行場所が違います。手元のCSVを読む場合はAWSへの転送は不要です。AthenaはS3上のデータをAWS側で読みます。</figcaption></figure>
+<div class="matrix" aria-label="AWSの対応一覧">
+<div><strong>Athena</strong><span>プレビュー・東京対応</span><p>S3上のデータをAWS上のDuckDBエンジンで集計します。AthenaのコンソールでDuckDB用ワークグループを用意。新規グループで既存SQLとの違いを試すのが無難です。</p><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/">12月1日の発表</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/duckdb-availability.html">公式リージョン一覧</a></div>
+<div><strong>Redshift</strong><span>DuckDB向け拡張を提供</span><p>手元のDuckDBから<strong>Redshift SQLをRedshift側で実行</strong>し、返った結果を手元のCSVなどと結合できます。プロビジョンドクラスター／Serverlessに対応。DuckDB 2.0.1向け。Redshift本体へのDuckDB組み込みとは別です。</p><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-redshift-duckdb-extension/">拡張の公式発表</a></div>
+<div><strong>EMR / Redshift本体</strong><span>今後の対応として発表</span><p>AWSはEMRとRedshift本体にもDuckDBを広げる方針です。利用可能なRedshift拡張と、将来のエンジン対応を混同しないでください。</p><a href="https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries">Amazonの解説</a></div>
+<div><strong>MWAA Serverless / Glue</strong><span>処理の中で使う</span><p>MWAA ServerlessではAirflowのタスク内でDuckDBを使えます。Glue 6.0にはDuckDBを組み込んでS3 Tablesへ書くAWS公式の実装例があります。後者はAthenaの管理エンジンとは別です。</p><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-mwaa-serverless-duckdb-operators/">MWAAの発表</a> · <a href="https://aws.amazon.com/blogs/big-data/cost-effective-etl-with-duckdb-and-amazon-s3-tables-on-aws-glue/">Glueでの例</a></div>
+</div>
+<aside class="point"><strong>プレビューを試す前に。</strong> AthenaにはIceberg v3対応と、大きなクエリを複数台に分けるDuckDB Scalesがあります。ただしOSS版の拡張やSQLがそのまま使えるとは限りません。たとえば、S3の保存場所がLake Formationに登録されたテーブルや、クロスアカウントアクセスにはプレビューの制限があります。AWS発表の「最大2倍」「100 GB以上で最大50%減」は特定条件の比較で、利用者の実測や料金保証ではありません。まず同じデータとSQLで、結果・所要時間・費用を比較してください。<br><a href="https://docs.aws.amazon.com/athena/latest/ug/duckdb-considerations-limitations.html">制限一覧</a> · <a href="https://docs.aws.amazon.com/athena/latest/ug/duckdb-sql-reference.html">SQL差分</a> · <a href="https://aws.amazon.com/athena/pricing/">料金ページ</a></aside>
+</section>
+<section aria-labelledby="app">
+<h2 id="app">2. アプリに組み込むなら、まず「集計だけ」を任せる</h2>
+<p>たとえば注文の登録は既存のPostgreSQLに任せ、月次レポートの計算だけをDuckDBに任せます。既存のデータベースを入れ替える必要はありません。DuckDBは列単位でデータを扱うので、Parquetのように必要な列だけ読みやすい形式と相性があります。</p>
+<figure class="flow"><ol><li><b>① 記録</b><span>注文・設定は既存DBへ保存</span></li><li><b>② 渡す</b><span>必要な項目をCSV・Parquetに</span></li><li><b>③ 集計</b><span>DuckDBで計算し、表やグラフへ</span></li></ol><figcaption>登録処理と集計処理を分ける例。最初の試作では定期出力も不要で、手元のCSV 1枚から試せます。</figcaption></figure>
+<div class="matrix" aria-label="組み込み用途">
+<div><strong>ブラウザ：ローカルCSVビューア</strong><p>DuckDB-Wasmに、利用者が選んだファイルを渡して、フィルターやグラフを作ります。ファイルをアップロードしない設計にできます。画面と集計はWeb Workerで分けます。スマホ向けには入力サイズに上限を設けてください。サーバー上のファイルを読む場合はCORSも必要です。</p><a href="https://duckdb.org/docs/current/clients/wasm/overview">DuckDB-Wasm</a></div>
+<div><strong>デスクトップ／CLI：ログの振り返り</strong><p>PythonやNode.jsのアプリに組み込み、エラー件数や処理時間をログから集計。繰り返し使うならParquetをキャッシュにすると、元ログが増えた場合も計測しやすくなります。サーバーもAWS認証も不要な構成で始められます。</p><a href="https://duckdb.org/docs/current/clients/python/overview">Python API</a> · <a href="https://duckdb.org/docs/current/clients/node_neo/overview">Node.js Neo</a></div>
+<div><strong>サーバー：分析付きの管理画面</strong><p>昨晩までの集計用ファイルを読み、日付・種類を条件にグラフを作ります。各リクエストで巨大な結合をやり直さず、重い更新はバックグラウンドに分けます。Rillはダッシュボード用にDuckDBを組み込んでいます。</p><a href="https://docs.rilldata.com/developers/build/connectors/olap/duckdb">Rillの実装例</a></div>
+<div><strong>AI：ログや利用統計を読む道具</strong><p>AIに任意のSQLを実行させる代わりに、「期間・エラー種別を指定して件数を返す」といった読み取り専用の機能を渡します。元ログではなく集計結果だけを返すと、転送するデータも減ります。</p><a href="https://duckdb.org/security">DuckDBのセキュリティ方針</a></div>
+</div>
+</section>
+<section aria-labelledby="sample">
+<h2 id="sample">3. 手元のCSVから、地域別の売上を出す</h2>
+<p>以下は架空データの例です。Python環境で <code>python -m pip install duckdb==2.0.1</code> を実行し、<code>sales.csv</code> と <code>report.py</code> を同じディレクトリに置きます。AWSアカウントは不要です。</p>
+<div class="codegrid">
+<div><h3 id="sales-csv">sales.csv</h3><pre><code>region,amount_yen
+東京,1200
+大阪,800
+東京,300</code></pre></div>
+<div><h3 id="report-py">report.py</h3><pre><code>import duckdb
+
+with duckdb.connect() as con:
+    rows = con.execute("""
+        SELECT region, SUM(amount_yen) AS sales_yen
+        FROM read_csv('sales.csv',
+            columns={'region': 'VARCHAR', 'amount_yen': 'BIGINT'},
+            header=true)
+        GROUP BY region
+        ORDER BY sales_yen DESC
+    """).fetchall()
+    print(rows)</code></pre></div>
+</div>
+<p><code>python report.py</code> の実行結果（DuckDB 2.0.1）：<code>[('東京', 1500), ('大阪', 800)]</code>。最初は列名と金額の型を固定すると、入力形式のズレを見つけやすくなります。この例は自分で用意したファイルだけを扱います。<a href="https://duckdb.org/docs/current/data/csv/overview">CSV読み込みの公式仕様</a></p>
+</section>
+<section aria-labelledby="choose">
+<h2 id="choose">4. 自分のケースなら、どれを選ぶ？</h2>
+<details><summary>CSVを1枚開いて、その場でグラフを出したい</summary><p>最初はDuckDBをアプリ内で使います。ブラウザで完結させるならWasm。クラウドへファイルを送る理由がなければ、S3もAthenaも不要です。</p></details>
+<details><summary>会社のS3にログがあり、複数人で分析したい</summary><p>Athenaを候補にします。東京のDuckDBプレビューは別ワークグループで試し、IAM、既存SQLの互換性、プレビュー制限、費用を確認してください。未対応の条件では既存ワークグループを維持します。</p></details>
+<details><summary>ユーザーの登録や更新が、一日中いろんな端末から来る</summary><p>登録内容は既存のPostgreSQLなどに保存し、DuckDBは集計側に置きます。同じローカルDBファイルに複数プロセスから書く構成を、組み込み版の標準として設計しないでください。DuckDB 2.0のリモート接続（Quack）は別構成です。<a href="https://duckdb.org/docs/current/connect/concurrency">公式の並行処理の説明</a></p></details>
+<aside class="point"><strong>外部から受け付ける入力は分ける。</strong> DuckDBのSQLはファイルやネットワークにアクセスできるため、利用者やAIが書いたSQLを、そのままアプリ権限で実行しないでください。定型クエリとパラメータを使い、未信頼のファイルを扱う場合は隔離した処理に分け、サイズ・時間・メモリに上限を設けます。<a href="https://duckdb.org/security">公式の安全上の前提</a></aside>
+</section>
+<footer>製品の提供状況は2026年12月4日に確認。既存AWS環境の設定や課金は変更していません。</footer></main><script type="module" src="/assets/site.js"></script></body></html>
