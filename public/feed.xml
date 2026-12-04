@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Fri, 04 Dec 2026 11:51:07 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 23:00:02 GMT</lastBuildDate>
+    <item>
+      <title>重要技術アップデート｜AI・開発ツール・MCP</title>
+      <link>https://share.0g0.xyz/technology-updates</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/technology-updates</guid>
+      <description>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</description>
+      <pubDate>Fri, 04 Dec 2026 23:00:02 GMT</pubDate>
+      <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
+      <dcterms:modified>2026-12-04T23:00:02.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Fri, 04 Dec 2026 11:55:47 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-04T11:55:47.000Z</dcterms:modified>
+    </item>
     <item>
       <title>DuckDBはAWSで何が変わった？ アプリに組み込むと何ができる？</title>
       <link>https://share.0g0.xyz/duckdb-aws-embedded-analytics</link>
@@ -27,15 +45,6 @@
       <dcterms:modified>2026-12-04T09:30:03.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Fri, 04 Dec 2026 01:05:59 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-04T01:05:59.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第8号（2026年12月4日）：Sysbox のホスト侵害と NGINX Unit の特権昇格、Unit は修正なし</title>
@@ -72,15 +81,6 @@
       <pubDate>Thu, 03 Dec 2026 00:56:35 GMT</pubDate>
       <dcterms:created>2026-12-03T00:56:35.000Z</dcterms:created>
       <dcterms:modified>2026-12-03T00:56:35.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>重要技術アップデート｜AI・開発ツール・MCP</title>
-      <link>https://share.0g0.xyz/technology-updates</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/technology-updates</guid>
-      <description>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</description>
-      <pubDate>Wed, 02 Dec 2026 23:02:41 GMT</pubDate>
-      <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
-      <dcterms:modified>2026-12-02T23:02:41.000Z</dcterms:modified>
     </item>
     <item>
       <title>Gemini 4 Neonは開発にどう使う？</title>
