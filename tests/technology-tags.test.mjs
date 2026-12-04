@@ -15,6 +15,8 @@ const keys = (record, kind) => automaticTags(record).filter((item) => item.kind 
 const record = (title, lead = "", category = "agent", extra = {}) => ({ title, lead, category, ...extra });
 
 const existingProducts = {
+  "claude-code-21337-loop-fork": ["claude-code"],
+  "codex-01740-exec-approvals": ["codex"],
   "codex-01730-required-hooks": ["codex"],
   "workers-fetch-redirect-error-20261128": ["cloudflare-workers"],
   "claude-code-21325-bash-permission-defaults": ["claude-code"],
@@ -158,6 +160,8 @@ test("all authored records have deterministic product/domain/change dimensions",
 
 test("current change tags distinguish pricing, fixes, public weights, GA, beta and correction", () => {
   const expected = {
+    "claude-code-21337-loop-fork": ["fix"],
+    "codex-01740-exec-approvals": ["fix"],
     "codex-01730-required-hooks": ["update"],
     "workers-fetch-redirect-error-20261128": ["compatibility", "security"],
     "claude-code-21325-bash-permission-defaults": ["fix", "security"],
@@ -495,3 +499,4 @@ test('November 10 late history keeps the earlier same-day follow-up separate', (
     assert.ok(html.includes(`id="${id}"`));
   }
 });
+
