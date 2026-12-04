@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Fri, 04 Dec 2026 09:30:03 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 11:51:07 GMT</lastBuildDate>
+    <item>
+      <title>DuckDBはAWSで何が変わった？ アプリに組み込むと何ができる？</title>
+      <link>https://share.0g0.xyz/duckdb-aws-embedded-analytics</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/duckdb-aws-embedded-analytics</guid>
+      <description>Amazon AthenaのDuckDB対応と、RedshiftやGlueとの違い。PythonのCSV集計サンプル、アプリの組み込み例から使い分けを解説。</description>
+      <pubDate>Fri, 04 Dec 2026 11:51:07 GMT</pubDate>
+      <dcterms:created>2026-12-04T11:51:07.000Z</dcterms:created>
+      <dcterms:modified>2026-12-04T11:51:07.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月3日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>

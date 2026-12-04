@@ -53,7 +53,7 @@
 <section aria-labelledby="fde"><h2 id="fde">共同エンジニアリングはモデル利用と別</h2><p>AWSとOpenAIは、顧客のAWS環境で導入を支援する共同プログラムを発表しました。現場での設計や導入を支える人の支援であり、Bedrockのモデル利用やクレジットに一律に付いてくるものとは確認できません。支援範囲、担当者に渡す権限、データの扱いは導入前に確認してください。<sup><a href="#aws-s1">[1]</a> <a href="#aws-s2">[2]</a></sup></p></section>
 <section aria-labelledby="impact"><h2 id="impact">導入前に確認する3点</h2><ol>
 <li>使いたい機能を特定します。モデルへの直接アクセス、Continuumの検出結果との連携、共同導入支援は別です。</li>
-<li>利用資格・データの処理場所・保持を確認します。既存Redのモデルカードには、保管対象を自社S3と自社KMS鍵で管理するPrivate Safety Processing（パブリックプレビュー）と、AWS管理の保持モード <code>aws_review</code> が記載されています。国内処理・保持なしとは読み替えません。<sup><a href="#aws-s4">[4]</a></sup></li>
+<li>利用資格・データの処理場所・保持を確認します。既存Redのモデルカードには、保管対象を自社<a class="gloss" href="/glossary#term-amazon-s3" title="データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。">S3</a>と自社KMS鍵で管理するPrivate Safety Processing（パブリックプレビュー）と、AWS管理の保持モード <code>aws_review</code> が記載されています。国内処理・保持なしとは読み替えません。<sup><a href="#aws-s4">[4]</a></sup></li>
 <li>防御対象を自社の許可済み環境に限定します。優先順位の根拠、修正の確認結果、マージの判断者を記録します。</li></ol></section>
 <section aria-labelledby="limits"><h2 id="limits">現時点の未確認事項</h2><p>GPT-6.2 Cyberの開始日、提供リージョン、料金、承認条件、性能の定量比較は未確認です。既存モデルの料金・リージョンは流用しません。今回確認したのは公開文書であり、各組織のアカウントで利用できるかは未検証です。</p></section>
 <section aria-labelledby="sources"><h2 id="sources">一次資料</h2><ol>
