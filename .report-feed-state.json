@@ -116,6 +116,7 @@
         "dell-system-update-root-path-and-permissions": "e2349581b1cf61fa9fad11e69144b5439dc8b6ec4be69175eadc7c9e33f5b8cb",
         "devolutions-server-login-replay-and-global-vault": "d7ebf909d206f5037d36384bf53347ae92eaecb8cad3fc158a93b66dd588bb27",
         "diffusers-local-model-import-trust-boundary": "833b934ed9b6a491508af9dbcae87f22985753202eeb22c20fecb0839ece4d5e",
+        "django-rasterfield-write-and-query-fixes-124827-132092": "a139d912d0fa414559e4acd9b1d7abda38554b3ea5faf3b9379378c565a2a85e",
         "dormakaba-evolo-service-system-rce": "2c2e3d72530737599b05463d3d00d7ea41d11d1733da732d4062e34a784a12fe",
         "dotnet-wpf-xaml-xps-rce-70035": "12e4b87faffbac64dc30957b1ff01c519b8cba1d1189bfa1e72f4c2a8758fdc6",
         "drupal-core-installer-takeover-132165-136716": "9a31f95c524fe3b8d31e15df745647eef13b3c4a56dae3ef6f98d154d5aa7b77",
@@ -336,7 +337,7 @@
         "react-server-components-formdata-dos": "cf35ff5a5098fc223628b109192b2e891bea254c702632ebc73c3d08e52d89c2",
         "redcap-survey-passthrough-data-import-rce-90817": "afd8fd6b24d0fd08d02658db47791f5ecf951979babaf6066b58bc9a8e3d5b3f",
         "redhat-globalhub-postgres-exporter-unauthenticated-pprof": "16f932a5fc7ae919e0cd7208b9048dee02aa3e1539a8cdce05bf70d9d112c405",
-        "rejetto-hfs-exploited-session-forgery": "60fce22d154da5d7bced98ea27f202eb64d9597df60c7af05860a606bd341507",
+        "rejetto-hfs-exploited-session-forgery": "85fd7bcccd154e97a877e35b83c813475412f0233e6172208c022b3201fca1a6",
         "renovate-shared-preset-allowedenv-bypass": "eebda928d7fece7b04f6b3e5bc32d9592a093fd19086c06c4baf6c1e7fb80fdc",
         "riot-sixlowpan-and-nanocoap-read-assertion-boundaries": "8c5215e145f9f7822dadc6363bbdbb4a568dca4172fcea77b39cbb5b01718963",
         "rundeck-windows-job-option-command-injection": "1548ad49cb2da99fa37a95e4d5664a5c107db83a613608e39eaae2afded215bc",
@@ -363,6 +364,7 @@
         "tenable-identity-exposure-ad-listener-command-injection": "957a4dc3d7a58255ab39e03011b181d0e470c049a9591fe81b47f1d3e937297d",
         "tenda-ac5-wifi-handler-authenticated-overflow": "a794752e56573fd8cc988ee20b4330ffa0562a928c27015fae239311cb297ba7",
         "twenty-workspace-graphql-external-credentials": "f5bd3f14152bcf42f91803d50e951c6e2f508ffd1f40da34009e546a374eb5e8",
+        "typo3-form-framework-upload-disclosure-125160": "d2a6d663279c6a76fbb67e1253e2d0c0ca536b8f5056c78d83870cc402f8a2f6",
         "unbound-doq-multithread-uaf-97206": "619ce3806df6bfd1a66f97d60f5871b292dbf90bb65c94500990e77c2ed6be7a",
         "unifi-protect-ai-key-command-and-access-boundaries": "4074a31aed6d1212fbedd07fc73f7507f08d7fdd2221aa2743267e451c24bcae",
         "unitytls-emudhra-ca-trust": "08fb4d7e7e0a80560e547526e8d7878415017c7a9a3da4ad5b128fbe473afb88",
@@ -1091,6 +1093,16 @@
           "summary": "掲載範囲の見直しにより、2026-11-27にKEV 2026-11-25追加分として追加した関心技術外の10件を取り消した。内訳はMitel MiCollab AWV系列5件（CVE-2026-133275／133303／133311／133323／133324）、HPE Juniper Session Smart Conductor 1件（CVE-2026-103406）、Vates Xen Orchestra 1件（CVE-2026-133469）、Danfoss AK-SM 800A Series 3件（CVE-2023-25914／25915・CVE-2025-41450）。取り消したのはこの10件だけで、他の収録項目は変更していない。",
           "ids": [],
           "date": "2026-11-28"
+        },
+        {
+          "signature": "7b72e4600f9c63ee0a839915bd8816d2540ba5d0878a1adc7f1d24684add3638",
+          "summary": "TYPO3 CMS CVE-2026-125160（ベンダーが実悪用を確認、11月30日にCISA KEV追加）とDjangoの12月2日修正のHigh 2件（CVE-2026-124827／132092）を追加。既存のRejetto HFS CVE-2026-61500は11月30日のCISA KEV追加を追記。修正版と実悪用の確認範囲を区別。",
+          "ids": [
+            "django-rasterfield-write-and-query-fixes-124827-132092",
+            "rejetto-hfs-exploited-session-forgery",
+            "typo3-form-framework-upload-disclosure-125160"
+          ],
+          "date": "2026-12-03"
         }
       ],
       "items": [
@@ -2269,9 +2281,27 @@
           ],
           "published": "2026-11-28T05:03:05.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "4ad3509b234e2607af01d0caaaa0cc086fd3277ec331ef9b594fb0b371b1c9ec",
+          "summary": "TYPO3 CMS CVE-2026-125160（ベンダーが実悪用を確認、11月30日にCISA KEV追加）とDjangoの12月2日修正のHigh 2件（CVE-2026-124827／132092）を追加。既存のRejetto HFS CVE-2026-61500は11月30日のCISA KEV追加を追記。修正版と実悪用の確認範囲を区別。",
+          "journal": [
+            {
+              "signature": "7b72e4600f9c63ee0a839915bd8816d2540ba5d0878a1adc7f1d24684add3638",
+              "summary": "TYPO3 CMS CVE-2026-125160（ベンダーが実悪用を確認、11月30日にCISA KEV追加）とDjangoの12月2日修正のHigh 2件（CVE-2026-124827／132092）を追加。既存のRejetto HFS CVE-2026-61500は11月30日のCISA KEV追加を追記。修正版と実悪用の確認範囲を区別。",
+              "ids": [
+                "django-rasterfield-write-and-query-fixes-124827-132092",
+                "rejetto-hfs-exploited-session-forgery",
+                "typo3-form-framework-upload-disclosure-125160"
+              ],
+              "date": "2026-12-03"
+            }
+          ],
+          "published": "2026-12-03T00:54:30.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "abd6e223453d8bfcae0f2e1e28dc031a444cb63a"
+      "cursor": "d50e33a3b65e2dd4f1ec360dd4769bf2afb28b4f"
     },
     "security-incidents": {
       "records": {
