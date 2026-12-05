@@ -1222,6 +1222,24 @@
       "description": "データの一覧管理や、読み込み・整形・書き込みに使うAWSのサービス。",
       "id": "aws-glue",
       "term": "AWS Glue"
+    },
+    {
+      "aliases": [
+        "Integer Overflow"
+      ],
+      "category": "セキュリティ",
+      "description": "整数の計算結果が扱える範囲を超え、値が巻き戻ったり小さくなったりする不具合。大きさの計算で起きると、確保する領域が不足し、バッファオーバーフローにつながることがある。",
+      "id": "integer-overflow",
+      "term": "整数オーバーフロー"
+    },
+    {
+      "aliases": [
+        "Abstract Syntax Notation One"
+      ],
+      "category": "土台の技術",
+      "description": "データ構造を記述するための記法と、その符号化規則の総称。証明書や暗号メッセージの形式で広く使われ、OpenSSL などのライブラリが処理する。",
+      "id": "asn1",
+      "term": "ASN.1"
     }
   ],
   "version": 1
