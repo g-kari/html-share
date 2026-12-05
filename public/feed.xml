@@ -7,7 +7,18 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Sat, 05 Dec 2026 00:57:28 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 09:30:06 GMT</lastBuildDate>
+    <item>
+      <title>緊急メンテナンス続報まとめ（2026年12月5日時点）：継続中・一部復旧・復旧済み</title>
+      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
+      <description>最新の更新（2026年12月5日 18:27）：109シネマズは12月5日の発表で、シネマポイントカード会員の情報約170万件（パスワードを含む）が漏えいした可能性が新たに判明し、12月8日と9日は全劇場を休館すると発表。teketは12月3日付の公式案内で社内調査の完了と課題修正は12月10日ごろの見込み、次の進捗報告は12月11日までと判明し、主催者の連名報告申込みは12月16日18時まで。 前回（2026年12月5日 09:27）：ダイソー（店舗取り寄せを全店舗で停止中、顧客情報26万6,080件が漏えい）、大阪ガス（マイ大阪ガスなど会員向けサービスを停止中、漏えいの有無は調査中）、中部電力ミライズ「カテエネ」（申し込みと使用量照会を停止中、再開時期は未定）、北陸電力「ほくリンク」（不正アクセスの疑いで停止中、身に覚えのないポイント交換9件を確認）を新規追加。NTTドコモ「my daiz」は緊急メンテナンスが12月3日22時30分頃から順次再開したことを新規追加。109シネマズは12月7日を一部の上映を除き全劇場休館とする発表を反映。RUNNETはランナーズオンラインプレミアム会員の記事閲覧も12月4日に再開したことを反映。継続中は51件に更新。 前々回（2026年12月4日 18:27）：NTTデータ「ローンデジタルプラットフォーム」を新規追加（不正アクセスで8金融機関がローン申し込みを停止中、京都銀行の申込者情報1万638件が漏えいし26人分は本人確認書類の画像も含む、再開時期は未定）。RUNNETは大会のクリップ機能が12月4日に再開したことを反映。継続中は46件に更新。</description>
+      <pubDate>Sat, 05 Dec 2026 09:30:06 GMT</pubDate>
+      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
+      <dcterms:modified>2026-12-05T09:30:06.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
+    </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
@@ -25,17 +36,6 @@
       <pubDate>Sat, 05 Dec 2026 00:53:07 GMT</pubDate>
       <dcterms:created>2026-12-05T00:53:07.000Z</dcterms:created>
       <dcterms:modified>2026-12-05T00:53:07.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>緊急メンテナンス続報まとめ（2026年12月5日時点）：継続中・一部復旧・復旧済み</title>
-      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月5日 09:27）：ダイソー（店舗取り寄せを全店舗で停止中、顧客情報26万6,080件が漏えい）、大阪ガス（マイ大阪ガスなど会員向けサービスを停止中、漏えいの有無は調査中）、中部電力ミライズ「カテエネ」（申し込みと使用量照会を停止中、再開時期は未定）、北陸電力「ほくリンク」（不正アクセスの疑いで停止中、身に覚えのないポイント交換9件を確認）を新規追加。NTTドコモ「my daiz」は緊急メンテナンスが12月3日22時30分頃から順次再開したことを新規追加。109シネマズは12月7日を一部の上映を除き全劇場休館とする発表を反映。RUNNETはランナーズオンラインプレミアム会員の記事閲覧も12月4日に再開したことを反映。継続中は51件に更新。 前回（2026年12月4日 18:27）：NTTデータ「ローンデジタルプラットフォーム」を新規追加（不正アクセスで8金融機関がローン申し込みを停止中、京都銀行の申込者情報1万638件が漏えいし26人分は本人確認書類の画像も含む、再開時期は未定）。RUNNETは大会のクリップ機能が12月4日に再開したことを反映。継続中は46件に更新。 前々回（2026年12月4日 15:27）：オートバックスセブンのECサイト「オートスタイル」を新規追加（不正アクセスで停止中、再開未定、会員情報最大3万8,510件と配送先情報延べ11万7,170件に漏えいの可能性、不正メール約3万2,700件も確認）。富岳は12月3日の報告で侵入原因の説明が「ソフトウェア脆弱性」から「複数の個別設定の組み合わせ」へ改められ、研究成果の外部流出を示す事実は確認されていないこと、再開時期は示されなかったことを反映。継続中は45件に更新。</description>
-      <pubDate>Sat, 05 Dec 2026 00:32:21 GMT</pubDate>
-      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-12-05T00:32:21.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
     <item>
       <title>重要技術アップデート｜AI・開発ツール・MCP</title>
