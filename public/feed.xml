@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Sat, 05 Dec 2026 00:32:21 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:53:07 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第9号（2026年12月5日）：OpenSSL の ASN.1 変換のヒープバッファオーバーフロー、成立は直接呼び出しと巨大入力がそろったときだけ</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-05</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-05</guid>
+      <description>2026年12月4日から5日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の1件。OpenSSL の ASN1_mbstring_copy 等でのヒープバッファオーバーフロー（CVE-2026-7383、CVSS 8.1、OpenSSL の評価は Low、修正は 4.0.1／3.6.3／3.5.7／3.4.6／3.0.21 等）。2026年12月4日に PoC が公開され再浮上した既報分を、対象版・修正版・成立条件つきで整理した監視の第9号。</description>
+      <pubDate>Sat, 05 Dec 2026 00:53:07 GMT</pubDate>
+      <dcterms:created>2026-12-05T00:53:07.000Z</dcterms:created>
+      <dcterms:modified>2026-12-05T00:53:07.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月5日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
