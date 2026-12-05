@@ -1,0 +1,27 @@
+name: Article quality
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  article-quality:
+    name: article-quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - run: npm ci --ignore-scripts
+      - name: Test article quality gate
+        run: node --test tests/article-quality.test.mjs
+      - name: Check submitted articles
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/check-article-quality.mjs --base "$BASE_SHA" "$HEAD_SHA"

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+if ! command -v node >/dev/null 2>&1 || [ ! -d node_modules/jsdom ]; then
+  printf '%s\n' "記事品質チェックには Node.js と依存が必要です。npm ci --ignore-scripts を実行してください。" >&2
+  exit 1
+fi
+exec node scripts/check-article-quality.mjs --staged
