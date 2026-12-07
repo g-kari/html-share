@@ -363,7 +363,9 @@ test('November 10 followups distinguish partial recovery and classifications fro
 test('November 10 overseas additions distinguish publication dates, access and potential exposure', () => {
   const fire=byId.get('fireworks-ai-credentials-20261006');
   assert.equal(fire.disclosed, '2026-10-09');
-  assert.equal(fire.updated, '2026-11-20');
+  assert.ok(fire.sources.some(source => source.date === '2026-11-20'));
+  assert.equal(fire.updated, '2026-12-01');
+  assert.ok(fire.sources.some(source => source.url === 'https://corporate.epson/ja/news/info-261201.html'));
   assert.match(fire.timeline.find(item=>item.date==='2026-10-09').text, /22:00 PDT.*10月10日05:00 UTC/);
   assert.match(fire.count, /非公表.*一部アカウント.*秘密情報・モデル・データセット.*請求情報の対象範囲全体は非公表/);
   assert.match(fire.impact, /未完成モデル重み・データセット.*カード番号.*保存しておらず/);
@@ -378,4 +380,15 @@ test('November 10 overseas additions distinguish publication dates, access and p
   assert.equal(change.incident_ids.length,5);
   assert.equal(new Set(change.incident_ids).size,5);
   for(const id of change.incident_ids) assert.ok(byId.get(id).sources.every(source=>source.type==='official'));
+});
+
+test('December 3 distinguishes new incidents from linked customer follow-ups', () => {
+  const c = register.changes.find(change => change.kind === 'official_20261203_new_and_followups');
+  assert.deepEqual(c.added_ids, ['manaable-training-platform-20261125', 'mizuno-biz-manager-20261125']);
+  assert.deepEqual(c.updated_ids, ['fireworks-ai-credentials-20261006', 'plaid-karte-20261113']);
+  assert.match(byId.get(c.added_ids[0]).count, /43団体.*公表されていない/);
+  assert.match(byId.get(c.added_ids[1]).count, /2,808件.*1,433件.*全施設の合計や人数ではない/);
+  assert.match(byId.get(c.updated_ids[1]).count, /約137万件.*約4千件を含む/);
+  assert.match(html, /option value="2026-12"/);
+  assert.match(html, /security-incidents-evidence-20261203-v1\.png/);
 });
