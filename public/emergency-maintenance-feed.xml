@@ -12,14 +12,14 @@
     </image>
     <atom:link href="https://share.0g0.xyz/emergency-maintenance-feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Sat, 05 Dec 2026 09:27:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 03:27:00 GMT</lastBuildDate>
     <item>
-      <title>緊急メンテナンス続報まとめ（2026年12月5日時点）：継続中・一部復旧・復旧済み</title>
+      <title>緊急メンテナンス続報まとめ（2026年12月8日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
       <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月5日 18:27）：109シネマズは12月5日の発表で、シネマポイントカード会員の情報約170万件（パスワードを含む）が漏えいした可能性が新たに判明し、12月8日と9日は全劇場を休館すると発表。teketは12月3日付の公式案内で社内調査の完了と課題修正は12月10日ごろの見込み、次の進捗報告は12月11日までと判明し、主催者の連名報告申込みは12月16日18時まで。 前回（2026年12月5日 09:27）：ダイソー（店舗取り寄せを全店舗で停止中、顧客情報26万6,080件が漏えい）、大阪ガス（マイ大阪ガスなど会員向けサービスを停止中、漏えいの有無は調査中）、中部電力ミライズ「カテエネ」（申し込みと使用量照会を停止中、再開時期は未定）、北陸電力「ほくリンク」（不正アクセスの疑いで停止中、身に覚えのないポイント交換9件を確認）を新規追加。NTTドコモ「my daiz」は緊急メンテナンスが12月3日22時30分頃から順次再開したことを新規追加。109シネマズは12月7日を一部の上映を除き全劇場休館とする発表を反映。RUNNETはランナーズオンラインプレミアム会員の記事閲覧も12月4日に再開したことを反映。継続中は51件に更新。 前々回（2026年12月4日 18:27）：NTTデータ「ローンデジタルプラットフォーム」を新規追加（不正アクセスで8金融機関がローン申し込みを停止中、京都銀行の申込者情報1万638件が漏えいし26人分は本人確認書類の画像も含む、再開時期は未定）。RUNNETは大会のクリップ機能が12月4日に再開したことを反映。継続中は46件に更新。</description>
-      <pubDate>Sat, 05 Dec 2026 09:27:00 GMT</pubDate>
-      <dcterms:modified>2026-12-05T09:27:00.000Z</dcterms:modified>
+      <description>最新の更新（2026年12月8日 12:27）：グランブルーファンタジーの緊急メンテナンスは、公式Xが2026年12月8日に現時点での終了予定時刻を同日17時ごろと発表し、調査対応は継続中であることを反映。他のCygames4作品の終了予定は未定のまま。 前回（2026年12月8日 09:27）：applog（オロ、SaaS管理サービス）を新規追加（不正アクセスで連携サービスのID・パスワード・APIキー等が漏えいし、提供を停止中で再開は未定）。Cygamesの5作品は原因がサーバー管理会社NHNテコラスの管理サーバーへの不正アクセス（12月6日18時5分発生）と判明し、停止継続で続報は12月8日以降、グラブルは12月8日10時以前に終了しないことを反映。継続中は54件に更新。 前々回（2026年12月7日 18:27）：Cygamesの5作品（ウマ娘、グランブルーファンタジー、プリンセスコネクト！Re:Dive、デレステ、神撃のバハムート）を新規追加。2026年12月7日午後に相次いで緊急メンテナンスに入り、16時時点でも理由と終了予定時刻は示されていない。継続中は53件に更新。</description>
+      <pubDate>Tue, 08 Dec 2026 03:27:00 GMT</pubDate>
+      <dcterms:modified>2026-12-08T03:27:00.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
