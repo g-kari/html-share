@@ -61,6 +61,8 @@ const cloudflareContext = (text, urls) => /\bcloudflare\b/.test(text) || someSou
 // The regex boundaries exclude English substring collisions, while allowing
 // Japanese particles directly after a Latin product name and version suffixes.
 const PRODUCTS = [
+  { key: "cloudflare-cli", label: "Cloudflare CLI", names: /\bcloudflare[\s-]+cli(?=$|[^a-z0-9])/g,
+    source: officialPath(["developers.cloudflare.com"], /^\/(?:cf(?:\/|$)|changelog\/post\/2026-12-08-general-availability\/?$)/) },
   { key: "cloudflare-markdown-agents", label: "Markdown for Agents", names: /\bmarkdown[\s-]+for[\s-]+agents(?=$|[^a-z0-9])/g, context: cloudflareContext,
     source: officialPath(["developers.cloudflare.com"], /^\/(?:fundamentals\/reference\/markdown-for-agents|changelog\/post\/2026-10-09-markdown-for-agents-in-process-conversion)\/?$/) },
   { key: "cloudflare-clef", label: "Cloudflare Clef", names: /\b(?:cloudflare[\s-]+clef|clef-(?:omni|flash))(?=$|[^a-z0-9])/g, context: cloudflareContext,

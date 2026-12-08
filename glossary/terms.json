@@ -1,6 +1,16 @@
 {
   "terms": [
     {
+      "aliases": [
+        "Cloudflareの新CLI",
+        "Cloudflareコマンドラインツール"
+      ],
+      "category": "土台の技術",
+      "description": "端末からCloudflareの機能を操作する公式ツール。実行コマンドはcfで、設定の確認やサービスの管理に使います。",
+      "id": "cloudflare-cli",
+      "term": "Cloudflare CLI"
+    },
+    {
       "aliases": [],
       "category": "土台の技術",
       "description": "プログラムを実行する土台となるソフトウェアや実行環境のこと。",
