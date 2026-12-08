@@ -21,6 +21,18 @@
 .dependency-article .toc ul { margin: 0; padding-left: 1.35em; }
 .dependency-article section li + li { margin-top: .55rem; }
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:title" content="Codex Securityで「入っている」と「影響を受ける」を見分ける">
+  <meta property="og:description" content="Codex Security CLIの依存関係調査を公式資料で確認。機能の公開時期、四つの判定、依存ライブラリの警告を受けたときの確認順を図解。">
+  <meta property="og:url" content="https://share.0g0.xyz/codex-security-dependency-reachability">
+  <meta name="twitter:title" content="Codex Securityで「入っている」と「影響を受ける」を見分ける">
+  <meta name="twitter:description" content="Codex Security CLIの依存関係調査を公式資料で確認。機能の公開時期、四つの判定、依存ライブラリの警告を受けたときの確認順を図解。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body class="dependency-article">
 <div class="wrap">
@@ -28,7 +40,7 @@
 <main id="article">
 <header class="top">
 <h1>Codex Securityで「入っている」と「影響を受ける」を見分ける</h1>
-<p>コマンドで操作するCodex Security CLIには、自分のアプリが依存ライブラリの脆弱性の影響を受けるかをCVE番号から調べる実験機能があります。<a href="https://x.com/MalwareBibleJP/status/2130221857635029160">12月8日のX投稿</a>の主な説明はOpenAIの資料と一致します。公開は投稿より前です。<a href="https://github.com/openai/codex-security/releases/tag/npm-v0.11.0">0.11.0の公式リリース</a>で、11月25日（日本時間）には使える形で公開されていました。</p>
+<p>コマンドで操作する<a class="gloss" href="/glossary#term-codex-security" title="OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。">Codex Security</a> CLIには、自分のアプリが<a class="gloss" href="/glossary#term-dependency-library" title="アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。">依存ライブラリ</a>の脆弱性の影響を受けるかを<a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>番号から調べる実験機能があります。<a href="https://x.com/MalwareBibleJP/status/2130221857635029160">12月8日のX投稿</a>の主な説明はOpenAIの資料と一致します。公開は投稿より前です。<a href="https://github.com/openai/codex-security/releases/tag/npm-v0.11.0">0.11.0の公式リリース</a>で、11月25日（日本時間）には使える形で公開されていました。</p>
 <p>対象は依存ライブラリの警告を受け取った開発・運用担当者です。2026年12月8日に公開資料を照合しました。実際のアプリを使った調査や精度の測定は行っていません。</p>
 </header>
 <nav class="toc" aria-label="目次"><ul>

@@ -191,6 +191,11 @@
       "published": "2026-10-07T16:24:47.000Z",
       "updated": "2026-10-08T03:08:19.000Z"
     },
+    "codex-security-dependency-reachability.html": {
+      "fingerprint": "7bed700f8e82f2937823bddae7970b39c8db84e07a92d5ddb4e937f62f140bd9",
+      "published": "2026-12-08T10:28:00.000Z",
+      "updated": "2026-12-08T10:28:00.000Z"
+    },
     "comment-prototype.html": {
       "fingerprint": "e9e36384be5e40a55b9041f4aae85c5315d3278ac4852464867e56832fa34505",
       "published": "2026-10-23T14:20:15.000Z",

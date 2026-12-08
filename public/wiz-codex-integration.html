@@ -50,7 +50,7 @@ table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .7rem;text
 <div class="ttl">要点</div>
 <ol>
 <li>WizがOpenAIの<a class="gloss" href="/glossary#term-daybreak" title="OpenAIのサイバーセキュリティ向けプログラムの総称。自社のアプリケーションにある悪用可能な欠陥の発見や、防御が機能するかのテストに使うモデルを、提供形態ごとに分けて提供する。">Daybreak</a> Defense Factoryとの連携を発表しました。受け渡しの中心は新しく出た「Wiz plugin for Codex」で、Wizの検出結果と<a class="gloss" href="/glossary#term-wiz-security-graph" title="Wizがクラウド環境の資産、公開状態、IDと権限、機密データを相互の関係として表したグラフ。検出結果を攻撃経路や到達可能性と結び付けて評価するために使う。">Wiz Security Graph</a>のクラウド文脈を、そのままCodexへ届けます。新しい検出機能の発表ではなく、検出結果をコード修正までつなぐ使い方の更新です。</li>
-<li>Codexは文脈を受けて、根元のコード、Dockerfile、IaC（Infrastructure as Code）の定義を調べ、脆弱性の再現、対象を絞った修正、プルリクエストの下書きまで用意します。検出結果をCodex Securityへ引き渡して、検証と切り分け（トリアージ）に回す経路もあります。</li>
+<li>Codexは文脈を受けて、根元のコード、Dockerfile、IaC（Infrastructure as Code）の定義を調べ、脆弱性の再現、対象を絞った修正、プルリクエストの下書きまで用意します。検出結果を<a class="gloss" href="/glossary#term-codex-security" title="OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。">Codex Security</a>へ引き渡して、検証と切り分け（トリアージ）に回す経路もあります。</li>
 <li>最終判断は人の側に残ります。OpenAIの公式ページも、提案されたパッチはマージ前に開発者がレビューとテストをする前提で書かれています。自動でマージされる流れは、どちらの公式資料にも書かれていません。</li>
 <li>料金、提供開始時期、対象プランは、Wiz公式ブログにもOpenAIの公式ページにも書かれていません。この記事では未確認として分けています（本文の「未確認の点」節）。</li>
 </ol>

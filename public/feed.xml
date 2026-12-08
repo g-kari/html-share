@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 08 Dec 2026 09:29:12 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 10:28:00 GMT</lastBuildDate>
+    <item>
+      <title>Codex Securityで「入っている」と「影響を受ける」を見分ける</title>
+      <link>https://share.0g0.xyz/codex-security-dependency-reachability</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/codex-security-dependency-reachability</guid>
+      <description>Codex Security CLIの依存関係調査を公式資料で確認。機能の公開時期、四つの判定、依存ライブラリの警告を受けたときの確認順を図解。</description>
+      <pubDate>Tue, 08 Dec 2026 10:28:00 GMT</pubDate>
+      <dcterms:created>2026-12-08T10:28:00.000Z</dcterms:created>
+      <dcterms:modified>2026-12-08T10:28:00.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月8日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>

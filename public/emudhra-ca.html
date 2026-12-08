@@ -174,7 +174,7 @@
 <p class="mini">まず「どのCA一覧を使っているか」を特定し、<strong>その配布元の対策済み一覧へ更新</strong>する。cURL公式のCAバンドルは2026-10-20版を確認済み。独自指定・同梱ファイルがあればそこも確認する。</p>
 <p class="small">CLIとWebサーバーのPHPでは設定が違う場合がある。診断の生ログを公開する必要はない。証明書検証をオフにして解決しない。</p>
 <p class="source"><a href="https://www.php.net/manual/en/curl.configuration.php">PHP cURL設定</a> ／ <a href="https://www.php.net/manual/en/openssl.configuration.php">PHP OpenSSL設定</a> ／ <a href="https://getcomposer.org/doc/articles/troubleshooting.md#ssl-certificate-problem-unable-to-get-local-issuer-certificate">Composer公式のCA確認方法</a> ／ <a href="https://curl.se/docs/caextract.html">cURL公式CAバンドル</a></p>
-<div class="warning"><h4>別の話：PHP本体の緊急修正版は公開済み</h4><p>10月21日の予告は既に正式リリースへ進んでいる。PHP公式は<strong>8.5.12／8.4.27／8.3.36／8.2.35</strong>を公開し、Webリクエスト処理に関わるCVE-2026-109618／CVE-2026-109619への更新を案内している。<strong>eMudhraのCA名簿の対策とは別に管理する。</strong></p><p>さらに10月26日のWindows版<code>-1</code>再ビルドは、同じPHPソース版へBrotli修正を取り込む依存更新。PHP本体の版表示は変わらないため、<a href="/brotli-security-explained#action">Brotliの記事の確認手順</a>と配布パッケージも照合する。<a href="https://www.php.net/archive/2026.php">PHP公式の正式告知</a></p></div>
+<div class="warning"><h4>別の話：PHP本体の緊急修正版は公開済み</h4><p>10月21日の予告は既に正式リリースへ進んでいる。PHP公式は<strong>8.5.12／8.4.27／8.3.36／8.2.35</strong>を公開し、Webリクエスト処理に関わる<a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>-2026-109618／CVE-2026-109619への更新を案内している。<strong>eMudhraのCA名簿の対策とは別に管理する。</strong></p><p>さらに10月26日のWindows版<code>-1</code>再ビルドは、同じPHPソース版へBrotli修正を取り込む依存更新。PHP本体の版表示は変わらないため、<a href="/brotli-security-explained#action">Brotliの記事の確認手順</a>と配布パッケージも照合する。<a href="https://www.php.net/archive/2026.php">PHP公式の正式告知</a></p></div>
 </div></article>
 
 <article class="toolbox" id="node">
