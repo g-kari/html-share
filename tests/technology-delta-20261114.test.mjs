@@ -99,6 +99,9 @@ test('December 9 report adds three verified topics and retains prior records', (
   assert.deepEqual(data.records.slice(0, 3).map(r => r.id), ids);
   assert.deepEqual(data.changes[0].record_ids, ids);
   assert.equal(data.changes[0].date, '2026-12-09');
+  const scope = doc.querySelector('aside[aria-label="確認範囲"]');
+  const reported = scope.textContent.match(/今回の確認は追加(\d+)項目/);
+  assert.equal(Number(reported?.[1]), data.changes[0].record_ids.length);
   for (const r of data.records.slice(0, 3)) {
     assert.equal(r.date, '2026-12-08');
     const card = doc.getElementById(r.id);
