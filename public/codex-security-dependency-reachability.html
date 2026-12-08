@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex Securityで「入っている」と「影響を受ける」を見分ける</title>
+<meta name="description" content="Codex Security CLIの依存関係調査を公式資料で確認。機能の公開時期、四つの判定、依存ライブラリの警告を受けたときの確認順を図解。">
+<link rel="canonical" href="https://share.0g0.xyz/codex-security-dependency-reachability">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:image" content="https://share.0g0.xyz/assets/codex-security-dependency-ogp-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Codex Security 依存脆弱性の見分け方。CVEの通知とアプリ内部のつながりを虫眼鏡で見るイラスト。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/codex-security-dependency-ogp-v1.jpg">
+<meta name="twitter:image:alt" content="Codex Security 依存脆弱性の見分け方。CVEの通知とアプリ内部のつながりを虫眼鏡で見るイラスト。">
+<style>
+.dependency-article .wrap { max-width: 940px; }
+.dependency-article .dep-figure img { display: block; width: 100%; height: auto; }
+.dependency-article .toc ul { margin: 0; padding-left: 1.35em; }
+.dependency-article section li + li { margin-top: .55rem; }
+</style>
+</head>
+<body class="dependency-article">
+<div class="wrap">
+<div class="sitebar"><a class="brand" href="/">HTML Share</a><nav aria-label="サイト"><a href="/">一覧</a><a href="/feed.xml">RSS</a></nav></div>
+<main id="article">
+<header class="top">
+<h1>Codex Securityで「入っている」と「影響を受ける」を見分ける</h1>
+<p>コマンドで操作するCodex Security CLIには、自分のアプリが依存ライブラリの脆弱性の影響を受けるかをCVE番号から調べる実験機能があります。<a href="https://x.com/MalwareBibleJP/status/2130221857635029160">12月8日のX投稿</a>の主な説明はOpenAIの資料と一致します。公開は投稿より前です。<a href="https://github.com/openai/codex-security/releases/tag/npm-v0.11.0">0.11.0の公式リリース</a>で、11月25日（日本時間）には使える形で公開されていました。</p>
+<p>対象は依存ライブラリの警告を受け取った開発・運用担当者です。2026年12月8日に公開資料を照合しました。実際のアプリを使った調査や精度の測定は行っていません。</p>
+</header>
+<nav class="toc" aria-label="目次"><ul>
+<li><a href="#reachability">1. アプリに入っていても、その処理が使われるとは限らない</a></li>
+<li><a href="#review">2. 別のAI呼び出しが結論案を元の証拠と照合する</a></li>
+<li><a href="#verdicts">3. 四つの判定で、次に何を確認するかが変わる</a></li>
+<li><a href="#before-use">使う前に確かめること</a></li>
+<li><a href="#sources">出典と確認範囲</a></li>
+</ul></nav>
+<section aria-labelledby="reachability"><h2 id="reachability">1. アプリに入っていても、その処理が使われるとは限らない</h2>
+<p>たとえば、同じ画像ライブラリを使う二つのアプリを考えます。一方は利用者が送った画像を処理し、もう一方は運営側が用意した画像だけを扱います。もし問題の条件に「利用者が画像の内容を指定できること」が含まれるなら、二つのアプリの優先度は同じではありません。これは仕組みを説明するための例で、実在の脆弱性や安全性の断定ではありません。</p>
+<figure class="dep-figure"><img src="/assets/codex-security-dependency-levels-v1.webp" width="1440" height="480" alt="ライブラリが含まれるか、対象の処理が呼ばれるか、影響が出る条件がそろうかの三段階。" loading="lazy" decoding="async"><figcaption>図1：依存ライブラリの存在、対象処理の呼び出し、影響が出る条件を別々に確認します。</figcaption></figure>
+<p>CVEは公表された脆弱性を区別する番号です。通常の依存関係アラートは対象ライブラリとバージョンを調査する出発点になります。この機能は、アプリが読み込むライブラリの実体とそのバージョン、問題のある処理までの呼び出しも調べます。運用中のバージョン、設定、公開範囲の根拠がなければ、コードの調査だけで本番への影響を確定できません。<a href="https://github.com/openai/codex-security/blob/npm-v0.12.1/sdk/typescript/docs/dependency-exploitability.md#collect-evidence-for-the-deployed-system">OpenAIの調査ガイド</a></p>
+</section>
+<section aria-labelledby="review"><h2 id="review">2. 別のAI呼び出しが結論案を元の証拠と照合する</h2>
+<p>この実験機能は <code>cs exploitability check</code> として提供されています。Gitで管理した作業コピーを対象とし、有効にした場合だけ使えます。CLIはCVE番号から、OSVの脆弱性記録と関連するGitHubの注意情報を参照します。報告書で読めるのは、呼び出し経路、判断の根拠、残った疑問です。経路を見つけたこと自体は攻撃が起きた証拠ではありません。<a href="https://github.com/openai/codex-security/releases/tag/npm-v0.11.0">0.11.0の発表</a>・<a href="https://github.com/openai/codex-security/blob/npm-v0.12.1/sdk/typescript/docs/dependency-exploitability.md#resolve-the-advisory">公式ガイドの調査手順</a></p>
+<figure class="dep-figure"><img src="/assets/codex-security-dependency-review-v1.webp" width="1440" height="480" alt="証拠を集め、結論案を作り、別の確認工程で元の証拠と照らし合わせる流れ。" loading="lazy" decoding="async"><figcaption>図2：結論案を作る工程と、元の証拠に戻って結論案を確かめる工程が分かれています。</figcaption></figure>
+<p>調査結果からAIが結論案を作り、別のモデル呼び出しが元の調査結果と調査範囲に照らして結論案を確認します。これは別製品や別ベンダーによる監査という意味ではありません。最終確認が結論案を退けた場合は調査が止まり、完了した調査内容と止まった理由が残ります。既存エージェントから使う <code>run</code> 系は別の方式で、CLIは独立レビューのモデルを起動しません。<a href="https://github.com/openai/codex-security/blob/npm-v0.12.1/sdk/typescript/docs/dependency-exploitability.md#review-the-result-for-each-vulnerability">結論のレビュー</a>・<a href="https://github.com/openai/codex-security/blob/npm-v0.12.1/sdk/typescript/docs/dependency-exploitability.md#integrate-with-a-hosted-agent-platform">既存エージェントから使う場合</a></p>
+</section>
+<section aria-labelledby="verdicts"><h2 id="verdicts">3. 四つの判定で、次に何を確認するかが変わる</h2>
+<p>公式ガイドには次の四つの判定があります。「情報不足」は調査を終えたうえでの判定です。処理が中断した状態や未処理の状態とは区別します。<a href="https://github.com/openai/codex-security/blob/npm-v0.12.1/sdk/typescript/docs/dependency-exploitability.md#choose-the-next-action">判定の読み方</a></p>
+<ul>
+<li>悪用可能（<code>exploitable</code>）：調べた条件と根拠を確認し、対象のライブラリを更新するか呼び出しを修正します。稼働中のビルドに修正が入ったかを別に確認します。</li>
+<li>悪用の可能性あり（<code>potentially_exploitable</code>）：該当処理が使われています。本番で誰がその機能を使えるかなど、残った条件を確認しながら修正を優先します。</li>
+<li>調査範囲では該当せず（<code>ruled_out</code>）：調べた呼び出しやビルドで、どの条件を満たさなかったかを記録します。同じライブラリを使う別の機能にも当てはまるとは限りません。</li>
+<li>情報不足（<code>unknown</code>）：本番に入ったバージョンや使われる設定など、判定に足りない証拠を確認します。</li>
+</ul>
+<p>最初に行うのは、警告のCVE番号と対象バージョンを控え、該当するライブラリが本番に配ったビルドの依存一覧にあるか確認することです。リポジトリのロックファイルは手がかりですが、現在稼働しているビルドの中身とは限りません。「該当せず」を理由に更新を後回しにするなら、どのビルド・機能を調べたのかと、調べていない範囲を先に記録します。</p>
+<p>たとえばnpmの開発環境で、警告のパッケージ名が仮に <code>example-parser</code> なら、次のコマンドでその作業環境に入っているバージョンを表示できます。警告に載った名前に置き換え、対象アプリのディレクトリで実行してください。表示されない場合も、それだけで本番に入っていないとは言えません。<a href="https://docs.npmjs.com/cli/v11/commands/npm-ls/">npmの公式マニュアル</a></p>
+<pre><code>npm ls example-parser --all</code></pre>
+</section>
+<section aria-labelledby="before-use"><h2 id="before-use">使う前に確かめること</h2>
+<p>作業コピーを開くからといって、調査が完全にオフラインで済むわけではありません。公式ガイドによると、設定したモデル提供元にコードの抜粋やツールの回答を送る場合があります。社内コードを扱う前に、送信先と閲覧権限を確認してください。<a href="https://github.com/openai/codex-security/blob/npm-v0.12.1/sdk/typescript/docs/dependency-exploitability.md#security-and-limitations">公式ガイドの注意事項</a></p>
+<p>互換性にも注意が必要です。<a href="https://github.com/openai/codex-security/releases/tag/npm-v0.12.1">0.12.1のリリースノート</a>では、実行時の呼び出し記録を扱う形式などに互換性を壊す変更が記載されています。出力をCIで扱う場合はCLIのバージョンと出力形式を固定し、情報不足や中断を「影響なし」に置き換えないようにします。更新が必要と分かっている依存関係なら、この機能の導入を待たずに更新できます。</p>
+</section>
+<section aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
+<ul>
+<li><a href="https://github.com/openai/codex-security/releases/tag/npm-v0.11.0">OpenAI Codex Security CLI 0.11.0</a>：実験機能の公開と独立した確認工程。</li>
+<li><a href="https://github.com/openai/codex-security/releases/tag/npm-v0.12.1">OpenAI Codex Security CLI 0.12.1</a>と<a href="https://github.com/openai/codex-security/blob/npm-v0.12.1/sdk/typescript/docs/dependency-exploitability.md">同バージョンの公式ガイド</a>：判定、調査の範囲、変更点、送信先に関する注意。</li>
+<li><a href="https://x.com/MalwareBibleJP/status/2130221857635029160">確認対象のX投稿</a>：2026年12月8日の投稿。実験機能と判定の説明を上記資料と照合。</li>
+</ul>
+<p>確認できたのはCLIの公開記録と仕様です。各契約・アカウントでの利用可否、実プロジェクトでの精度・所要時間・費用は未確認です。</p>
+</section>
+</main>
+</div>
+<script type="module" src="/assets/site.js"></script>
+</body>
+</html>

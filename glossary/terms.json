@@ -1240,6 +1240,27 @@
       "description": "データ構造を記述するための記法と、その符号化規則の総称。証明書や暗号メッセージの形式で広く使われ、OpenSSL などのライブラリが処理する。",
       "id": "asn1",
       "term": "ASN.1"
+    },
+    {
+      "aliases": [],
+      "category": "脆弱性情報",
+      "description": "公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。",
+      "id": "cve",
+      "term": "CVE"
+    },
+    {
+      "aliases": [],
+      "category": "保護の仕組み",
+      "description": "OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。",
+      "id": "codex-security",
+      "term": "Codex Security"
+    },
+    {
+      "aliases": [],
+      "category": "土台の技術",
+      "description": "アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。",
+      "id": "dependency-library",
+      "term": "依存ライブラリ"
     }
   ],
   "version": 1
