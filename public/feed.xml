@@ -7,15 +7,15 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 08 Dec 2026 06:29:40 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:29:12 GMT</lastBuildDate>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月8日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
       <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月8日 15:27）：ジョーシス（Josys）は公式ステータスページが2026年12月8日12時ごろ完了予定への延長を経て、同日12:29に一部の機能を制限した状態で再開したことを反映し、継続中から一部復旧・段階再開へ移動（継続中は53件、一部復旧・段階再開は14件）。Cygamesはウマ娘（12月8日12:05）、プリコネR（同12:50）、デレステ（同日）の公式X続報でも終了時刻が示されず継続中で、ウマ娘とプリコネRは開催中のイベント等への対応を検討中であることを反映。 前回（2026年12月8日 12:27）：グランブルーファンタジーの緊急メンテナンスは、公式Xが2026年12月8日に現時点での終了予定時刻を同日17時ごろと発表し、調査対応は継続中であることを反映。他のCygames4作品の終了予定は未定のまま。 前々回（2026年12月8日 09:27）：applog（オロ、SaaS管理サービス）を新規追加（不正アクセスで連携サービスのID・パスワード・APIキー等が漏えいし、提供を停止中で再開は未定）。Cygamesの5作品は原因がサーバー管理会社NHNテコラスの管理サーバーへの不正アクセス（12月6日18時5分発生）と判明し、停止継続で続報は12月8日以降、グラブルは12月8日10時以前に終了しないことを反映。継続中は54件に更新。</description>
-      <pubDate>Tue, 08 Dec 2026 06:29:40 GMT</pubDate>
+      <description>最新の更新（2026年12月8日 18:27）：Cygamesの5作品は、NHNテコラスが2026年12月8日に第2報を出し当初とは異なる侵入経路による新たな不正アクセスが確認されたため、調査をやり直して緊急メンテナンスを継続し、グランブルーファンタジーの終了予定（同日17時ごろ）は未定に変更され、続報は全作品とも12月9日以降となったことを反映。プリコネRは12月9日19時配信予定の「プリコネチャンネルRe:Dive第419回」の延期も発表。 前回（2026年12月8日 15:27）：ジョーシス（Josys）は公式ステータスページが2026年12月8日12時ごろ完了予定への延長を経て、同日12:29に一部の機能を制限した状態で再開したことを反映し、継続中から一部復旧・段階再開へ移動（継続中は53件、一部復旧・段階再開は14件）。Cygamesはウマ娘（12月8日12:05）、プリコネR（同12:50）、デレステ（同日）の公式X続報でも終了時刻が示されず継続中で、ウマ娘とプリコネRは開催中のイベント等への対応を検討中であることを反映。 前々回（2026年12月8日 12:27）：グランブルーファンタジーの緊急メンテナンスは、公式Xが2026年12月8日に現時点での終了予定時刻を同日17時ごろと発表し、調査対応は継続中であることを反映。他のCygames4作品の終了予定は未定のまま。</description>
+      <pubDate>Tue, 08 Dec 2026 09:29:12 GMT</pubDate>
       <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-12-08T06:29:40.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-08T09:29:12.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
