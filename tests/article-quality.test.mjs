@@ -61,6 +61,41 @@ test("checks nested articles but not generated archives, index, report sources, 
     "reports/vulnerabilities.source.html"]) assert.equal(isArticle(p), false, p);
 });
 
+test("generated technology history cannot block an editorial pull request", () => {
+  const root = mkdtempSync(join(tmpdir(), "article-quality-generated-history-"));
+  const generated = "public/technology-updates/history/page-2.html";
+  const authored = "public/technology-updates/history-explained.html";
+  const history = (label, slug) => html("").replace("<h1>検証の流れ</h1>", "<h1>" + label + "</h1>")
+    .replace('href="https://share.0g0.xyz/example"', 'href="https://share.0g0.xyz/' + slug + '"');
+  try {
+    const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    const run = (...args) => spawnSync(process.execPath, [check, ...args], { cwd: root, encoding: "utf8" });
+    git("init", "--quiet");
+    git("config", "user.name", "Article gate fixture");
+    git("config", "user.email", "quality-fixture@example.invalid");
+    mkdirSync(join(root, "public/technology-updates/history"), { recursive: true });
+    writeFileSync(join(root, generated), history("Generated history before rotation", "technology-updates/history/page-2"));
+    git("add", "--", generated);
+    git("commit", "--quiet", "-m", "Add generated history");
+    const base = git("rev-parse", "HEAD").trim();
+    writeFileSync(join(root, generated), history("Generated history after rotation", "technology-updates/history/page-2"));
+    git("add", "--", generated);
+    let result = run("--staged");
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /対象 0 件、指摘 0 件/);
+    git("commit", "--quiet", "-m", "Rotate history page");
+    result = run("--base", base, git("rev-parse", "HEAD").trim());
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /対象 0 件、指摘 0 件/);
+    writeFileSync(join(root, authored), history("An authored article missing its explanatory figure", "technology-updates/history-explained"));
+    git("add", "--", authored);
+    result = run("--staged");
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /history-explained\.html/);
+    assert.doesNotMatch(result.stderr, /history\/page-2\.html/);
+  } finally { rmSync(root, { force: true, recursive: true }); }
+});
+
 test("staged check uses the index, not the worktree, and accepts untouched old articles", () => {
   const root = mkdtempSync(join(tmpdir(), "article-quality-test-"));
   try {

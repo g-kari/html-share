@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
 import { contentFingerprint } from "./rss-feed.mjs";
 import { routeFor, SITE_URL } from "./social-metadata.mjs";
+import { isTechnologyArchive } from "./split-technology-updates.mjs";
 
 const nonArticles = new Set([
   "404.html", "comment-prototype.html", "glossary.html", "test.html",
@@ -14,7 +15,8 @@ export function isArticle(file) {
   if (!file.startsWith("public/") || !file.endsWith(".html")) return false;
   const page = file.slice("public/".length);
   return !nonArticles.has(page) && !/(?:^|\/)index\.html$/.test(page)
-    && !/^(?:assets\/|(?:vulnerabilities|technology-updates)\/archive\/)/.test(page);
+    && !isTechnologyArchive(page)
+    && !/^(?:assets\/|vulnerabilities\/archive\/)/.test(page);
 }
 
 const text = (value) => value?.trim() ?? "";
