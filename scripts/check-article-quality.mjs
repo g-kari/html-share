@@ -30,6 +30,69 @@ function assetUrl(raw, base) {
 }
 function assetIdentity(url) { return url ? url.origin + url.pathname : null; }
 
+function localAssetPath(url, base) {
+  if (!url || url.origin !== base.origin) return null;
+  let relative;
+  try { relative = decodeURIComponent(url.pathname.slice(1)); } catch { return null; }
+  if (!relative || relative.split("/").some((part) => !part || part === "." || part === "..")) return null;
+  return "public/" + relative;
+}
+
+const asciiWhitespace = (char) => /[\t\n\f\r ]/.test(char ?? "");
+
+// An HTML srcset URL token can itself contain commas (for example a data URL).
+// Only separate URLs at trailing separators or commas outside descriptors.
+function srcsetUrls(value) {
+  const urls = [];
+  const raw = value ?? "";
+  let i = 0;
+  while (i < raw.length) {
+    while (i < raw.length && (asciiWhitespace(raw[i]) || raw[i] === ",")) i++;
+    const start = i;
+    while (i < raw.length && !asciiWhitespace(raw[i])) i++;
+    if (i === start) break;
+    const token = raw.slice(start, i);
+    urls.push(token.replace(/,+$/, ""));
+    if (token.endsWith(",")) continue;
+    let parens = 0;
+    while (i < raw.length) {
+      const char = raw[i++];
+      if (char === "," && parens === 0) break;
+      if (char === "(") parens++;
+      else if (char === ")" && parens > 0) parens--;
+    }
+  }
+  return urls;
+}
+
+function figureImages(body) {
+  return [...body.querySelectorAll("figure img")].filter((el) => !el.closest(ignored)
+    && el.style.display !== "none" && el.style.visibility !== "hidden");
+}
+
+function responsiveUrls(img) {
+  const urls = srcsetUrls(img.getAttribute("srcset"));
+  if (img.parentElement?.localName === "picture") {
+    for (let node = img.previousElementSibling; node; node = node.previousElementSibling) {
+      if (node.localName === "source") urls.push(...srcsetUrls(node.getAttribute("srcset")));
+    }
+  }
+  return urls;
+}
+
+function referencedRemovedImages(file, html, removed) {
+  const { window } = new JSDOM(html);
+  try {
+    const expected = new URL(routeFor(file.slice("public/".length)), SITE_URL);
+    const { head, body } = window.document;
+    const social = [...head.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')]
+      .map((el) => el.getAttribute("content"));
+    const figures = figureImages(body).flatMap((el) => [el.getAttribute("src"), ...responsiveUrls(el)]);
+    return new Set([...social, ...figures].map((src) => localAssetPath(assetUrl(src, expected), expected))
+      .filter((asset) => removed.has(asset)));
+  } finally { window.close(); }
+}
+
 export function articleProblems(file, html, hasFile) {
   const errors = [];
   const fail = (message) => errors.push(message);
@@ -62,6 +125,10 @@ export function articleProblems(file, html, hasFile) {
   if (!/^https:\/\//i.test(og ?? "") || !social || twitter !== og
       || social.origin === expected.origin && social.pathname === "/assets/html-share-card-v1.png") {
     fail("記事専用の公開HTTPS画像を og:image と twitter:image に同じURLで指定してください。");
+  }
+  const socialFile = localAssetPath(social, expected);
+  if (social?.origin === expected.origin && (!socialFile || !hasFile(socialFile))) {
+    fail("OGP画像のファイルがコミット対象にない: " + social.pathname);
   }
   if (!meaningful(metas("og:image:alt", "property")[0]?.content)
       || !meaningful(metas("twitter:image:alt")[0]?.content)) {
@@ -99,10 +166,8 @@ export function articleProblems(file, html, hasFile) {
       bad.push("OGP・アイコン・プレースホルダーは本文の説明図に数えない"); return false;
     }
     if (image.origin === expected.origin) {
-      let relative;
-      try { relative = decodeURIComponent(image.pathname.slice(1)); } catch { relative = ""; }
-      if (!relative || relative.split("/").some((segment) => !segment || segment === "." || segment === "..")
-          || !hasFile("public/" + relative)) {
+      const imageFile = localAssetPath(image, expected);
+      if (!imageFile || !hasFile(imageFile)) {
         bad.push("本文画像のファイルがコミット対象にない: " + image.pathname); return false;
       }
     }
@@ -110,6 +175,17 @@ export function articleProblems(file, html, hasFile) {
   });
   if (!valid) fail("本文に説明図を1点以上入れてください。figure 内の画像に代替文と figcaption を付けます。"
     + ([...new Set(bad)].length ? " 確認結果: " + [...new Set(bad)].slice(0,4).join("／") : " OGPのみでは通りません。"));
+  // A valid fallback or a second figure does not keep a missing selected source
+  // from breaking the image on a narrow or high-density screen.
+  const responsive = new Map();
+  for (const img of figureImages(doc.body)) {
+    for (const source of responsiveUrls(img)) {
+      const url = assetUrl(source, expected);
+      const path = localAssetPath(url, expected);
+      if (path && !hasFile(path)) responsive.set(path, url.pathname);
+    }
+  }
+  for (const path of responsive.values()) fail("本文画像の切替候補がコミット対象にない: " + path);
   doc.defaultView?.close();
   return errors;
 }
@@ -151,6 +227,19 @@ export function main(args = process.argv.slice(2)) {
     for (const message of articleProblems(file, html, hasFile)) {
       console.error(file + ": " + message);
       failures++;
+    }
+  }
+  // An asset-only change can break an otherwise unchanged article. Check the
+  // selected commit/index (never the working tree) even when another figure survives.
+  const removed = new Set(paths(git("diff", "--name-only", "-z", "--no-renames",
+    "--diff-filter=DT", ...diff, "--", "public/")).filter((file) => !hasFile(file)));
+  if (removed.size) {
+    for (const file of [...tracked].filter(isArticle).filter(hasFile)) {
+      const html = git("show", head + ":" + file);
+      for (const asset of referencedRemovedImages(file, html, removed)) {
+        console.error(file + ": 参照したまま削除または置換された画像: " + asset);
+        failures++;
+      }
     }
   }
   console.log("記事品質: 対象 " + articles + " 件、指摘 " + failures + " 件");
