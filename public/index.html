@@ -126,7 +126,7 @@
       <details class="guide-item" data-guide-section="search"><summary>本文まで探す・更新を受け取る</summary><div><p>下の検索はスペース区切りのAND検索です。RSSは申込みなしで購読アプリに追加できます。</p><ul><li><a href="#site-search">本文を検索する</a></li><li><a href="/feed.xml">全ページの更新RSS</a></li><li><a href="/vulnerabilities-feed.xml">脆弱性の更新RSS</a></li><li><a href="/security-incidents-feed.xml">事案の更新RSS</a></li><li><a href="/emergency-maintenance-feed.xml">緊急メンテナンスの更新RSS</a></li></ul></div></details>
     </div>
     <div id="site-guide-enhanced" aria-label="ページの探し方と購読" hidden></div>
-    <form id="site-search" class="search" role="search" data-index="/assets/search/index-81a45c25a8525a6d.json" hidden>
+    <form id="site-search" class="search" role="search" data-index="/assets/search/index-2c5b5085098680d9.json" hidden>
       <label for="search-query">タイトル・本文を検索</label>
       <div class="search-controls">
         <input id="search-query" name="q" type="search" placeholder="例：Cloudflare 日本語" maxlength="200" enterkeyhint="search" autocomplete="off" aria-describedby="search-help search-status">
@@ -140,6 +140,14 @@
     <section id="search-results" class="grid" aria-label="検索結果" hidden></section>
     <button id="search-more" type="button" hidden>さらに20件を表示</button>
     <section id="page-list" class="grid" aria-label="共有ページ一覧">
+
+      <article class="card">
+        <a href="/technology-updates">
+          <h2>重要技術アップデート｜AI・開発ツール・MCP</h2>
+          <p>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</p>
+          <code>/technology-updates</code>
+        </a>
+      </article>
 
       <article class="card">
         <a href="/glossary">
@@ -170,14 +178,6 @@
           <h2>CVE監視 第9号（2026年12月5日）：OpenSSL の ASN.1 変換のヒープバッファオーバーフロー、成立は直接呼び出しと巨大入力がそろったときだけ</h2>
           <p>2026年12月4日から5日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の1件。OpenSSL の ASN1_mbstring_copy 等でのヒープバッファオーバーフロー（CVE-2026-7383、CVSS 8.1、OpenSSL の評価は Low、修正は 4.0.1／3.6.3／3.5.7／3.4.6／3.0.21 等）。2026年12月4日に PoC が公開され再浮上した既報分を、対象版・修正版・成立条件つきで整理した監視の第9号。</p>
           <code>/cve-watch-2026-12-05</code>
-        </a>
-      </article>
-
-      <article class="card">
-        <a href="/technology-updates">
-          <h2>重要技術アップデート｜AI・開発ツール・MCP</h2>
-          <p>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</p>
-          <code>/technology-updates</code>
         </a>
       </article>
 
