@@ -1290,6 +1290,25 @@
       "description": "証明書や鍵などのデータを、Base64で符号化し、開始行と終了行で囲んで表すテキスト形式。OpenSSLなどのライブラリが読み書きする。",
       "id": "pem",
       "term": "PEM"
+    },
+    {
+      "aliases": [
+        "Range Requests",
+        "レンジリクエスト"
+      ],
+      "category": "土台の技術",
+      "description": "HTTPで応答の一部だけを求めるリクエスト。Rangeヘッダで範囲を指定し、サーバーは指定された部分だけを返す。",
+      "id": "range-request",
+      "term": "Rangeリクエスト"
+    },
+    {
+      "aliases": [
+        "HRR"
+      ],
+      "category": "土台の技術",
+      "description": "TLSのハンドシェイクで、サーバーがクライアントへ追加の情報を求めてやり直しを指示する応答。ClientHelloの受け入れ条件を調整するために送られる。",
+      "id": "hello-retry-request",
+      "term": "HelloRetryRequest"
     }
   ],
   "version": 1
