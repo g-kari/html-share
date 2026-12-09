@@ -1376,6 +1376,58 @@
       "description": "外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。",
       "id": "artex",
       "term": "ARTEX"
+    },
+    {
+      "aliases": [
+        "ローカルLLM"
+      ],
+      "category": "AI基盤",
+      "description": "文章の入力や回答の生成を自分の端末で処理するAI。モデルのダウンロードや外部連携に通信を使うかは別に確認します。",
+      "id": "local-ai",
+      "term": "ローカルAI"
+    },
+    {
+      "aliases": [],
+      "category": "AI基盤",
+      "description": "自分の端末で言語モデルを動かすツール。コマンドでモデルを取得して実行でき、クラウド機能を止める設定があります。",
+      "id": "ollama",
+      "term": "Ollama"
+    },
+    {
+      "aliases": [],
+      "category": "AI基盤",
+      "description": "言語モデルを画面から選んで使うPC向けアプリ。ダウンロードしたモデルでローカル推論ができ、クラウドなどの選択肢とは別です。",
+      "id": "lm-studio",
+      "term": "LM Studio"
+    },
+    {
+      "aliases": [
+        "Application Security Verification Standard"
+      ],
+      "category": "セキュリティ",
+      "description": "認証やアクセス制御など、Webアプリで確認する安全対策の要件をまとめたOWASPの標準です。",
+      "id": "owasp-asvs",
+      "term": "OWASP ASVS"
+    },
+    {
+      "aliases": [
+        "オープンソースソフトウェア",
+        "Open Source Software"
+      ],
+      "category": "土台の技術",
+      "description": "ソースコードを入手でき、ライセンスの条件に沿って利用・改変・再配布できるソフトウェア。コードの公開だけでは利用条件は決まりません。",
+      "id": "oss",
+      "term": "OSS"
+    },
+    {
+      "aliases": [
+        "セルフホスト",
+        "Self-hosting"
+      ],
+      "category": "土台の技術",
+      "description": "サービスを自分が管理するPCやサーバーで動かす運用。外部のAIを使うか、データをどこに送るかは別の確認です。",
+      "id": "self-hosting",
+      "term": "自己ホスト"
     }
   ],
   "version": 1
