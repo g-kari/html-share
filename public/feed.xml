@@ -7,7 +7,34 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 09 Dec 2026 09:31:06 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:52:32 GMT</lastBuildDate>
+    <item>
+      <title>AIペンテストは何をする？ ARTEXとAWS Continuumの違い</title>
+      <link>https://share.0g0.xyz/ai-penetration-testing-artex</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ai-penetration-testing-artex</guid>
+      <description>AIペンテストが自動化する範囲、ARTEXの旧公開版と商用版、AWS Continuumの提供状況、導入時に人が担う判断を整理します。</description>
+      <pubDate>Wed, 09 Dec 2026 09:52:32 GMT</pubDate>
+      <dcterms:created>2026-12-09T09:52:32.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T09:52:32.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ペネトレーションテストとは？ 脆弱性診断との違い</title>
+      <link>https://share.0g0.xyz/penetration-testing-basics</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/penetration-testing-basics</guid>
+      <description>ペネトレーションテストの目的、脆弱性診断・レッドチームとの違い、許可と範囲の決め方、報告書の読み方を請求書アプリの例で解説します。</description>
+      <pubDate>Wed, 09 Dec 2026 09:52:32 GMT</pubDate>
+      <dcterms:created>2026-12-09T09:52:32.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T09:52:32.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ペンテストサービスの選び方。費用と納品物を比較する</title>
+      <link>https://share.0g0.xyz/penetration-testing-services-guide</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/penetration-testing-services-guide</guid>
+      <description>専門家への個別依頼、PTaaS、AI支援型を、向く場面・見積もり単位・納品物・再検証の条件で比べます。</description>
+      <pubDate>Wed, 09 Dec 2026 09:52:32 GMT</pubDate>
+      <dcterms:created>2026-12-09T09:52:32.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T09:52:32.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月8日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>

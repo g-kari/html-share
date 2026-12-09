@@ -26,13 +26,24 @@
 .series .related-list{display:flex;flex-wrap:wrap;gap:.35em 1.2em;padding:0;list-style:none}
 .series .readable{overflow-wrap:anywhere}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:title" content="AIペンテストは何をする？ ARTEXとAWS Continuumの違い">
+  <meta property="og:description" content="AIペンテストが自動化する範囲、ARTEXの旧公開版と商用版、AWS Continuumの提供状況、導入時に人が担う判断を整理します。">
+  <meta property="og:url" content="https://share.0g0.xyz/ai-penetration-testing-artex">
+  <meta name="twitter:title" content="AIペンテストは何をする？ ARTEXとAWS Continuumの違い">
+  <meta name="twitter:description" content="AIペンテストが自動化する範囲、ARTEXの旧公開版と商用版、AWS Continuumの提供状況、導入時に人が担う判断を整理します。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <div class="sitebar"><a class="brand" href="/">HTML Share</a><nav aria-label="サイト"><a href="/">一覧</a> <a href="/feed.xml">RSS</a></nav></div>
 <main class="wrap series" id="main">
 <article class="readable">
 <header class="top">
-<p class="kicker folio">ペンテスト入門 / 02</p>
+<p class="kicker folio"><a class="gloss" href="/glossary#term-penetration-test" title="持ち主が承認した範囲で、どのような被害が実際に起こり得るかを確認するセキュリティテスト。">ペンテスト</a>入門 / 02</p>
 <h1>AIペンテストは何をする？ ARTEXとAWS Continuumの違い</h1>
 <p class="lead"><strong>最近のAIペンテストには報告書づくりだけでなく、許可されたアプリの検証を担当し、証拠と修正案を返すものがあります。</strong></p>
 <p>開発・セキュリティ担当向けに、コードの検査、動くアプリの検証、人が引き受ける判断を分けます。</p>
@@ -46,7 +57,7 @@
 <li><a href="#sources">出典と確認範囲</a></li>
 </ol></nav>
 <section aria-labelledby="levels"><h2 id="levels">1. コードを見ることと、動くアプリを調べることは違う</h2>
-<p>コードや依存ライブラリを見る検査は、使っている部品とコードにある弱点の候補を絞ります。稼働中のアプリの検証では運用設定やログイン後の権限も含め、実際の動作を観測します。設計を見て将来のリスクを洗い出す脅威モデリングも別です。</p>
+<p>コードや<a class="gloss" href="/glossary#term-dependency-library" title="アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。">依存ライブラリ</a>を見る検査は、使っている部品とコードにある弱点の候補を絞ります。稼働中のアプリの検証では運用設定やログイン後の権限も含め、実際の動作を観測します。設計を見て将来のリスクを洗い出す<a class="gloss" href="/glossary#term-threat-modeling" title="設計や構成を見て、守るもの、想定される危険、対策の優先度を整理する作業。">脅威モデリング</a>も別です。</p>
 <p>たとえば別部署の架空請求書を見られないかが心配なら、コードの確認結果と、許可された検証環境での結果は別々に記録します。未検証を「安全」と表示しません。</p>
 <dl class="figure-grid">
 <div><dt>設計</dt><dd>脅威モデリングでリスクを洗い出す</dd></div>
@@ -55,7 +66,7 @@
 </dl>
 </section>
 <section aria-labelledby="artex"><h2 id="artex">2. ARTEXはモデル名ではなく、検証を担うソフトウェア</h2>
-<p>ARTEX（アーテックス）は外部の大規模言語モデル（LLM）を使うテスト基盤です。元の公開版は2026年10月8日に非公開となりました。提供元は現在公開されているコピーを公式最新版とみなさないよう案内しています。企業向けのARTEX ProはRedAgents.aiで審査済み企業へ提供するという説明です。価格、契約・データ保管の条件、安全制御の実効性は独立に確認できていません。<a href="https://threatbook.io/blog/artex-official-faq-from-threatbook">ThreatBookの公式FAQ</a></p>
+<p><a class="gloss" href="/glossary#term-artex" title="外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。">ARTEX</a>（アーテックス）は外部の大規模言語モデル（LLM）を使うテスト基盤です。元の公開版は2026年10月8日に非公開となりました。提供元は現在公開されているコピーを公式最新版とみなさないよう案内しています。企業向けのARTEX ProはRedAgents.aiで審査済み企業へ提供するという説明です。価格、契約・データ保管の条件、安全制御の実効性は独立に確認できていません。<a href="https://threatbook.io/blog/artex-official-faq-from-threatbook">ThreatBookの公式FAQ</a></p>
 <p>JPCERT/CCは10月23日の注意喚起で、ARTEXなどを使った悪用の試行を報告しました。CERT-EUは世界で悪用を観測し、自組織の管轄に対する活動にARTEXが使われた可能性は高いと評価しています。すべての国内事案がARTEXによるものとは言えません。<a href="https://www.jpcert.or.jp/at/2026/at260030.html">JPCERT/CCの注意喚起</a>・<a href="https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex">CERT-EUの注意喚起</a></p>
 <dl class="figure-grid">
 <div><dt>旧公開版</dt><dd>元のリポジトリは非公開</dd></div>
@@ -64,7 +75,7 @@
 </dl>
 </section>
 <section aria-labelledby="aws"><h2 id="aws">3. AWSはデプロイに合わせた検証を一般提供</h2>
-<p>AWS Continuum for penetration testingは旧AWS Security Agentです。AWSは2026年3月31日にオンデマンド版を一般提供しました。12月1日にはデプロイ時の継続テストと脅威モデリングも一般提供しました。継続テストは許可された動作環境での確認、脅威モデリングは設計・コードからリスクを洗い出す機能です。<a href="https://aws.amazon.com/about-aws/whats-new/2026/03/aws-security-agent-ondemand-penetration/">3月の公式発表</a>・<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/">12月の公式発表</a></p>
+<p><a class="gloss" href="/glossary#term-aws-continuum" title="クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。">AWS Continuum</a> for penetration testingは旧AWS Security Agentです。AWSは2026年3月31日にオンデマンド版を一般提供しました。12月1日にはデプロイ時の継続テストと脅威モデリングも一般提供しました。継続テストは許可された動作環境での確認、脅威モデリングは設計・コードからリスクを洗い出す機能です。<a href="https://aws.amazon.com/about-aws/whats-new/2026/03/aws-security-agent-ondemand-penetration/">3月の公式発表</a>・<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/">12月の公式発表</a></p>
 <p>東京で使えるかは新旧の画面を分けて確認します。AWSの比較表では、旧画面の対応地域に東京が含まれ、新しい統合画面は米国2地域です。選んだ画面と機能で、使える地域やデータの処理場所が同じとは限りません。<a href="https://docs.aws.amazon.com/continuum/latest/userguide/pt-security-agent-comparison.html">AWSの新旧画面比較</a></p>
 <dl class="figure-grid">
 <div><dt>2026年3月31日</dt><dd>AWSのオンデマンド版を一般提供</dd></div>
