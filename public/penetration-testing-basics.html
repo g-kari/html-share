@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ペネトレーションテストとは？ 脆弱性診断との違い</title>
+<meta name="description" content="ペネトレーションテストの目的、脆弱性診断・レッドチームとの違い、許可と範囲の決め方、報告書の読み方を請求書アプリの例で解説します。">
+<link rel="canonical" href="https://share.0g0.xyz/penetration-testing-basics">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://share.0g0.xyz/assets/penetration-testing-basics-ogp-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="弱点を探す、影響を確かめる、気づいて対応するという3つの検査目的の図">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/penetration-testing-basics-ogp-v1.jpg">
+<meta name="twitter:image:alt" content="弱点を探す、影響を確かめる、気づいて対応するという3つの検査目的の図">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.wrap.series{max-width:990px}
+.series .folio{font-variant-numeric:tabular-nums;letter-spacing:.09em;border-bottom:1px solid var(--line);padding-bottom:.55em}
+.series .figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin:1.15em 0;gap:.6em 1.15em;padding:0}
+.series .figure-grid>div{border-top:2px solid var(--line);min-width:0;padding:.55em 0 .2em}
+.series .figure-grid dt{font-weight:800}.series .figure-grid dd{margin:.25em 0 0}
+.series figure{margin-inline:0}.series figure img{display:block;width:100%;height:auto}
+.series .related-list{display:flex;flex-wrap:wrap;gap:.35em 1.2em;padding:0;list-style:none}
+.series .readable{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="sitebar"><a class="brand" href="/">HTML Share</a><nav aria-label="サイト"><a href="/">一覧</a> <a href="/feed.xml">RSS</a></nav></div>
+<main class="wrap series" id="main">
+<article class="readable">
+<header class="top">
+<p class="kicker folio">ペンテスト入門 / 01</p>
+<h1>ペネトレーションテストとは？ 脆弱性診断との違い</h1>
+<p class="lead"><strong>ペネトレーションテストは持ち主の許可を得て、決めた範囲で「どんな被害が起こり得るか」を確かめるテストです。</strong></p>
+<p>初めて診断を依頼する人と、報告を受け取る開発チーム向けに、何を頼み、結果をどう読むかを整理します。</p>
+<p class="note">2026年12月9日確認。公的な指針をもとに説明します。請求書アプリは架空の例で、実環境の試験はしていません。</p>
+</header>
+<nav class="toc" aria-label="目次"><ol>
+<li><a href="#invoice">請求書アプリなら、何を確かめる？</a></li>
+<li><a href="#comparison">脆弱性診断・ペンテスト・レッドチームは何が違う？</a></li>
+<li><a href="#permission">テスト前の約束に、何を書く？</a></li>
+<li><a href="#result">指摘は「確認できたこと」と「まだ不明なこと」を分ける</a></li>
+<li><a href="#recheck">修正後は「拒否」と「正しく使える」を両方見る</a></li>
+<li><a href="#sources">出典と確認範囲</a></li>
+</ol></nav>
+<section aria-labelledby="invoice"><h2 id="invoice">1. 請求書アプリなら、何を確かめる？</h2>
+<p>営業部の人に経理部の請求書が見えてはいけないアプリを考えます。検証環境には各部署のテスト用アカウントと架空の請求書だけを用意します。この例で確かめるのは、誰に何が見えるかです。</p>
+<p>別部署の見本が表示されたなら、その条件では閲覧制限が働かなかったと分かります。請求書を変更できるか、本番の顧客データにも同じ問題があるかは別です。報告では観測した結果と推測を分けます。</p>
+<figure><img src="/assets/penetration-testing-basics-figure-v1.webp" width="1200" height="675" decoding="async" alt="自分の部署の架空請求書は見え、別の部署の請求書は見えないことを示す図"><figcaption>図は架空の請求書アプリが守るべき状態。修正後は「他部署には見えない」と「自部署では見える」を両方確認します。</figcaption></figure>
+</section>
+<section aria-labelledby="comparison"><h2 id="comparison">2. 脆弱性診断・ペンテスト・レッドチームは何が違う？</h2>
+<p>3つは互いの代替ではありません。脆弱性診断にも手作業はあり、レッドチーム演習にも技術的な確認はあります。呼び名が重なる場合は、対象と納品物で比べます。<a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2025/tbl5kb000000ag23-att/tbl5kb000000ag9u.pdf#page=21">IPA掲載の脆弱性診断内製化ガイド</a>・<a href="https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html">ECBのTIBER-EU</a></p>
+<dl class="figure-grid">
+<div><dt>脆弱性診断</dt><dd>弱点と修正候補を広く探す</dd></div>
+<div><dt>ペンテスト</dt><dd>想定した被害が起こり得るかを見る</dd></div>
+<div><dt>レッドチーム</dt><dd>組織が気づいて対処できるかも確かめる</dd></div>
+</dl>
+</section>
+<section aria-labelledby="permission"><h2 id="permission">3. テスト前の約束に、何を書く？</h2>
+<p>持ち主と、対象・除外対象、使うアカウントとデータ、実施時間、許容する影響、止める条件と連絡先を文書に残します。証拠に含まれる情報をどこに保管し、いつ消すかも決めます。この取り決めを実施ルール（ROE）と呼びます。</p>
+<p>自社のアプリを確認する許可だけでは、本番環境や連携先の決済サービスまで対象にはなりません。範囲を増やすときは、先にその対象の持ち主と合意します。<a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-115.pdf#page=67">NIST SP 800-115</a></p>
+<dl class="figure-grid">
+<div><dt>実施前</dt><dd>対象・除外、時間、テスト用の権限</dd></div>
+<div><dt>異常時</dt><dd>中断条件、停止できる担当、連絡先</dd></div>
+<div><dt>実施後</dt><dd>証拠の保存先、保管期間、廃棄方法</dd></div>
+</dl>
+</section>
+<section aria-labelledby="result"><h2 id="result">4. 指摘は「確認できたこと」と「まだ不明なこと」を分ける</h2>
+<p>「権限に問題あり」だけでなく、「検証環境で一般権限のアカウントから、別部署の架空請求書を閲覧できた。変更は未検証」と書きます。環境、権限、期待した動作、観測した結果、情報を伏せた証拠があれば、開発チームが修正の優先度を判断できます。</p>
+<p>指摘が0件でも、未検証の対象や条件まで安全とは言えません。逆に、検証結果があるなら、その条件に根拠を絞ることで過大評価も防げます。</p>
+<dl class="figure-grid">
+<div><dt>確認済み</dt><dd>架空の請求書を閲覧できた</dd></div>
+<div><dt>未確認</dt><dd>変更できるかは確かめていない</dd></div>
+<div><dt>対象外</dt><dd>本番の請求書は扱っていない</dd></div>
+</dl>
+</section>
+<section aria-labelledby="recheck"><h2 id="recheck">5. 修正後は「拒否」と「正しく使える」を両方見る</h2>
+<p>請求書の例では画面でボタンを隠すだけでなく、請求書を返す側が閲覧権限を判断するように直します。別部署には表示されず、正当な部署には表示されることを同じ条件で確かめます。同じ問題を戻さないため、この確認を自動テストに残せます。<a href="https://owasp.org/projects/web-security-testing-guide/">OWASP Web Security Testing Guide</a></p>
+<p>最初の依頼は「ペンテストをしたい」より、「一般ユーザーに別部署の請求書が見えないことを確かめたい」と一文にすると、確認範囲と受け取りたい結果が決まります。</p>
+<dl class="figure-grid">
+<div><dt>拒否の確認</dt><dd>他部署のテスト用アカウントには表示しない</dd></div>
+<div><dt>許可の確認</dt><dd>正当な部署のテスト用アカウントには表示する</dd></div>
+</dl>
+</section>
+<section aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
+<p><a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-115.pdf#page=67">NIST SP 800-115</a> は技術的な検証と実施ルールの根拠です。<a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2025/tbl5kb000000ag23-att/tbl5kb000000ag9u.pdf#page=21">IPA掲載ガイド</a> と <a href="https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html">ECB TIBER-EU</a> は目的の違いを説明するために参照しました。個別のサービスがどの範囲を検証するかは契約で確認してください。</p>
+</section>
+<nav class="links" aria-label="シリーズの関連記事"><h2 id="related">関連記事</h2><ul class="related-list">
+<li><a href="/ai-penetration-testing-artex">AIペンテストは何をする？ ARTEXとAWS Continuumの違い</a></li>
+<li><a href="/penetration-testing-services-guide">ペンテストサービスの選び方。費用と納品物を比較する</a></li>
+</ul></nav></article></main><script type="module" src="/assets/site.js"></script></body></html>
