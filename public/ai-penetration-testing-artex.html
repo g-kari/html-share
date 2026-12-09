@@ -25,6 +25,13 @@
 .series figure{margin-inline:0}.series figure img{display:block;width:100%;height:auto}
 .series .related-list{display:flex;flex-wrap:wrap;gap:.35em 1.2em;padding:0;list-style:none}
 .series .readable{overflow-wrap:anywhere}
+.series .observed-share{border-block:1px solid var(--line);padding:.65rem 0;margin:1.6rem 0}
+.series .observed-share dl div{display:grid;grid-template-columns:minmax(8.5rem,14rem) minmax(0,1fr);gap:.45rem;padding:.45rem 0}
+.series .observed-share dt{font-weight:740}
+.series .observed-share dd{display:grid;grid-template-columns:minmax(0,1fr) 4.15rem;align-items:center;gap:.5rem;margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.series .observed-share meter{display:block;width:100%;height:1rem;accent-color:var(--accent)}
+.series .observed-share meter::-webkit-meter-optimum-value{background:var(--accent)}
+@media(max-width:460px){.series .observed-share dl div{grid-template-columns:minmax(0,1fr)}}
 </style>
   <!-- html-share: social metadata -->
   <meta property="og:site_name" content="HTML Share">
@@ -48,10 +55,13 @@
 <p class="lead"><strong>最近のAIペンテストには報告書づくりだけでなく、許可されたアプリの検証を担当し、証拠と修正案を返すものがあります。</strong></p>
 <p>開発・セキュリティ担当向けに、コードの検査、動くアプリの検証、人が引き受ける判断を分けます。</p>
 <p class="note">2026年12月9日確認。提供元の発表と公的機関の観測を照合しました。製品の起動・性能比較・実環境での検証はしていません。</p>
+<p class="note artex-entry"><strong>ARTEXはモデルではなく、AIに仕事を割り振るソフトです。</strong> ClaudeやGPTは連携先の例で、「無検閲モデル」が必須ではありません。最近の観測ではARTEXが目立ちますが、多く見つかったのは公開管理画面であって、被害の件数ではありません。<a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBIの注意喚起</a>・<a href="https://www.recordedfuture.com/blog/ai-assisted-attack-infrastructure">Recorded Futureの観測</a></p>
 </header>
 <nav class="toc" aria-label="目次"><ol>
 <li><a href="#levels">コードを見ることと、動くアプリを調べることは違う</a></li>
 <li><a href="#artex">ARTEXはモデル名ではなく、検証を担うソフトウェア</a></li>
+<li><a href="#artex-model">ClaudeとARTEXは別物。「無検閲」は必須ではない</a></li>
+<li><a href="#artex-trends">最近多く観測されたのはARTEX。数字は被害件数ではない</a></li>
 <li><a href="#aws">AWSはデプロイに合わせた検証を一般提供</a></li>
 <li><a href="#guard">検証を任せても、許可と停止の判断は人が持つ</a></li>
 <li><a href="#sources">出典と確認範囲</a></li>
@@ -83,7 +93,40 @@
 <p>元の公開版と商用版を同じものとして扱わない理由は、作り手だけでなく、範囲の制御や記録の取り方が違うからです。CERT-EUは旧公開版について、指示やモデルが範囲を守ることに依存し、技術的に強制する仕組みはないと説明しています。商用版の許可確認、操作の監査、データ分離は提供元の説明です。旧公開版についての観測だけで商用版の安全性を判断することも、商用版の説明を第三者のコピーに当てはめることもできません。<a href="https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex">CERT-EUの旧公開版の説明</a>・<a href="https://threatbook.io/blog/artex-official-faq-from-threatbook">提供元による版の比較</a></p>
 <p>防御側は、まず「ARTEXという名前が見えたか」より、自分のサービスで何が起きたかを確認します。たとえば公開する予定のない社内管理画面が、インターネットから見える構成になっていないかを資産台帳と公開設定で照合します。不審な通信があれば、同じ時間帯の入口のログ、認証記録、アプリの操作記録を突き合わせ、接続の試行だけか、実際に情報が読まれたり変更されたりしたかを分けます。一つの通信元やブラウザー名だけでツールや被害は断定しません。<a href="https://www.jpcert.or.jp/at/2026/at260030.html">JPCERT/CCの対策と観測範囲</a></p>
 </section>
-<section aria-labelledby="aws"><h2 id="aws">3. AWSはデプロイに合わせた検証を一般提供</h2>
+<section aria-labelledby="artex-model"><h2 id="artex-model">3. ClaudeとARTEXは別物。「無検閲」は必須ではない</h2>
+<p>身近な例でいうと、<strong>モデルは作業案を考える人、ARTEXは担当を割り振って結果を集める進行役、接続や権限は会社の鍵</strong>です。モデルが何かを提案しても、接続先と権限を実行環境で制限すれば、許可しない操作はそこで止められます。逆に、進行役に広い権限を渡すと、モデル側の拒否だけでは対象外への操作を防げないことがあります。</p>
+<figure><img src="/assets/ai-penetration-testing-artex-artex-model-layers-20261209.webp" width="1200" height="600" loading="lazy" decoding="async" alt="左は案を考えるAI、中央は作業を割り振るソフト、右は接続や停止を管理する人の図"><figcaption>モデル、作業を進めるソフト、実行の許可は別々です。鍵や停止の権限をモデルの返答だけで決めないようにします。</figcaption></figure>
+<dl class="figure-grid">
+<div><dt>Claude・GPTなどのモデル</dt><dd>文を理解し、次に何を確認するかを提案する。モデル提供元による利用制限の対象。</dd></div>
+<div><dt>ARTEXなどの実行基盤</dt><dd>検証作業を分け、工程ごとの結果を受け取る。モデルそのものではない。</dd></div>
+<div><dt>実行環境と管理者</dt><dd>接続できる場所、読めるデータ、使える権限、止める人を決める。モデルや製品の外側でも制限する。</dd></div>
+</dl>
+<h3 id="artex-model-evidence">「対応している」「現場で使われた」「被害を出した」は別</h3>
+<p>11月13日の<a href="https://www.ic3.gov/CSA/2026/261113.pdf">FBI資料</a>は、ARTEXは自前のモデルを持たず、外部モデルの例としてAnthropicのClaudeとOpenAIのGPTを挙げています。これは連携先の例であり、いま提供中の全バージョンの動作確認でも、特定事件でのモデルの断定でもありません。ここでのClaudeはモデルの名前で、コード作業用アプリの<a href="https://code.claude.com/docs/en/overview">Claude Code</a>とは別です。</p>
+<p>ここでいう「無検閲モデル」は、通常なら拒否する依頼にも応じやすくなるよう安全制御を弱めたモデル、という俗称です。重みが公開されていること、自分のサーバーで動くこと、安全制御が弱いことは、それぞれ別の話です。<a href="https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/">Oktaの12月1日報告</a>は、この種の基盤の調査で商用と公開重みの両方を確認し、制御を弱めたモデルを使った別の基盤の事例も報告しています。ARTEXの必須条件という意味ではありません。</p>
+<p>設定ファイルの表記は、実際にAPIが呼ばれたことや、指摘が正しかったことの証明にはなりません。一方、<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">Anthropic自身の9月報告</a>は、自社が把握して止めたClaudeの悪用をまとめています。ARTEXの事例とは別の観測ですが、商用モデルだから悪用が起きない、とは言えない根拠です。</p>
+</section>
+<section aria-labelledby="artex-trends"><h2 id="artex-trends">4. 最近多く観測されたのはARTEX。数字は被害件数ではない</h2>
+<p><strong>2026年12月9日時点で確認できたのは、ARTEXが観測で目立ち、CyberStrikeAIなど他の基盤も実際の事案に結びつけられていること</strong>です。「一番強いツール」や「世界で一番多い攻撃」まで調べたデータではありません。</p>
+<figure><img src="/assets/ai-penetration-testing-artex-artex-observed-panels-20261209.webp" width="1200" height="600" loading="lazy" decoding="async" alt="公開管理画面を数える調査と、実際の事件を確かめる調査を分けた図"><figcaption>公開管理画面の数は、関係する機材やサービスの見つかり方を表します。実際の被害の件数を数える調査とは別です。</figcaption></figure>
+<div class="observed-share" role="group" aria-labelledby="artex-count-title">
+<h3 id="artex-count-title">11月1〜28日、確認できた公開管理画面のホストに占める割合</h3>
+<dl>
+<div><dt>ARTEX</dt><dd><meter min="0" max="100" value="66.5" aria-label="ARTEX">66.5%</meter> <strong>66.5%</strong></dd></div>
+<div><dt>CyberStrikeAI</dt><dd><meter min="0" max="100" value="19.9" aria-label="CyberStrikeAI">19.9%</meter> <strong>19.9%</strong></dd></div>
+<div><dt>PentAGI</dt><dd><meter min="0" max="100" value="8.5" aria-label="PentAGI">8.5%</meter> <strong>8.5%</strong></dd></div>
+</dl>
+<p>出典：<a href="https://www.recordedfuture.com/blog/ai-assisted-attack-infrastructure">Recorded FutureのInsikt Group</a>。主な3種類を掲載。1台で複数の基盤を使うことがあり、集計は重複します。カナダの公的機関は別の観測範囲でARTEXを約46%としています。観測範囲や集計条件がそろっていないため、2つの数字から増減や世界全体の割合は出せません。<a href="https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks">カナダの注意喚起</a></p>
+</div>
+<h3 id="artex-december">12月の続報は「管理画面」「実事案」を分けて読む</h3>
+<ul>
+<li><strong>12月1日：</strong>Microsoftは、通信事業者の侵害に関わった運用基盤をCyberStrikeAIに関連づけました。ARTEX以外の例です。<a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/">Microsoftの調査</a></li>
+<li><strong>12月5日：</strong>FBIは、政府や民間への実際の活動をもとにARTEXを含む複数の基盤を注意喚起しました。この資料の『Super Intelligence（SI）』はFBIの呼び方で、個別のモデルの能力を測った数字ではありません。すべての事案がARTEXとは限らず、一つの目印だけで製品は特定できません。<a href="https://www.ic3.gov/PSA/2026/PSA261205">FBIの追加注意喚起</a></li>
+<li><strong>12月7〜8日：</strong>CyphoはARTEXなど複数の基盤に関する公開状態の記録を調べ、実際に確認できた事象と、ファイルから読み取れる意図を区別しました。Silent PushもCyberStrikeAIの管理画面を継続的に観測。どちらも被害の総数ではありません。<a href="https://cypho.io/blogs/inside-exposed-artex-cyberstrikeai-operator-workspaces">Cypho</a>・<a href="https://www.silentpush.com/blog/tracking-cyberstrikeai-consoles/">Silent Push</a></li>
+</ul>
+<p>管理画面を見つけた段階、そこから通信が来た段階、実際の読み取りや変更を確認した段階は違います。自社では「AIらしい通信」を探すだけで終えず、公開設定、認証ログ、管理操作の記録を合わせて確かめます。</p>
+</section>
+<section aria-labelledby="aws"><h2 id="aws">5. AWSはデプロイに合わせた検証を一般提供</h2>
 <p><a class="gloss" href="/glossary#term-aws-continuum" title="クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。">AWS Continuum</a> for penetration testingは旧AWS Security Agentです。AWSは2026年3月31日にオンデマンド版を一般提供しました。12月1日にはデプロイ時の継続テストと脅威モデリングも一般提供しました。継続テストは許可された動作環境での確認、脅威モデリングは設計・コードからリスクを洗い出す機能です。<a href="https://aws.amazon.com/about-aws/whats-new/2026/03/aws-security-agent-ondemand-penetration/">3月の公式発表</a>・<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/">12月の公式発表</a></p>
 <figure><img src="/assets/ai-penetration-testing-artex-aws-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="一度だけのカレンダー、繰り返しの時計と配布物、構成図を描いて設計を確認する人を並べた図"><figcaption>必要なときに一度調べる、公開のタイミングに合わせて調べる、設計を見直す、という別々の用途です。利用画面ごとに使える機能を確認します。</figcaption></figure>
 <p>東京で使えるかは新旧の画面を分けて確認します。AWSの比較表では、旧画面の対応地域に東京が含まれ、新しい統合画面は米国2地域です。選んだ画面と機能で、使える地域やデータの処理場所が同じとは限りません。<a href="https://docs.aws.amazon.com/continuum/latest/userguide/pt-security-agent-comparison.html">AWSの新旧画面比較</a></p>
@@ -96,10 +139,12 @@
 <dl class="figure-grid"><div><dt>両方の画面</dt><dd>ペンテスト、レポート、指摘を修正した後の再確認、脅威モデリング。</dd></div><div><dt>旧Security Agent画面のみ</dt><dd>AWSの比較表では、定期実行、デプロイ工程からの継続テスト、実行前の費用見積もり、一時停止と再開。</dd></div><div><dt>画面をまたぐ場合</dt><dd>テストと指摘のデータは画面ごとに分かれる。同じアプリの記録は片方にそろえる。</dd></div></dl>
 <p>つまり「12月に継続テストが一般提供された」と「新しい統合画面から継続テストを使える」は同じ意味ではありません。公開前に一度だけ見る案件と、デプロイのたびに見る案件では、必要な機能が違います。契約前に利用する画面の比較表で、欲しい機能が列にあるかを確認します。<a href="https://docs.aws.amazon.com/continuum/latest/userguide/pt-security-agent-comparison.html">AWS公式の画面別機能表</a></p>
 </section>
-<section aria-labelledby="guard"><h2 id="guard">4. 検証を任せても、許可と停止の判断は人が持つ</h2>
+<section aria-labelledby="guard"><h2 id="guard">6. 検証を任せても、許可と停止の判断は人が持つ</h2>
 <p>導入するなら、まず事前検証環境だけを対象にします。書面で対象と除外を決め、接続先はAIへの指示文だけでなくネットワークでも制限します。実データではなく合成データを使い、テスト用アカウントの権限と有効期限を絞ります。</p>
 <p>人は実行の承認、監視と即時停止、ログの保管、指摘の採否と修正優先度を担当します。結果は確認済み・未確認・対象外に分けます。対外向けの監査や複数環境にまたがる評価はAIの結果だけでは終えません。<a href="https://docs.aws.amazon.com/securityagent/latest/userguide/security-guidance.html">AWSの安全上の考慮事項</a></p>
 <figure><img src="/assets/ai-penetration-testing-artex-figure-v1.webp" width="1200" height="614" decoding="async" alt="AIは候補と証拠の整理を担当し、人は検証範囲、停止、結果の判断を担当する図"><figcaption>AIが検証を担当しても、何を許可するか、いつ止めるか、何を直すかは人が決めます。図は役割の区別で、特定製品の画面ではありません。</figcaption></figure>
+<h3 id="artex-defender-first">守る側が最初に見るのは、公開範囲と認証後の操作</h3>
+<p>例えば外から見える管理画面を資産台帳と照らし合わせ、社内用なら公開設定を閉じます。不審なアクセスがあれば、入口の記録とログイン後の操作を同じ時間帯で確認。「アクセスを試みた」「ログインできた」「データを読んだり設定を変えたりした」を分けると、どこまで調べて何を止めるか判断できます。<a href="https://www.ic3.gov/PSA/2026/PSA261205">FBIの防御勧告</a></p>
 <h3 id="ai-review">「指摘0件」より、確認した範囲が明記されているかを見る</h3>
 <p>試すなら、いきなり組織全体を対象にせず、対象と担当者が確定しているアプリ1つで評価します。報告書のサンプルに対象アプリと版、確認した利用者の権限、検証環境、結果、未確認の理由、修正担当、再確認の結果が分けて書かれているかを見ます。たとえば一般利用者だけ確認し、管理者向け機能は対象外だったなら、管理者の欄はゼロ件ではなく対象外です。<a href="https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/">OWASPの報告書ガイド</a></p>
 <p>発注・採用の判断では、①対象外への接続を誰が止められるか、②何を外部に送り、いつ消せるか、③指摘ごとに人が確認できる証拠を返せるか、④止めた後に何を確認して再開するか、を先にそろえます。たとえば検証中に共有の認証サービスのエラーが増えたら、テストの成否よりサービス保護を優先し、担当者が止めて影響を確かめる、という合意です。</p>
