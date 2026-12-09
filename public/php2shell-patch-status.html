@@ -242,7 +242,7 @@
           <tbody>
             <tr><th scope="row">Zero 1</th><td>PHP 8.5.12で条件付き未認証RCEのHTTPログと、セッション破棄を報告。RCE経路はserializer不一致や悪用に使える既存コード（gadget）等の条件を含む。</td></tr>
             <tr><th scope="row">Zero 2</th><td>既知の#24488を特定HTTP処理でクラッシュ・DoSに到達させたと主張。RCEは未提示。</td></tr>
-            <tr><th scope="row">Zero 4</th><td>ASANビルドでUAF。同形PoCは通常ビルドでは異常が表面化しないと記載。RCEは未提示。</td></tr>
+            <tr><th scope="row">Zero 4</th><td>ASANビルドで<a class="gloss" href="/glossary#term-use-after-free" title="解放したメモリ領域を、その後もプログラムが使い続ける不具合。停止やメモリの破壊、場合によっては意図しないコード実行につながることがある。">UAF</a>。同形PoCは通常ビルドでは異常が表面化しないと記載。RCEは未提示。</td></tr>
             <tr><th scope="row">Zero 3</th><td>分析のみ。</td></tr>
           </tbody>
         </table>
