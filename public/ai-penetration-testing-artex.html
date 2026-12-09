@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIペンテストは何をする？ ARTEXとAWS Continuumの違い</title>
+<meta name="description" content="AIペンテストが自動化する範囲、ARTEXの旧公開版と商用版、AWS Continuumの提供状況、導入時に人が担う判断を整理します。">
+<link rel="canonical" href="https://share.0g0.xyz/ai-penetration-testing-artex">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://share.0g0.xyz/assets/ai-penetration-testing-artex-ogp-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="許可した範囲、AIによる検証、人による判断を分けた図">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/ai-penetration-testing-artex-ogp-v1.jpg">
+<meta name="twitter:image:alt" content="許可した範囲、AIによる検証、人による判断を分けた図">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.wrap.series{max-width:990px}
+.series .folio{font-variant-numeric:tabular-nums;letter-spacing:.09em;border-bottom:1px solid var(--line);padding-bottom:.55em}
+.series .figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin:1.15em 0;gap:.6em 1.15em;padding:0}
+.series .figure-grid>div{border-top:2px solid var(--line);min-width:0;padding:.55em 0 .2em}
+.series .figure-grid dt{font-weight:800}.series .figure-grid dd{margin:.25em 0 0}
+.series figure{margin-inline:0}.series figure img{display:block;width:100%;height:auto}
+.series .related-list{display:flex;flex-wrap:wrap;gap:.35em 1.2em;padding:0;list-style:none}
+.series .readable{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="sitebar"><a class="brand" href="/">HTML Share</a><nav aria-label="サイト"><a href="/">一覧</a> <a href="/feed.xml">RSS</a></nav></div>
+<main class="wrap series" id="main">
+<article class="readable">
+<header class="top">
+<p class="kicker folio">ペンテスト入門 / 02</p>
+<h1>AIペンテストは何をする？ ARTEXとAWS Continuumの違い</h1>
+<p class="lead"><strong>最近のAIペンテストには報告書づくりだけでなく、許可されたアプリの検証を担当し、証拠と修正案を返すものがあります。</strong></p>
+<p>開発・セキュリティ担当向けに、コードの検査、動くアプリの検証、人が引き受ける判断を分けます。</p>
+<p class="note">2026年12月9日確認。提供元の発表と公的機関の観測を照合しました。製品の起動・性能比較・実環境での検証はしていません。</p>
+</header>
+<nav class="toc" aria-label="目次"><ol>
+<li><a href="#levels">コードを見ることと、動くアプリを調べることは違う</a></li>
+<li><a href="#artex">ARTEXはモデル名ではなく、検証を担うソフトウェア</a></li>
+<li><a href="#aws">AWSはデプロイに合わせた検証を一般提供</a></li>
+<li><a href="#guard">検証を任せても、許可と停止の判断は人が持つ</a></li>
+<li><a href="#sources">出典と確認範囲</a></li>
+</ol></nav>
+<section aria-labelledby="levels"><h2 id="levels">1. コードを見ることと、動くアプリを調べることは違う</h2>
+<p>コードや依存ライブラリを見る検査は、使っている部品とコードにある弱点の候補を絞ります。稼働中のアプリの検証では運用設定やログイン後の権限も含め、実際の動作を観測します。設計を見て将来のリスクを洗い出す脅威モデリングも別です。</p>
+<p>たとえば別部署の架空請求書を見られないかが心配なら、コードの確認結果と、許可された検証環境での結果は別々に記録します。未検証を「安全」と表示しません。</p>
+<dl class="figure-grid">
+<div><dt>設計</dt><dd>脅威モデリングでリスクを洗い出す</dd></div>
+<div><dt>コード</dt><dd>コードや依存ライブラリから弱点の候補を探す</dd></div>
+<div><dt>稼働アプリ</dt><dd>許可した検証環境で動作を確かめる</dd></div>
+</dl>
+</section>
+<section aria-labelledby="artex"><h2 id="artex">2. ARTEXはモデル名ではなく、検証を担うソフトウェア</h2>
+<p>ARTEX（アーテックス）は外部の大規模言語モデル（LLM）を使うテスト基盤です。元の公開版は2026年10月8日に非公開となりました。提供元は現在公開されているコピーを公式最新版とみなさないよう案内しています。企業向けのARTEX ProはRedAgents.aiで審査済み企業へ提供するという説明です。価格、契約・データ保管の条件、安全制御の実効性は独立に確認できていません。<a href="https://threatbook.io/blog/artex-official-faq-from-threatbook">ThreatBookの公式FAQ</a></p>
+<p>JPCERT/CCは10月23日の注意喚起で、ARTEXなどを使った悪用の試行を報告しました。CERT-EUは世界で悪用を観測し、自組織の管轄に対する活動にARTEXが使われた可能性は高いと評価しています。すべての国内事案がARTEXによるものとは言えません。<a href="https://www.jpcert.or.jp/at/2026/at260030.html">JPCERT/CCの注意喚起</a>・<a href="https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex">CERT-EUの注意喚起</a></p>
+<dl class="figure-grid">
+<div><dt>旧公開版</dt><dd>元のリポジトリは非公開</dd></div>
+<div><dt>商用版</dt><dd>審査済み企業向けと提供元が説明</dd></div>
+<div><dt>悪用観測</dt><dd>公的機関の観測。全事案の原因は示さない</dd></div>
+</dl>
+</section>
+<section aria-labelledby="aws"><h2 id="aws">3. AWSはデプロイに合わせた検証を一般提供</h2>
+<p>AWS Continuum for penetration testingは旧AWS Security Agentです。AWSは2026年3月31日にオンデマンド版を一般提供しました。12月1日にはデプロイ時の継続テストと脅威モデリングも一般提供しました。継続テストは許可された動作環境での確認、脅威モデリングは設計・コードからリスクを洗い出す機能です。<a href="https://aws.amazon.com/about-aws/whats-new/2026/03/aws-security-agent-ondemand-penetration/">3月の公式発表</a>・<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/">12月の公式発表</a></p>
+<p>東京で使えるかは新旧の画面を分けて確認します。AWSの比較表では、旧画面の対応地域に東京が含まれ、新しい統合画面は米国2地域です。選んだ画面と機能で、使える地域やデータの処理場所が同じとは限りません。<a href="https://docs.aws.amazon.com/continuum/latest/userguide/pt-security-agent-comparison.html">AWSの新旧画面比較</a></p>
+<dl class="figure-grid">
+<div><dt>2026年3月31日</dt><dd>AWSのオンデマンド版を一般提供</dd></div>
+<div><dt>2026年12月1日</dt><dd>継続テストと脅威モデリングを一般提供</dd></div>
+</dl>
+</section>
+<section aria-labelledby="guard"><h2 id="guard">4. 検証を任せても、許可と停止の判断は人が持つ</h2>
+<p>導入するなら、まず事前検証環境だけを対象にします。書面で対象と除外を決め、接続先はAIへの指示文だけでなくネットワークでも制限します。実データではなく合成データを使い、テスト用アカウントの権限と有効期限を絞ります。</p>
+<p>人は実行の承認、監視と即時停止、ログの保管、指摘の採否と修正優先度を担当します。結果は確認済み・未確認・対象外に分けます。対外向けの監査や複数環境にまたがる評価はAIの結果だけでは終えません。<a href="https://docs.aws.amazon.com/securityagent/latest/userguide/security-guidance.html">AWSの安全上の考慮事項</a></p>
+<figure><img src="/assets/ai-penetration-testing-artex-figure-v1.webp" width="1200" height="614" decoding="async" alt="AIは候補と証拠の整理を担当し、人は検証範囲、停止、結果の判断を担当する図"><figcaption>AIが検証を担当しても、何を許可するか、いつ止めるか、何を直すかは人が決めます。図は役割の区別で、特定製品の画面ではありません。</figcaption></figure>
+</section>
+<section aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
+<p>悪用の観測は<a href="https://www.jpcert.or.jp/at/2026/at260030.html">JPCERT/CC</a>と<a href="https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex">CERT-EU</a>、製品の提供条件は<a href="https://threatbook.io/blog/artex-official-faq-from-threatbook">ThreatBook</a>と<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/">AWS</a>の説明です。機能の網羅性、誤判定率、各組織での監査適合、商用版の安全制御は検証していません。</p>
+</section>
+<nav class="links" aria-label="シリーズの関連記事"><h2 id="related">関連記事</h2><ul class="related-list">
+<li><a href="/penetration-testing-basics">ペネトレーションテストとは？ 脆弱性診断との違い</a></li>
+<li><a href="/penetration-testing-services-guide">ペンテストサービスの選び方。費用と納品物を比較する</a></li>
+</ul></nav></article></main><script type="module" src="/assets/site.js"></script></body></html>

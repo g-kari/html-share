@@ -1309,6 +1309,73 @@
       "description": "TLSのハンドシェイクで、サーバーがクライアントへ追加の情報を求めてやり直しを指示する応答。ClientHelloの受け入れ条件を調整するために送られる。",
       "id": "hello-retry-request",
       "term": "HelloRetryRequest"
+    },
+    {
+      "aliases": [
+        "ペンテスト",
+        "浸透テスト",
+        "Penetration Testing"
+      ],
+      "category": "セキュリティ",
+      "description": "持ち主が承認した範囲で、どのような被害が実際に起こり得るかを確認するセキュリティテスト。",
+      "id": "penetration-test",
+      "term": "ペネトレーションテスト"
+    },
+    {
+      "aliases": [
+        "Vulnerability Assessment"
+      ],
+      "category": "セキュリティ",
+      "description": "システムやアプリの弱点を調べ、修正や確認が必要な箇所を洗い出す作業。",
+      "id": "vulnerability-assessment",
+      "term": "脆弱性診断"
+    },
+    {
+      "aliases": [
+        "レッドチーム",
+        "Red Team Exercise"
+      ],
+      "category": "セキュリティ",
+      "description": "許可された条件で技術的な対策だけでなく、組織が異常に気づき対処できるかを確かめる演習。",
+      "id": "red-team",
+      "term": "レッドチーム演習"
+    },
+    {
+      "aliases": [
+        "Rules of Engagement",
+        "ROE"
+      ],
+      "category": "セキュリティ",
+      "description": "テストの対象と除外、実施時間、停止条件、連絡先などについて関係者が事前に合意した取り決め。",
+      "id": "rules-of-engagement",
+      "term": "実施ルール"
+    },
+    {
+      "aliases": [
+        "Penetration Testing as a Service"
+      ],
+      "category": "セキュリティ",
+      "description": "ペネトレーションテストの依頼、報告、修正後の確認などを専用のサービスで扱う提供形態。",
+      "id": "ptaas",
+      "term": "PTaaS"
+    },
+    {
+      "aliases": [
+        "Threat Modeling"
+      ],
+      "category": "セキュリティ",
+      "description": "設計や構成を見て、守るもの、想定される危険、対策の優先度を整理する作業。",
+      "id": "threat-modeling",
+      "term": "脅威モデリング"
+    },
+    {
+      "aliases": [
+        "アーテックス"
+      ],
+      "category": "セキュリティ",
+      "description": "外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。",
+      "id": "artex",
+      "term": "ARTEX"
     }
   ],
   "version": 1
