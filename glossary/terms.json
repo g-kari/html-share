@@ -1271,6 +1271,25 @@
       "description": "アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。",
       "id": "dependency-library",
       "term": "依存ライブラリ"
+    },
+    {
+      "aliases": [
+        "Use After Free",
+        "UAF"
+      ],
+      "category": "セキュリティ",
+      "description": "解放したメモリ領域を、その後もプログラムが使い続ける不具合。停止やメモリの破壊、場合によっては意図しないコード実行につながることがある。",
+      "id": "use-after-free",
+      "term": "解放後使用"
+    },
+    {
+      "aliases": [
+        "Privacy-Enhanced Mail"
+      ],
+      "category": "土台の技術",
+      "description": "証明書や鍵などのデータを、Base64で符号化し、開始行と終了行で囲んで表すテキスト形式。OpenSSLなどのライブラリが読み書きする。",
+      "id": "pem",
+      "term": "PEM"
     }
   ],
   "version": 1
