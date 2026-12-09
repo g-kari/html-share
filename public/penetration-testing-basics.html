@@ -26,13 +26,24 @@
 .series .related-list{display:flex;flex-wrap:wrap;gap:.35em 1.2em;padding:0;list-style:none}
 .series .readable{overflow-wrap:anywhere}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:title" content="ペネトレーションテストとは？ 脆弱性診断との違い">
+  <meta property="og:description" content="ペネトレーションテストの目的、脆弱性診断・レッドチームとの違い、許可と範囲の決め方、報告書の読み方を請求書アプリの例で解説します。">
+  <meta property="og:url" content="https://share.0g0.xyz/penetration-testing-basics">
+  <meta name="twitter:title" content="ペネトレーションテストとは？ 脆弱性診断との違い">
+  <meta name="twitter:description" content="ペネトレーションテストの目的、脆弱性診断・レッドチームとの違い、許可と範囲の決め方、報告書の読み方を請求書アプリの例で解説します。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <div class="sitebar"><a class="brand" href="/">HTML Share</a><nav aria-label="サイト"><a href="/">一覧</a> <a href="/feed.xml">RSS</a></nav></div>
 <main class="wrap series" id="main">
 <article class="readable">
 <header class="top">
-<p class="kicker folio">ペンテスト入門 / 01</p>
+<p class="kicker folio"><a class="gloss" href="/glossary#term-penetration-test" title="持ち主が承認した範囲で、どのような被害が実際に起こり得るかを確認するセキュリティテスト。">ペンテスト</a>入門 / 01</p>
 <h1>ペネトレーションテストとは？ 脆弱性診断との違い</h1>
 <p class="lead"><strong>ペネトレーションテストは持ち主の許可を得て、決めた範囲で「どんな被害が起こり得るか」を確かめるテストです。</strong></p>
 <p>初めて診断を依頼する人と、報告を受け取る開発チーム向けに、何を頼み、結果をどう読むかを整理します。</p>
@@ -52,7 +63,7 @@
 <figure><img src="/assets/penetration-testing-basics-figure-v1.webp" width="1200" height="675" decoding="async" alt="自分の部署の架空請求書は見え、別の部署の請求書は見えないことを示す図"><figcaption>図は架空の請求書アプリが守るべき状態。修正後は「他部署には見えない」と「自部署では見える」を両方確認します。</figcaption></figure>
 </section>
 <section aria-labelledby="comparison"><h2 id="comparison">2. 脆弱性診断・ペンテスト・レッドチームは何が違う？</h2>
-<p>3つは互いの代替ではありません。脆弱性診断にも手作業はあり、レッドチーム演習にも技術的な確認はあります。呼び名が重なる場合は、対象と納品物で比べます。<a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2025/tbl5kb000000ag23-att/tbl5kb000000ag9u.pdf#page=21">IPA掲載の脆弱性診断内製化ガイド</a>・<a href="https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html">ECBのTIBER-EU</a></p>
+<p>3つは互いの代替ではありません。<a class="gloss" href="/glossary#term-vulnerability-assessment" title="システムやアプリの弱点を調べ、修正や確認が必要な箇所を洗い出す作業。">脆弱性診断</a>にも手作業はあり、<a class="gloss" href="/glossary#term-red-team" title="許可された条件で技術的な対策だけでなく、組織が異常に気づき対処できるかを確かめる演習。">レッドチーム演習</a>にも技術的な確認はあります。呼び名が重なる場合は、対象と納品物で比べます。<a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2025/tbl5kb000000ag23-att/tbl5kb000000ag9u.pdf#page=21">IPA掲載の脆弱性診断内製化ガイド</a>・<a href="https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html">ECBのTIBER-EU</a></p>
 <dl class="figure-grid">
 <div><dt>脆弱性診断</dt><dd>弱点と修正候補を広く探す</dd></div>
 <div><dt>ペンテスト</dt><dd>想定した被害が起こり得るかを見る</dd></div>
@@ -60,7 +71,7 @@
 </dl>
 </section>
 <section aria-labelledby="permission"><h2 id="permission">3. テスト前の約束に、何を書く？</h2>
-<p>持ち主と、対象・除外対象、使うアカウントとデータ、実施時間、許容する影響、止める条件と連絡先を文書に残します。証拠に含まれる情報をどこに保管し、いつ消すかも決めます。この取り決めを実施ルール（ROE）と呼びます。</p>
+<p>持ち主と、対象・除外対象、使うアカウントとデータ、実施時間、許容する影響、止める条件と連絡先を文書に残します。証拠に含まれる情報をどこに保管し、いつ消すかも決めます。この取り決めを<a class="gloss" href="/glossary#term-rules-of-engagement" title="テストの対象と除外、実施時間、停止条件、連絡先などについて関係者が事前に合意した取り決め。">実施ルール</a>（ROE）と呼びます。</p>
 <p>自社のアプリを確認する許可だけでは、本番環境や連携先の決済サービスまで対象にはなりません。範囲を増やすときは、先にその対象の持ち主と合意します。<a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-115.pdf#page=67">NIST SP 800-115</a></p>
 <dl class="figure-grid">
 <div><dt>実施前</dt><dd>対象・除外、時間、テスト用の権限</dd></div>
