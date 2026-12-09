@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか</title>
+<meta name="description" content="米テック8社の共同声明を、HTTPS・アプリ更新・バックアップの身近な例で解説。Cloudflareと元サーバーの違い、Nginxの確認、米連邦政府の期限を整理。">
+<link rel="canonical" href="https://share.0g0.xyz/joint-statement-post-quantum-cryptography">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか">
+<meta property="og:description" content="米テック8社の共同声明を、HTTPS・アプリ更新・バックアップの身近な例で解説。Cloudflareと元サーバーの違い、Nginxの確認、米連邦政府の期限を整理。">
+<meta property="og:url" content="https://share.0g0.xyz/joint-statement-post-quantum-cryptography">
+<meta property="og:image" content="https://share.0g0.xyz/assets/pqc-joint-statement-ogp-v2.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="耐量子暗号へ。米テック8社の共同声明。鍵と電子署名の図。">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://share.0g0.xyz/assets/pqc-joint-statement-ogp-v2.jpg">
+<meta name="twitter:image:alt" content="耐量子暗号へ。米テック8社の共同声明。鍵と電子署名の図。">
+<style>
+.report{line-height:1.78}.report h1{line-height:1.24;text-wrap:balance}.report h2{line-height:1.4}.report section{padding:1rem 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}.report p,.report dd{max-width:75ch}.report a,.report code{overflow-wrap:anywhere}.report .date{font-size:.9rem}.report .toc{display:flex;gap:.45rem 1.05rem;flex-wrap:wrap;margin:1.35rem 0}.report .toc a{padding-block:.25rem}.report :target{scroll-margin-top:2rem}.report figure{margin:1.2rem 0;max-width:760px}.report figure img{display:block;width:100%;height:auto}.report figcaption{padding-top:.5rem;font-size:.92rem}.report .use-list{margin:1rem 0}.report .use-list div{display:grid;grid-template-columns:minmax(9rem,1fr) minmax(0,3fr);gap:.35rem 1.25rem;padding:.85rem 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}.report .use-list div:first-child{border-top:0}.report dt,.report summary{font-weight:700}.report dd{margin:0}.report summary{cursor:pointer;padding:.55rem 0;text-decoration:underline;text-underline-offset:.2em}.report summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}.report pre{max-width:100%;overflow-x:auto;padding:.65rem;border:1px solid color-mix(in srgb,currentColor 28%,transparent)}.report .route{list-style:none;padding:0;display:flex;gap:.5rem 1.1rem;flex-wrap:wrap;font-weight:700}.report .route li+li::before{content:'→';padding-right:1.1rem}.report #sources+ol{padding-left:1.5rem}.report #sources+ol li{padding-block:.18rem}@media(max-width:590px){.report .use-list div{grid-template-columns:1fr}.report .route{gap:.2rem .7rem}.report .route li+li::before{padding-right:.7rem}}
+</style>
+  <!-- html-share: social metadata -->
+  <meta property="og:site_name" content="HTML Share">
+  <meta name="twitter:title" content="耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか">
+  <meta name="twitter:description" content="米テック8社の共同声明を、HTTPS・アプリ更新・バックアップの身近な例で解説。Cloudflareと元サーバーの違い、Nginxの確認、米連邦政府の期限を整理。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
+</head><body><div class="wrap">
+<nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><div><a href="/">一覧</a> <a href="/feed.xml">RSS</a></div></nav>
+<main class="report">
+<header>
+<h1>耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか</h1>
+<p class="date">確認日：<time datetime="2026-12-03">2026年12月3日</time>（日本時間）。米テック8社の共同声明は12月2日付。</p>
+<p><strong>今の暗号の一部が将来破られる前に、通信の鍵を作る仕組みや、アプリの更新が本物か確かめる仕組みを替えよう。</strong> これが耐量子暗号（<a class="gloss" href="/glossary#term-post-quantum-cryptography" title="量子コンピュータでも解読が難しいよう設計された暗号アルゴリズムの総称。NISTが標準化を進め、鍵交換用のML-KEMや署名用のML-DSAなどが標準になっている。">PQC</a>）への移行です。米テック8社が移行の加速を支持しました。暗号がすでに破られたという発表でも、今日パスワードを変えろという話でもありません。<sup><a href="#s1">[1]</a> <a href="#s3">[3]</a></sup></p>
+</header>
+<nav class="toc" aria-label="記事内"><a href="#summary">身近な例</a><a href="#background">なぜ今か</a><a href="#migration">CloudflareとNginx</a><a href="#standards">暗号の役割</a><a href="#statement">8社の声明</a><a href="#us">米政府の期限</a><a href="#unknowns">未確認点</a><a href="#sources">出典</a></nav>
+
+<section aria-labelledby="summary"><h2 id="summary">何に使う？ 何を更新する？</h2>
+<dl class="use-list">
+<div><dt>ブラウザーでサイトを開く</dt><dd>HTTPSは、ブラウザーとサーバーが通信の鍵を作り、その鍵で中身を守ります。<strong>利用者はブラウザーやOSを通常どおり更新。</strong> サイト運営側は、最初にHTTPSを受けるCDN・ロードバランサー・Webサーバーのうち、実際に鍵を作る場所を確認します。<sup><a href="#s5">[5]</a> <a href="#s7">[7]</a></sup></dd></div>
+<div><dt>アプリやOSの更新を受け取る</dt><dd>電子署名で、配布元と改ざんの有無を確認します。<strong>配布側は署名ツールや鍵管理サービス、受け取る側は更新機能や検証ライブラリ</strong>が対象です。署名側だけ先に切り替えると、古い端末では更新を受け取れない場合があります。対応状況を配布元に確認します。<sup><a href="#s5">[5]</a> <a href="#s6">[6]</a></sup></dd></div>
+<div><dt>バックアップでデータを保管する</dt><dd>保存データが共通鍵暗号で守られているだけなら、今回の公開鍵方式の移行で、そのまま交換対象になるわけではありません。<strong>バックアップを送る経路と、暗号鍵をどう渡すか・誰が管理するか</strong>を分けて確認します。<sup><a href="#s6">[6]</a></sup></dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="background"><h2 id="background">今日の通信が、数年後にも秘密である必要はある？</h2>
+<p>十分な能力を持つ<a class="gloss" href="/glossary#term-quantum-computer" title="量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。">量子コンピュータ</a>ーが実用化すると、RSAや楕円曲線を使う従来の公開鍵方式が破られるおそれがあります。共同声明は、実際に暗号が破られたとは述べていません。<sup><a href="#s6">[6]</a></sup></p>
+<p>たとえば、公開前の企画書をHTTPSで送ったとします。暗号化された通信の記録だけでは、今日、その企画書は読めません。でも記録が残り、将来その通信の鍵を復元できる技術が実用化すれば、後から読まれるおそれがあります。これが「<a class="gloss" href="/glossary#term-harvest-now-decrypt-later" title="今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。">今集めて、後で解く</a>」（Harvest Now, Decrypt Later）です。銀行の顧客情報や未公開の設計資料など、長く秘密にするデータほど先に確認する理由があります。<sup><a href="#s4">[4]</a> <a href="#s6">[6]</a></sup></p>
+<figure><img src="/assets/pqc-joint-statement-archive-v2.webp" width="1672" height="941" loading="lazy" decoding="async" alt="左は暗号化された文書を封を開けずに保存する場面、右は将来その記録が読み取られる可能性を示す概念図。"><figcaption>左：暗号化された通信の記録が残る。右：将来、使われた方式を解ける技術が実用化した場合に読まれるおそれがある。封筒は暗号の比喩で、いま解読できるという意味ではありません。</figcaption></figure>
+</section>
+
+<section aria-labelledby="migration"><h2 id="migration">サイト運営者は、HTTPSを受ける場所から確認する</h2>
+<p>Cloudflareを前段に置くサイトでは、HTTPSを使う区間が2つあります。ブラウザーからCloudflareまでが対応していても、Cloudflareから元サーバーまでが同じ方式とは限りません。従来方式と耐量子方式を組み合わせる方法を、<a class="gloss" href="/glossary#term-hybrid-key-exchange" title="従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。">ハイブリッド鍵交換</a>と呼びます。<sup><a href="#s7">[7]</a> <a href="#s8">[8]</a></sup></p>
+<ol class="route" aria-label="HTTPS接続の経路"><li>ブラウザー</li><li>Cloudflare</li><li>元サーバー（Nginxなど）</li></ol>
+<p><strong>区間1：ブラウザー → Cloudflare。</strong> Cloudflareダッシュボードの「Analytics → HTTP Traffic」で実際に使われた鍵交換方式を確認します。古いブラウザーやAPIクライアントが混ざると、従来方式の接続も残ります。<sup><a href="#s8">[8]</a></sup></p>
+<p><strong>区間2：Cloudflare → 元サーバー。</strong> Cloudflareの「SSL/<a class="gloss" href="/glossary#term-tls" title="ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。">TLS</a> → Overview → Configure → Origin connection &amp; post-quantum encryption」を確認します。公式資料では自動選択が既定で、元サーバーが対応していれば耐量子の鍵交換を優先します。耐量子方式の強制設定は、元サーバーが非対応だと525エラーになります。同じゾーンの<a class="gloss" href="/glossary#term-cloudflare-workers" title="Cloudflareが運用する実行環境で、HTTPリクエストなどに応じてアプリのコードを動かすサービス。">Cloudflare Workers</a>が外部へ送るTLS 1.3の通信にも適用されるため、<code>fetch()</code> の接続先も検証してください。<sup><a href="#s7">[7]</a> <a href="#s9">[9]</a></sup></p>
+<details><summary>NginxとOpenSSLの確認コマンドを見る</summary>
+<p>元サーバーでNginxがHTTPSを受ける場合は、Nginxが使っているOpenSSLのバージョンと、TLS 1.3が有効かを確認します。OpenSSL 3.5は、従来方式と<a class="gloss" href="/glossary#term-ml-kem" title="NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。">ML-KEM</a>を組み合わせた <code>X25519MLKEM768</code> に対応しています。手元の <code>openssl</code> とNginxに組み込まれたライブラリは同じとは限りません。設定を確認するときは、<code>ssl_protocols</code> のTLS 1.3と、<code>ssl_ecdh_curve</code> による鍵交換方式の指定を見ます。OS提供元が配布するパッケージを確認し、設定変更は検証環境から始めます。<sup><a href="#s10">[10]</a> <a href="#s11">[11]</a></sup></p>
+<pre><code>nginx -V 2&gt;&amp;1
+openssl version
+openssl s_client -connect origin.example.com:443 \
+  -servername origin.example.com -tls1_3 \
+  -groups X25519MLKEM768 &lt;/dev/null</code></pre>
+<p>接続先は、自分で管理する検証用の元サーバーに置き換えてください。Cloudflareを経由するホスト名をここに入れると、元サーバーではなく前段を検査することがあります。ハンドシェイクが成功して指定した鍵交換方式が表示されれば、その接続での対応を確認できます。方式名自体が認識されなければ、まず検査側のOpenSSLを確認します。鍵交換の成功は、<a class="gloss" href="/glossary#term-digital-signature" title="配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。">電子署名</a>も耐量子方式に替わったという意味ではありません。<sup><a href="#s7">[7]</a> <a href="#s11">[11]</a> <a href="#s13">[13]</a></sup></p>
+</details>
+<p>移行は、使われている場所を洗い出し、長く秘密にしたいデータを扱う経路から優先し、接続相手と互換性を確かめる順に進めます。ブラウザー、古い端末、アプリ、社内プロキシのように、両側の対応を見ます。<sup><a href="#s6">[6]</a></sup></p>
+<h3 id="aws-alb">AWS ALBでTLSを終端している場合</h3>
+<p><strong>ALBでTLSを終端しているなら、ブラウザーからALBまでの耐量子鍵交換のために、アプリを改修したり、アプリ側に証明書を入れたりする必要はありません。</strong> AWSのApplication Load Balancer（ALB）がブラウザーとのHTTPS接続を受け、アプリへの通信を中継します。ブラウザーと通信の鍵を作るのはALBです。</p>
+<figure aria-labelledby="alb-route-caption">
+<ol class="route" aria-label="ブラウザーからALBまで"><li>ブラウザー</li><li>ALB（TLSを終端）</li></ol>
+<ol class="route" aria-label="ALBからアプリまで"><li>ALB</li><li>アプリ（HTTPまたは別のHTTPS）</li></ol>
+<ol class="route" aria-label="CloudFrontが前段にある場合"><li>ブラウザー</li><li>CloudFront</li><li>ALB</li></ol>
+<figcaption id="alb-route-caption">上から、ALBが受ける区間、ALBからアプリへの区間、CloudFrontを前段に置く場合。矢印ごとに設定を確認します。</figcaption>
+</figure>
+<dl class="use-list">
+<div><dt>ブラウザー → ALB</dt><dd>証明書をALBに設定するだけでは、鍵交換は耐量子方式になりません。ALBのHTTPSリスナーで、たとえば <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code> を使います。対応クライアントで実際にTLS 1.3のハイブリッド鍵交換が成立したか確認します。鍵交換の耐量子対応と、証明書の署名の耐量子対応は別です。</dd></div>
+<div><dt>ALB → アプリ</dt><dd>ターゲットグループがHTTPなら、この区間にTLSはありません。内部通信も暗号化するなら、ターゲットグループをHTTPSにして別のTLS接続にします。この区間も耐量子化するには、ALB側で適用されるバックエンド用ポリシーに加え、ターゲットでHTTPSを受けるTLS実装も対応している必要があります。バックエンド用ポリシーは個別に選べず、リスナーのポリシーに応じてAWSが決めます。</dd></div>
+<div><dt>CloudFrontが前段にある場合</dt><dd>ブラウザーからCloudFrontまでと、CloudFrontからALBまでは別区間です。前者はCloudFrontの閲覧者向けTLS、後者はCloudFrontのオリジン設定とALBのHTTPSリスナーを確認します。ALBのポリシーだけでは両方が耐量子対応になったとは言えません。AWSの対応状況表ではCloudFrontからオリジンへの耐量子鍵交換は準備中です（2026年12月3日確認）。</dd></div>
+</dl>
+<p><strong>最初に見るのは、既存ALBのHTTPSリスナーのTLSポリシーと、ターゲットグループがHTTPかHTTPSかです。</strong> AWSコンソールでは対象ALBの「リスナーとルール」でHTTPSリスナーのセキュリティポリシーを確認し、転送先のターゲットグループで「プロトコル」を見ます。コンソールでポリシーを指定せずに作る新規リスナーの既定値はPQ対応ですが、CLIやCloudFormationなどの既定値は <code>ELBSecurityPolicy-2016-08</code> です。どちらも既存リスナーに設定されている値を示すものではありません。</p>
+<p>ALBの接続ログを利用しているなら、対象の接続で <code>tls_protocol</code> が <code>TLSv1.3</code>、<code>tls_keyexchange</code> が <code>X25519MLKEM768</code> などのハイブリッド方式になっているかで確認できます。CloudFront経由の接続だけをそのログで見ても、ブラウザーからCloudFrontまでの方式は分かりません。</p>
+<p>AWS公式資料：<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">ALBのTLSポリシーと鍵交換グループ</a>、<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html">ターゲットグループ</a>、<a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-connection-logs.html">ALBの接続ログ</a>、<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html">CloudFrontの閲覧者向けTLS</a>、<a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https-cloudfront-to-custom-origin.html">CloudFrontとオリジン間のHTTPS</a>、<a href="https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/">AWSサービスの耐量子鍵交換の対応状況</a>。</p>
+</section>
+
+<section aria-labelledby="standards"><h2 id="standards">通信の鍵と、アプリの署名は別物</h2>
+<figure><img src="/assets/pqc-joint-statement-two-uses-v2.webp" width="1672" height="941" loading="lazy" decoding="async" alt="上段はパソコンとサーバーが通信の鍵を作る場面、下段は受け取り側がソフトウェアの署名を確かめる場面。"><figcaption>上：通信の鍵を作る。下：届いたソフトウェアが本物かを確かめる。どちらかを替えても、もう片方まで自動で替わるわけではありません。</figcaption></figure>
+<dl class="use-list">
+<div><dt>鍵を作る：ML-KEM（FIPS 203）</dt><dd>通信する両側が、同じ秘密の値を安全に得るための標準です。TLSではX25519とML-KEM-768を組み合わせた <code>X25519MLKEM768</code> がその一例です。ML-KEMで本文を直接暗号化するわけではありません。</dd></div>
+<div><dt>署名を確かめる：ML-DSA（FIPS 204）、SLH-DSA（FIPS 205）</dt><dd>送信者や配布物の正当性を確かめるための別の標準です。SLH-DSAはML-DSAとは異なる数学的な仕組みを使う選択肢です。</dd></div>
+</dl>
+<p><a class="gloss" href="/glossary#term-nist" title="米国の国立標準技術研究所。暗号アルゴリズムやセキュリティ基準の標準化を担い、耐量子計算機暗号の標準も策定した。">NIST</a>（米国国立標準技術研究所）はこの3標準を2024年8月に公開しました。<sup><a href="#s5">[5]</a></sup></p>
+</section>
+
+<section aria-labelledby="statement"><h2 id="statement">8社が言ったこと・言っていないこと</h2>
+<p>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracleが連名で、NISTの耐量子暗号標準への移行を急ぐよう促す米政府の方針を支持し、組織や政府が移行を進めるのを支援すると表明しました。8社の声明には、製品ごとの対応状況も、新しい移行期限も書かれていません。<sup><a href="#s1">[1]</a> <a href="#s2">[2]</a></sup></p>
+</section>
+
+<section aria-labelledby="us"><h2 id="us">2030・2031・2035年は誰の期限？</h2>
+<p>米政府の大統領令が前倒ししたのは、米連邦政府の重要資産と影響度の高いシステムです。鍵の確立は<strong>2030年末</strong>、電子署名は<strong>2031年末</strong>。対象の規定では米国家安全保障システム（NSS）は除外され、NSAが別に導入の加速を促しています。<strong>2035年</strong>は米連邦システム全体の移行目標として示された年で、日本の企業や個人にこの声明が一律に課した期限ではありません。<sup><a href="#s4">[4]</a> <a href="#s6">[6]</a> <a href="#s12">[12]</a></sup></p>
+<p>また、米政府機関の共同声明は、最近の先端AIの進歩が現行の暗号に対する差し迫った広範な脅威にはなっていないと評価しています。先端AIの研究と、将来の量子コンピューターが暗号に及ぼす影響は、別の話です。<sup><a href="#s3">[3]</a></sup></p>
+</section>
+
+<section aria-labelledby="unknowns"><h2 id="unknowns">この声明だけでは分からないこと</h2>
+<p>各製品がどの方式にどこまで対応しているか、いつ切り替わるかは、8社の声明だけでは分かりません。サイトの各区間や、署名・検証を行う両側を、製品の公式資料と自分の検証環境で確認してください。</p>
+</section>
+
+<section aria-labelledby="sources"><h2 id="sources">出典</h2>
+<ol>
+<li id="s1"><a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Anthropic掲載：米テック8社の共同声明</a></li>
+<li id="s2"><a href="https://x.com/AnthropicAI/status/2128328091781226844">Anthropic公式アカウントの共同声明の告知</a></li>
+<li id="s3"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">ONCD・NSA・CISA：暗号とサイバーセキュリティの共同声明</a></li>
+<li id="s4"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA：米国家安全保障システムの耐量子暗号への移行</a></li>
+<li id="s5"><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST：最初の耐量子暗号標準3件</a></li>
+<li id="s6"><a href="https://doi.org/10.6028/NIST.IR.8547">NIST IR 8547：耐量子暗号への移行（2026年10月最終版）</a>、<a href="https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography">NISTの解説</a></li>
+<li id="s7"><a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-to-origin/">Cloudflare：元サーバーとの接続の耐量子暗号</a></li>
+<li id="s8"><a href="https://blog.cloudflare.com/post-quantum-visibility/">Cloudflare：公開サイトの鍵交換方式を確認する</a></li>
+<li id="s9"><a href="https://blog.cloudflare.com/automatic-key-exchange-for-origins/">Cloudflare：元サーバーへの鍵交換の自動選択と設定場所</a></li>
+<li id="s10"><a href="https://blog.nginx.org/blog/pqc-nginx">NGINX：耐量子暗号のサポートと設定例</a></li>
+<li id="s11"><a href="https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/">OpenSSL 3.5：TLSの鍵交換方式</a></li>
+<li id="s12"><a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">米大統領令14412：前倒しの対象と期限</a></li>
+<li id="s13"><a href="https://docs.openssl.org/3.5/man1/openssl-s_client/">OpenSSL 3.5：s_clientの使い方</a></li>
+</ol>
+</section>
+</main></div><script type="module" src="/assets/site.js"></script></body></html>

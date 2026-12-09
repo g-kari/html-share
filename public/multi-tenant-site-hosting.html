@@ -40,7 +40,7 @@
   <div class="wrap">
     <div class="eyebrow">Architecture / AWS / Multi-tenant publishing</div>
     <h1>企業が自分の特設サイトを公開できる基盤を、どう設計する？</h1>
-    <p class="lede">CloudFront + S3 はよい出発点。ただし「自分が複数サイトを置く」と「複数企業が任意のHTML・JavaScript・サーバーコードを持ち込む」は、セキュリティ要件がまったく違う。</p>
+    <p class="lede">CloudFront + <a class="gloss" href="/glossary#term-amazon-s3" title="データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。">S3</a> はよい出発点。ただし「自分が複数サイトを置く」と「複数企業が任意のHTML・JavaScript・サーバーコードを持ち込む」は、セキュリティ要件がまったく違う。</p>
     <div class="stamps"><span class="pill">2026年10月30日時点の調査</span><span class="pill">AWS公式資料 + ブラウザー仕様</span><span class="pill">設計案・未構築</span></div>
     <div class="hero-brief">
       <div class="brief"><span>共通入口</span><strong>CloudFront を基盤に</strong></div>
@@ -74,7 +74,7 @@
         <div class="arch-box control"><strong>公開パイプライン</strong><span>アップロード → ビルド・検査 → プレビュー → 承認・切替</span></div>
       </div>
       <div class="arch-arrow" aria-hidden="true">↓　構成・成果物の登録　↓</div>
-      <div class="arch-box edge"><strong>CloudFront（公開サイトの入口）</strong><span>ドメイン・TLS / WAF / キャッシュ / オリジン振り分け</span></div>
+      <div class="arch-box edge"><strong>CloudFront（公開サイトの入口）</strong><span>ドメイン・<a class="gloss" href="/glossary#term-tls" title="ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。">TLS</a> / WAF / キャッシュ / オリジン振り分け</span></div>
       <div class="arch-arrow" aria-hidden="true">↓　コンテンツに応じて振り分け　↓</div>
       <div class="arch-lanes">
         <div class="lane"><b>静的サイト</b><small>S3 / tenants/{企業ID}/{サイトID}/…</small><small>HTML・CSS・JS・画像</small></div>
@@ -114,7 +114,7 @@
         <tbody>
           <tr><td><strong>CloudFront → S3 1バケット（プレフィックス分割）</strong></td><td>低い / 設定が少ない</td><td>信頼できる静的サイト向け</td><td>自社運営の特設サイト群なら最適。複数企業の任意JS公開には単独では不十分。</td></tr>
           <tr><td><strong>CloudFront → S3 複数バケット</strong></td><td>低〜中 / 管理対象増</td><td>バケット単位の権限や保持設定を分離</td><td>企業別にポリシー・課金区分が異なる場合に選択。</td></tr>
-          <tr><td><strong>CloudFront → Amplify → S3</strong></td><td>中 / 配信層・デプロイ層が重複しやすい</td><td>Git連携やフレームワーク運用に便利</td><td>主配信がCloudFrontなら一律にAmplifyを挟む必要はない。</td></tr>
+          <tr><td><strong>CloudFront → <a class="gloss" href="/glossary#term-aws-amplify" title="AWS上でWebアプリを開発、配備、運用するためのサービス群。フレームワークに対応したホスティング機能があります。">Amplify</a> → S3</strong></td><td>中 / 配信層・デプロイ層が重複しやすい</td><td>Git連携やフレームワーク運用に便利</td><td>主配信がCloudFrontなら一律にAmplifyを挟む必要はない。</td></tr>
           <tr><td><strong>企業別ドメイン + CloudFront 共通設定 + S3/API/実行環境</strong></td><td>中 / 自動化の設計が必要</td><td>静的・API・SSRを段階的に提供</td><td><strong>複数企業向けサービスの本命。</strong>オリジン・実行環境・認可も分離する。</td></tr>
         </tbody>
       </table>

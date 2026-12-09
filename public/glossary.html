@@ -44,6 +44,8 @@
 <!-- html-share: glossary terms -->
 <h2>土台の技術</h2>
 <dl>
+  <dt id="term-cloudflare-cli">Cloudflare CLI</dt>
+  <dd>端末からCloudflareの機能を操作する公式ツール。実行コマンドはcfで、設定の確認やサービスの管理に使います。</dd>
   <dt id="term-runtime">ランタイム</dt>
   <dd>プログラムを実行する土台となるソフトウェアや実行環境のこと。</dd>
   <dt id="term-ebpf">eBPF</dt>
@@ -78,6 +80,40 @@
   <dd>TLS 1.3 の拡張で、接続先のサーバー名などを含む ClientHello の内側部分を暗号化する仕組み。設定情報は DNS の HTTPS レコードから得ることが多い。</dd>
   <dt id="term-accessibility-tree">アクセシビリティツリー</dt>
   <dd>OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。</dd>
+  <dt id="term-webassembly">WebAssembly</dt>
+  <dd>ブラウザーやその他の対応した実行環境で動かせるバイナリ形式。GoやRustなどのコードを、その環境に合わせてコンパイルする先として使われます。</dd>
+  <dt id="term-workerd">workerd</dt>
+  <dd>Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。</dd>
+  <dt id="term-bind-mount">バインドマウント</dt>
+  <dd>ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。</dd>
+  <dt id="term-on-premises">オンプレミス</dt>
+  <dd>システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。</dd>
+  <dt id="term-post-quantum-cryptography">耐量子計算機暗号</dt>
+  <dd>量子コンピュータでも解読が難しいよう設計された暗号アルゴリズムの総称。NISTが標準化を進め、鍵交換用のML-KEMや署名用のML-DSAなどが標準になっている。</dd>
+  <dt id="term-quantum-computer">量子コンピュータ</dt>
+  <dd>量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。</dd>
+  <dt id="term-nist">NIST</dt>
+  <dd>米国の国立標準技術研究所。暗号アルゴリズムやセキュリティ基準の標準化を担い、耐量子計算機暗号の標準も策定した。</dd>
+  <dt id="term-ml-kem">ML-KEM</dt>
+  <dd>NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。</dd>
+  <dt id="term-ml-dsa">ML-DSA</dt>
+  <dd>NISTの耐量子計算機暗号標準の1つで、電子署名の主たる方式。連邦情報処理標準FIPS 204として公開され、格子暗号に基づく。</dd>
+  <dt id="term-slh-dsa">SLH-DSA</dt>
+  <dd>NISTの耐量子計算機暗号標準の1つで、ハッシュ関数に基づく電子署名の方式。連邦情報処理標準FIPS 205として公開され、ML-DSAの予備と位置づけられている。</dd>
+  <dt id="term-shor-algorithm">ショアのアルゴリズム</dt>
+  <dd>量子コンピュータで大きな数の素因数分解などを高速に解くアルゴリズム。RSA暗号や楕円曲線暗号の安全性の根拠を崩すため、耐量子計算機暗号への移行の理由になっている。</dd>
+  <dt id="term-symlink">シンボリックリンク</dt>
+  <dd>ファイルやディレクトリへの参照を別のパスで表す仕組み。リンク先をたどって処理するため、リンク先が想定外の場所を指すと、意図しないファイルへのアクセスにつながることがある。</dd>
+  <dt id="term-asn1">ASN.1</dt>
+  <dd>データ構造を記述するための記法と、その符号化規則の総称。証明書や暗号メッセージの形式で広く使われ、OpenSSL などのライブラリが処理する。</dd>
+  <dt id="term-dependency-library">依存ライブラリ</dt>
+  <dd>アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。</dd>
+  <dt id="term-pem">PEM</dt>
+  <dd>証明書や鍵などのデータを、Base64で符号化し、開始行と終了行で囲んで表すテキスト形式。OpenSSLなどのライブラリが読み書きする。</dd>
+  <dt id="term-range-request">Rangeリクエスト</dt>
+  <dd>HTTPで応答の一部だけを求めるリクエスト。Rangeヘッダで範囲を指定し、サーバーは指定された部分だけを返す。</dd>
+  <dt id="term-hello-retry-request">HelloRetryRequest</dt>
+  <dd>TLSのハンドシェイクで、サーバーがクライアントへ追加の情報を求めてやり直しを指示する応答。ClientHelloの受け入れ条件を調整するために送られる。</dd>
 </dl>
 <h2>保護の仕組み</h2>
 <dl>
@@ -95,6 +131,12 @@
   <dd>デーモンは裏で動き続ける常駐プログラム、CLIはコマンドを打って操作する道具です。ワンショットCLIは、コマンドを1回実行して終わる形の操作を指します。</dd>
   <dt id="term-control-plane">制御プレーン</dt>
   <dd>実際に処理を行う部分に対して、何をどう動かすかを決める部分のこと。</dd>
+  <dt id="term-signature-verification">署名検証</dt>
+  <dd>配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。</dd>
+  <dt id="term-zero-operator-access">ゼロオペレーターアクセス</dt>
+  <dd>基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。</dd>
+  <dt id="term-codex-security">Codex Security</dt>
+  <dd>OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。</dd>
 </dl>
 <h2>実証と導入条件に出てくる用語</h2>
 <dl>
@@ -179,6 +221,12 @@
   <dd>ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。</dd>
   <dt id="term-cua-driver">Cua Driver</dt>
   <dd>AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。</dd>
+  <dt id="term-turbopack">Turbopack</dt>
+  <dd>Next.jsなどで使われるビルドツール。アプリのソースと依存関係を読み、実行や配信に使うファイルを生成します。</dd>
+  <dt id="term-opennext">OpenNext</dt>
+  <dd>Next.jsのビルド出力を、CloudflareやAWSなどの配備先に合わせて変換するためのアダプター群。</dd>
+  <dt id="term-google-antigravity">Google Antigravity</dt>
+  <dd>GoogleのAI開発ツール。使うモデルに加えて、ファイル編集やテスト実行などの作業環境を提供します。</dd>
 </dl>
 <h2>AI基盤</h2>
 <dl>
@@ -206,6 +254,18 @@
   <dd>ChatGPTで、利用者が明示的に覚えるよう頼んだ詳細や、ChatGPTが有用な文脈として保存した詳細。チャット履歴とは別に保存される。</dd>
   <dt id="term-project-memory">プロジェクトメモリ</dt>
   <dd>AIのプロジェクト単位で保持されるメモリ。案件ごとに参照範囲を分けるための単位で、製品ごとに分離の設定方法が異なる。</dd>
+  <dt id="term-gemini-4-neon">Gemini 4 Neon</dt>
+  <dd>Googleがクラウドサービスで提供するAIモデル。複数ファイルにわたるコードの編集など、いくつかの手順を伴う作業に使われます。</dd>
+  <dt id="term-gemma-4-12b">Gemma 4 12B</dt>
+  <dd>GoogleがApache 2.0で公開したGemma 4のモデル。モデル重みを取得して、自分のコンピューターで実行できます。</dd>
+  <dt id="term-alphaproof-code">AlphaProof Code</dt>
+  <dd>Google DeepMindの研究用の仕組み。ソフトウェアが決められた性質を満たすか、人と複数のAIエージェントで証明します。</dd>
+  <dt id="term-mcp">MCP</dt>
+  <dd>AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。</dd>
+  <dt id="term-aws-ai-factories">AWS AI Factories</dt>
+  <dd>AWSが顧客のデータセンター内に専用のAIインフラを構築し、運用まで担う提供形態。顧客は場所と電力を用意し、Amazon Bedrockなどを自社施設内で使える。</dd>
+  <dt id="term-amazon-bedrock">Amazon Bedrock</dt>
+  <dd>AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。</dd>
 </dl>
 <h2>セキュリティ</h2>
 <dl>
@@ -243,6 +303,26 @@
   <dd>汚染された情報がAIのメモリや検索用の保存領域に入り込み、将来の回答や行動を歪める攻撃・現象。OWASP GenAI Security ProjectのASI06で扱われる。</dd>
   <dt id="term-race-condition">レースコンディション</dt>
   <dd>複数の処理が実行の順序やタイミングに依存して動き、想定外の順序で資源へ触れることで起きる不具合。処理の途中の状態へ外部から触れられる場合に、コード実行などへつながることがある。</dd>
+  <dt id="term-data-sovereignty">データ主権</dt>
+  <dd>データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。</dd>
+  <dt id="term-cisa">CISA</dt>
+  <dd>米国土安全保障省の機関で、サイバーセキュリティと重要インフラの保護を担う。セキュリティのガイダンスや注意喚起を公表する。</dd>
+  <dt id="term-harvest-now-decrypt-later">Harvest Now, Decrypt Later</dt>
+  <dd>今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。</dd>
+  <dt id="term-tls">TLS</dt>
+  <dd>ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。</dd>
+  <dt id="term-digital-signature">電子署名</dt>
+  <dd>配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。</dd>
+  <dt id="term-hybrid-key-exchange">ハイブリッド鍵交換</dt>
+  <dd>従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。</dd>
+  <dt id="term-privilege-escalation">特権昇格</dt>
+  <dd>利用者やプログラムが、本来持っていない高い権限を取得すること。一般ユーザーの権限から管理者や root の権限へ上がる場合を指すことが多い。</dd>
+  <dt id="term-os-command-injection">OSコマンドインジェクション</dt>
+  <dd>入力が OS のコマンドとして解釈され、意図しないコマンドが実行される不具合。プログラムが外部コマンドを呼び出す箇所で、入力の検証が不足している場合に起きる。</dd>
+  <dt id="term-integer-overflow">整数オーバーフロー</dt>
+  <dd>整数の計算結果が扱える範囲を超え、値が巻き戻ったり小さくなったりする不具合。大きさの計算で起きると、確保する領域が不足し、バッファオーバーフローにつながることがある。</dd>
+  <dt id="term-use-after-free">解放後使用</dt>
+  <dd>解放したメモリ領域を、その後もプログラムが使い続ける不具合。停止やメモリの破壊、場合によっては意図しないコード実行につながることがある。</dd>
 </dl>
 <h2>コンピュート</h2>
 <dl>
@@ -250,6 +330,12 @@
   <dd>AWS Lambdaで、チェックポイントと自動リトライを持ち、最長1年動ける多段処理を書くための仕組み。途中で待機しても計算料金はかかりません。</dd>
   <dt id="term-machine-image">マシンイメージ</dt>
   <dd>EC2インスタンスを起動するためのテンプレート。OSやソフトウェア一式を含みます。代表例がAmazon Machine Image（AMI）です。</dd>
+  <dt id="term-cloudflare-workers">Cloudflare Workers</dt>
+  <dd>Cloudflareが運用する実行環境で、HTTPリクエストなどに応じてアプリのコードを動かすサービス。</dd>
+  <dt id="term-aws-amplify">AWS Amplify</dt>
+  <dd>AWS上でWebアプリを開発、配備、運用するためのサービス群。フレームワークに対応したホスティング機能があります。</dd>
+  <dt id="term-workers-compatibility-date">Workers互換性日付</dt>
+  <dd>Cloudflare Workersで、いつまでに導入された既定の実行環境の変更を採用するかを決める設定。日付を変えた場合は、変更点を調べて検証してから再デプロイする。</dd>
 </dl>
 <h2>運用・障害対応</h2>
 <dl>
@@ -260,6 +346,57 @@
 <dl>
   <dt id="term-fact-check">ファクトチェック</dt>
   <dd>主張や報道が事実かどうかを、一次資料や複数の出典と照合して確かめる作業。要素ごとに確認済み・未確認・否定できるなどに切り分けて示す。</dd>
+</dl>
+<h2>AI・開発</h2>
+<dl>
+  <dt id="term-amazon-ergo">Amazon Ergo</dt>
+  <dd>Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。</dd>
+  <dt id="term-trainium3sr">Trainium3SR</dt>
+  <dd>Trainium3とSRAMを用いたチップを組み合わせてAI推論を行う、AWSのシステム。</dd>
+  <dt id="term-aws-greenlight">AWS Greenlight</dt>
+  <dd>自然言語で記述したルールを判定できる形にし、AIエージェントの動きを制御するAWSのサービス。</dd>
+  <dt id="term-amazon-bedrock-gateway">Amazon Bedrock Gateway</dt>
+  <dd>モデルへのリクエストを集約し、利用者などの単位で費用上限を設けるAmazon Bedrockの機能。</dd>
+  <dt id="term-kiro-crew">Kiro Crew</dt>
+  <dd>メモリ、スキル、予定をチームで共有できるKiroの作業環境。</dd>
+  <dt id="term-aws-context">AWS Context</dt>
+  <dd>データや業務用語の関係をグラフにし、AIエージェントが関連情報をたどれるようにするAWSのサービス。</dd>
+  <dt id="term-aws-continuum">AWS Continuum</dt>
+  <dd>クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。</dd>
+  <dt id="term-aws-quick">AWS Quick</dt>
+  <dd>文書作成やデータの分析などを支援するAWSのAI業務環境。</dd>
+  <dt id="term-amazon-connect-customer">Amazon Connect Customer</dt>
+  <dd>問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。</dd>
+  <dt id="term-aws-project-c2">Project C2</dt>
+  <dd>AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。</dd>
+  <dt id="term-claude-managed-agents">Claude Managed Agents</dt>
+  <dd>Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。</dd>
+</dl>
+<h2>データ分析</h2>
+<dl>
+  <dt id="term-duckdb">DuckDB</dt>
+  <dd>アプリ内に組み込める分析用データベース。CSVやParquetなどをSQLで絞り込み、集計できる。</dd>
+  <dt id="term-duckdb-wasm">DuckDB-Wasm</dt>
+  <dd>DuckDBをWebAssemblyにした実装。ブラウザ内でCSVなどをSQLで分析できる。</dd>
+  <dt id="term-amazon-athena">Amazon Athena</dt>
+  <dd>Amazon S3などにあるデータを、サーバーを管理せずにSQLで分析できるAWSサービス。</dd>
+  <dt id="term-amazon-redshift">Amazon Redshift</dt>
+  <dd>分析向けにデータを蓄積し、SQLで大規模に集計できるAWSのデータウェアハウス。</dd>
+  <dt id="term-amazon-s3">Amazon S3</dt>
+  <dd>データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。</dd>
+  <dt id="term-apache-parquet">Apache Parquet</dt>
+  <dd>同じ列の値をまとめて保存するファイル形式。必要な列だけを読みやすく、大量データの分析に向く。</dd>
+  <dt id="term-apache-iceberg">Apache Iceberg</dt>
+  <dd>オブジェクトストレージなどに置かれたデータファイルを、一つの表として管理するためのオープンなテーブル形式。</dd>
+  <dt id="term-apache-airflow">Apache Airflow</dt>
+  <dd>処理の順序や実行予定を定義し、複数のタスクを自動実行できるワークフロー管理ツール。</dd>
+  <dt id="term-aws-glue">AWS Glue</dt>
+  <dd>データの一覧管理や、読み込み・整形・書き込みに使うAWSのサービス。</dd>
+</dl>
+<h2>脆弱性情報</h2>
+<dl>
+  <dt id="term-cve">CVE</dt>
+  <dd>公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。</dd>
 </dl>
 <!-- /html-share: glossary terms -->
 

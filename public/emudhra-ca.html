@@ -73,7 +73,7 @@
 <figcaption><span class="tag good">③ 更新後</span><strong>「問題の発行係は信じない」と判断を変更。</strong>該当する証明書を拒否する。その判断をソフトや名簿へ届けるのが、今回の対策。</figcaption>
 </figure>
 </div>
-<p class="note">画像はAI生成の理解用イラスト。色で真偽を判定するわけではない。実際は電子署名・ドメイン名・信頼のつながりなどを計算で確かめる。対策方法も、問題の中間CAの直接拒否や、そこへつながるルートCAの除外など、製品によって違う。</p>
+<p class="note">画像はAI生成の理解用イラスト。色で真偽を判定するわけではない。実際は<a class="gloss" href="/glossary#term-digital-signature" title="配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。">電子署名</a>・ドメイン名・信頼のつながりなどを計算で確かめる。対策方法も、問題の中間CAの直接拒否や、そこへつながるルートCAの除外など、製品によって違う。</p>
 <div class="keyline"><p><strong>覚えるのは1つだけ。</strong><br>壊れたのは「身分証を信用してよいか」の根拠。<br>更新するのは「その身分証を確認する側」。</p></div>
 </section>
 
@@ -100,7 +100,7 @@
 <div class="box danger"><h3>混同しない鍵</h3><p><strong>すべての通信内容を解読する「万能の鍵」ではない。</strong>過去の通信が一括で読めるようになった、とは言えない。</p></div>
 </div>
 <details><summary>詳しい事実はここだけにまとめる</summary>
-<ul class="checks"><li>対象は中間CAの8鍵。TLS通信用6つ、コード署名用2つで、用途は分ける。</li><li>生成は2025年4月30日。問題は2026年10月17日に報告・検証された。</li><li>P-384という暗号方式そのものが破られたのではなく、秘密の数値の選び方が極端に弱かった。</li><li>「eMudhraの全証明書」「全認証局」「全アプリが改ざん済み」に広げて考えない。</li></ul>
+<ul class="checks"><li>対象は中間CAの8鍵。<a class="gloss" href="/glossary#term-tls" title="ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。">TLS</a>通信用6つ、コード署名用2つで、用途は分ける。</li><li>生成は2025年4月30日。問題は2026年10月17日に報告・検証された。</li><li>P-384という暗号方式そのものが破られたのではなく、秘密の数値の選び方が極端に弱かった。</li><li>「eMudhraの全証明書」「全認証局」「全アプリが改ざん済み」に広げて考えない。</li></ul>
 <p class="source"><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2083449#c5">Mozilla公式インシデント記録</a></p>
 </details>
 </section>
@@ -174,7 +174,7 @@
 <p class="mini">まず「どのCA一覧を使っているか」を特定し、<strong>その配布元の対策済み一覧へ更新</strong>する。cURL公式のCAバンドルは2026-10-20版を確認済み。独自指定・同梱ファイルがあればそこも確認する。</p>
 <p class="small">CLIとWebサーバーのPHPでは設定が違う場合がある。診断の生ログを公開する必要はない。証明書検証をオフにして解決しない。</p>
 <p class="source"><a href="https://www.php.net/manual/en/curl.configuration.php">PHP cURL設定</a> ／ <a href="https://www.php.net/manual/en/openssl.configuration.php">PHP OpenSSL設定</a> ／ <a href="https://getcomposer.org/doc/articles/troubleshooting.md#ssl-certificate-problem-unable-to-get-local-issuer-certificate">Composer公式のCA確認方法</a> ／ <a href="https://curl.se/docs/caextract.html">cURL公式CAバンドル</a></p>
-<div class="warning"><h4>別の話：PHP本体の緊急修正版は公開済み</h4><p>10月21日の予告は既に正式リリースへ進んでいる。PHP公式は<strong>8.5.12／8.4.27／8.3.36／8.2.35</strong>を公開し、Webリクエスト処理に関わるCVE-2026-109618／CVE-2026-109619への更新を案内している。<strong>eMudhraのCA名簿の対策とは別に管理する。</strong></p><p>さらに10月26日のWindows版<code>-1</code>再ビルドは、同じPHPソース版へBrotli修正を取り込む依存更新。PHP本体の版表示は変わらないため、<a href="/brotli-security-explained#action">Brotliの記事の確認手順</a>と配布パッケージも照合する。<a href="https://www.php.net/archive/2026.php">PHP公式の正式告知</a></p></div>
+<div class="warning"><h4>別の話：PHP本体の緊急修正版は公開済み</h4><p>10月21日の予告は既に正式リリースへ進んでいる。PHP公式は<strong>8.5.12／8.4.27／8.3.36／8.2.35</strong>を公開し、Webリクエスト処理に関わる<a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>-2026-109618／CVE-2026-109619への更新を案内している。<strong>eMudhraのCA名簿の対策とは別に管理する。</strong></p><p>さらに10月26日のWindows版<code>-1</code>再ビルドは、同じPHPソース版へBrotli修正を取り込む依存更新。PHP本体の版表示は変わらないため、<a href="/brotli-security-explained#action">Brotliの記事の確認手順</a>と配布パッケージも照合する。<a href="https://www.php.net/archive/2026.php">PHP公式の正式告知</a></p></div>
 </div></article>
 
 <article class="toolbox" id="node">

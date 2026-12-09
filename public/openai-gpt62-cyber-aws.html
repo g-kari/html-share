@@ -26,7 +26,7 @@
   <!-- /html-share: rss discovery -->
 </head><body><div class="wrap">
 <nav class="sitebar" aria-label="サイト内"><a class="brand" href="/">HTML Share</a><div><a href="/">一覧</a> <a href="/feed.xml">RSS</a></div></nav>
-<main class="report"><header><h1>OpenAIとAWS：Daybreakの料金・提供状況とGPT-6.2 Cyber</h1><p class="date">確認日：<time datetime="2026-12-02">2026年12月2日</time>（日本時間）</p><p>Bedrockで提供中なのは既存のGPT-6系3モデルです。GPT-6.2 Cyberは近日提供と発表されています。</p></header>
+<main class="report"><header><h1>OpenAIとAWS：Daybreakの料金・提供状況とGPT-6.2 Cyber</h1><p class="date">確認日：<time datetime="2026-12-02">2026年12月2日</time>（日本時間）</p><p><a class="gloss" href="/glossary#term-amazon-bedrock" title="AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。">Bedrock</a>で提供中なのは既存のGPT-6系3モデルです。GPT-6.2 Cyberは近日提供と発表されています。</p></header>
 <nav class="toc" aria-label="記事内"><a href="#models">提供モデル・料金</a><a href="#credits">クレジット</a><a href="#continuum">Continuum</a><a href="#impact">導入前の確認</a><a href="#sources">出典</a></nav>
 
 <section aria-labelledby="overview"><h2 id="overview">何が使えて、何がまだ使えないか</h2>
@@ -47,13 +47,13 @@
 <p>モデル利用とクレジットは別審査です。対象に選ばれた場合は、クレジット付与前に両社とのワークショップが必要です。<a href="https://openai.com/business/partners/aws/">OpenAIのパートナーページ</a>で対象・条件・関心表明フォームを確認できます。</p>
 </section>
 <section aria-labelledby="continuum"><h2 id="continuum">Continuumで一般提供になった範囲</h2>
-<p>既存のAWS Continuum利用者が、<strong>コードの脆弱性に関する検出結果をOpenAI Daybreakに持ち込む連携</strong>は一般提供です。ベンダーの説明では、クラウド環境の到達性や権限などの根拠で優先度を見直し、修正案を自社コードに合わせてテストし、人がマージを判断できます。AWSはContinuum内部でGPT-6 CyberとGPT-6.2 Cyberを利用する計画も発表しましたが、それは稼働確認とは別です。ContinuumのWebアプリは利用対象を限定したプレビューです。<sup><a href="#aws-s2">[2]</a> <a href="#aws-s5">[5]</a> <a href="#aws-s6">[6]</a></sup></p>
+<p>既存の<a class="gloss" href="/glossary#term-aws-continuum" title="クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。">AWS Continuum</a>利用者が、<strong>コードの脆弱性に関する検出結果をOpenAI Daybreakに持ち込む連携</strong>は一般提供です。ベンダーの説明では、クラウド環境の到達性や権限などの根拠で優先度を見直し、修正案を自社コードに合わせてテストし、人がマージを判断できます。AWSはContinuum内部でGPT-6 CyberとGPT-6.2 Cyberを利用する計画も発表しましたが、それは稼働確認とは別です。ContinuumのWebアプリは利用対象を限定したプレビューです。<sup><a href="#aws-s2">[2]</a> <a href="#aws-s5">[5]</a> <a href="#aws-s6">[6]</a></sup></p>
 <figure><img src="/assets/openai-aws-review-explainer-v2.webp" width="1672" height="941" alt="AWSの検出結果を基に優先順位を確かめ、開発者が修正案をレビューする流れ"><figcaption>図はコードの脆弱性に対処する流れ。自動マージや自動配備を示すものではありません。</figcaption></figure>
 </section>
 <section aria-labelledby="fde"><h2 id="fde">共同エンジニアリングはモデル利用と別</h2><p>AWSとOpenAIは、顧客のAWS環境で導入を支援する共同プログラムを発表しました。現場での設計や導入を支える人の支援であり、Bedrockのモデル利用やクレジットに一律に付いてくるものとは確認できません。支援範囲、担当者に渡す権限、データの扱いは導入前に確認してください。<sup><a href="#aws-s1">[1]</a> <a href="#aws-s2">[2]</a></sup></p></section>
 <section aria-labelledby="impact"><h2 id="impact">導入前に確認する3点</h2><ol>
 <li>使いたい機能を特定します。モデルへの直接アクセス、Continuumの検出結果との連携、共同導入支援は別です。</li>
-<li>利用資格・データの処理場所・保持を確認します。既存Redのモデルカードには、保管対象を自社S3と自社KMS鍵で管理するPrivate Safety Processing（パブリックプレビュー）と、AWS管理の保持モード <code>aws_review</code> が記載されています。国内処理・保持なしとは読み替えません。<sup><a href="#aws-s4">[4]</a></sup></li>
+<li>利用資格・データの処理場所・保持を確認します。既存Redのモデルカードには、保管対象を自社<a class="gloss" href="/glossary#term-amazon-s3" title="データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。">S3</a>と自社KMS鍵で管理するPrivate Safety Processing（パブリックプレビュー）と、AWS管理の保持モード <code>aws_review</code> が記載されています。国内処理・保持なしとは読み替えません。<sup><a href="#aws-s4">[4]</a></sup></li>
 <li>防御対象を自社の許可済み環境に限定します。優先順位の根拠、修正の確認結果、マージの判断者を記録します。</li></ol></section>
 <section aria-labelledby="limits"><h2 id="limits">現時点の未確認事項</h2><p>GPT-6.2 Cyberの開始日、提供リージョン、料金、承認条件、性能の定量比較は未確認です。既存モデルの料金・リージョンは流用しません。今回確認したのは公開文書であり、各組織のアカウントで利用できるかは未検証です。</p></section>
 <section aria-labelledby="sources"><h2 id="sources">一次資料</h2><ol>

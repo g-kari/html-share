@@ -131,6 +131,11 @@
       "published": "2026-11-24T11:47:34.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "aws-reinvent-2026-ergo.html": {
+      "fingerprint": "ea649033bf0c2fff91982bb1ce94884cbe94cb259212c6bab2bdca6ef48e31fc",
+      "published": "2026-12-02T17:53:14.000Z",
+      "updated": "2026-12-02T17:54:47.000Z"
+    },
     "aws-security-november-2026.html": {
       "fingerprint": "f9d8a6944241303814fba57f99626f63259d78b2e265f37dc4b175d6c5aa648b",
       "published": "2026-11-24T11:47:34.000Z",
@@ -171,6 +176,11 @@
       "published": "2026-11-24T05:09:52.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "claude-on-premises-aws-ai-factories.html": {
+      "fingerprint": "89f63b31a1b064500caade0973b169becb606b6dab8417889e615eba1007e56b",
+      "published": "2026-12-03T05:20:14.000Z",
+      "updated": "2026-12-03T05:20:14.000Z"
+    },
     "cloudflare-code-mode-mcp.html": {
       "fingerprint": "85d04fd3d815760c6818f7f007edde42af3c3374f995e5ac343746f5b553fb31",
       "published": "2026-11-24T23:27:41.000Z",
@@ -180,6 +190,11 @@
       "fingerprint": "3ac82cf61b10d53fa300c9ba5c09c2fc6f1395e9abc8cc079309fd56c7d7508e",
       "published": "2026-10-07T16:24:47.000Z",
       "updated": "2026-10-08T03:08:19.000Z"
+    },
+    "codex-security-dependency-reachability.html": {
+      "fingerprint": "7bed700f8e82f2937823bddae7970b39c8db84e07a92d5ddb4e937f62f140bd9",
+      "published": "2026-12-08T10:28:00.000Z",
+      "updated": "2026-12-08T10:28:00.000Z"
     },
     "comment-prototype.html": {
       "fingerprint": "e9e36384be5e40a55b9041f4aae85c5315d3278ac4852464867e56832fa34505",
@@ -231,6 +246,31 @@
       "published": "2026-12-02T00:53:42.000Z",
       "updated": "2026-12-02T00:53:42.000Z"
     },
+    "cve-watch-2026-12-03.html": {
+      "fingerprint": "c19f472fdfeac5fb13b14eb0b8dcd2df9c5b92b663ccb16d6ba06952f06628d0",
+      "published": "2026-12-03T00:56:35.000Z",
+      "updated": "2026-12-03T00:56:35.000Z"
+    },
+    "cve-watch-2026-12-04.html": {
+      "fingerprint": "07f1045316cd6d8e6da915f796d6df90d53ed30aef62172b69a429a904fda063",
+      "published": "2026-12-04T00:53:43.000Z",
+      "updated": "2026-12-04T00:53:43.000Z"
+    },
+    "cve-watch-2026-12-05.html": {
+      "fingerprint": "5abb5354a4777e8d295a819ae096905628febbbdaa1794cdd8305d632d99251c",
+      "published": "2026-12-05T00:53:07.000Z",
+      "updated": "2026-12-05T00:53:07.000Z"
+    },
+    "cve-watch-2026-12-07.html": {
+      "fingerprint": "d369f4284d61b333506da18861bb3e82459cdc1a77d85fe706cd22b4c0356c08",
+      "published": "2026-12-07T00:51:04.000Z",
+      "updated": "2026-12-07T00:51:04.000Z"
+    },
+    "cve-watch-2026-12-09.html": {
+      "fingerprint": "ef209dfe02d2781646cf071e589d85adbaebd705bd69e6bdbd0cad546b3298ef",
+      "published": "2026-12-09T00:55:29.000Z",
+      "updated": "2026-12-09T00:55:29.000Z"
+    },
     "devsecops-oss.html": {
       "fingerprint": "7f317107f631f85865de795313404d4abc4cdce28fd3fea2dc40f7832d835d9e",
       "published": "2026-11-05T03:13:34.000Z",
@@ -240,6 +280,11 @@
       "fingerprint": "3983f85f4dcd9c0003b95314b5cf3f61cb575448be472d6acd3c4db40f4351ae",
       "published": "2026-10-06T06:15:49.000Z",
       "updated": "2026-10-06T06:15:49.000Z"
+    },
+    "duckdb-aws-embedded-analytics.html": {
+      "fingerprint": "1f9637c1a74e958193a6703977126d0a9e8511c7f02173d403175803a8f9c97a",
+      "published": "2026-12-04T11:51:07.000Z",
+      "updated": "2026-12-04T11:51:07.000Z"
     },
     "e2e-spec-first-review-2026-10-30.html": {
       "fingerprint": "6f6b52f513f6c1a16cacfd4606fa50406b1b671d0528883a57b4969a538d1528",
@@ -262,9 +307,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "emergency-maintenance-2026-11.html": {
-      "fingerprint": "609d31052d6fdaa3799ce85da49cdf1d5967c7049b577d796c06732fdb51a6e3",
+      "fingerprint": "7eb29ffa98cda7a54247824b859fddc0b68758f28b3b34ab5eafd728bd80822e",
       "published": "2026-11-25T00:55:12.000Z",
-      "updated": "2026-12-02T10:16:12.000Z"
+      "updated": "2026-12-09T03:29:34.000Z"
     },
     "emudhra-browser-check.html": {
       "fingerprint": "0c3c395b7da515991164968b292c2785672fe25ed70638cc8ab8526489926d0e",
@@ -275,6 +320,11 @@
       "fingerprint": "6da16a032910e3ed82eeb9aece73fb44751d482c448bb5172d2e704f2f8cee70",
       "published": "2026-10-21T10:03:01.000Z",
       "updated": "2026-10-27T08:59:28.000Z"
+    },
+    "gemini-4-neon-coding.html": {
+      "fingerprint": "3dd7aa05f1a23be14b8098c4f717452300ea6200e1573792fd26c5f53043db58",
+      "published": "2026-12-02T17:51:57.000Z",
+      "updated": "2026-12-02T17:58:01.000Z"
     },
     "gemini-agent-2026-10.html": {
       "fingerprint": "717292b8f4bedd072947c9f568b184cdbd3e53a056ca6fac511895f6f728e811",
@@ -292,9 +342,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "a12625ca63e8d8b9e01262b74dc5ddff5d0a9f7bccafed683d9c044393ef0e94",
+      "fingerprint": "25f2ad5c15722eb92e0ff6e0be3885050c2137f57f15de97d2f2b9bbe6bce260",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-02T01:09:28.000Z"
+      "updated": "2026-12-09T01:00:24.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
@@ -325,6 +375,11 @@
       "fingerprint": "39ec87d78008d09c54b5c28187a70113a37e40f301045d80fd4184acb2cbe5cf",
       "published": "2026-11-18T07:18:51.000Z",
       "updated": "2026-11-18T07:18:51.000Z"
+    },
+    "joint-statement-post-quantum-cryptography.html": {
+      "fingerprint": "398f3d9aa08f6dc2614a74662d4ebcee325a88783fbbe9afabc4faae7b21aa00",
+      "published": "2026-12-03T08:33:15.000Z",
+      "updated": "2026-12-03T11:38:26.000Z"
     },
     "lambda-zip-to-image.html": {
       "fingerprint": "17f4285fb5558ae49b67e52a0844b76fc691ca34464a2bf2e61bf286c2d964fa",
@@ -365,6 +420,11 @@
       "fingerprint": "38515659dc838a3b98c99dc2fa41cb7927372985c7eeb42f23ed764c696f44ef",
       "published": "2026-10-30T07:02:31.000Z",
       "updated": "2026-10-30T08:37:53.000Z"
+    },
+    "next-go-routes-cloudflare-workers.html": {
+      "fingerprint": "50cbf80e923b26a2388b2be5c41c8e6beacfd907efab0836a3349884711bdbc3",
+      "published": "2026-12-02T17:39:03.000Z",
+      "updated": "2026-12-02T17:39:03.000Z"
     },
     "nginx2shell.html": {
       "fingerprint": "f9bf34110dce8e04bcd5df61e22fb89b020edc0fad3c938afcdf089537a7c228",
@@ -482,9 +542,9 @@
       "updated": "2026-11-25T13:39:04.000Z"
     },
     "technology-updates.html": {
-      "fingerprint": "fc5a2cc6d9e2bfe7f81aad0b05bdde5c12b7e9069fcd2880abb72bbc0065f9f9",
+      "fingerprint": "2b3f3463607e9aa3124af5c84935686f92fc8906477b19ed89fcc13ca96959aa",
       "published": "2026-10-08T23:59:03.000Z",
-      "updated": "2026-11-15T00:01:29.000Z"
+      "updated": "2026-12-08T23:36:52.000Z"
     },
     "test.html": {
       "fingerprint": "b6bb2885a5f424938319c4aa6ba0365eb7426845eb4d9a731315b4a29964aad0",
@@ -502,9 +562,9 @@
       "updated": "2026-10-23T11:04:00.000Z"
     },
     "vulnerabilities.html": {
-      "fingerprint": "45af8f7de5c6ae8b02326467dc02e7f74ff8b1b7a47675289932aced4a38e4d2",
+      "fingerprint": "654dfa837828a1e4f04d1f3ea06af6eecfea0e9971b1c49464d2d383d9dc19fa",
       "published": "2026-10-06T05:47:01.000Z",
-      "updated": "2026-11-28T05:03:05.000Z"
+      "updated": "2026-12-09T00:49:15.000Z"
     },
     "windows-hybrid-extra.html": {
       "fingerprint": "babaaa4192fb553d24f0eac3e856d674eb9d30866bd9a9c0162611af1c2906f0",

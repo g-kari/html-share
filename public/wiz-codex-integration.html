@@ -50,7 +50,7 @@ table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .7rem;text
 <div class="ttl">要点</div>
 <ol>
 <li>WizがOpenAIの<a class="gloss" href="/glossary#term-daybreak" title="OpenAIのサイバーセキュリティ向けプログラムの総称。自社のアプリケーションにある悪用可能な欠陥の発見や、防御が機能するかのテストに使うモデルを、提供形態ごとに分けて提供する。">Daybreak</a> Defense Factoryとの連携を発表しました。受け渡しの中心は新しく出た「Wiz plugin for Codex」で、Wizの検出結果と<a class="gloss" href="/glossary#term-wiz-security-graph" title="Wizがクラウド環境の資産、公開状態、IDと権限、機密データを相互の関係として表したグラフ。検出結果を攻撃経路や到達可能性と結び付けて評価するために使う。">Wiz Security Graph</a>のクラウド文脈を、そのままCodexへ届けます。新しい検出機能の発表ではなく、検出結果をコード修正までつなぐ使い方の更新です。</li>
-<li>Codexは文脈を受けて、根元のコード、Dockerfile、IaC（Infrastructure as Code）の定義を調べ、脆弱性の再現、対象を絞った修正、プルリクエストの下書きまで用意します。検出結果をCodex Securityへ引き渡して、検証と切り分け（トリアージ）に回す経路もあります。</li>
+<li>Codexは文脈を受けて、根元のコード、Dockerfile、IaC（Infrastructure as Code）の定義を調べ、脆弱性の再現、対象を絞った修正、プルリクエストの下書きまで用意します。検出結果を<a class="gloss" href="/glossary#term-codex-security" title="OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。">Codex Security</a>へ引き渡して、検証と切り分け（トリアージ）に回す経路もあります。</li>
 <li>最終判断は人の側に残ります。OpenAIの公式ページも、提案されたパッチはマージ前に開発者がレビューとテストをする前提で書かれています。自動でマージされる流れは、どちらの公式資料にも書かれていません。</li>
 <li>料金、提供開始時期、対象プランは、Wiz公式ブログにもOpenAIの公式ページにも書かれていません。この記事では未確認として分けています（本文の「未確認の点」節）。</li>
 </ol>
@@ -73,7 +73,7 @@ table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .7rem;text
 <h2 id="overview">発表の全体像</h2>
 <p>2026年11月24日、Wizは公式ブログで、OpenAIのDaybreak Defense Factoryとの連携を発表しました。Defense Factoryは、自律エージェントが脆弱性を発見し、検証し、修復する仕組みとしてOpenAIが打ち出している取り組みです。ただしコードは単独では存在しません。修復を正しく進めるには、そのワークロードがインターネットへ公開されているか、機密データへ到達できるか、高い権限と結び付いているか、といったクラウド側の文脈が要る、というのが発表の出発点です。</p>
 <p>Wizが持ち込むのは、このクラウド文脈です。Wiz Security Graphが持つ実際のクラウド環境の情報を、Codexへ直接届けます。両社の狙いは、複雑なクラウドリスクを発生源のコードまでたどり、対象を絞ったプルリクエストの下書きを用意するところまでをエージェントに任せつつ、統制はセキュリティチームと開発チームの側に残すことです。</p>
-<p>連携の部品は3つです。Wiz plugin for Codexが受け渡しの入口になり、CodexはWiz MCPサーバー経由でリポジトリの検出結果と文脈を取りに行きます。もう1つの経路として、検出結果をクラウド文脈とコード所有者つきでCodex Securityへ引き渡し、検証と切り分けに使うこともできます。</p>
+<p>連携の部品は3つです。Wiz plugin for Codexが受け渡しの入口になり、CodexはWiz <a class="gloss" href="/glossary#term-mcp" title="AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。">MCP</a>サーバー経由でリポジトリの検出結果と文脈を取りに行きます。もう1つの経路として、検出結果をクラウド文脈とコード所有者つきでCodex Securityへ引き渡し、検証と切り分けに使うこともできます。</p>
 <figure class="fig">
 <img src="/assets/wiz-codex-overview-v1.png" alt="発表の全体像。Wiz plugin for Codex、Wiz MCPサーバー、Codex Securityへの引き渡しの3部品と、土台のDaybreak Defense Factory、実例のPHP2Shell。料金・提供開始時期・対象プランは公式ブログに記載なし">
 <figcaption>図：発表の全体像。検出の文脈（Wiz）と修正の実行（Codex）をつなぐ連携で、新しい検出機能ではない。</figcaption>

@@ -64,7 +64,7 @@ table.aws-table td.svc{white-space:nowrap}
 <figure class="fig"><img src="/assets/aws-agentcore-fig-v1.png" width="1600" height="900" loading="lazy" alt="次世代AgentCoreランタイムの構成。ランタイム本体とMemory、Identity、Gateway、Paymentsの関係"><figcaption>図：次世代AgentCoreランタイムと周辺機能。セッションはFirecracker microVMで分離されます。</figcaption></figure>
 
 <h2 id="runtime">ランタイム：次世代が既定に、インスタンス実行も拡張</h2>
-<p>次世代ランタイムは、セッション起動が最大15倍、セッション規模は最大8 vCPU／32GB（従来の4倍）で、アイドル中のエージェントはゼロまで縮小し、S3ファイルシステムのマウントにも対応します（いずれもAWSの説明）。各セッションがハードウェア分離された専用microVMで動く点は変わりません。</p>
+<p>次世代ランタイムは、セッション起動が最大15倍、セッション規模は最大8 vCPU／32GB（従来の4倍）で、アイドル中のエージェントはゼロまで縮小し、<a class="gloss" href="/glossary#term-amazon-s3" title="データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。">S3</a>ファイルシステムのマウントにも対応します（いずれもAWSの説明）。各セッションがハードウェア分離された専用microVMで動く点は変わりません。</p>
 <p>EC2容量をAgentCoreが管理する「ランタイムインスタンス」も拡張が続きました。特権モード（システムレベルのソフト導入や入れ子コンテナ）、入れ子仮想化（KVMでVMやエミュレータを実行）、G7インスタンス（NVIDIA RTX PRO 4500 Blackwell GPU）の対応が入り、提供リージョンは6リージョン追加とGovCloud（US-West）での一般提供まで広がりました。</p>
 
 <h2 id="memory-identity">MemoryとIdentity</h2>

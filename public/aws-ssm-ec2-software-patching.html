@@ -98,7 +98,7 @@ sudo dnf --releasever=2023.12.20261119.0 upgrade \
 <div class="table" tabindex="0" role="region" aria-label="更新後の確認方法"><table><caption>インストール済みの版だけでは判断しない</caption><thead><tr><th scope="col">対象</th><th scope="col">確認するもの</th></tr></thead><tbody>
 <tr><th scope="row">nginx／Apache</th><td>構成チェック（<code>nginx -t</code>／<code>apachectl configtest</code>）、稼働プロセスとWeb応答。バイナリ更新は設定の再読込だけで済むと決めつけない。</td></tr>
 <tr><th scope="row">PHP-FPM</th><td>実際のFPMユニットが稼働し、PHPを通る既存の確認用URLが期待どおり。静的ファイルの200だけでは不十分。</td></tr>
-<tr><th scope="row">OpenSSL</th><td>コマンドの版だけでなくライブラリパッケージも確認。旧ライブラリを読み込んだサービスを特定し、必要な再起動とTLS疎通確認を行う。</td></tr>
+<tr><th scope="row">OpenSSL</th><td>コマンドの版だけでなくライブラリパッケージも確認。旧ライブラリを読み込んだサービスを特定し、必要な再起動と<a class="gloss" href="/glossary#term-tls" title="ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。">TLS</a>疎通確認を行う。</td></tr>
 <tr><th scope="row">カーネル</th><td>計画した再起動後の <code>uname -r</code> と、ロードバランサー・アプリ・監視の回復確認。</td></tr>
 </tbody></table></div>
 <pre tabindex="0" aria-label="サービスとログの読み取り例"><code># 実際に確認したユニット名に置き換える

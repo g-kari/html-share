@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { JSDOM } from 'jsdom';
 const html = await readFile(new URL('../reports/technology-updates.source.html', import.meta.url), 'utf8');
@@ -15,8 +15,8 @@ const ids = [
   'deepgram-nova3-japanese-20261112',
 ];
 test('November 14 delta keeps records, cards and official sources aligned', () => {
-  assert.equal(data.records.length, 115);
-  assert.equal(data.changes.length, 20);
+  assert.equal(data.records.length, 122);
+  assert.equal(data.changes.length, 23);
   for (const id of ids) {
     const matches = data.records.filter(r => r.id === id);
     assert.equal(matches.length, 1, id);
@@ -48,4 +48,70 @@ test('November 14 compatibility and billing exceptions stay explicit', () => {
   assert.match(body(ids[5]), /自動的には移行しない/);
   assert.match(body(ids[6]), /単一言語モデル（ja）/);
   assert.match(body(ids[6]), /self-hosted環境は自動更新ではなく/);
+});
+
+test('December 3 delta preserves operation boundaries and primary links', () => {
+  const ids = ['codex-01730-required-hooks', 'workers-fetch-redirect-error-20261128'];
+  const previous = data.records.filter(r => ids.includes(r.id));
+  assert.deepEqual(previous.map(r => r.id), ids);
+  const change = data.changes.find(c => c.date === '2026-12-03');
+  assert.deepEqual(change.record_ids, ids);
+  assert.ok(doc.querySelector('#history').textContent.includes(change.summary));
+  for (const r of previous) {
+    const card = doc.getElementById(r.id);
+    assert.equal(card.querySelector('h3').textContent, r.title);
+    assert.deepEqual([...card.querySelectorAll('.facts li')].map(x => x.textContent), r.facts);
+    assert.deepEqual([...card.querySelectorAll('.sources a')].map(x => [x.textContent, x.href]), r.sources);
+  }
+  assert.match(previous[0].facts.join(' '), /すでに起きた操作は取り消しません/);
+  assert.match(previous[1].facts.join(' '), /既定は follow のまま/);
+  assert.ok(doc.querySelector('img[src="/assets/technology-updates-checkpoints-20261203-v1.png"]'));
+});
+
+
+test('December 4 coding agent delta preserves dates, safeguards, links and assets', async () => {
+  const ids = ['claude-code-21337-loop-fork', 'codex-01740-exec-approvals'];
+  const prev = ['codex-01730-required-hooks', 'workers-fetch-redirect-error-20261128'];
+  assert.deepEqual(data.records.slice(3, 7).map(r => r.id), [...ids, ...prev]);
+  const change = data.changes.find(row => row.date === '2026-12-04');
+  assert.equal(change.date, '2026-12-04');
+  assert.deepEqual(change.record_ids, ids);
+  assert.ok(doc.querySelector('#history').textContent.includes(change.summary));
+  for (const r of data.records.slice(3, 5)) {
+    assert.equal(r.date, '2026-12-04');
+    const card = doc.getElementById(r.id);
+    assert.equal(card.dataset.category, r.category);
+    assert.equal(card.querySelector('h3').textContent, r.title);
+    assert.equal(card.querySelector('.lead').textContent, r.lead);
+    assert.deepEqual([...card.querySelectorAll('.facts li')].map(x => x.textContent), r.facts);
+    assert.equal(card.querySelector('.test p').textContent, r.test);
+    assert.deepEqual([...card.querySelectorAll('.sources a')].map(x => [x.textContent, x.href]), r.sources);
+  }
+  assert.match(data.records[3].lead, /開いたまま.*二重/);
+  assert.match(data.records[4].facts.join(' '), /再開・分岐.*承認担当.*拒否/);
+  assert.ok(doc.querySelector('img[src="/assets/technology-updates-coding-agents-20261205-guide.webp"][alt]'));
+  await access(new URL('../public/assets/technology-updates-coding-agents-20261205-ogp.webp', import.meta.url));
+});
+
+
+test('December 9 report adds three verified topics and retains prior records', () => {
+  const ids = ['claude-code-21340-managed-mcp', 'cloudflare-cf-cli-1-ga-20261208', 'vrchat-202642p2-notifications-arm-control'];
+  assert.deepEqual(data.records.slice(0, 3).map(r => r.id), ids);
+  assert.deepEqual(data.changes[0].record_ids, ids);
+  assert.equal(data.changes[0].date, '2026-12-09');
+  const scope = doc.querySelector('aside[aria-label="確認範囲"]');
+  const reported = scope.textContent.match(/今回の確認は追加(\d+)項目/);
+  assert.equal(Number(reported?.[1]), data.changes[0].record_ids.length);
+  for (const r of data.records.slice(0, 3)) {
+    assert.equal(r.date, '2026-12-08');
+    const card = doc.getElementById(r.id);
+    assert.equal(card.dataset.category, r.category);
+    assert.equal(card.querySelector('h3').textContent, r.title);
+    assert.equal(card.querySelector('.lead').textContent, r.lead);
+    assert.deepEqual([...card.querySelectorAll('.facts li')].map(x => x.textContent), r.facts);
+    assert.equal(card.querySelector('.test p').textContent, r.test);
+    assert.deepEqual([...card.querySelectorAll('.sources a')].map(x => [x.textContent, x.href]), r.sources);
+  }
+  assert.ok(doc.querySelector('meta[property="og:image"][content$="technology-updates-20261209-ogp.webp"]'));
+  assert.ok(doc.querySelector('img[src="/assets/technology-updates-20261209-checkpoints.webp"][alt]'));
 });

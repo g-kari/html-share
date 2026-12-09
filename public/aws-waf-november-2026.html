@@ -50,7 +50,7 @@ table.aws-table td.svc{white-space:nowrap}
 
 <div class="summary3">
   <div class="ttl">要点</div>
-  <ol><li>料金体系が組み替わりました（11月23日）。リソース料金＋基本リクエスト料金＋高度な保護だけのプレミアム料金の3軸で、ルールを足しても料金は変わりません。無料枠は2,500 WCUに拡大。</li><li>LLM／MCP／A2AエンドポイントとAPIの自動発見・保護が一般提供に。新マネージドルール「AI Security」（<a class="gloss" href="/glossary#term-amazon-bedrock" title="AWSの生成AI基盤サービス。複数の提供元の基盤モデルをAPIで利用でき、エージェント構築や知識ベースなどの機能も備える。">Bedrock</a> Guardrails連携）と「API Security」（BOLA等に対応）が出ました。</li><li>Security Analytics Dashboardが始まり、全Web ACL横断の分析とコンソール内ログ検索、21日分の全件データが追加料金なしで使えます。</li><li>Bot Control標的型保護の導入が一括設定になり、ボット信頼度レベルとLATEST自動追随が入りました。WebBotAuthの検証状態もルールに使えます。</li></ol>
+  <ol><li>料金体系が組み替わりました（11月23日）。リソース料金＋基本リクエスト料金＋高度な保護だけのプレミアム料金の3軸で、ルールを足しても料金は変わりません。無料枠は2,500 WCUに拡大。</li><li>LLM／<a class="gloss" href="/glossary#term-mcp" title="AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。">MCP</a>／A2AエンドポイントとAPIの自動発見・保護が一般提供に。新マネージドルール「AI Security」（<a class="gloss" href="/glossary#term-amazon-bedrock" title="AWSの生成AI基盤サービス。複数の提供元の基盤モデルをAPIで利用でき、エージェント構築や知識ベースなどの機能も備える。">Bedrock</a> Guardrails連携）と「API Security」（BOLA等に対応）が出ました。</li><li>Security Analytics Dashboardが始まり、全Web ACL横断の分析とコンソール内ログ検索、21日分の全件データが追加料金なしで使えます。</li><li>Bot Control標的型保護の導入が一括設定になり、ボット信頼度レベルとLATEST自動追随が入りました。WebBotAuthの検証状態もルールに使えます。</li></ol>
 </div>
 
 <nav class="toc">
@@ -72,7 +72,7 @@ table.aws-table td.svc{white-space:nowrap}
 <p>保護側は2つの新しいマネージドルールグループです。<strong>AI Security</strong>はLLM／MCP／A2Aエンドポイント向けで、プロトコル認識と準拠チェックで不正なMCP・A2Aメッセージを止め、コンテンツ検査を有効にするとAmazon Bedrock Guardrailsを呼んで、プロンプトインジェクション、ジェイルブレイク試行、有害コンテンツ、応答内の機微情報を検出します。<strong>API Security</strong>は、BOLA（オブジェクトレベルの認可不備）、認証破りとクレデンシャルスタッフィング、APIの偵察と列挙という、悪用されやすいAPI攻撃カテゴリに対応します。どちらも追加料金の対象で、Guardrailsの呼び出しは別途Bedrock側の課金です。</p>
 
 <h2 id="dashboard">Security Analytics Dashboard（11月19日）</h2>
-<p>アカウント内の全アプリケーションを横断して不要なトラフィックを見つけて止めるための、新しい分析ダッシュボードが始まりました。全プロテクションパック（Web ACL）のトラフィックを1つの画面に集約し、IPアドレス、国、ASN、ユーザーエージェント、JA4フィンガープリント、ホスト、パス、発火したルール、ラベルで絞り込みと集計ができます。データはサンプリングではなく全件で、コンソール内でリクエストログを直接検索でき、21日分の全件データが追加料金なしで含まれます。従来はWeb ACLごとに画面を開くか、ログをCloudWatch LogsやS3へ出してクエリする必要がありました。</p>
+<p>アカウント内の全アプリケーションを横断して不要なトラフィックを見つけて止めるための、新しい分析ダッシュボードが始まりました。全プロテクションパック（Web ACL）のトラフィックを1つの画面に集約し、IPアドレス、国、ASN、ユーザーエージェント、JA4フィンガープリント、ホスト、パス、発火したルール、ラベルで絞り込みと集計ができます。データはサンプリングではなく全件で、コンソール内でリクエストログを直接検索でき、21日分の全件データが追加料金なしで含まれます。従来はWeb ACLごとに画面を開くか、ログをCloudWatch Logsや<a class="gloss" href="/glossary#term-amazon-s3" title="データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。">S3</a>へ出してクエリする必要がありました。</p>
 
 <h2 id="bot">Bot Controlまわり（11月17日・20日）</h2>
 <p>標的型保護の導入が簡素化されました。コンソールの「Targeted bot control」設定を入れると、推奨構成でルールグループの追加、各信頼度レベルの推奨アクション、LATEST版への自動追随、JavaScript SDKの自動統合までが一括で入ります。検出結果はリクエストごとにHigh／Medium／Lowの「ボット信頼度レベル」に集約され、ラベルマッチルールを書かずに扱えます。</p>

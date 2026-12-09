@@ -202,7 +202,7 @@
             <div class="branches">
               <div class="branch">
                 <p class="branch-label">PHP2Shellの既知2件</p>
-                <p class="flow-result confirmed">公式修正版へ<span>CVE-2026-109618 / CVE-2026-109619</span></p>
+                <p class="flow-result confirmed">公式修正版へ<span><a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>-2026-109618 / CVE-2026-109619</span></p>
               </div>
               <div class="branch">
                 <p class="branch-label">追加のRCE・不具合報告</p>
@@ -242,7 +242,7 @@
           <tbody>
             <tr><th scope="row">Zero 1</th><td>PHP 8.5.12で条件付き未認証RCEのHTTPログと、セッション破棄を報告。RCE経路はserializer不一致や悪用に使える既存コード（gadget）等の条件を含む。</td></tr>
             <tr><th scope="row">Zero 2</th><td>既知の#24488を特定HTTP処理でクラッシュ・DoSに到達させたと主張。RCEは未提示。</td></tr>
-            <tr><th scope="row">Zero 4</th><td>ASANビルドでUAF。同形PoCは通常ビルドでは異常が表面化しないと記載。RCEは未提示。</td></tr>
+            <tr><th scope="row">Zero 4</th><td>ASANビルドで<a class="gloss" href="/glossary#term-use-after-free" title="解放したメモリ領域を、その後もプログラムが使い続ける不具合。停止やメモリの破壊、場合によっては意図しないコード実行につながることがある。">UAF</a>。同形PoCは通常ビルドでは異常が表面化しないと記載。RCEは未提示。</td></tr>
             <tr><th scope="row">Zero 3</th><td>分析のみ。</td></tr>
           </tbody>
         </table>
