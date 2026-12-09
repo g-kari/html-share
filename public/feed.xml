@@ -7,26 +7,44 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Sat, 05 Dec 2026 09:30:06 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:31:11 GMT</lastBuildDate>
     <item>
-      <title>緊急メンテナンス続報まとめ（2026年12月5日時点）：継続中・一部復旧・復旧済み</title>
+      <title>緊急メンテナンス続報まとめ（2026年12月8日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
       <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月5日 18:27）：109シネマズは12月5日の発表で、シネマポイントカード会員の情報約170万件（パスワードを含む）が漏えいした可能性が新たに判明し、12月8日と9日は全劇場を休館すると発表。teketは12月3日付の公式案内で社内調査の完了と課題修正は12月10日ごろの見込み、次の進捗報告は12月11日までと判明し、主催者の連名報告申込みは12月16日18時まで。 前回（2026年12月5日 09:27）：ダイソー（店舗取り寄せを全店舗で停止中、顧客情報26万6,080件が漏えい）、大阪ガス（マイ大阪ガスなど会員向けサービスを停止中、漏えいの有無は調査中）、中部電力ミライズ「カテエネ」（申し込みと使用量照会を停止中、再開時期は未定）、北陸電力「ほくリンク」（不正アクセスの疑いで停止中、身に覚えのないポイント交換9件を確認）を新規追加。NTTドコモ「my daiz」は緊急メンテナンスが12月3日22時30分頃から順次再開したことを新規追加。109シネマズは12月7日を一部の上映を除き全劇場休館とする発表を反映。RUNNETはランナーズオンラインプレミアム会員の記事閲覧も12月4日に再開したことを反映。継続中は51件に更新。 前々回（2026年12月4日 18:27）：NTTデータ「ローンデジタルプラットフォーム」を新規追加（不正アクセスで8金融機関がローン申し込みを停止中、京都銀行の申込者情報1万638件が漏えいし26人分は本人確認書類の画像も含む、再開時期は未定）。RUNNETは大会のクリップ機能が12月4日に再開したことを反映。継続中は46件に更新。</description>
-      <pubDate>Sat, 05 Dec 2026 09:30:06 GMT</pubDate>
+      <description>最新の更新（2026年12月9日 09:27）：東邦ガス（TOHOBIZNEXへの不正アクセスで個人情報218件が流出、Club TOHOGASなど会員サイトを停止中）と北海道日本ハムファイターズ（NHNテコラスのメール配信システムMMDS停止でファンクラブFAV新規入会・Fビレッジアカウント新規作成などを停止中、復旧見込みは未定）を新規追加。中部電力ミライズ「カテエネ」は、親会社の中部電力が12月7日に問い合わせフォームなどを停止したことと、CDエナジーダイレクトの停止継続（12月8日15時時点）を反映。継続中は55件に更新。 前回（2026年12月8日 18:27）：Cygamesの5作品は、NHNテコラスが2026年12月8日に第2報を出し当初とは異なる侵入経路による新たな不正アクセスが確認されたため、調査をやり直して緊急メンテナンスを継続し、グランブルーファンタジーの終了予定（同日17時ごろ）は未定に変更され、続報は全作品とも12月9日以降となったことを反映。プリコネRは12月9日19時配信予定の「プリコネチャンネルRe:Dive第419回」の延期も発表。 前々回（2026年12月8日 15:27）：ジョーシス（Josys）は公式ステータスページが2026年12月8日12時ごろ完了予定への延長を経て、同日12:29に一部の機能を制限した状態で再開したことを反映し、継続中から一部復旧・段階再開へ移動（継続中は53件、一部復旧・段階再開は14件）。Cygamesはウマ娘（12月8日12:05）、プリコネR（同12:50）、デレステ（同日）の公式X続報でも終了時刻が示されず継続中で、ウマ娘とプリコネRは開催中のイベント等への対応を検討中であることを反映。</description>
+      <pubDate>Wed, 09 Dec 2026 00:31:11 GMT</pubDate>
       <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-12-05T09:30:06.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-09T00:31:11.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
+    </item>
+    <item>
+      <title>重要技術アップデート｜AI・開発ツール・MCP</title>
+      <link>https://share.0g0.xyz/technology-updates</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/technology-updates</guid>
+      <description>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</description>
+      <pubDate>Tue, 08 Dec 2026 23:36:52 GMT</pubDate>
+      <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
+      <dcterms:modified>2026-12-08T23:36:52.000Z</dcterms:modified>
     </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Sat, 05 Dec 2026 00:57:28 GMT</pubDate>
+      <pubDate>Tue, 08 Dec 2026 23:13:42 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-05T00:57:28.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-08T23:13:42.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Codex Securityで「入っている」と「影響を受ける」を見分ける</title>
+      <link>https://share.0g0.xyz/codex-security-dependency-reachability</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/codex-security-dependency-reachability</guid>
+      <description>Codex Security CLIの依存関係調査を公式資料で確認。機能の公開時期、四つの判定、依存ライブラリの警告を受けたときの確認順を図解。</description>
+      <pubDate>Tue, 08 Dec 2026 10:28:00 GMT</pubDate>
+      <dcterms:created>2026-12-08T10:28:00.000Z</dcterms:created>
+      <dcterms:modified>2026-12-08T10:28:00.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第9号（2026年12月5日）：OpenSSL の ASN.1 変換のヒープバッファオーバーフロー、成立は直接呼び出しと巨大入力がそろったときだけ</title>
@@ -36,15 +54,6 @@
       <pubDate>Sat, 05 Dec 2026 00:53:07 GMT</pubDate>
       <dcterms:created>2026-12-05T00:53:07.000Z</dcterms:created>
       <dcterms:modified>2026-12-05T00:53:07.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>重要技術アップデート｜AI・開発ツール・MCP</title>
-      <link>https://share.0g0.xyz/technology-updates</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/technology-updates</guid>
-      <description>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</description>
-      <pubDate>Fri, 04 Dec 2026 23:00:02 GMT</pubDate>
-      <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
-      <dcterms:modified>2026-12-04T23:00:02.000Z</dcterms:modified>
     </item>
     <item>
       <title>DuckDBはAWSで何が変わった？ アプリに組み込むと何ができる？</title>

@@ -6,8 +6,8 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "@animate-ui/react": "^2.0.0",
-    "motion": "^15.0.0",
+    "@animate-ui/react": "2.4.6",
+    "motion": "14.14.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

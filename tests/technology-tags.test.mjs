@@ -15,6 +15,9 @@ const keys = (record, kind) => automaticTags(record).filter((item) => item.kind 
 const record = (title, lead = "", category = "agent", extra = {}) => ({ title, lead, category, ...extra });
 
 const existingProducts = {
+  "claude-code-21340-managed-mcp": ["claude-code"],
+  "cloudflare-cf-cli-1-ga-20261208": ["cloudflare-cli"],
+  "vrchat-202642p2-notifications-arm-control": ["vrchat"],
   "claude-code-21337-loop-fork": ["claude-code"],
   "codex-01740-exec-approvals": ["codex"],
   "codex-01730-required-hooks": ["codex"],
@@ -93,7 +96,7 @@ const existingProducts = {
   "cloudflare-workers-builds-default-tooling": ["cloudflare-workers"],
   "cloudflare-stream-webrtc-ga-billing": ["other"],
   "cloudflare-ai-search-cjk-trigram": ["other"],
-  "cloudflare-cli-beta16-breaking-docs-search": ["other"],
+  "cloudflare-cli-beta16-breaking-docs-search": ["cloudflare-cli"],
   "codex-cli-01630": ["codex"],
   "ollama-0406-windows-runner": ["ollama"],
   "modular-avatar-119-alpha2": ["other"],
@@ -160,6 +163,9 @@ test("all authored records have deterministic product/domain/change dimensions",
 
 test("current change tags distinguish pricing, fixes, public weights, GA, beta and correction", () => {
   const expected = {
+    "claude-code-21340-managed-mcp": ["update"],
+    "cloudflare-cf-cli-1-ga-20261208": ["release", "ga", "compatibility"],
+    "vrchat-202642p2-notifications-arm-control": ["fix"],
     "claude-code-21337-loop-fork": ["fix"],
     "codex-01740-exec-approvals": ["fix"],
     "codex-01730-required-hooks": ["update"],
@@ -500,3 +506,10 @@ test('November 10 late history keeps the earlier same-day follow-up separate', (
   }
 });
 
+
+test("Cloudflare CLI recognizes the full name and its official docs without treating bare cf as a product", () => {
+  assert.deepEqual(keys(record("Cloudflare CLI 1.0", "", "cloud"), "product"), ["cloudflare-cli"]);
+  assert.deepEqual(keys(record("移行の手順", "", "cloud", { sources: [["guide", "https://developers.cloudflare.com/cf/wrangler/migrate/"]] }), "product"), ["cloudflare-cli"]);
+  assert.deepEqual(keys(record("cf", "", "cloud"), "product"), ["other"]);
+  assert.deepEqual(keys(record("cf", "", "cloud", { sources: [["fake", "https://developers.cloudflare.com.example.org/cf/wrangler/migrate/"]] }), "product"), ["other"]);
+});

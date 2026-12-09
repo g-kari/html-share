@@ -109,7 +109,7 @@ html{font-size:112.5%}body{font-size:1rem}
 
 <section id="existing" class="section">
 <h2>既存ツールは、入力と状態管理を拡張する</h2>
-<p class="prose">公開されている <a href="https://github.com/g-kari/dependabot-alert-notice">dependabot-alert-notice</a> のソースには、Dependabot収集、CVE別・repo別の表示、検索、SQLite保存、AI評価、Slack/Discord通知がすでにある。これらを新機能として作り直すより、異なる検査結果の取り込み方法と、検出から解消までの状態管理を追加するほうが目的に合う。<sup class="ref"><a href="#s28">[28]</a><a href="#s29">[29]</a><a href="#s30">[30]</a></sup></p>
+<p class="prose">公開されている <a href="https://github.com/g-kari/dependabot-alert-notice">dependabot-alert-notice</a> のソースには、Dependabot収集、<a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>別・repo別の表示、検索、SQLite保存、AI評価、Slack/Discord通知がすでにある。これらを新機能として作り直すより、異なる検査結果の取り込み方法と、検出から解消までの状態管理を追加するほうが目的に合う。<sup class="ref"><a href="#s28">[28]</a><a href="#s29">[29]</a><a href="#s30">[30]</a></sup></p>
 <p class="note">以下は2026年11月4日の公開コミットを読んだ結果と改善提案です。実サービスの起動・配備状況・設定・利用者の環境は確認していません。</p>
 <div class="table-wrap" role="region" aria-labelledby="existing-caption" tabindex="0"><table><caption id="existing-caption">既存機能を残して追加する機能</caption><thead><tr><th scope="col">すでにあるもの</th><th scope="col">追加・変更の提案</th><th scope="col">必要な理由</th></tr></thead><tbody>
 <tr><th scope="row">Dependabot収集・SQLite保存</th><td>Trivy JSONのアダプターと、汎用Finding・ScanRunを追加する。</td><td>GitHubのアラート番号を持たない結果、CVEのない設定不備・SASTも扱う。元の出力と取得元のIDを保持する。<sup class="ref"><a href="#s28">[28]</a><a href="#s30">[30]</a></sup></td></tr>

@@ -93,7 +93,7 @@ section[aria-labelledby="impact-detail"] .php-cve>summary{grid-template-columns:
 <p><a href="#impact-detail">17件の影響条件・対処・図解を見る</a></p>
 <p><a href="https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx">CVE-2026-115560</a>はPHP側の評価で<strong>Critical（CVSS v4.0で9.2）</strong>です。ファイルのアップロード進捗を利用し、同じログイン状態などの記録（セッション）を異なる保存形式で扱う一部の構成で、外部からPHPを動かしているプロセスの権限でコードを実行されるおそれがあります。コード実行に至るかは、アプリの作りにもよります。</p>
 <p id="mitigation">更新後は、セッションにアップロード進捗を記録する機能が初期状態で無効になります。以前から明示的に有効にしている設定は別途確認してください。機能が不要なら、PHPの管理設定で <code>session.upload_progress.enabled</code> を無効にします。必要な場合は、同じセッション保存先を使うアプリや処理で保存形式をそろえます。保存形式を変えられない場合は、保存先を分けてください。この対処だけでは今回のほかの脆弱性は直りません。</p>
-<p>ほかの修正にはセッションファイルの扱いでコード実行につながり得る <strong>CVE-2026-126714</strong>、日時処理でコード実行につながり得る <strong>CVE-2026-129496</strong>、PHP-FPMでHTTPリクエストの区切りを誤って解釈する <strong>CVE-2026-129289</strong> があります。全件と対象系列は<a href="https://www.php.net/ChangeLog-8.php?check=202611192311">公式の変更履歴</a>で確認できます。ここに列挙しただけで、すべてが初期設定で悪用できるという意味ではありません。</p>
+<p>ほかの修正にはセッションファイルの扱いでコード実行につながり得る <strong><a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>-2026-126714</strong>、日時処理でコード実行につながり得る <strong>CVE-2026-129496</strong>、PHP-FPMでHTTPリクエストの区切りを誤って解釈する <strong>CVE-2026-129289</strong> があります。全件と対象系列は<a href="https://www.php.net/ChangeLog-8.php?check=202611192311">公式の変更履歴</a>で確認できます。ここに列挙しただけで、すべてが初期設定で悪用できるという意味ではありません。</p>
 <details id="list">
 <summary>PHP本体の公表17件（うち重大7件）</summary>
 <p>PHP 8.5.13の変更履歴に掲載されたPHP本体分です。すべての項目が他の系列にも当てはまるわけではありません。利用中の系列、細かな影響条件と重大度は<a href="https://github.com/php/php-src/security/advisories">公式アドバイザリ</a>と<a href="https://www.php.net/ChangeLog-8.php?check=202611192311">変更履歴</a>を照合してください。</p>
@@ -426,7 +426,7 @@ php -i | grep -E '^(Server API|Thread Safety|session\.(upload_progress\.enabled|
 <h3>アプリによるセッション設定の上書き</h3>
 <p>自分が管理するアプリのルートで、設定名を含むファイルだけを探します。ファイルの中身や値は表示しません。</p>
 <pre><code>rg -l --hidden -g '*.php' -g '*.ini' -g '!vendor/**' 'session\.serialize_handler|session\.save_handler|session_set_save_handler' .</code></pre>
-<p>該当ファイルがあれば、PHP設定を変えている箇所か、単に読み取っている箇所かを手元で確認します。見つからなくても、FPMプールや除外した依存ライブラリによる上書きは別に確認してください。<a href="https://www.php.net/manual/ja/session.configuration.php">PHPのセッション設定</a>、<a href="https://www.php.net/manual/ja/errorfunc.configuration.php">PHPのエラー設定</a>も参照できます。</p>
+<p>該当ファイルがあれば、PHP設定を変えている箇所か、単に読み取っている箇所かを手元で確認します。見つからなくても、FPMプールや除外した<a class="gloss" href="/glossary#term-dependency-library" title="アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。">依存ライブラリ</a>による上書きは別に確認してください。<a href="https://www.php.net/manual/ja/session.configuration.php">PHPのセッション設定</a>、<a href="https://www.php.net/manual/ja/errorfunc.configuration.php">PHPのエラー設定</a>も参照できます。</p>
 <h3>PHP-FPMのプール設定</h3>
 <pre><code>grep -REn '^[[:space:]]*(catch_workers_output|pm\.status_path|pm\.status_listen)[[:space:]]*=' /etc/php/*/fpm/pool.d /etc/php-fpm.d</code></pre>
 <p>よくある設定ディレクトリの例です。存在しないパスのエラーが出ることがあります。環境のプール設定が別の場所にある場合はそちらを見ます。値が見つからないことだけで、無効や非公開とは判断できません。</p>
