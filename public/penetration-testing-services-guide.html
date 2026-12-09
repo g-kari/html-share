@@ -58,15 +58,20 @@
 </ol></nav>
 <section aria-labelledby="model"><h2 id="model">1. 支払い方より先に、必要な確認を決める</h2>
 <p>新機能を出す前に一度だけ深く見てほしい場合は、専門家が入る個別案件が候補です。更新のたびに依頼・修正・再確認を管理するなら、専用の画面から継続して依頼できる<a class="gloss" href="/glossary#term-ptaas" title="ペネトレーションテストの依頼、報告、修正後の確認などを専用のサービスで扱う提供形態。">PTaaS</a>が向きます。PTaaSは提供の形で、AI専用でも警告の完全自動化でもありません。</p>
+<figure><img src="/assets/penetration-testing-services-guide-model-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="個別の報告書、継続のカレンダー、AIが用意した資料を確認する人を並べた図"><figcaption>個別案件は範囲と納品を相談し、継続型は依頼と結果の管理をそろえ、AI支援型は作業の一部を助けます。継続型とAI支援型は組み合わせられます。</figcaption></figure>
 <p>AI支援型は許可された検証環境を繰り返し確認し、人が検討すべき候補を絞る用途に向きます。監査へ提出するなら、担当者名・独立したレビュー・必要な書式を提出先に確認します。AIの報告書だけで代用できるとは限りません。</p>
 <dl class="figure-grid">
 <div><dt>個別案件</dt><dd>専門家と範囲・成果物を案件ごとに決める</dd></div>
 <div><dt>PTaaS</dt><dd>継続契約。依頼・報告・再検証を同じ窓口で管理</dd></div>
 <div><dt>AI支援型</dt><dd>反復作業を補助し、人が指摘を確認する</dd></div>
 </dl>
+<h3 id="model-first-decision">最初の1件は、何を決めたいかで選ぶ</h3>
+<p>たとえば社内の請求書サービスに取引先用の画面を追加するなら、公開前の問いは「取引先ごとに閲覧範囲が分かれているか」です。この判断を担う専門家を決め、対象アプリと画面、確認してほしい権限を合意します。毎月更新する製品なら、変更のたびに同じ証跡を残せるPTaaSが候補です。開発中の小さな変更を早めに確認したいなら、AI支援を日常チェックに使いつつ、公開前の最終判断は担当者が引き取る方法もあります。</p>
+<p>PTaaSとAI支援は排他的ではありません。PTaaSは依頼や報告の窓口、AI支援は検査を手伝う方法です。見積書の名前だけでなく、自社の業務ルールを人が確認するか、指摘に質問できるか、最終報告に誰が責任を持つかを比べます。年に一度の監査だけなら、継続契約ありきで考える必要はありません。</p>
 </section>
 <section aria-labelledby="prices"><h2 id="prices">2. 料金は「案件」「月の枠」「作業時間」に分けて見る</h2>
 <p>専門家の個別案件は範囲と難度で変わります。<a href="https://www.nri-secure.co.jp/service/assessment/penetration_test">NRIセキュアの掲載例</a>は税別800万円からで、一般相場ではありません。<a href="https://flatt.tech/professional/web_penetration_test">GMO Flatt SecurityのWebペンテスト</a>は個別見積もりです。<a href="https://www.nec-security.co.jp/service/security/penetration_test/index.html">NECセキュリティ</a>の報告後2週間の質疑は、修正後の再検証とは別です。</p>
+<figure><img src="/assets/penetration-testing-services-guide-prices-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="案件単位の封筒、月間の利用枠を表すコイン、作業時間を足す時計と台帳の図"><figcaption>案件料金・月間の利用枠・累計作業時間は単位が違います。同じ対象と納品物にそろえてから総額を比べます。</figcaption></figure>
 <p><a href="https://www.cobalt.io/platform/pricing">Cobalt PTaaS</a>の主要プランは要見積もりです。再検証の期限は料金表とFAQの適用条件を契約で確認します。<a href="https://flatt.tech/takumi/pricing/">Takumi byGMO</a>の基本プランは税別月7万円で月250クレジット。診断・修正・AIペンテストで同じ枠を使うため、1回分の定額ではありません。</p>
 <p><a href="https://aws.amazon.com/continuum/pricing/">AWS Continuumの掲載料金</a>は標準従量で1タスク時間50米ドル、秒単位です。仮に各1時間の処理を3つ同時に実施した場合、待つ時間は1時間でも請求の計算に使う時間は合計3時間です。案件、月額、タスク時間はそのままでは比べられません。</p>
 <dl class="figure-grid">
@@ -74,22 +79,35 @@
 <div><dt>クレジット</dt><dd>契約上の利用枠を機能ごとに使う</dd></div>
 <div><dt>タスク時間</dt><dd>並列で実施した作業時間を足す</dd></div>
 </dl>
+<h3 id="prices-quote-example">見積もり例：最初の金額が安い方が、納品まで安いとは限らない</h3>
+<p>検証環境のWebとAPI、指定の作業時間帯、技術報告と経営向け要約、修正後の再確認1回を共通条件にします。次の金額は比較方法を示す架空の例で、実勢価格ではありません。すべて税別です。</p>
+<dl class="figure-grid"><div><dt>A社：合計102万円</dt><dd>初回72万円に指定時間帯の対応を含む。経営向け要約12万円と再確認18万円を追加。</dd></div><div><dt>B社：合計97万円</dt><dd>初回91万円に要約と再確認を含む。指定時間帯の対応に6万円を追加。</dd></div></dl>
+<p>この条件ではB社の方が5万円安くなります。ただし、再確認が「修正を連絡してから30日以内」「指摘のうち一部だけ」などの条件付きなら、それもそろえます。月額契約では年間の最少支払額、枠の持ち越し、超過料金を確認。従量制では見積もりに入っていない人のレビュー時間や作業開始前の承認ラインも、予算に入れておきます。</p>
 </section>
 <section aria-labelledby="scope"><h2 id="scope">3. 同じ条件の見積もりを取る</h2>
 <p>たとえば「検証環境のWeb画面とAPIを対象にし、一般ユーザーと管理者のテスト用アカウントを出す。外部の決済基盤と本番データは対象外。障害の疑いがあれば中断し、再開は自社責任者が承認。日本語の技術報告と経営向け要約、修正後の確認1回を含む」とそろえます。</p>
+<figure><img src="/assets/penetration-testing-services-guide-scope-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="同じ対象、日程、報告書、修正後の確認が並んだ2社の見積もり用紙の図"><figcaption>同じ条件を2社に渡し、含まれる項目・追加料金になる項目・対象外を分けて比較します。</figcaption></figure>
 <p>追加費用の条件、再検証の回数と期限、重大な発見の連絡先と時間も同じ欄で確認します。ログや報告書は保管地域・期間・削除・再委託・モデル学習への使用有無まで比べます。<a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-115.pdf#page=67">NISTの実施ルールの根拠</a></p>
 <dl class="figure-grid">
 <div><dt>対象</dt><dd>検証環境のWeb画面とAPI</dd></div>
 <div><dt>除外</dt><dd>外部決済基盤と本番データ</dd></div>
 <div><dt>納品</dt><dd>技術版・経営要約と修正後の確認</dd></div>
 </dl>
+<h3 id="scope-request-template">同じ依頼文を送り、「含む・追加料金・対象外」に分けてもらう</h3>
+<p>依頼文では、対象の一覧を添えて、検証環境と本番、Web画面とAPI、テスト用の権限を分けます。たとえば「検証環境のWeb画面とAPIを両方確認。取引先の本番データ、外部の決済会社、社内ネットワークは対象外。仕様変更で対象を増やすときは、日程と見積額を先に提示」と記載します。第三者が管理する環境は、自社が使っているという理由だけで対象にしません。</p>
+<p>障害や機密データが見つかったら、誰が止め、誰に何時までに連絡し、誰が再開を認めるかを書いておきます。外部の事業者に証跡が残る場合は、アクセスできる担当、保管場所、保存期間、削除の確認方法まで回答してもらいます。AIを利用するなら、報告書だけでなく入力や実行ログがどこに送られるかも聞きます。<a href="https://www.crest-approved.org/buying-building-cyber-services/implementation-procurement-guides-resources/">CRESTの調達ガイド</a>も、成果物、制約、責任分担、機密情報の扱い、受領条件をあらかじめ合意するよう案内しています。</p>
 </section>
 <section aria-labelledby="deliverables"><h2 id="deliverables">4. 納品は「何を見たか」と「次に何をするか」を受け取る</h2>
 <p>技術報告書には検証範囲と除外、実施済みと未実施、機密を伏せた証拠、影響、優先度、修正案が必要です。修正後に、最初と同じ論点を誰が確認するかまで依頼に含めると、直ったかどうかを判断できます。<a href="https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/">OWASPの報告書ガイド</a></p>
-<p>国内で候補を絞るなら<a href="https://www.ipa.go.jp/security/service_list.html">IPAの基準適合サービスリスト</a>で契約したいサービス名と区分を照合します。会社名が載っているだけで全プランや個別の監査受入が保証されるわけではありません。</p>
+<h3 id="deliverables-ipa-candidates">国内で探すなら、会社名より「契約するサービス名」を見る</h3>
+<p><a href="https://www.ipa.go.jp/security/service_list.html">IPAの基準適合サービスリスト</a>で「脆弱性診断サービス」から「ペネトレーションテスト（侵入試験）サービス」を開きます。<a href="https://www.ipa.go.jp/security/ug65p90000019fc0-att/20261009_6.pdf">2026年10月9日掲載のPDF</a>では「ペネトレ」欄の★が目印です。見積書のサービス名称と同じ行で、対応地域と有効期限を確認します。同じ会社でも、別の名称のサービスまで登録済みとは限りません。</p>
+<p>審査は日本セキュリティ監査協会（JASA）が担い、IPAは一覧を公開します。掲載はIPAの推薦や保証ではなく、自社の依頼内容や監査の条件を満たすことも示しません。提出が目的なら、必要な納品物と検証者の条件を提出先に確認してから候補を絞ります。</p>
 <figure><img src="/assets/penetration-testing-services-guide-figure-v1.webp" width="1200" height="800" decoding="async" alt="対象と除外、確認した結果、修正と再確認の3つを含む納品物の図"><figcaption>報告書は発見数だけでは足りません。どこまで確認し、何を直し、いつ再確認するかが読めるかを見ます。</figcaption></figure>
+<h3 id="deliverables-separate-status">「未確認」と「問題なし」を、報告書の別の欄にする</h3>
+<p>たとえば「Web画面は確認済み。APIはテストアカウント未提供のため未確認。外部決済は対象外」と書ける報告書なら、次の判断ができます。逆に「重大な指摘0件」だけでは、どこまで見たかが分かりません。納品前に、対象、未確認の理由、判定、対応する担当、修正後の再確認を見分けられる書式を指定します。</p>
+<p>報告書を受け取った日と、問題が直ったことを確認した日は別です。再確認では、対象になった指摘、確認した日と修正版、結果、残った未確認箇所を短い追補に残してもらいます。検証会社には相談窓口と再確認の期限を聞き、自社では誰が結果を受け取って対応を終えるかを決めておきます。</p>
 </section>
-<section aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
+<section data-article-section="sources" aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
 <p>料金と提供条件は<a href="https://www.nri-secure.co.jp/service/assessment/penetration_test">NRIセキュア</a>、<a href="https://www.cobalt.io/platform/pricing">Cobalt</a>、<a href="https://flatt.tech/takumi/pricing/">Takumi byGMO</a>、<a href="https://aws.amazon.com/continuum/pricing/">AWS</a>の公式資料から確認しました。掲載額は同一案件の見積もりではなく、再検証・人のレビュー・契約上の保証範囲は発注前に個別確認が必要です。</p>
 </section>
 <nav class="links" aria-label="シリーズの関連記事"><h2 id="related">関連記事</h2><ul class="related-list">

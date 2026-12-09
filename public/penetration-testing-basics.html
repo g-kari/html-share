@@ -61,42 +61,61 @@
 <p>営業部の人に経理部の請求書が見えてはいけないアプリを考えます。検証環境には各部署のテスト用アカウントと架空の請求書だけを用意します。この例で確かめるのは、誰に何が見えるかです。</p>
 <p>別部署の見本が表示されたなら、その条件では閲覧制限が働かなかったと分かります。請求書を変更できるか、本番の顧客データにも同じ問題があるかは別です。報告では観測した結果と推測を分けます。</p>
 <figure><img src="/assets/penetration-testing-basics-figure-v1.webp" width="1200" height="675" decoding="async" alt="自分の部署の架空請求書は見え、別の部署の請求書は見えないことを示す図"><figcaption>図は架空の請求書アプリが守るべき状態。修正後は「他部署には見えない」と「自部署では見える」を両方確認します。</figcaption></figure>
+<h3 id="invoice-rule">最初に「誰が、何をしてよいか」を書く</h3>
+<p>請求書には「見る」「ダウンロードする」「修正する」という別々の操作があります。閲覧だけを許した担当者に、変更まで許してよいわけではありません。依頼前に、経理担当・営業担当・管理担当それぞれが、何をしてよいかを業務側とそろえます。これがなければ、検査で見つけた動作を仕様どおりか不具合か判断できません。</p>
+<p>今回の問いを「検証環境の営業担当は、自部署の見本だけを閲覧できるか」と絞れば、範囲がはっきりします。別部署の閲覧が確認できても、他の画面、出力ファイル、実際のお客様の取引まで同じとは言えません。気になる点は今回の結果に混ぜず、別の確認項目にします。</p>
 </section>
 <section aria-labelledby="comparison"><h2 id="comparison">2. 脆弱性診断・ペンテスト・レッドチームは何が違う？</h2>
 <p>3つは互いの代替ではありません。<a class="gloss" href="/glossary#term-vulnerability-assessment" title="システムやアプリの弱点を調べ、修正や確認が必要な箇所を洗い出す作業。">脆弱性診断</a>にも手作業はあり、<a class="gloss" href="/glossary#term-red-team" title="許可された条件で技術的な対策だけでなく、組織が異常に気づき対処できるかを確かめる演習。">レッドチーム演習</a>にも技術的な確認はあります。呼び名が重なる場合は、対象と納品物で比べます。<a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2025/tbl5kb000000ag23-att/tbl5kb000000ag9u.pdf#page=21">IPA掲載の脆弱性診断内製化ガイド</a>・<a href="https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html">ECBのTIBER-EU</a></p>
+<figure><img src="/assets/penetration-testing-basics-comparison-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="脆弱性診断、ペンテスト、レッドチーム演習の3つの目的を、弱点を探す資料、閲覧を止める扉、異常に気づく担当者で示した図"><figcaption>左から、弱点の候補を見つける、被害が起こり得るか確かめる、組織が異常に気づき動けるかを見る。検査には重なりもあります。</figcaption></figure>
 <dl class="figure-grid">
 <div><dt>脆弱性診断</dt><dd>弱点と修正候補を広く探す</dd></div>
 <div><dt>ペンテスト</dt><dd>想定した被害が起こり得るかを見る</dd></div>
 <div><dt>レッドチーム</dt><dd>組織が気づいて対処できるかも確かめる</dd></div>
 </dl>
+<h3 id="comparison-pick">同じアプリでも、依頼したい理由で選び方が変わる</h3>
+<p><strong>公開前に何から直すべきか分からない</strong>なら、まず画面や機能を広く棚卸しし、脆弱性診断で弱点の候補と修正優先度を整理します。<strong>重要なルールが破れたときに何が起こるか知りたい</strong>なら、ペンテストとしてそのルールと被害の条件を指定します。<strong>休日に異変が起きたとき、会社として気づいて止められるか知りたい</strong>なら、担当間の連絡や判断も含めたレッドチーム演習を考えます。</p>
+<p>たとえば診断報告書に弱点が1件とあっても、実際に請求情報が見えたとは限りません。逆に「部署の境界」を狙って範囲を絞ったペンテストで問題がなくても、アプリ全体を総点検したわけではありません。契約名ではなく、どの問いに答える報告書なのかを聞くと選びやすくなります。<a href="https://csrc.nist.gov/pubs/sp/800/115/final">NISTのテスト手法と限界のガイド</a></p>
 </section>
 <section aria-labelledby="permission"><h2 id="permission">3. テスト前の約束に、何を書く？</h2>
 <p>持ち主と、対象・除外対象、使うアカウントとデータ、実施時間、許容する影響、止める条件と連絡先を文書に残します。証拠に含まれる情報をどこに保管し、いつ消すかも決めます。この取り決めを<a class="gloss" href="/glossary#term-rules-of-engagement" title="テストの対象と除外、実施時間、停止条件、連絡先などについて関係者が事前に合意した取り決め。">実施ルール</a>（ROE）と呼びます。</p>
+<figure><img src="/assets/penetration-testing-basics-permission-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="許可された範囲、合意した予定と書面、停止ボタンと連絡先を並べた図"><figcaption>事前に「どこで」「いつ」「誰が止めるか」を決めます。範囲の外は許可を取り直すまで調べません。</figcaption></figure>
 <p>自社のアプリを確認する許可だけでは、本番環境や連携先の決済サービスまで対象にはなりません。範囲を増やすときは、先にその対象の持ち主と合意します。<a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-115.pdf#page=67">NIST SP 800-115</a></p>
 <dl class="figure-grid">
 <div><dt>実施前</dt><dd>対象・除外、時間、テスト用の権限</dd></div>
 <div><dt>異常時</dt><dd>中断条件、停止できる担当、連絡先</dd></div>
 <div><dt>実施後</dt><dd>証拠の保存先、保管期間、廃棄方法</dd></div>
 </dl>
+<h3 id="permission-example">準備の例：環境を分け、止める担当を決める</h3>
+<p>架空の依頼なら「検証環境の請求書機能だけ、火曜の14〜16時、発行済みのテスト用アカウントのみ。外部の決済サービス、本番、実データは対象外」と書けます。相手が管理するサービスは、自社とつながっているだけで自社が試験を許可できるとは限りません。必要になったら作業を止め、追加の合意を取ります。</p>
+<p>想定外の障害や実データの表示を見たときは、無理に調べ続けず、決めておいた運用担当へ連絡します。誰が止め、誰が再開を認めるかは別々に書きます。証拠に写った値を隠し、受け取る人と保存期限を決めておけば、報告そのものから情報が広がるのを防げます。</p>
 </section>
 <section aria-labelledby="result"><h2 id="result">4. 指摘は「確認できたこと」と「まだ不明なこと」を分ける</h2>
 <p>「権限に問題あり」だけでなく、「検証環境で一般権限のアカウントから、別部署の架空請求書を閲覧できた。変更は未検証」と書きます。環境、権限、期待した動作、観測した結果、情報を伏せた証拠があれば、開発チームが修正の優先度を判断できます。</p>
+<figure><img src="/assets/penetration-testing-basics-result-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="確認済みの書類、疑問符のついた未確認の書類、枠の外にある対象外の書類を並べた図"><figcaption>確認済み、未確認、対象外は別です。未確認の欄を「問題なし」に置き換えません。</figcaption></figure>
 <p>指摘が0件でも、未検証の対象や条件まで安全とは言えません。逆に、検証結果があるなら、その条件に根拠を絞ることで過大評価も防げます。</p>
 <dl class="figure-grid">
 <div><dt>確認済み</dt><dd>架空の請求書を閲覧できた</dd></div>
 <div><dt>未確認</dt><dd>変更できるかは確かめていない</dd></div>
 <div><dt>対象外</dt><dd>本番の請求書は扱っていない</dd></div>
 </dl>
+<h3 id="result-report">報告のサンプル：結論を先に、証拠は必要な分だけ</h3>
+<blockquote><p>検証環境・更新版A。営業担当の閲覧だけを確認した。期待は「別部署は表示しない」。架空データ1件では期待と異なる表示を観測した。編集・出力・実データへの影響は未確認。本番は対象外。修正担当は請求書アプリチーム。</p></blockquote>
+<p>この書き方なら、今直すことと、別に調べることを分けられます。注文内容が見えた証拠は、検証日時や影響した機能が特定できる最小限で十分です。報告書には観測の根拠に加えて、調べられなかった機能と理由も残してもらいます。<a href="https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/">OWASPの報告書ガイド</a></p>
 </section>
 <section aria-labelledby="recheck"><h2 id="recheck">5. 修正後は「拒否」と「正しく使える」を両方見る</h2>
 <p>請求書の例では画面でボタンを隠すだけでなく、請求書を返す側が閲覧権限を判断するように直します。別部署には表示されず、正当な部署には表示されることを同じ条件で確かめます。同じ問題を戻さないため、この確認を自動テストに残せます。<a href="https://owasp.org/projects/web-security-testing-guide/">OWASP Web Security Testing Guide</a></p>
+<figure><img src="/assets/penetration-testing-basics-recheck-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="自分の部署の書類は閲覧でき、区切りの向こうにある別部署の書類は鍵がかかっている図"><figcaption>他部署の書類を拒否できても、自部署の書類まで開かなくなったら直ったとは言いません。両方を確認します。</figcaption></figure>
 <p>最初の依頼は「ペンテストをしたい」より、「一般ユーザーに別部署の請求書が見えないことを確かめたい」と一文にすると、確認範囲と受け取りたい結果が決まります。</p>
 <dl class="figure-grid">
 <div><dt>拒否の確認</dt><dd>他部署のテスト用アカウントには表示しない</dd></div>
 <div><dt>許可の確認</dt><dd>正当な部署のテスト用アカウントには表示する</dd></div>
 </dl>
+<h3 id="recheck-close">「修正済み」と「確認済み」は別の記録にする</h3>
+<p>修正を反映した後、どの版の検証環境で、誰の権限で、何が期待どおりになったかを記録します。別部署の閲覧を止めた結果、自部署の請求書まで開けなくなったら作業を終えません。正常に使えることも確認できて初めて、当初の問いを閉じられます。</p>
+<p>テストしたのが画面の閲覧だけなら、PDF出力や管理者画面は未確認のままです。再検証の報告には、閉じた指摘と残る範囲を並べます。後日、権限設定やサービス構成が変わったら、古い結果をそのまま最新の保証には使わず、変更した箇所を確認し直します。</p>
 </section>
-<section aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
+<section data-article-section="sources" aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
 <p><a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-115.pdf#page=67">NIST SP 800-115</a> は技術的な検証と実施ルールの根拠です。<a href="https://www.ipa.go.jp/jinzai/ics/core_human_resource/final_project/2025/tbl5kb000000ag23-att/tbl5kb000000ag9u.pdf#page=21">IPA掲載ガイド</a> と <a href="https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/html/index.en.html">ECB TIBER-EU</a> は目的の違いを説明するために参照しました。個別のサービスがどの範囲を検証するかは契約で確認してください。</p>
 </section>
 <nav class="links" aria-label="シリーズの関連記事"><h2 id="related">関連記事</h2><ul class="related-list">
