@@ -15,6 +15,10 @@ const keys = (record, kind) => automaticTags(record).filter((item) => item.kind 
 const record = (title, lead = "", category = "agent", extra = {}) => ({ title, lead, category, ...extra });
 
 const existingProducts = {
+  "cloudflare-access-public-paths-20261209": ["cloudflare-access"],
+  "claude-managed-agents-custom-tool-approval-20261209": ["claude-managed-agents"],
+  "aws-agentcore-commerce-buyer-approval-20261209": ["agentcore-payments"],
+  "cohere-transcribe-2-japanese-20261207": ["cohere-transcribe"],
   "claude-code-21340-managed-mcp": ["claude-code"],
   "cloudflare-cf-cli-1-ga-20261208": ["cloudflare-cli"],
   "vrchat-202642p2-notifications-arm-control": ["vrchat"],
@@ -165,6 +169,10 @@ test("current change tags distinguish pricing, fixes, public weights, GA, beta a
   const expected = {
     "claude-code-21340-managed-mcp": ["update"],
     "cloudflare-cf-cli-1-ga-20261208": ["release", "ga", "compatibility"],
+    "cloudflare-access-public-paths-20261209": ["release","security"],
+    "claude-managed-agents-custom-tool-approval-20261209": ["update"],
+    "aws-agentcore-commerce-buyer-approval-20261209": ["release"],
+    "cohere-transcribe-2-japanese-20261207": ["release"],
     "vrchat-202642p2-notifications-arm-control": ["fix"],
     "claude-code-21337-loop-fork": ["fix"],
     "codex-01740-exec-approvals": ["fix"],

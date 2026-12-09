@@ -61,6 +61,12 @@ const cloudflareContext = (text, urls) => /\bcloudflare\b/.test(text) || someSou
 // The regex boundaries exclude English substring collisions, while allowing
 // Japanese particles directly after a Latin product name and version suffixes.
 const PRODUCTS = [
+  { key: "cloudflare-access", label: "Cloudflare Access", names: /\bcloudflare[\s-]+access(?=$|[^a-z0-9])/g,
+    source: officialPath(["developers.cloudflare.com"], /^\/changelog\/post\/2026-12-09-access-public-path-overrides\/?$/) },
+  { key: "agentcore-payments", label: "AgentCore payments", names: /\bagentcore[\s-]+payments(?=$|[^a-z0-9])/g,
+    source: officialPath(["aws.amazon.com"], /^\/blogs\/machine-learning\/(?:agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay|enable-safe-agentic-payments-through-your-agent-with-agentcore-payments)\/?$/) },
+  { key: "cohere-transcribe", label: "Cohere Transcribe", names: /\bcohere[\s-]+transcribe(?=$|[^a-z0-9])/g,
+    source: officialPath(["docs.cohere.com"], /^\/v2\/(?:changelog\/transcribe-2|docs\/transcribe)\/?$/) },
   { key: "cloudflare-cli", label: "Cloudflare CLI", names: /\bcloudflare[\s-]+cli(?=$|[^a-z0-9])/g,
     source: officialPath(["developers.cloudflare.com"], /^\/(?:cf(?:\/|$)|changelog\/post\/2026-12-08-general-availability\/?$)/) },
   { key: "cloudflare-markdown-agents", label: "Markdown for Agents", names: /\bmarkdown[\s-]+for[\s-]+agents(?=$|[^a-z0-9])/g, context: cloudflareContext,
@@ -78,6 +84,8 @@ const PRODUCTS = [
   { key: "unity-cli", label: "Unity CLI", names: /\bunity[\s-]+cli(?=$|[^a-z0-9])/g,
     source: officialPath(["discussions.unity.com"], /^\/t\/(?:unity-cli-1-0-0-beta-13-is-rolling-out\/1738551|heads-up-upcoming-com-unity-pipeline-0-9-0-release-will-include-breaking-changes-to-command-names\/1738559)\/?$/) },
 
+  { key: "claude-managed-agents", label: "Claude Managed Agents", names: /\bclaude[\s-]+managed[\s-]+agents(?=$|[^a-z0-9])/g,
+    source: officialPath(["platform.claude.com"], /^\/docs\/en\/managed-agents\/permission-policies\/?$/) },
   { key: "claude-code", label: "Claude Code", names: /\bclaude[\s-]+code(?=$|[^a-z0-9])/g, source: repository("anthropics", "claude-code") },
   { key: "claude-haiku", label: "Claude Haiku", names: /\b(?:claude[\s-]+haiku|haiku[\s-]+\d)(?=$|[^a-z])/g,
     source: officialPath(["www.anthropic.com", "anthropic.com", "platform.claude.com"], /^\/(?:claude-haiku(?:-\d)+\/?$|docs\/en\/models\/haiku(?:-\d)+(?:\/|$))/) },
