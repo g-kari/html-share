@@ -47,6 +47,15 @@
       <dcterms:modified>2026-12-08T10:28:00.000Z</dcterms:modified>
     </item>
     <item>
+      <title>CVE監視 第10号（2026年12月7日）：OpenSSL の PEM 読み取りでの解放後使用、成立は既存スタックを渡す使い方が前提</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-07</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-07</guid>
+      <description>2026年12月6日から7日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の1件。OpenSSL の PEM_X509_INFO_read_bio_ex() での解放後使用（CVE-2026-107493、CVSS 7.7、OpenSSL の評価は Low、修正は 4.1.1／4.0.4／3.5.10／3.0.24 等）。2026年12月6日に PoC が公開され再浮上した既報分を、対象版・修正版・成立条件つきで整理した監視の第10号。</description>
+      <pubDate>Mon, 07 Dec 2026 00:51:04 GMT</pubDate>
+      <dcterms:created>2026-12-07T00:51:04.000Z</dcterms:created>
+      <dcterms:modified>2026-12-07T00:51:04.000Z</dcterms:modified>
+    </item>
+    <item>
       <title>CVE監視 第9号（2026年12月5日）：OpenSSL の ASN.1 変換のヒープバッファオーバーフロー、成立は直接呼び出しと巨大入力がそろったときだけ</title>
       <link>https://share.0g0.xyz/cve-watch-2026-12-05</link>
       <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-05</guid>
