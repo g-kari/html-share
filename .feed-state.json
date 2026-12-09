@@ -266,6 +266,11 @@
       "published": "2026-12-07T00:51:04.000Z",
       "updated": "2026-12-07T00:51:04.000Z"
     },
+    "cve-watch-2026-12-09.html": {
+      "fingerprint": "ef209dfe02d2781646cf071e589d85adbaebd705bd69e6bdbd0cad546b3298ef",
+      "published": "2026-12-09T00:55:29.000Z",
+      "updated": "2026-12-09T00:55:29.000Z"
+    },
     "devsecops-oss.html": {
       "fingerprint": "7f317107f631f85865de795313404d4abc4cdce28fd3fea2dc40f7832d835d9e",
       "published": "2026-11-05T03:13:34.000Z",
@@ -337,9 +342,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "2922643b287760487a547c7bb49a43c49e10c26adb130af4b37a619470c871ba",
+      "fingerprint": "e16f1c2a69bfa0a2f58aa3caadeea90996eaf996e5fba9a7669171206e0690c9",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-08T23:13:42.000Z"
+      "updated": "2026-12-09T00:54:07.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",

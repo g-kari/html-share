@@ -110,6 +110,10 @@
   <dd>アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。</dd>
   <dt id="term-pem">PEM</dt>
   <dd>証明書や鍵などのデータを、Base64で符号化し、開始行と終了行で囲んで表すテキスト形式。OpenSSLなどのライブラリが読み書きする。</dd>
+  <dt id="term-range-request">Rangeリクエスト</dt>
+  <dd>HTTPで応答の一部だけを求めるリクエスト。Rangeヘッダで範囲を指定し、サーバーは指定された部分だけを返す。</dd>
+  <dt id="term-hello-retry-request">HelloRetryRequest</dt>
+  <dd>TLSのハンドシェイクで、サーバーがクライアントへ追加の情報を求めてやり直しを指示する応答。ClientHelloの受け入れ条件を調整するために送られる。</dd>
 </dl>
 <h2>保護の仕組み</h2>
 <dl>

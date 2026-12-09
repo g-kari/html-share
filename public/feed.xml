@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 09 Dec 2026 00:31:11 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:55:29 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第11号（2026年12月9日）：OpenSSL の ECH 証明書検証バイパス（9.8）と NGINX range フィルタの情報漏えい（7.5）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-09</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-09</guid>
+      <description>保留していた2件を掲載する監視の第11号。OpenSSL の Encrypted Client Hello での証明書検証バイパス（CVE-2026-120665、CVSS 9.8、OpenSSL の評価は Moderate、修正は 4.1.1／4.0.4）と、NGINX range フィルタの整数オーバーフローによる情報漏えい（CVE-2017-7529、CVSS 7.5、修正は 1.13.3／1.12.1）を、対象版・修正版・成立条件つきで整理した。</description>
+      <pubDate>Wed, 09 Dec 2026 00:55:29 GMT</pubDate>
+      <dcterms:created>2026-12-09T00:55:29.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T00:55:29.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Wed, 09 Dec 2026 00:54:07 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T00:54:07.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月8日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
@@ -27,15 +45,6 @@
       <pubDate>Tue, 08 Dec 2026 23:36:52 GMT</pubDate>
       <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
       <dcterms:modified>2026-12-08T23:36:52.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Tue, 08 Dec 2026 23:13:42 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-08T23:13:42.000Z</dcterms:modified>
     </item>
     <item>
       <title>Codex Securityで「入っている」と「影響を受ける」を見分ける</title>
