@@ -40,7 +40,7 @@
 <p class="meta">2026年10月6日確認 · 公開情報と公式ソースに基づく技術調査</p>
 <h1>DSH × Ollama Cloud<br>実用構成を分解する</h1>
 <p class="lead">エージェントの制御は手元に、DeepSeekの推論はクラウドに。<br>採用判断の鍵は、モデルの評判より「送信先・権限・課金」の境界。</p>
-<p>voluntas氏の「DSH＋DSV41F（Ollama Cloud）＋ChatGPTに固定した」という投稿を入口に、構成、費用、プライバシー、導入方法を調べた。DSHの公式実装まで確認すると、Ollamaの非学習方針とは別に、注意すべき送信経路も見つかる。</p>
+<p>voluntas氏の「DSH＋DSV41F（<a class="gloss" href="/glossary#term-ollama" title="自分の端末で言語モデルを動かすツール。コマンドでモデルを取得して実行でき、クラウド機能を止める設定があります。">Ollama</a> Cloud）＋ChatGPTに固定した」という投稿を入口に、構成、費用、プライバシー、導入方法を調べた。DSHの公式実装まで確認すると、Ollamaの非学習方針とは別に、注意すべき送信経路も見つかる。</p>
 <p class="source">入口：<a href="https://x.com/voluntas/status/2107343379277508990">voluntas氏の投稿</a>。投稿者の契約プラン、設定、用途、実測値は公開投稿からは分からない。</p>
 </header>
 
@@ -187,7 +187,7 @@ npx @deepseek-ai/dsh@0.2.1-alpha.1 web --no-open</code></pre><p class="source">�
 <div class="table" tabindex="0" role="region" aria-label="DSH、Pi、Codex、Claude Codeの比較。横スクロール可能"><table><thead><tr><th scope="col">選択肢</th><th scope="col">接続と拡張</th><th scope="col">権限・隔離</th><th scope="col">向く判断</th></tr></thead><tbody>
 <tr><th scope="row">DSH</th><td>plugin-first。汎用Chat Completions / Responses / Anthropic Messagesのadapterを構成。</td><td>標準はworkspace-write + ask。read/network・host pluginは別に対策。</td><td>previewを追いつつ、会話・tools・UI・保存まで構成したい。</td></tr>
 <tr><th scope="row">Pi coding agent</th><td>複数provider、models.json、TypeScript extension、MCP、CLI/RPC/SDK。</td><td>公式は毎回のtool承認と組込みsandboxがないと明記。OS隔離は自分で設計。</td><td>小さなharnessを自分の開発手順へ拡張する。</td></tr>
-<tr><th scope="row">Codex</th><td>review、履歴、subagents、skills/MCP、local/cloudの導線。custom provider、Ollama/LM Studioもある。</td><td>承認とsandboxは別層。workspace-write + on-request等の実効設定を確認。</td><td>公式製品の導線を使う。現行custom providerはResponses対応を確認。</td></tr>
+<tr><th scope="row">Codex</th><td>review、履歴、subagents、skills/MCP、local/cloudの導線。custom provider、Ollama/<a class="gloss" href="/glossary#term-lm-studio" title="言語モデルを画面から選んで使うPC向けアプリ。ダウンロードしたモデルでローカル推論ができ、クラウドなどの選択肢とは別です。">LM Studio</a>もある。</td><td>承認とsandboxは別層。workspace-write + on-request等の実効設定を確認。</td><td>公式製品の導線を使う。現行custom providerはResponses対応を確認。</td></tr>
 <tr><th scope="row">Claude Code</th><td>Claude中心のplan、subagent、skills/hooks/MCP、IDE等。non-Claude gateway routingは公式サポート外。</td><td>permissionsとBash sandboxは別層。版・surfaceによりautoが開始既定になる。</td><td>Claudeと公式の認証・組織運用を中心に使う。</td></tr>
 </tbody></table></div>
 <p class="source">根拠：<a href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/README.md">Pi README</a><a href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/security.md">Pi安全性</a><a href="https://learn.chatgpt.com/docs/codex/cli">Codex CLI</a><a href="https://learn.chatgpt.com/docs/config-file/config-reference">Codexのwire_api</a><a href="https://learn.chatgpt.com/docs/sandboxing">Codex隔離</a><a href="https://code.claude.com/docs/en/llm-gateway">Claude gateway</a><a href="https://code.claude.com/docs/en/permission-modes">Claude permission mode</a></p>
@@ -197,7 +197,7 @@ npx @deepseek-ai/dsh@0.2.1-alpha.1 web --no-open</code></pre><p class="source">�
 <p>Pi Durableは長時間動く会話型アプリの永続化基盤で、Pi coding agentやDSHの単純な代替ではない。状態保存、再実行、Cloudflare統合の詳細は既存の<a href="https://share.0g0.xyz/pi-durable">Pi と Pi Durableの調査</a>にまとめている。</p>
 <h3>サブスクリプションとAPI認証を混同しない</h3>
 <p><strong>OllamaのAPIを使う分はOllamaのusageを消費する。</strong>DSHからDeepSeekを呼ぶ費用が、別途持っているChatGPT / Codexの契約枠へ自動的に付け替わるわけではない。CodexでもChatGPTログインとAPIキーは異なる請求経路となる。</p>
-<p><strong>OpenAI：</strong>現行公式には、登録されたOSS / locally hosted appが利用者の同意を受け、eligible Responses APIをChatGPTプラン枠で使う正式なSign in with ChatGPT経路がある。有料・remote hosted appは別の受付条件。既存会話へのアクセスや、任意APIの無料利用を意味しない。</p>
+<p><strong>OpenAI：</strong>現行公式には、登録された<a class="gloss" href="/glossary#term-oss" title="ソースコードを入手でき、ライセンスの条件に沿って利用・改変・再配布できるソフトウェア。コードの公開だけでは利用条件は決まりません。">OSS</a> / locally hosted appが利用者の同意を受け、eligible Responses APIをChatGPTプラン枠で使う正式なSign in with ChatGPT経路がある。有料・remote hosted appは別の受付条件。既存会話へのアクセスや、任意APIの無料利用を意味しない。</p>
 <p>Piの現行mainにはこの新しい公開API経路の実装があり、旧<code>OpenAI Codex (legacy)</code>とは区別される。導入配布版への収録、アカウント条件、認証成功は実環境で確認する。DSH内部にPiのAI層があることだけで、同じ版・同じログイン経路がそのまま使えると推定しない。</p>
 <p class="source">根拠：<a href="https://developers.openai.com/siwc/token-sharing-open-source">正式なChatGPT plan usage</a><a href="https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations">適用範囲とpreview制約</a><a href="https://github.com/earendil-works/pi/blob/main/packages/ai/src/auth/oauth/openai-chatgpt.ts">Piの現行認証実装</a><a href="https://github.com/earendil-works/pi/blob/main/packages/ai/src/providers/openai-codex.ts">legacy provider</a><a href="https://learn.chatgpt.com/docs/auth">Codex認証</a></p>
 <p><strong>Anthropic：</strong>第三者アプリがClaude.aiログインを提供したり、利用者のFree/Pro/Max資格情報で代理リクエストを配送することは制限される。一方、本人が未改変のClaude Codeへ自分の契約でログインする構成は、hosted環境も含め明示的な例外がある。「第三者環境なら全面禁止」とも、「OAuth実装があれば何でも許可」とも扱わない。独自harnessからの利用はAPI / supported cloud providerを基本に、契約条件を確認する。</p>
