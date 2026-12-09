@@ -12,14 +12,24 @@
     </image>
     <atom:link href="https://share.0g0.xyz/vulnerabilities-feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 03 Dec 2026 00:54:30 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:49:15 GMT</lastBuildDate>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
       <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新：TYPO3 CMS CVE-2026-125160（ベンダーが実悪用を確認、11月30日にCISA KEV追加）とDjangoの12月2日修正のHigh 2件（CVE-2026-124827／132092）を追加。既存のRejetto HFS CVE-2026-61500は11月30日のCISA KEV追加を追記。修正版と実悪用の確認範囲を区別。</description>
-      <pubDate>Thu, 03 Dec 2026 00:54:30 GMT</pubDate>
-      <dcterms:modified>2026-12-03T00:54:30.000Z</dcterms:modified>
+      <description>最新の更新：Exchange の実悪用済み Webメール問題と、12月の定例更新で修正された Exchange の別の問題を分けて追加。Android の12月告知からシステムの重大な3件と、端末のパッチ日付の見方を追加。</description>
+      <pubDate>Wed, 09 Dec 2026 00:49:15 GMT</pubDate>
+      <dcterms:modified>2026-12-09T00:49:15.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
+    <item>
+      <title>Exchange の実悪用済み Webメール問題と、12月の定例更新で修正された Exchange の別の問題を分けて追加</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="false">https://share.0g0.xyz/vulnerabilities-feed.xml#6a1f796bddbdcbdf3d06fad489e227bf064aa4798864e4a66a92ed3f7c870414</guid>
+      <description>Exchange の実悪用済み Webメール問題と、12月の定例更新で修正された Exchange の別の問題を分けて追加。Android の12月告知からシステムの重大な3件と、端末のパッチ日付の見方を追加。</description>
+      <pubDate>Wed, 09 Dec 2026 00:49:15 GMT</pubDate>
+      <dcterms:created>2026-12-09T00:49:15.000Z</dcterms:created>
       <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>
