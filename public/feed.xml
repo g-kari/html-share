@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 09 Dec 2026 09:52:32 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:57:55 GMT</lastBuildDate>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Wed, 09 Dec 2026 09:57:55 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T09:57:55.000Z</dcterms:modified>
+    </item>
     <item>
       <title>AIペンテストは何をする？ ARTEXとAWS Continuumの違い</title>
       <link>https://share.0g0.xyz/ai-penetration-testing-artex</link>
@@ -45,15 +54,6 @@
       <dcterms:modified>2026-12-09T09:31:06.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Wed, 09 Dec 2026 01:00:24 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-09T01:00:24.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第11号（2026年12月9日）：OpenSSL の ECH 証明書検証バイパス（9.8）と NGINX range フィルタの情報漏えい（7.5）</title>
