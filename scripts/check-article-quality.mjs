@@ -30,7 +30,15 @@ function assetUrl(raw, base) {
     return url.protocol === "https:" && !url.username && !url.password ? url : null;
   } catch { return null; }
 }
-function assetIdentity(url) { return url ? url.origin + url.pathname : null; }
+function assetIdentity(url) {
+  if (!url) return null;
+  // Ignore query/fragment aliases and percent encoding of unreserved characters.
+  const path = url.pathname.replace(/%[0-9a-f]{2}/gi, (encoded) => {
+    const character = String.fromCharCode(Number.parseInt(encoded.slice(1), 16));
+    return /^[A-Za-z0-9._~-]$/.test(character) ? character : encoded.toUpperCase();
+  });
+  return url.origin + path;
+}
 
 function localAssetPath(url, base) {
   if (!url || url.origin !== base.origin) return null;
@@ -67,9 +75,21 @@ function srcsetUrls(value) {
   return urls;
 }
 
+function visible(el) {
+  if (el.closest(ignored)) return false;
+  for (let node = el; node; node = node.parentElement) {
+    if (node.style?.display === "none" || ["hidden", "collapse"].includes(node.style?.visibility)
+        || node.style?.opacity === "0" || node.style?.contentVisibility === "hidden") return false;
+    if (node.localName === "details" && !node.open) {
+      const summary = node.querySelector(":scope > summary");
+      if (!summary?.contains(el)) return false;
+    }
+  }
+  return true;
+}
+
 function figureImages(body) {
-  return [...body.querySelectorAll("figure img")].filter((el) => !el.closest(ignored)
-    && el.style.display !== "none" && el.style.visibility !== "hidden");
+  return [...body.querySelectorAll("figure img")].filter(visible);
 }
 
 function responsiveUrls(img) {
@@ -82,7 +102,117 @@ function responsiveUrls(img) {
   return urls;
 }
 
-function referencedRemovedImages(file, html, removed) {
+const auxiliaryHeadings = new Map([
+  ["sources", /^(?:出典(?:と確認範囲)?|参考(?:資料|文献)|(?:sources|references)(?: and (?:scope|limitations))?)$/iu],
+  ["related", /^(?:関連(?:記事|資料|情報|リンク)|あわせて読みたい|related (?:articles|links|reading))$/iu],
+]);
+
+function sectionHeading(el) {
+  return text(el.textContent).replace(/\s+/g, " ");
+}
+
+function auxiliaryKind(heading) {
+  const section = heading.closest("section[data-article-section]");
+  if (!section || section !== heading.closest("section")) return null;
+  const kind = section.dataset.articleSection;
+  if (!auxiliaryHeadings.get(kind)?.test(sectionHeading(heading))) return null;
+  // A marked block must have the right heading, only one visible heading,
+  // and at least one real reference link. Markup cannot exempt a whole chapter.
+  const headings = [...section.querySelectorAll("h1,h2,h3,h4,h5,h6")].filter(visible);
+  if (headings.length !== 1 || headings[0] !== heading) return null;
+  if (section.querySelector("table, pre, form, figure")) return null;
+  if (![...section.querySelectorAll("a[href]")].some((a) => visible(a) && meaningful(a.textContent)
+      && Boolean(assetUrl(a.getAttribute("href"), SITE_URL))
+      && !a.getAttribute("href").trim().startsWith("#"))) return null;
+  return kind;
+}
+
+function normalizedDrawingShape(node) {
+  const attributes = [...node.attributes].filter((attr) => attr.name !== "id" && !attr.name.startsWith("aria-"))
+    .map((attr) => [attr.name, attr.value.trim()]);
+  attributes.sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+  const children = [...node.childNodes].flatMap((child) => {
+    if (child.nodeType === 1) return [normalizedDrawingShape(child)];
+    if (child.nodeType === 3 && text(child.textContent)) return [text(child.textContent).replace(/\s+/g, " ")];
+    return [];
+  });
+  return [node.localName, attributes, children];
+}
+
+function explanatoryAssets(el, expected, social, twitter, hasFile, fileIdentity, bad) {
+  if (!visible(el) || el.closest("header")) return null;
+  const figure = el.closest("figure");
+  const alt = el.localName === "img"
+    ? el.getAttribute("alt")
+    : el.getAttribute("aria-label") || el.querySelector("title")?.textContent;
+  if (!meaningful(alt)) { bad.add("図の内容が分かる代替文がない"); return null; }
+  const caption = figure?.querySelector(":scope > figcaption");
+  if (!caption || !visible(caption) || !meaningful(caption.textContent)) {
+    bad.add("figure の説明キャプションがない"); return null;
+  }
+  if (el.localName === "svg") {
+    // A role, wrapper ID or accessible name is not a visually distinct diagram.
+    const shapes = [...el.querySelectorAll("path, rect, circle, ellipse, line, polyline, polygon, text, image")];
+    if (!shapes.length) { bad.add("インラインSVGに図形やラベルがない"); return null; }
+    return new Set(["svg:" + JSON.stringify(shapes.map(normalizedDrawingShape))]);
+  }
+  const image = assetUrl(el.getAttribute("src"), expected);
+  if (!image) { bad.add("img に有効な src がない"); return null; }
+  const images = [image, ...responsiveUrls(el).map((src) => assetUrl(src, expected)).filter(Boolean)];
+  const blob = (url) => fileIdentity(localAssetPath(url, expected));
+  const socialBlobs = new Set([blob(social), blob(twitter)].filter(Boolean));
+  if (images.some((url) => assetIdentity(url) === assetIdentity(social) || assetIdentity(url) === assetIdentity(twitter)
+      || socialBlobs.has(blob(url))
+      || /(?:^|[/_.-])(?:icon|favicon|logo|ogp|placeholder|spacer)(?:[/_.-]|$)/i.test(url.pathname))
+      || [el.getAttribute("width"), el.getAttribute("height")].some((n) => /^[12]$/.test(n ?? ""))) {
+    bad.add("OGP・アイコン・プレースホルダーは本文の説明図に数えない"); return null;
+  }
+  const imageFile = localAssetPath(image, expected);
+  if (image.origin === expected.origin && (!imageFile || !hasFile(imageFile))) {
+    bad.add("本文画像のファイルがコミット対象にない: " + image.pathname); return null;
+  }
+  return new Set(images.flatMap((url) => {
+    const key = assetIdentity(url);
+    const oid = blob(url);
+    return oid ? [key, "git:" + oid] : [key];
+  }));
+}
+
+function articleSections(body, inspect) {
+  const roots = [...body.querySelectorAll("main, article")].filter((node) => visible(node)
+    && !node.parentElement.closest("main, article"));
+  const all = [];
+  let withAnyValidFigure = false;
+  for (const root of roots.length ? roots : [body]) {
+    const sections = [];
+    let current = null;
+    // h2 is the editorial unit for both flat and explicitly sectioned articles.
+    for (const el of root.querySelectorAll("h2, img, svg[role='img']")) {
+      if (!visible(el) || (el.localName === "h2" && el.closest("figure, svg"))) continue;
+      if (el.localName === "h2") {
+        current = { heading: el, container: el.closest("section"), figures: [] };
+        sections.push(current);
+        continue;
+      }
+      const keys = inspect(el);
+      if (!keys) continue;
+      withAnyValidFigure = true;
+      if (current && (!current.container || current.container.contains(el))) current.figures.push(keys);
+    }
+    // Restrict optional exemptions to one sources and one related block at the end.
+    const used = new Set();
+    while (sections.length) {
+      const kind = auxiliaryKind(sections.at(-1).heading);
+      if (!kind || used.has(kind)) break;
+      used.add(kind);
+      sections.pop();
+    }
+    all.push(...sections);
+  }
+  return { all, withAnyValidFigure };
+}
+
+function referencedLocalImages(file, html, changedAssets) {
   const { window } = new JSDOM(html);
   try {
     const expected = new URL(routeFor(file.slice("public/".length)), SITE_URL);
@@ -91,11 +221,11 @@ function referencedRemovedImages(file, html, removed) {
       .map((el) => el.getAttribute("content"));
     const figures = figureImages(body).flatMap((el) => [el.getAttribute("src"), ...responsiveUrls(el)]);
     return new Set([...social, ...figures].map((src) => localAssetPath(assetUrl(src, expected), expected))
-      .filter((asset) => removed.has(asset)));
+      .filter((asset) => changedAssets.has(asset)));
   } finally { window.close(); }
 }
 
-export function articleProblems(file, html, hasFile) {
+export function articleProblems(file, html, hasFile, fileIdentity = () => null) {
   const errors = [];
   const fail = (message) => errors.push(message);
   const doc = new JSDOM(html).window.document;
@@ -137,46 +267,26 @@ export function articleProblems(file, html, hasFile) {
     fail("OGPとSNSカードに内容を説明する画像の代替文を指定してください。");
   }
 
-  const roots = Array.from(doc.body.querySelectorAll("main, article")).filter((node) => !node.closest(ignored));
-  const scope = roots.length > 0 ? roots : [doc.body];
-  const candidates = new Set(scope.flatMap((root) => Array.from(root.querySelectorAll("img, svg[role='img']"))));
-  const bad = [];
-  const valid = [...candidates].some((el) => {
-    if (el.closest(ignored) || el.style.display === "none" || el.style.visibility === "hidden") return false;
-    // An opening hero is separate from explanatory figures in the article body.
-    if (el.closest("header")) return false;
-    const figure = el.closest("figure");
-    const alt = el.localName === "img"
-      ? el.getAttribute("alt")
-      : el.getAttribute("aria-label") || el.querySelector("title")?.textContent;
-    if (!meaningful(alt)) { bad.push("図の内容が分かる代替文がない"); return false; }
-    if (!meaningful(figure?.querySelector(":scope > figcaption")?.textContent)) {
-      bad.push("figure の説明キャプションがない"); return false;
+  const bad = new Set();
+  const twitterImage = assetUrl(twitter, expected);
+  const { all: sections, withAnyValidFigure } = articleSections(doc.body,
+    (el) => explanatoryAssets(el, expected, social, twitterImage, hasFile, fileIdentity, bad));
+  if (!withAnyValidFigure) {
+    fail("本文に説明図を1点以上入れてください。figure 内の画像に代替文と figcaption を付けます。"
+      + (bad.size ? " 確認結果: " + [...bad].slice(0, 4).join("／") : " OGPのみでは通りません。"));
+  }
+  const uses = new Map();
+  for (const section of sections) {
+    for (const key of new Set(section.figures.flatMap((figure) => [...figure]))) {
+      uses.set(key, (uses.get(key) ?? 0) + 1);
     }
-    if (el.localName === "svg") {
-      // Referenced SVG icons and empty placeholders do not count as diagrams.
-      if (!el.querySelector("path, rect, circle, ellipse, line, polyline, polygon, text, image")) {
-        bad.push("インラインSVGに図形やラベルがない"); return false;
-      }
-      return true;
-    }
-    const image = assetUrl(el.getAttribute("src"), expected);
-    if (!image) { bad.push("img に有効な src がない"); return false; }
-    if (assetIdentity(image) === assetIdentity(social) || assetIdentity(image) === assetIdentity(assetUrl(twitter, expected))
-        || /(?:^|[/_.-])(?:icon|favicon|logo|ogp|placeholder|spacer)(?:[/_.-]|$)/i.test(image.pathname)
-        || [el.getAttribute("width"), el.getAttribute("height")].some((n) => /^[12]$/.test(n ?? ""))) {
-      bad.push("OGP・アイコン・プレースホルダーは本文の説明図に数えない"); return false;
-    }
-    if (image.origin === expected.origin) {
-      const imageFile = localAssetPath(image, expected);
-      if (!imageFile || !hasFile(imageFile)) {
-        bad.push("本文画像のファイルがコミット対象にない: " + image.pathname); return false;
-      }
-    }
-    return true;
-  });
-  if (!valid) fail("本文に説明図を1点以上入れてください。figure 内の画像に代替文と figcaption を付けます。"
-    + ([...new Set(bad)].length ? " 確認結果: " + [...new Set(bad)].slice(0,4).join("／") : " OGPのみでは通りません。"));
+  }
+  for (const section of sections) {
+    if (section.figures.some((figure) => [...figure].every((key) => uses.get(key) === 1))) continue;
+    const heading = sectionHeading(section.heading) || "(タイトルなし)";
+    fail("節「" + heading.slice(0, 90) + "」に、この節だけで使う説明図を1点以上入れてください。"
+      + (section.figures.length ? " 他の節と使い回しの図は数えません。" : ""));
+  }
   // A valid fallback or a second figure does not keep a missing selected source
   // from breaking the image on a narrow or high-density screen.
   const responsive = new Map();
@@ -201,6 +311,35 @@ const optional = (spec) => {
   }
 };
 const paths = (output) => output.split("\0").filter(Boolean);
+function gitSnapshot(staged, ref) {
+  const indexed = staged ? git("ls-files", "--stage", "-z", "--", "public/")
+    : git("ls-tree", "-r", "-z", ref, "--", "public/");
+  const entries = new Map(paths(indexed).map((entry) => {
+    const separator = entry.indexOf("\t");
+    const [mode, second, third] = entry.slice(0, separator).split(" ");
+    // The index has mode/OID/stage; the tree has mode/type/OID.
+    const oid = staged && third === "0" ? second : !staged && second === "blob" ? third : null;
+    return [entry.slice(separator + 1), { mode, oid }];
+  }));
+  const hasFile = (file) => {
+    const entry = entries.get(file);
+    return /^100[67]/.test(entry?.mode ?? "") && Boolean(entry?.oid);
+  };
+  const fileIdentity = (file) => hasFile(file) ? entries.get(file).oid : null;
+  return { entries, hasFile, fileIdentity };
+}
+
+function newProblems(previous, current) {
+  const counts = new Map();
+  for (const message of previous) counts.set(message, (counts.get(message) ?? 0) + 1);
+  return current.filter((message) => {
+    const count = counts.get(message) ?? 0;
+    if (!count) return true;
+    counts.set(message, count - 1);
+    return false;
+  });
+}
+
 export function main(args = process.argv.slice(2)) {
   const staged = args.length === 1 && args[0] === "--staged";
   if (!staged && !(args.length === 3 && args[0] === "--base"
@@ -210,13 +349,8 @@ export function main(args = process.argv.slice(2)) {
   const [base, head] = staged ? ["HEAD", ""] : [git("merge-base", args[1], args[2]).trim(), args[2]];
   const diff = staged ? ["--cached"] : [base, head];
   const changed = paths(git("diff", "--name-only", "-z", "--no-renames", "--diff-filter=AMT", ...diff, "--", "public/"));
-  const tracked = new Set(staged
-    ? paths(git("ls-files", "--cached", "-z", "--", "public/"))
-    : paths(git("ls-tree", "-r", "--name-only", "-z", head, "--", "public/")));
-  const modes = new Map((staged ? paths(git("ls-files", "--stage", "-z", "--", "public/"))
-    : paths(git("ls-tree", "-r", "-z", head, "--", "public/"))).map((entry) =>
-    [entry.slice(entry.indexOf("\t") + 1), entry.split(" ",1)[0]]));
-  const hasFile = (file) => tracked.has(file) && /^100[67]/.test(modes.get(file) ?? "");
+  const { entries, hasFile, fileIdentity } = gitSnapshot(staged, head);
+  const checkedArticles = new Set();
   let articles = 0;
   let failures = 0;
   for (const file of changed.filter(isArticle)) {
@@ -226,20 +360,40 @@ export function main(args = process.argv.slice(2)) {
     const relative = file.slice("public/".length);
     if (previous !== null && contentFingerprint(previous, relative) === contentFingerprint(html, relative)) continue;
     articles++;
-    for (const message of articleProblems(file, html, hasFile)) {
+    checkedArticles.add(file);
+    for (const message of articleProblems(file, html, hasFile, fileIdentity)) {
       console.error(file + ": " + message);
       failures++;
     }
   }
-  // An asset-only change can break an otherwise unchanged article. Check the
-  // selected commit/index (never the working tree) even when another figure survives.
+  // Changes to images must not make an otherwise unchanged article regress.
+  // Inspect selected snapshots, not the worktree. A new named asset alone
+  // cannot replace an existing image; ordinary new-article PRs avoid this scan.
   const removed = new Set(paths(git("diff", "--name-only", "-z", "--no-renames",
     "--diff-filter=DT", ...diff, "--", "public/")).filter((file) => !hasFile(file)));
-  if (removed.size) {
-    for (const file of [...tracked].filter(isArticle).filter(hasFile)) {
+  const possibleReplacements = paths(git("diff", "--name-only", "-z", "--no-renames",
+    "--diff-filter=MT", ...diff, "--", "public/")).filter((file) => !isArticle(file) && hasFile(file));
+  const old = possibleReplacements.length ? gitSnapshot(false, base) : null;
+  const replaced = new Set(possibleReplacements.filter((file) =>
+    old.hasFile(file) && old.fileIdentity(file) !== fileIdentity(file)));
+  const changedAssets = new Set([...removed, ...replaced]);
+  if (changedAssets.size) {
+    for (const file of [...entries.keys()].filter(isArticle).filter(hasFile)) {
       const html = git("show", head + ":" + file);
-      for (const asset of referencedRemovedImages(file, html, removed)) {
+      const referenced = referencedLocalImages(file, html, changedAssets);
+      for (const asset of referenced) {
+        if (!removed.has(asset)) continue;
         console.error(file + ": 参照したまま削除または置換された画像: " + asset);
+        failures++;
+      }
+      if (checkedArticles.has(file) || ![...referenced].some((asset) => replaced.has(asset))) continue;
+      const previous = optional(base + ":" + file);
+      if (previous === null) continue; // A new article was already checked.
+      const before = articleProblems(file, previous, old.hasFile, old.fileIdentity);
+      const after = articleProblems(file, html, hasFile, fileIdentity);
+      articles++;
+      for (const message of newProblems(before, after)) {
+        console.error(file + ": " + message);
         failures++;
       }
     }
