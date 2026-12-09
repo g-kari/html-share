@@ -58,36 +58,54 @@
 </ol></nav>
 <section aria-labelledby="levels"><h2 id="levels">1. コードを見ることと、動くアプリを調べることは違う</h2>
 <p>コードや<a class="gloss" href="/glossary#term-dependency-library" title="アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。">依存ライブラリ</a>を見る検査は、使っている部品とコードにある弱点の候補を絞ります。稼働中のアプリの検証では運用設定やログイン後の権限も含め、実際の動作を観測します。設計を見て将来のリスクを洗い出す<a class="gloss" href="/glossary#term-threat-modeling" title="設計や構成を見て、守るもの、想定される危険、対策の優先度を整理する作業。">脅威モデリング</a>も別です。</p>
+<figure><img src="/assets/ai-penetration-testing-artex-levels-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="コードを調べる虫眼鏡、動く画面を調べる虫眼鏡、証拠を確認する人を並べた図"><figcaption>コードの候補、実際の応答、人が確認した根拠は別の情報です。1つ見ただけで残りも確認できたとは言えません。</figcaption></figure>
 <p>たとえば別部署の架空請求書を見られないかが心配なら、コードの確認結果と、許可された検証環境での結果は別々に記録します。未検証を「安全」と表示しません。</p>
 <dl class="figure-grid">
 <div><dt>設計</dt><dd>脅威モデリングでリスクを洗い出す</dd></div>
 <div><dt>コード</dt><dd>コードや依存ライブラリから弱点の候補を探す</dd></div>
 <div><dt>稼働アプリ</dt><dd>許可した検証環境で動作を確かめる</dd></div>
 </dl>
+<h3 id="ai-work">AIに何を任せるかは、製品によって違う</h3>
+<p>「AIペンテスト」と言っても、作業を任せる深さは同じではありません。報告文を整えるだけなら文章作成です。検査結果から次に確認すべき点を選ぶなら調査支援です。許可された環境で実際の応答を観測し、判断材料を持ち帰るところまで任せる製品もあります。製品説明の「AI搭載」だけでは、このどこまでを担当するか分かりません。</p>
+<p>たとえば請求書アプリに「部署ごとの閲覧制限」を追加したとします。設計の確認では、誰がどの請求書を見てよいかを図と仕様で確認します。コードの確認では、閲覧制限の実装漏れがないかを調べます。動くアプリの検証では、承認されたテスト環境・テスト担当の権限で、許可した範囲の実際の応答を材料にします。設計に問題がなくても、実際の設定が設計どおりとは限りません。</p>
+<p>もう一つ別なのが、<strong>AIを使って検査すること</strong>と、<strong>AIが入ったアプリを検査すること</strong>です。請求書アプリにAIの問い合わせ窓口があるなら、別部署の情報を返さないか、担当者に許されていない操作を代行しないかも確認事項です。普通のWeb画面だけを調べた報告で、この窓口まで確認済みにはできません。<a href="https://docs.aws.amazon.com/securityagent/latest/userguide/security-guidance.html">AWSの対象区分：Webアプリと生成AIアプリ</a></p>
 </section>
 <section aria-labelledby="artex"><h2 id="artex">2. ARTEXはモデル名ではなく、検証を担うソフトウェア</h2>
 <p><a class="gloss" href="/glossary#term-artex" title="外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。">ARTEX</a>（アーテックス）は外部の大規模言語モデル（LLM）を使うテスト基盤です。元の公開版は2026年10月8日に非公開となりました。提供元は現在公開されているコピーを公式最新版とみなさないよう案内しています。企業向けのARTEX ProはRedAgents.aiで審査済み企業へ提供するという説明です。価格、契約・データ保管の条件、安全制御の実効性は独立に確認できていません。<a href="https://threatbook.io/blog/artex-official-faq-from-threatbook">ThreatBookの公式FAQ</a></p>
-<p>JPCERT/CCは10月23日の注意喚起で、ARTEXなどを使った悪用の試行を報告しました。CERT-EUは世界で悪用を観測し、自組織の管轄に対する活動にARTEXが使われた可能性は高いと評価しています。すべての国内事案がARTEXによるものとは言えません。<a href="https://www.jpcert.or.jp/at/2026/at260030.html">JPCERT/CCの注意喚起</a>・<a href="https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex">CERT-EUの注意喚起</a></p>
+<figure><img src="/assets/ai-penetration-testing-artex-artex-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="作業を整理する仕組みと、別の部品として考えるAIモデルを分けて示した図"><figcaption>ARTEXは作業を取りまとめるソフトウェアです。判断を助ける言語モデルとは別の部品です。図は製品の内部構成を再現したものではありません。</figcaption></figure>
+<p>JPCERT/CCは10月8日公表・10月23日更新の注意喚起で、ARTEXなどを使った悪用の試行を報告しました。CERT-EUは世界で悪用を観測し、自組織の管轄に対する活動にARTEXが使われた可能性は高いと評価しています。すべての国内事案がARTEXによるものとは言えません。<a href="https://www.jpcert.or.jp/at/2026/at260030.html">JPCERT/CCの注意喚起</a>・<a href="https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex">CERT-EUの注意喚起</a></p>
 <dl class="figure-grid">
 <div><dt>旧公開版</dt><dd>元のリポジトリは非公開</dd></div>
 <div><dt>商用版</dt><dd>審査済み企業向けと提供元が説明</dd></div>
 <div><dt>悪用観測</dt><dd>公的機関の観測。全事案の原因は示さない</dd></div>
 </dl>
+<h3 id="artex-reading">「非公開化」と「悪用確認」は、読み取れることが違う</h3>
+<p>元の公開版と商用版を同じものとして扱わない理由は、作り手だけでなく、範囲の制御や記録の取り方が違うからです。CERT-EUは旧公開版について、指示やモデルが範囲を守ることに依存し、技術的に強制する仕組みはないと説明しています。商用版の許可確認、操作の監査、データ分離は提供元の説明です。旧公開版についての観測だけで商用版の安全性を判断することも、商用版の説明を第三者のコピーに当てはめることもできません。<a href="https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex">CERT-EUの旧公開版の説明</a>・<a href="https://threatbook.io/blog/artex-official-faq-from-threatbook">提供元による版の比較</a></p>
+<p>防御側は、まず「ARTEXという名前が見えたか」より、自分のサービスで何が起きたかを確認します。たとえば公開する予定のない社内管理画面が、インターネットから見える構成になっていないかを資産台帳と公開設定で照合します。不審な通信があれば、同じ時間帯の入口のログ、認証記録、アプリの操作記録を突き合わせ、接続の試行だけか、実際に情報が読まれたり変更されたりしたかを分けます。一つの通信元やブラウザー名だけでツールや被害は断定しません。<a href="https://www.jpcert.or.jp/at/2026/at260030.html">JPCERT/CCの対策と観測範囲</a></p>
 </section>
 <section aria-labelledby="aws"><h2 id="aws">3. AWSはデプロイに合わせた検証を一般提供</h2>
 <p><a class="gloss" href="/glossary#term-aws-continuum" title="クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。">AWS Continuum</a> for penetration testingは旧AWS Security Agentです。AWSは2026年3月31日にオンデマンド版を一般提供しました。12月1日にはデプロイ時の継続テストと脅威モデリングも一般提供しました。継続テストは許可された動作環境での確認、脅威モデリングは設計・コードからリスクを洗い出す機能です。<a href="https://aws.amazon.com/about-aws/whats-new/2026/03/aws-security-agent-ondemand-penetration/">3月の公式発表</a>・<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/">12月の公式発表</a></p>
+<figure><img src="/assets/ai-penetration-testing-artex-aws-v1.webp" width="1200" height="600" loading="lazy" decoding="async" alt="一度だけのカレンダー、繰り返しの時計と配布物、構成図を描いて設計を確認する人を並べた図"><figcaption>必要なときに一度調べる、公開のタイミングに合わせて調べる、設計を見直す、という別々の用途です。利用画面ごとに使える機能を確認します。</figcaption></figure>
 <p>東京で使えるかは新旧の画面を分けて確認します。AWSの比較表では、旧画面の対応地域に東京が含まれ、新しい統合画面は米国2地域です。選んだ画面と機能で、使える地域やデータの処理場所が同じとは限りません。<a href="https://docs.aws.amazon.com/continuum/latest/userguide/pt-security-agent-comparison.html">AWSの新旧画面比較</a></p>
 <dl class="figure-grid">
 <div><dt>2026年3月31日</dt><dd>AWSのオンデマンド版を一般提供</dd></div>
 <div><dt>2026年12月1日</dt><dd>継続テストと脅威モデリングを一般提供</dd></div>
 </dl>
+<h3 id="aws-console">東京のアプリを調べたいときは、先に使う機能と画面を決める</h3>
+<p>ひとことで「東京で使えるか」と聞く前に、（1）対象アプリがある地域、（2）サービスを操作する画面の地域、（3）検証データやレポートを処理・保管する地域を分けて確認します。東京にあるアプリを対象にすることと、新しい統合画面を東京で使えることは別です。社内規程で地域の制限がある場合は、契約上の処理・保管条件を別途確かめます。</p>
+<dl class="figure-grid"><div><dt>両方の画面</dt><dd>ペンテスト、レポート、指摘を修正した後の再確認、脅威モデリング。</dd></div><div><dt>旧Security Agent画面のみ</dt><dd>AWSの比較表では、定期実行、デプロイ工程からの継続テスト、実行前の費用見積もり、一時停止と再開。</dd></div><div><dt>画面をまたぐ場合</dt><dd>テストと指摘のデータは画面ごとに分かれる。同じアプリの記録は片方にそろえる。</dd></div></dl>
+<p>つまり「12月に継続テストが一般提供された」と「新しい統合画面から継続テストを使える」は同じ意味ではありません。公開前に一度だけ見る案件と、デプロイのたびに見る案件では、必要な機能が違います。契約前に利用する画面の比較表で、欲しい機能が列にあるかを確認します。<a href="https://docs.aws.amazon.com/continuum/latest/userguide/pt-security-agent-comparison.html">AWS公式の画面別機能表</a></p>
 </section>
 <section aria-labelledby="guard"><h2 id="guard">4. 検証を任せても、許可と停止の判断は人が持つ</h2>
 <p>導入するなら、まず事前検証環境だけを対象にします。書面で対象と除外を決め、接続先はAIへの指示文だけでなくネットワークでも制限します。実データではなく合成データを使い、テスト用アカウントの権限と有効期限を絞ります。</p>
 <p>人は実行の承認、監視と即時停止、ログの保管、指摘の採否と修正優先度を担当します。結果は確認済み・未確認・対象外に分けます。対外向けの監査や複数環境にまたがる評価はAIの結果だけでは終えません。<a href="https://docs.aws.amazon.com/securityagent/latest/userguide/security-guidance.html">AWSの安全上の考慮事項</a></p>
 <figure><img src="/assets/ai-penetration-testing-artex-figure-v1.webp" width="1200" height="614" decoding="async" alt="AIは候補と証拠の整理を担当し、人は検証範囲、停止、結果の判断を担当する図"><figcaption>AIが検証を担当しても、何を許可するか、いつ止めるか、何を直すかは人が決めます。図は役割の区別で、特定製品の画面ではありません。</figcaption></figure>
+<h3 id="ai-review">「指摘0件」より、確認した範囲が明記されているかを見る</h3>
+<p>試すなら、いきなり組織全体を対象にせず、対象と担当者が確定しているアプリ1つで評価します。報告書のサンプルに対象アプリと版、確認した利用者の権限、検証環境、結果、未確認の理由、修正担当、再確認の結果が分けて書かれているかを見ます。たとえば一般利用者だけ確認し、管理者向け機能は対象外だったなら、管理者の欄はゼロ件ではなく対象外です。<a href="https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/">OWASPの報告書ガイド</a></p>
+<p>発注・採用の判断では、①対象外への接続を誰が止められるか、②何を外部に送り、いつ消せるか、③指摘ごとに人が確認できる証拠を返せるか、④止めた後に何を確認して再開するか、を先にそろえます。たとえば検証中に共有の認証サービスのエラーが増えたら、テストの成否よりサービス保護を優先し、担当者が止めて影響を確かめる、という合意です。</p>
+<p><strong>向いているのは、許可と対象を絞れる環境で、同じ確認を更新のたびに繰り返したい場合。</strong>逆に、複雑な社内ルールや取引先との責任分界まで判断してほしい場合、または第三者への提出書類が必要な場合は、人が担当するレビューや外部の専門家を別に確保します。この整理は使い分けの提案で、AIの検出率や個別契約の適合を保証するものではありません。見積もり時の項目は<a href="/penetration-testing-services-guide">ペンテストサービスの選び方</a>で確認できます。</p>
 </section>
-<section aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
+<section data-article-section="sources" aria-labelledby="sources"><h2 id="sources">出典と確認範囲</h2>
 <p>悪用の観測は<a href="https://www.jpcert.or.jp/at/2026/at260030.html">JPCERT/CC</a>と<a href="https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex">CERT-EU</a>、製品の提供条件は<a href="https://threatbook.io/blog/artex-official-faq-from-threatbook">ThreatBook</a>と<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/">AWS</a>の説明です。機能の網羅性、誤判定率、各組織での監査適合、商用版の安全制御は検証していません。</p>
 </section>
 <nav class="links" aria-label="シリーズの関連記事"><h2 id="related">関連記事</h2><ul class="related-list">
