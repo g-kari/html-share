@@ -1534,6 +1534,100 @@
       "description": "モデル内部の数値を少ないビットで表して、保存容量や実行時の負荷を抑える方法。精度への影響は方式や用途によって変わります。",
       "id": "llm-quantization",
       "term": "量子化"
+    },
+    {
+      "aliases": [
+        "Known Exploited Vulnerabilities",
+        "既知悪用脆弱性カタログ",
+        "KEVカタログ"
+      ],
+      "category": "脆弱性情報",
+      "description": "米国のCISAが維持する、実際に悪用が確認された脆弱性の一覧。載っている脆弱性は、悪用が観測されたものとして優先対応の目安になります。",
+      "id": "cisa-kev",
+      "term": "CISA KEV"
+    },
+    {
+      "aliases": [
+        "共通脆弱性評価システム",
+        "Common Vulnerability Scoring System"
+      ],
+      "category": "脆弱性情報",
+      "description": "脆弱性の深刻さを0から10の数値で表す共通の物差し。攻撃のしやすさと影響の大きさから計算され、版（v3.1やv4.0）と付けた組織をあわせて読みます。",
+      "id": "cvss",
+      "term": "CVSS"
+    },
+    {
+      "aliases": [],
+      "category": "ネットワーク",
+      "description": "HTTPの第3版。UDP上のQUICを土台にし、接続の確立を速くした通信方式です。NGINXではlistenにhttp3パラメータを付けて有効にします。",
+      "id": "http-3",
+      "term": "HTTP/3"
+    },
+    {
+      "aliases": [
+        "keepalive",
+        "持続的接続"
+      ],
+      "category": "ネットワーク",
+      "description": "一度張った接続を閉じずに使い回し、複数のやり取りを続ける仕組み。接続の作り直しを省けますが、状態の管理を誤ると不整合の元になります。",
+      "id": "keepalive",
+      "term": "キープアライブ"
+    },
+    {
+      "aliases": [
+        "NUL文字",
+        "ヌルバイト",
+        "null character"
+      ],
+      "category": "土台の技術",
+      "description": "値が0のバイト。文字列の終わりの目印として扱う処理が多く、想定外の場所に含まれると、文字列の扱いが食い違って不具合の原因になります。",
+      "id": "null-byte",
+      "term": "ヌル文字"
+    },
+    {
+      "aliases": [
+        "Online Certificate Status Protocol",
+        "オンライン証明書ステータスプロトコル"
+      ],
+      "category": "セキュリティ",
+      "description": "証明書が失効していないかを、発行局の応答サーバーへ問い合わせて確かめる仕組み。TLSの接続時に使います。",
+      "id": "ocsp",
+      "term": "OCSP"
+    },
+    {
+      "aliases": [
+        "ssl_stapling",
+        "OCSP stapling"
+      ],
+      "category": "セキュリティ",
+      "description": "証明書の失効確認の結果をサーバー側が取得してTLSの握手に添える仕組み。クライアントが発行局へ問い合わせる手間を省きます。NGINXではssl_staplingで切り替えます。",
+      "id": "ocsp-stapling",
+      "term": "OCSPステープリング"
+    },
+    {
+      "aliases": [],
+      "category": "ネットワーク",
+      "description": "UDPの上で動く通信プロトコル。暗号化と多重化をまとめて扱い、HTTP/3の土台になります。",
+      "id": "quic",
+      "term": "QUIC"
+    },
+    {
+      "aliases": [
+        "subrequest"
+      ],
+      "category": "土台の技術",
+      "description": "1つのリクエストを処理する途中で、サーバー内部で発行する補助的なリクエスト。認証の確認や応答の前後への挿入などに使います。",
+      "id": "subrequest",
+      "term": "サブリクエスト"
+    },
+    {
+      "aliases": [
+        "uninitialized memory"
+      ],
+      "category": "セキュリティ",
+      "description": "確保しただけで値が書き込まれていないメモリ領域。残っていた以前のデータが読み出されると、意図しない情報が漏れる原因になります。",
+      "id": "uninitialized-memory",
+      "term": "未初期化メモリ"
     }
   ],
   "version": 1
