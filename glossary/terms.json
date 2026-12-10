@@ -1428,6 +1428,34 @@
       "description": "サービスを自分が管理するPCやサーバーで動かす運用。外部のAIを使うか、データをどこに送るかは別の確認です。",
       "id": "self-hosting",
       "term": "自己ホスト"
+    },
+    {
+      "aliases": [
+        "Namespace",
+        "Kubernetes namespace"
+      ],
+      "category": "土台の技術",
+      "description": "Kubernetesでリソースを論理的に分ける単位。テナントや用途ごとに分け、権限の境界として使われます。",
+      "id": "namespace",
+      "term": "名前空間"
+    },
+    {
+      "aliases": [
+        "Server Name Indication"
+      ],
+      "category": "ネットワーク",
+      "description": "TLS接続の開始時に、接続先のホスト名をサーバーへ伝える仕組み。サーバーは名前ごとに証明書や設定を切り替えます。",
+      "id": "sni",
+      "term": "SNI"
+    },
+    {
+      "aliases": [
+        "TLS renegotiation"
+      ],
+      "category": "ネットワーク",
+      "description": "確立済みのTLS接続の中で、証明書などの条件を改めて交渉し直す仕組み。認証に使う証明書を途中で切り替える場合があります。",
+      "id": "tls-renegotiation",
+      "term": "TLS再ネゴシエーション"
     }
   ],
   "version": 1
