@@ -88,6 +88,7 @@
         "cisco-ios-xe-august-hardening-october-fix-table": "d9137245aaf8690b8ff4c264591a7b6dde6dfb295ff0c46026199ca36e5cd4eb",
         "cisco-sdwan-exploited-api-bypass": "9258609fe2b2fa147a76fc01e387736e172428431f1e50f39b8c9e06cf504b0a",
         "cisco-secure-email-amp-file-reputation-root-rce": "b08de0ee498e6926d811e330e4c06b71d4b193835099f3e4228e73a90fe7e400",
+        "cisco-secure-email-antispam-131530": "7e2388e32730b886076a63b11de7e4f1a895f058e461d4a53bbf78252525a924",
         "cisco-ucs-central-auth-rce-76506": "d9c89b8b46f1755ab213b5a4a2e8ef2bba7312b11220c31f3101410deae51235",
         "claude-code-write-time-symlink-outside-project": "f7aa37b0dff9f98c22bf9950ec0708169e16a64d00f5931d3a5382d307a74389",
         "claude-desktop-windows-project-git-executable-search": "a98588be4d1d1177bbd1f067176bcc5be543a35b4c8ef7562172acae4cd713c9",
@@ -171,6 +172,7 @@
         "gitlab-onigmo-unauthenticated-rce-110264": "41b0d3e23da8ccabd803caee93ed4f8c4c3fb222c2a201bbd1a474db6ac21270",
         "gitpython-remote-pull-refspec-command-injection": "be00e67ab809671b58084be4dd88bc3b31bcabf6adcbd89167b85f331ed539f1",
         "google-android-2026-december-system-critical": "c34f12a9dbaa1a08da482b06a7449feb0c7e926dc2315083e98fc46aa9f14ee1",
+        "google-chrome-159-december-desktop-critical": "7e3e8674010b79360f7c9155033e1b41d178f004e6db7d57a7fd0b488401ad3a",
         "google-gvisor-vfs-double-free-sentry-boundary": "e58dbd8f908615663079cec06d981ab79b06279b056cefbe9ff71935df400f83",
         "gpustack-loopback-auth-bypass-102895": "83fbb227576df81789da61d2ce6c73893ae5a66ccd2c843b39541014a2c29a5c",
         "gstreamer-asfmux-non-bmp-metadata-heap-write": "e58e09d8ec6beef9db8c10c8d7beeae2b48e109a5423b8ec875e317e60bf97ef",
@@ -241,9 +243,11 @@
         "mcp-typescript-oauth-issuer-boundary": "09496f89acc700c0c56778484b062143e48582ae5ef2999e8496e477d7da0e77",
         "mcp-typescript-shared-http-cross-client-messages": "adf241a56d4cdf308d884b864dac14a0c214a6802f09b5838cc7eb1bbe7ef27c",
         "mcp-typescript-tool-input-validation-memory-dos": "db41e03bcbeaf38b4ade9e2c4bf4965f90f1d61a9c94c80b658c8fbdfd7b6ae0",
+        "microsoft-aspnet-code-execution-142748": "c55798ee4c368bf507751b319198787df06108d89311c78d1d088aa4039fd2c1",
         "microsoft-bookings-hosted-authorization-bypass": "8db2f4686143bc6cc8be276628b45e60ca9d6b65ac73496f584ee0494d4b9fa6",
         "microsoft-exchange-owa-spoofing-145693": "714af18300a06978198d7674efa4be3a0fb0b58ae8925331060b7cb14730d1c6",
         "microsoft-exchange-se-december-rce-118158": "b427afeab5af30673cd77068c0835505dcd12a4d916d6f3243e456f4fd82991f",
+        "microsoft-http-sys-info-disclosure-145705": "c40c3fcc2b8dd0e8ba4a70cb482c3f91bbc169c432812c364b6a8ed7c1d98b0e",
         "microsoft-ufo-mcp-command-boundaries": "e0af5bb22b46826609dcd7b0cecae1eb40b47e75ddcdc2578be73e4a41290d30",
         "mindsearch-planner-unsandboxed-python-execution": "62aeb76c55594d571cfaee0847de2af2f21573529087e4e1f34bb38dc130c86b",
         "misp-mandatory-totp-enrolment-nonbrowser-session-bypass": "8026f35ec515bb82f51f1cef275752277124c24d1454ac459f7eed2f01247de1",
@@ -263,6 +267,7 @@
         "nginx-october-alias-script-http3-tickets-aio": "d7f43596ca93b872b5bb7a32fa41798ab4b054cfb7042d5932716b27c0df9dd5",
         "nginx-ui-2026-107804-107813": "a007dfd7169272d4804dc362f7ccab05b07265c8b392df17496db4aa4d24faef",
         "nix-lix-october-store-sandbox-installer-boundaries": "35504814accfa97c75f757f51c7779ab536dd9d8d52f06d1e436bb189f353df9",
+        "nodejs-december-2026-four-high": "d1967b8ff80862b93f126e6ba36ffee36a8966496ff0eb837d9f11c977c2e38f",
         "nodejs-october-2026-security-release": "b2f13cd8d53bdbd7c9ef7a1ae6869781569d234003f4431dac6ece37e63bfc02",
         "npm-css-jptvix-polyfill-malware": "c6f42d03229a0d0b38f6f2efb85be87095f396d09d0c1ade3310cbd69ee7af64",
         "npm-proxyaddr-trust-subnet-spoofing": "323d3a44e8a40098435c6974bef0b5221ea82d9fcbae5cc05acdce71de5cba95",
@@ -326,6 +331,7 @@
         "planka-totp-bruteforce": "336ec8f5f57298328f8541660a026ede451f768e694f63505031c7795805c4d1",
         "pleasanter-ldap-auth-bypass-113438": "04ab85581447fd1e5e7bd4623ea8124da5667622c67c5d2123716f4fed83d6bc",
         "plex-server-october-exploited-chain": "8b5c08fac7ebe2e35c6be3905ca2c91b7e2c63289586a9bb22e05ed87dd0c301",
+        "powercms-jvn47533099-125615": "2c0f274dfc1f9a7efa82e85ed935692bf54289baa4f134b60985ac1e6349628a",
         "powerdns-recursor-october-dnssec-dos": "6e9f9420d2fbcf9ea1cde67ef2fc4a683d6618000ae1c11a6a8b6155870a5f58",
         "praisonai-agentmail-webhook-signature-boundary": "b1ad779b94bb2f78e50d7e7ef3a4afee26a71e7af828da3a7bb420580b3e3c82",
         "prefab-ui-generative-pyodide-host-escape-120338": "ecd2a63229d9df98db9a9420d5fd08c44e0896062f48c7da81c8e268b6c8ac67",
@@ -1116,6 +1122,19 @@
             "microsoft-exchange-se-december-rce-118158"
           ],
           "date": "2026-12-09"
+        },
+        {
+          "signature": "c25b1ebba345ea348597157c3998d7da7c2f76badc19741e7b3a15c0ad50a6eb",
+          "summary": "Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。",
+          "ids": [
+            "cisco-secure-email-antispam-131530",
+            "google-chrome-159-december-desktop-critical",
+            "microsoft-aspnet-code-execution-142748",
+            "microsoft-http-sys-info-disclosure-145705",
+            "nodejs-december-2026-four-high",
+            "powercms-jvn47533099-125615"
+          ],
+          "date": "2026-12-10"
         }
       ],
       "items": [
@@ -2330,9 +2349,30 @@
           ],
           "published": "2026-12-09T00:49:15.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "2485eca4bd681556658883226ed64d7fed79aad7511183a342c42d0f5e790637",
+          "summary": "Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。",
+          "journal": [
+            {
+              "signature": "c25b1ebba345ea348597157c3998d7da7c2f76badc19741e7b3a15c0ad50a6eb",
+              "summary": "Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。",
+              "ids": [
+                "cisco-secure-email-antispam-131530",
+                "google-chrome-159-december-desktop-critical",
+                "microsoft-aspnet-code-execution-142748",
+                "microsoft-http-sys-info-disclosure-145705",
+                "nodejs-december-2026-four-high",
+                "powercms-jvn47533099-125615"
+              ],
+              "date": "2026-12-10"
+            }
+          ],
+          "published": "2026-12-10T00:18:29.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "7b811e74b454bfd330cae4f69293123bb4c2d079"
+      "cursor": "5fbeed12b856b2b68594683132bbfb0808cf1d91"
     },
     "security-incidents": {
       "records": {
