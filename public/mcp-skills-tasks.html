@@ -74,7 +74,7 @@ table.cmp th,table.cmp td{border:1px solid var(--line);padding:.45rem .7rem;text
 <h2 id="overview">発表の全体像：4つの更新と段階の違い</h2>
 <p>2026年11月24日、Anthropicは公式記事「MCP servers can now ship skills, run tasks, and more with Claude」を公開しました。MCP（Model Context Protocol）は、AIエージェントをデータのあるシステムへつなぐ標準として2年前に公開されたものです。公式記事は、今回の更新で「Claudeはサーバーと、もう1人のエージェントと働くように付き合えるようになる」とまとめています。学ぶ（スキル）、任せる（Tasks）、途中で入力をもらう（Elicitation）、ファイルをやり取りする（File Uploads）の4方向です。</p>
 <p>段階はそろっていません。Skills over MCPはパブリックベータ、TasksとElicitationは正式提供、File Uploadsは「近日提供開始（rolling out soon）」です。記事やニュースで読むときは、この段階の違いが実質の差になります。</p>
-<p>土台の数字も公式記事に出ています。MCPのSDKは月間7億超のダウンロードがあり、Claude向けのMCPコネクタは10,000を超えます。今回の機能は、この規模のサーバー群に対して「対応すれば互換クライアントでも動く」形で仕様側に入っています。</p>
+<p>土台の数字も公式記事に出ています。MCPのSDKは月間7億超のダウンロードがあり、Claude向けの<a class="gloss" href="/glossary#term-mcp-connector" title="MCPを使って、AIエージェントを外部サービスや社内ツールにつなぐ接続口。使える操作は接続先や付与した権限によって異なります。">MCPコネクタ</a>は10,000を超えます。今回の機能は、この規模のサーバー群に対して「対応すれば互換クライアントでも動く」形で仕様側に入っています。</p>
 <figure class="fig">
 <img src="/assets/mcp-skills-tasks-overview-v1.png" alt="MCP 2周年の発表を構成する4つの更新。Skills over MCPはパブリックベータ、TasksとElicitationは正式提供、File Uploadsは提供開始が近日。下部にSDK月間7億超ダウンロードとコネクタ10,000超の数字">
 <figcaption>図：発表の全体像。4つの更新は段階が違う。数字は公式記事による。</figcaption>

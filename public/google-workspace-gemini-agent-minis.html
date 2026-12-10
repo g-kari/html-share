@@ -31,10 +31,10 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="HTML Share">
   <meta property="og:title" content="Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い">
-  <meta property="og:description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、Personal minisとTeam minisの権限、送信前の承認、Google Cloudの外部モデルとの違い。">
+  <meta property="og:description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、minisとの違い、MCPコネクタとパートナープラグイン、権限・承認の確認点。">
   <meta property="og:url" content="https://share.0g0.xyz/google-workspace-gemini-agent-minis">
   <meta name="twitter:title" content="Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い">
-  <meta name="twitter:description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、Personal minisとTeam minisの権限、送信前の承認、Google Cloudの外部モデルとの違い。">
+  <meta name="twitter:description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、minisとの違い、MCPコネクタとパートナープラグイン、権限・承認の確認点。">
   <!-- /html-share: social metadata -->
   <!-- html-share: rss discovery -->
   <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
@@ -121,7 +121,7 @@
 
 <section>
 <h2 id="connectors">6. 外部連携は「つなぐ」「読み取る」「更新する」を分ける</h2>
-<p><strong>Gemini agentは幅広い仕事を頼める担当、miniは「毎週Jiraの進捗をまとめる係」のように役割を決めて作る担当です。</strong> MCPは外部サービスとつなぐための共通規格です。GoogleはJira、Microsoft 365、Salesforce、ServiceNow、SlackなどをWorkspaceの接続例に挙げています。</p>
+<p><strong>Gemini agentは幅広い仕事を頼める担当、miniは「毎週Jiraの進捗をまとめる係」のように役割を決めて作る担当です。</strong> <a class="gloss" href="/glossary#term-mcp" title="AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。">MCP</a>は外部サービスとつなぐための共通規格です。GoogleはJira、Microsoft 365、Salesforce、ServiceNow、SlackなどをWorkspaceの接続例に挙げています。</p>
 <dl>
 <dt><strong><a class="gloss" href="/glossary#term-mcp-connector" title="MCPを使って、AIエージェントを外部サービスや社内ツールにつなぐ接続口。使える操作は接続先や付与した権限によって異なります。">MCPコネクタ</a>：外部サービスへの接続口</strong></dt>
 <dd>エージェントを外部サービスにつなぎます。Google CloudはTeam／Enterprise向けに300以上への対応を発表しました。読み取りにも権限が必要で、更新は接続先がその操作に対応している場合に限ります。</dd>
