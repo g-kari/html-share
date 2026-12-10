@@ -12,14 +12,24 @@
     </image>
     <atom:link href="https://share.0g0.xyz/vulnerabilities-feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 00:18:29 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:27:17 GMT</lastBuildDate>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
       <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新：Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。</description>
-      <pubDate>Thu, 10 Dec 2026 00:18:29 GMT</pubDate>
-      <dcterms:modified>2026-12-10T00:18:29.000Z</dcterms:modified>
+      <description>最新の更新：CVE-2026-125615の実悪用を製品別に明確化。Movable Typeでは観測。PowerCMSでの実悪用は未確認。</description>
+      <pubDate>Thu, 10 Dec 2026 00:27:17 GMT</pubDate>
+      <dcterms:modified>2026-12-10T00:27:17.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
+    <item>
+      <title>CVE-2026-125615の実悪用を製品別に明確化</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="false">https://share.0g0.xyz/vulnerabilities-feed.xml#2357a979705681b6d6193959f5ebb506b8cef9db0477361af890983fe4c17e2e</guid>
+      <description>CVE-2026-125615の実悪用を製品別に明確化。Movable Typeでは観測。PowerCMSでの実悪用は未確認。</description>
+      <pubDate>Thu, 10 Dec 2026 00:27:17 GMT</pubDate>
+      <dcterms:created>2026-12-10T00:27:17.000Z</dcterms:created>
       <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>

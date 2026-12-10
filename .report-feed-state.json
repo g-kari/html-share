@@ -331,7 +331,7 @@
         "planka-totp-bruteforce": "336ec8f5f57298328f8541660a026ede451f768e694f63505031c7795805c4d1",
         "pleasanter-ldap-auth-bypass-113438": "04ab85581447fd1e5e7bd4623ea8124da5667622c67c5d2123716f4fed83d6bc",
         "plex-server-october-exploited-chain": "8b5c08fac7ebe2e35c6be3905ca2c91b7e2c63289586a9bb22e05ed87dd0c301",
-        "powercms-jvn47533099-125615": "2c0f274dfc1f9a7efa82e85ed935692bf54289baa4f134b60985ac1e6349628a",
+        "powercms-jvn47533099-125615": "a65673b98b343a958159fa7f0d3287ddd95da6d0ee31079e629977fb49dd2f33",
         "powerdns-recursor-october-dnssec-dos": "6e9f9420d2fbcf9ea1cde67ef2fc4a683d6618000ae1c11a6a8b6155870a5f58",
         "praisonai-agentmail-webhook-signature-boundary": "b1ad779b94bb2f78e50d7e7ef3a4afee26a71e7af828da3a7bb420580b3e3c82",
         "prefab-ui-generative-pyodide-host-escape-120338": "ecd2a63229d9df98db9a9420d5fd08c44e0896062f48c7da81c8e268b6c8ac67",
@@ -1132,6 +1132,14 @@
             "microsoft-aspnet-code-execution-142748",
             "microsoft-http-sys-info-disclosure-145705",
             "nodejs-december-2026-four-high",
+            "powercms-jvn47533099-125615"
+          ],
+          "date": "2026-12-10"
+        },
+        {
+          "signature": "0198b7b04862145a7ed6cb5d000a5d121de057befd5ec917eaf5c4a9040c6606",
+          "summary": "CVE-2026-125615の実悪用を製品別に明確化。Movable Typeでは観測。PowerCMSでの実悪用は未確認。",
+          "ids": [
             "powercms-jvn47533099-125615"
           ],
           "date": "2026-12-10"
@@ -2370,9 +2378,25 @@
           ],
           "published": "2026-12-10T00:18:29.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "2357a979705681b6d6193959f5ebb506b8cef9db0477361af890983fe4c17e2e",
+          "summary": "CVE-2026-125615の実悪用を製品別に明確化。Movable Typeでは観測。PowerCMSでの実悪用は未確認。",
+          "journal": [
+            {
+              "signature": "0198b7b04862145a7ed6cb5d000a5d121de057befd5ec917eaf5c4a9040c6606",
+              "summary": "CVE-2026-125615の実悪用を製品別に明確化。Movable Typeでは観測。PowerCMSでの実悪用は未確認。",
+              "ids": [
+                "powercms-jvn47533099-125615"
+              ],
+              "date": "2026-12-10"
+            }
+          ],
+          "published": "2026-12-10T00:27:17.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "5fbeed12b856b2b68594683132bbfb0808cf1d91"
+      "cursor": "8edcfd6b009f665ae6d5d239e3a7a916b71347c9"
     },
     "security-incidents": {
       "records": {
