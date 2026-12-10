@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 07:09:46 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 07:30:22 GMT</lastBuildDate>
+    <item>
+      <title>Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理</title>
+      <link>https://share.0g0.xyz/microsoft-autopilot</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/microsoft-autopilot</guid>
+      <description>Microsoft Copilotの自律型エージェントAutopilotを一次資料で整理。できること、責任者に必要なCopilotライセンス（定額）とCopilot Creditsの従量課金、Frontierでの提供状況と日本の未確認点をまとめた。</description>
+      <pubDate>Thu, 10 Dec 2026 07:30:22 GMT</pubDate>
+      <dcterms:created>2026-12-10T07:27:41.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T07:30:22.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Thu, 10 Dec 2026 07:14:23 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T07:14:23.000Z</dcterms:modified>
+    </item>
     <item>
       <title>NGINXの脆弱性6件（2026年12月9日公表）：条件に当てはまる構成が対象、修正は1.30.9／1.31.11</title>
       <link>https://share.0g0.xyz/nginx-cve-2026-12-09</link>
@@ -25,15 +43,6 @@
       <pubDate>Thu, 10 Dec 2026 06:21:26 GMT</pubDate>
       <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
       <dcterms:modified>2026-12-10T06:21:26.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 10 Dec 2026 05:28:58 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T05:28:58.000Z</dcterms:modified>
     </item>
     <item>
       <title>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</title>

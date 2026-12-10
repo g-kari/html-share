@@ -78,7 +78,7 @@ details{border-block:1px solid var(--rule);padding:12px 0;margin:18px 0}details+
         <li><strong>ソースコード：</strong>両製品とも企業データを原則としてモデル学習に使わない。ただし推論に必要なコードや出力はサービスへ送られ得る。学習除外と機密情報の非送信は別の問題。<a href="#s4">[4]</a><a href="#s5">[5]</a></li>
         <li><strong>監査：</strong>ClaudeのCompliance APIはローカルClaude Codeのセッション本文を取得できるが、Claude Codeのクラウドセッションは対象外。OpenAIのCompliance Logs Platformもエージェント内の全操作を網羅するものではない。<a href="#s14">[14]</a><a href="#s15">[15]</a></li>
         <li><strong>Claudeの新しいZDRオプション：</strong>一部顧客向けのEFSは、対象APIのデータを自社クラウドに保存する。提供元にコピーを残さず、自動で安全性を検査できる。<a href="#efs">適用範囲と監査の違い</a>を確認したい。</li>
-        <li><strong>料金：</strong>Claude Enterpriseは<strong>1席月額20米ドル相当（年払い）＋全機能のトークン従量課金</strong>。30人・例示した中程度の利用量なら月額<strong>1,580米ドル</strong>という試算。OpenAI Enterpriseの総額は見積もり前には不明。<a href="#s1">[1]</a><a href="#s3">[3]</a></li>
+        <li><strong>料金：</strong>Claude Enterpriseは<strong>1席月額20米ドル相当（年払い）＋全機能のトークン<a class="gloss" href="/glossary#term-ubb" title="MicrosoftのAI機能の従量課金の考え方。使った分だけCopilot Creditsを消費して請求される。定額のUSLと対になり、企業向けでは管理者の支出ポリシーがないと有効にならない。">従量課金</a></strong>。30人・例示した中程度の利用量なら月額<strong>1,580米ドル</strong>という試算。OpenAI Enterpriseの総額は見積もり前には不明。<a href="#s1">[1]</a><a href="#s3">[3]</a></li>
       </ul>
     </div>
     <p><span class="data-label">事実</span>以下は各社の公開仕様。<span class="data-label infer">判断</span>は公開仕様からの実務上の解釈。<span class="data-label unknown">要確認</span>は個別契約・管理画面・試験で確かめる事項と区別する。</p>
@@ -164,7 +164,7 @@ details{border-block:1px solid var(--rule);padding:12px 0;margin:18px 0}details+
     <div class="note"><strong>見落としやすい点：</strong>「チャットを30日で消す」設定があっても、別のコンプライアンス取得基盤に収集済みの履歴がより長く保存されることがある。逆にZDRで保存を抑えると、監査・eDiscoveryで取得できる本文が減ることがある。目的に応じて保持と証跡の両立を設計する。</div>
     <h3 id="efs">ClaudeのEFS：提供元には残さず、自社の保管先で安全性を監視</h3>
     <div class="prose">
-      <p><span class="data-label">2026年11月23日・公開ベータ</span> AnthropicのEnterprise Frontier Safeguards（EFS）は、一部の法人顧客向けに、<strong>複数のAPIリクエストにまたがる安全性の監視</strong>を追加する。従来のZDR（Zero Data Retention）は各リクエストをその場で検査する。EFSの顧客管理ストレージ方式では、入出力とモデルの推論データを顧客自身のクラウド領域に暗号化して書き込み、自動システムがそこから読み取って検査する。提供元は書き込み後に入出力のコピーを保持しない。提供元の担当者が内容を読むこともない。モデルや分類器の学習にも使わない。<a href="#s22">[22]</a><a href="#s23">[23]</a></p>
+      <p><span class="data-label">2026年11月23日・公開ベータ</span> AnthropicのEnterprise <a class="gloss" href="/glossary#term-frontier-program" title="Microsoftの先行提供プログラム。参加組織は、新しいCopilot機能を一般提供より前に試し、フィードバックを返せる。提供は段階的に広がる。">Frontier</a> Safeguards（EFS）は、一部の法人顧客向けに、<strong>複数のAPIリクエストにまたがる安全性の監視</strong>を追加する。従来のZDR（Zero Data Retention）は各リクエストをその場で検査する。EFSの顧客管理ストレージ方式では、入出力とモデルの推論データを顧客自身のクラウド領域に暗号化して書き込み、自動システムがそこから読み取って検査する。提供元は書き込み後に入出力のコピーを保持しない。提供元の担当者が内容を読むこともない。モデルや分類器の学習にも使わない。<a href="#s22">[22]</a><a href="#s23">[23]</a></p>
       <figure>
         <ol class="efs-flow" aria-label="顧客管理ストレージのデータの流れ">
           <li><strong>1. 受け取る</strong><br>対象APIの入出力</li>

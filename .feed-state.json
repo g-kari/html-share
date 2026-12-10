@@ -357,9 +357,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "2eb0ebb550658496fe0f48e3826e30c0c411f60b2cdadbdda7fabc30fb2facec",
+      "fingerprint": "6b813d52e14026e0336c566117fa7e0da894e22f443c66e639215d33236dd064",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-10T05:28:58.000Z"
+      "updated": "2026-12-10T07:14:23.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
@@ -430,6 +430,11 @@
       "fingerprint": "1e75441f32d2ea2fbed61d56a91e19a93fd5cb3815977c70d66f7f6d919b30ce",
       "published": "2026-10-08T16:56:45.000Z",
       "updated": "2026-10-08T16:56:45.000Z"
+    },
+    "microsoft-autopilot.html": {
+      "fingerprint": "d1e06e979c2fc4e3b0dc534d2d6441e20823e531871181c2cd6a8ee2e6a5bc21",
+      "published": "2026-12-10T07:27:41.000Z",
+      "updated": "2026-12-10T07:30:22.000Z"
     },
     "minecraft-mod-server-guide.html": {
       "fingerprint": "8db8ae4419b111762281284dcc414c61932add87077c1069997222dd99471314",
