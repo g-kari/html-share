@@ -27,6 +27,18 @@
 .agent-article .skip{position:absolute;left:1rem;top:-6rem}.agent-article .skip:focus{top:.7rem;z-index:20;background:#fff;color:#14191d;padding:.5rem}
 @media(max-width:740px){.agent-article .paired,.agent-article .toc ol{grid-template-columns:minmax(0,1fr)}}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:title" content="Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い">
+  <meta property="og:description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、Personal minisとTeam minisの権限、送信前の承認、Google Cloudの外部モデルとの違い。">
+  <meta property="og:url" content="https://share.0g0.xyz/google-workspace-gemini-agent-minis">
+  <meta name="twitter:title" content="Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い">
+  <meta name="twitter:description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、Personal minisとTeam minisの権限、送信前の承認、Google Cloudの外部モデルとの違い。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <div class="wrap agent-article">
@@ -36,7 +48,7 @@
 <header class="top">
 <p class="kicker">Google Workspace</p>
 <h1>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</h1>
-<p><strong>Google Workspaceの中から、複数のアプリにまたがる仕事をGemini agentに任せられるようになります。</strong> 最初に展開されるのは一部の新規Business契約です。役割を持つ小さなエージェント「minis」は別の段階で提供されます。</p>
+<p><strong>Google Workspaceの中から、複数のアプリにまたがる仕事を<a class="gloss" href="/glossary#term-gemini-agent" title="Googleの業務向けAIエージェント。利用者から目的を受け取り、許可された業務アプリや資料を使って複数段階の作業を進めます。">Gemini agent</a>に任せられるようになります。</strong> 最初に展開されるのは一部の新規Business契約です。役割を持つ小さなエージェント「minis」は別の段階で提供されます。</p>
 <p>利用者と管理者向けに、どのプランで使えるか、誰の権限で動くか、社外への送信の前に何を確かめるかを整理します。まず、自分の契約と、アプリ内版・単体版のどちらが対象かを確認してください。</p>
 <p class="meta">2026年12月10日確認。12月9日付のWorkspace公式発表、12月10日付のGoogle Cloud公式発表と公式ヘルプを参照。実テナントでの動作、日本での個別の提供状況、請求額は未確認です。</p>
 </header>
@@ -57,7 +69,7 @@
 </div>
 <figure><img src="/assets/google-workspace-gemini-agent-minis-plans-v1.svg" width="680" height="278" alt="新規Standard・Plusはアプリ内と単体版、Starterは単体版のみ、既存の対象契約は順次展開" decoding="async"><figcaption>契約名に加えて、新規・既存と、どこから使うかを確認します。</figcaption></figure>
 </div>
-<p>minisについて、Workspaceの発表は<strong>Team minisからプレビューを始め、Personal minisとChat・Docs・メールでの複数人協働は後続の波で提供</strong>と記載しています。一方、<a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud側の発表</a>は両方をプレビューと案内しています。提供順の説明が異なるため、どちらも自社の画面に出るとは判断せず、実際の表示を確認してください。</p>
+<p>minisについて、Workspaceの発表は<strong><a class="gloss" href="/glossary#term-workspace-team-minis" title="専用のGoogle Workspaceアカウントでチームの仕事を支援するエージェント。最初から非公開の情報を読めるわけではなく、役割に必要な資料や会話を共有します。">Team minis</a>からプレビューを始め、<a class="gloss" href="/glossary#term-workspace-personal-minis" title="利用者の業務の一部を担当するGoogleの個人用エージェント。本人が渡したツールやデータの範囲で動きます。">Personal minis</a>とChat・Docs・メールでの複数人協働は後続の波で提供</strong>と記載しています。一方、<a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud側の発表</a>は両方をプレビューと案内しています。提供順の説明が異なるため、どちらも自社の画面に出るとは判断せず、実際の表示を確認してください。</p>
 </section>
 
 <section>
@@ -82,7 +94,7 @@
 <h2 id="governance">4. 人の承認と管理者の監督は役割が違う</h2>
 <div class="paired">
 <div>
-<p><strong>利用者による承認（HITL）</strong>は送信先や添付物など、目の前の操作を人が確認する仕組みです。<strong>組織としての監督（HOTL）</strong>は管理者が利用者、miniの担当者、付与権限、監査、利用量や支出を確認する仕組みです。二つは置き換えられません。</p>
+<p><strong>利用者による承認（<a class="gloss" href="/glossary#term-human-in-the-loop" title="AIが重要な操作を進める前に、人が途中で結果や操作内容を確かめる設計。たとえば、返信案の宛先と本文を人が承認してから送信します。">HITL</a>）</strong>は送信先や添付物など、目の前の操作を人が確認する仕組みです。<strong>組織としての監督（<a class="gloss" href="/glossary#term-human-over-the-loop" title="人が個々の処理に毎回入る代わりに、ポリシー、記録、通知などでAIの活動全体を監督する設計。">HOTL</a>）</strong>は管理者が利用者、miniの担当者、付与権限、監査、利用量や支出を確認する仕組みです。二つは置き換えられません。</p>
 <p>Googleは<a href="https://gemini.admin.google.com/">Geminiの統合管理コンソール</a>を案内しています。Enterprise組織ではTeam miniの作成権限が既定でオフと説明されており、必要なグループだけに許可できます。テナントで実際に表示される項目と対象プランは別に確認してください。</p>
 </div>
 <figure><img src="/assets/google-workspace-gemini-agent-minis-controls-v1.svg" width="680" height="278" alt="利用者は操作を承認し、管理者は組織の権限や監査を見る。実行環境では処理と通信を隔離・検査する" loading="lazy" decoding="async"><figcaption>送信前の確認、組織単位の監督、実行環境の制御は別々の対策です。</figcaption></figure>
@@ -100,12 +112,12 @@
 <h2 id="models">5. Claude・OpenAIの話は、Workspaceの提供表に混ぜない</h2>
 <div class="paired">
 <div>
-<p>Gemini agentはGemini 4 Neonに最適化されていますが、すべての工程をNeonで処理するとは限りません。Google Cloudは作業に応じてGemini 4 ArgonやHydrogenにも振り分けると説明しています。</p>
+<p>Gemini agentは<a class="gloss" href="/glossary#term-gemini-4-neon" title="Googleがクラウドサービスで提供するAIモデル。複数ファイルにわたるコードの編集など、いくつかの手順を伴う作業に使われます。">Gemini 4 Neon</a>に最適化されていますが、すべての工程をNeonで処理するとは限りません。Google Cloudは作業に応じてGemini 4 ArgonやHydrogenにも振り分けると説明しています。</p>
 <p>外部モデルの話には二次報道だけでなく、<a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">12月10日付のGoogle Cloud公式発表</a>があります。管理者の選択でClaude Opus 5.5／Sonnet 5.5を利用可能とし、OpenAIのモデルは発表翌週にGemini agent内でプレビューを始めるという予告です。Workspaceの全契約で表示される、または同日から使えるという意味ではありません。</p>
 </div>
 <figure><img src="/assets/google-workspace-gemini-agent-minis-models-v1.svg" width="680" height="278" alt="Workspaceには業務アプリでの利用枠があり、Cloud側には外部モデルを管理者が選ぶ案内がある。全Workspace契約への提供ではない" loading="lazy" decoding="async"><figcaption>「エージェントを使える」と「外部モデルを選べる」は別の条件です。</figcaption></figure>
 </div>
-<p>MCPは外部ツールに接続するための共通規格です。GoogleはJira、Microsoft 365、Salesforce、ServiceNow、Slackなどを接続例に挙げています。公式に接続例があるだけでは、自社で接続済み、読み取りと書き込みが同じ権限、追加料金なしとは言えません。連携先ごとの許可、監査が残る範囲、契約条件を確かめてから有効にします。<a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Workspace公式の接続例</a></p>
+<p><a class="gloss" href="/glossary#term-mcp" title="AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。">MCP</a>は外部ツールに接続するための共通規格です。GoogleはJira、Microsoft 365、Salesforce、ServiceNow、Slackなどを接続例に挙げています。公式に接続例があるだけでは、自社で接続済み、読み取りと書き込みが同じ権限、追加料金なしとは言えません。連携先ごとの許可、監査が残る範囲、契約条件を確かめてから有効にします。<a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Workspace公式の接続例</a></p>
 </section>
 
 <section>
