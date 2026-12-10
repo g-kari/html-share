@@ -1499,6 +1499,25 @@
       "description": "人が個々の処理に毎回入る代わりに、ポリシー、記録、通知などでAIの活動全体を監督する設計。",
       "id": "human-over-the-loop",
       "term": "HOTL"
+    },
+    {
+      "aliases": [
+        "MCP connector",
+        "MCP connectors"
+      ],
+      "category": "AI基盤",
+      "description": "MCPを使って、AIエージェントを外部サービスや社内ツールにつなぐ接続口。使える操作は接続先や付与した権限によって異なります。",
+      "id": "mcp-connector",
+      "term": "MCPコネクタ"
+    },
+    {
+      "aliases": [
+        "Gemini partner plugins"
+      ],
+      "category": "開発・運用",
+      "description": "Gemini agent向けに、サービス提供元がMCPコネクタと、そのサービスで仕事を進めるための手順を組み合わせたもの。",
+      "id": "gemini-partner-plugin",
+      "term": "パートナープラグイン"
     }
   ],
   "version": 1

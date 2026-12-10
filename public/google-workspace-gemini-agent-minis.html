@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</title>
-<meta name="description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、Personal minisとTeam minisの権限、送信前の承認、Google Cloudの外部モデルとの違い。">
+<meta name="description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、minisとの違い、MCPコネクタとパートナープラグイン、権限・承認の確認点。">
 <link rel="canonical" href="https://share.0g0.xyz/google-workspace-gemini-agent-minis">
 <meta property="og:image" content="https://share.0g0.xyz/assets/google-workspace-gemini-agent-minis-ogp-v1.png">
 <meta property="og:image:type" content="image/png">
@@ -48,12 +48,12 @@
 <header class="top">
 <p class="kicker">Google Workspace</p>
 <h1>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</h1>
-<p><strong>Google Workspaceの中から、複数のアプリにまたがる仕事を<a class="gloss" href="/glossary#term-gemini-agent" title="Googleの業務向けAIエージェント。利用者から目的を受け取り、許可された業務アプリや資料を使って複数段階の作業を進めます。">Gemini agent</a>に任せられるようになります。</strong> 最初に展開されるのは一部の新規Business契約です。役割を持つ小さなエージェント「minis」は別の段階で提供されます。</p>
-<p>利用者と管理者向けに、どのプランで使えるか、誰の権限で動くか、社外への送信の前に何を確かめるかを整理します。まず、自分の契約と、アプリ内版・単体版のどちらが対象かを確認してください。</p>
+<p><strong>Google Workspaceの中から、複数のアプリにまたがる仕事を<a class="gloss" href="/glossary#term-gemini-agent" title="Googleの業務向けAIエージェント。利用者から目的を受け取り、許可された業務アプリや資料を使って複数段階の作業を進めます。">Gemini agent</a>に任せられるようになります。</strong> 最初に展開されるのは一部の新規Business契約です。「minis」は役割を決めて作る専用エージェントで、別の段階で提供されます。</p>
+<p>利用者と管理者向けに、どのプランで使えるか、誰の権限で動くか、社外への送信の前に何を確かめるかを整理します。まず、自分の契約と、アプリ内版・単体版のどちらが対象かを確認してください。GitHubやJiraとの外部連携では、接続できるかと、データを更新できるかを分けて見ます。</p>
 <p class="meta">2026年12月10日確認。12月9日付のWorkspace公式発表、12月10日付のGoogle Cloud公式発表と公式ヘルプを参照。実テナントでの動作、日本での個別の提供状況、請求額は未確認です。</p>
 </header>
 <nav class="toc" aria-label="記事の目次">
-<ol><li><a href="#plans">使えるプラン</a></li><li><a href="#workflow">依頼から送信まで</a></li><li><a href="#identity">2種類のminiの権限</a></li><li><a href="#governance">管理者と利用者が見る範囲</a></li><li><a href="#models">Google Cloudの外部モデル</a></li><li><a href="#pilot">小さく試す手順</a></li></ol>
+<ol><li><a href="#plans">使えるプラン</a></li><li><a href="#workflow">依頼から送信まで</a></li><li><a href="#identity">2種類のminiの権限</a></li><li><a href="#governance">管理者と利用者が見る範囲</a></li><li><a href="#models">Google Cloudの外部モデル</a></li><li><a href="#connectors">MCPコネクタとプラグイン</a></li><li><a href="#pilot">小さく試す手順</a></li></ol>
 </nav>
 
 <section>
@@ -117,11 +117,26 @@
 </div>
 <figure><img src="/assets/google-workspace-gemini-agent-minis-models-v1.svg" width="680" height="278" alt="Workspaceには業務アプリでの利用枠があり、Cloud側には外部モデルを管理者が選ぶ案内がある。全Workspace契約への提供ではない" loading="lazy" decoding="async"><figcaption>「エージェントを使える」と「外部モデルを選べる」は別の条件です。</figcaption></figure>
 </div>
-<p><a class="gloss" href="/glossary#term-mcp" title="AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。">MCP</a>は外部ツールに接続するための共通規格です。GoogleはJira、Microsoft 365、Salesforce、ServiceNow、Slackなどを接続例に挙げています。公式に接続例があるだけでは、自社で接続済み、読み取りと書き込みが同じ権限、追加料金なしとは言えません。連携先ごとの許可、監査が残る範囲、契約条件を確かめてから有効にします。<a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Workspace公式の接続例</a></p>
 </section>
 
 <section>
-<h2 id="pilot">6. 最初はテスト用の資料と下書きだけで試す</h2>
+<h2 id="connectors">6. 外部連携は「つなぐ」「読み取る」「更新する」を分ける</h2>
+<p><strong>Gemini agentは幅広い仕事を頼める担当、miniは「毎週Jiraの進捗をまとめる係」のように役割を決めて作る担当です。</strong> MCPは外部サービスとつなぐための共通規格です。GoogleはJira、Microsoft 365、Salesforce、ServiceNow、SlackなどをWorkspaceの接続例に挙げています。</p>
+<dl>
+<dt><strong><a class="gloss" href="/glossary#term-mcp-connector" title="MCPを使って、AIエージェントを外部サービスや社内ツールにつなぐ接続口。使える操作は接続先や付与した権限によって異なります。">MCPコネクタ</a>：外部サービスへの接続口</strong></dt>
+<dd>エージェントを外部サービスにつなぎます。Google CloudはTeam／Enterprise向けに300以上への対応を発表しました。読み取りにも権限が必要で、更新は接続先がその操作に対応している場合に限ります。</dd>
+<dt><strong><a class="gloss" href="/glossary#term-gemini-partner-plugin" title="Gemini agent向けに、サービス提供元がMCPコネクタと、そのサービスで仕事を進めるための手順を組み合わせたもの。">パートナープラグイン</a>：接続口と作業手順のセット</strong></dt>
+<dd>サービス提供元が作った手順も使えます。たとえば、Jiraで関連チケットを集め、対応順の案を作る、といった組み合わせです。発表ではGoogleが検証した20以上を案内しています。<a href="https://cloud.google.com/blog/topics/partners/introducing-partner-plugins">Google Cloudの発表</a></dd>
+</dl>
+<figure><img src="/assets/google-workspace-gemini-agent-minis-connectors-v1.webp" width="1536" height="1024" alt="Gemini agentやminiがMCPを通じてJiraなどにつながる。読み取りと更新は別で、更新には権限が必要。承認が設定されていれば実行前に止まる" loading="lazy" decoding="async"><figcaption>生成した概念図。読み取りと更新は、それぞれに必要な権限があるときに使えます。承認を設定した操作は、人が確認してから実行します。</figcaption></figure>
+<h3>Workspaceの利用開始と、300以上の外部連携は別</h3>
+<p>300以上という数字はTeam／Enterprise向けのGemini agentの発表です。WorkspaceのBusiness契約でGmailなどに入口が出ても、同じ一覧が使えるとは限りません。たとえば、Workspace内の<strong>「Geminiに聞く」のコネクタ</strong>について、Googleのヘルプは検索などの読み取り操作に対応すると説明しています。この読み取り専用の機能と、新発表のプラグインによる更新は別です。<a href="https://support.google.com/mail/answer/16796422">Workspaceのコネクタヘルプ</a></p>
+<h3>確認するのは、接続先で何を許したか</h3>
+<p>Teamプランでは、<strong>Gemini管理コンソール → Library → Connectors → Manage access</strong> で、外部サービスの操作ごとに <strong>Allow（許可）／Ask（承認を求める）／Block（禁止）</strong> を確認します。Askでも利用者が常に許可する選択をすると、以後は確認が省かれます。管理者が接続を許しても、Jiraで閲覧しかできない人はエージェント経由でもチケットを更新できません。まずテスト用チケットで読み取りと更新の扱いを分けて確認し、別契約や利用料は接続先ごとに確認します。<a href="https://docs.cloud.google.com/gemini-enterprise/client/team/admin/manage-connectors">Team向けの管理手順</a>・<a href="https://cloud.google.com/blog/topics/partners/introducing-partner-plugins">権限と承認の説明</a></p>
+</section>
+
+<section>
+<h2 id="pilot">7. 最初はテスト用の資料と下書きだけで試す</h2>
 <div class="paired">
 <div>
 <ol>
@@ -142,6 +157,9 @@
 <ul>
 <li><a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Google Workspace公式：Gemini agent・minis、提供順、管理コンソール（12月9日）</a></li>
 <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud公式：モデルの振り分け、外部モデル、IT側の管理（12月10日）</a></li>
+<li><a href="https://cloud.google.com/blog/topics/partners/introducing-partner-plugins">Google Cloud公式：パートナープラグインと300以上のMCPコネクタ</a></li>
+<li><a href="https://docs.cloud.google.com/gemini-enterprise/client/team/admin/manage-connectors">Google Cloud公式：Teamプランのコネクタ管理</a></li>
+<li><a href="https://support.google.com/mail/answer/16796422">Google Workspace公式ヘルプ：既存コネクタの読み取り操作</a></li>
 <li><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google公式：Gemini agentの事業展開（12月9日）</a></li>
 <li><a href="https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents">Google Workspace公式ヘルプ：ベータ版の制限と停止</a></li>
 <li><a href="https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/about-ai-usage-limits">Google Workspace公式ヘルプ：AI利用上限</a></li>
