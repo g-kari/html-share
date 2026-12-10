@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</title>
+<meta name="description" content="2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、Personal minisとTeam minisの権限、送信前の承認、Google Cloudの外部モデルとの違い。">
+<link rel="canonical" href="https://share.0g0.xyz/google-workspace-gemini-agent-minis">
+<meta property="og:image" content="https://share.0g0.xyz/assets/google-workspace-gemini-agent-minis-ogp-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1734">
+<meta property="og:image:height" content="907">
+<meta property="og:image:alt" content="Gemini agentとminis。複数の業務資料から確認用の一覧を作り、人が内容を確かめるイメージ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/google-workspace-gemini-agent-minis-ogp-v1.png">
+<meta name="twitter:image:alt" content="Gemini agentとminis。複数の業務資料から確認用の一覧を作り、人が内容を確かめるイメージ">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.wrap.agent-article{max-width:1080px}
+.agent-article h1{max-width:27ch;font-size:clamp(1.7rem,4.5vw,3.25rem);line-height:1.25}
+.agent-article main>section{border-top:1px solid var(--line);padding-top:1.35rem;margin-top:2.5rem}
+.agent-article .paired{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.6rem;align-items:start}
+.agent-article .paired figure{margin:1rem 0}.agent-article figure{max-width:45rem}.agent-article figure img{border-radius:0}
+.agent-article h2{line-height:1.4;overflow-wrap:anywhere}.agent-article .paired>div{min-width:0}
+.agent-article .source-note{font-size:.93rem}.agent-article .toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem 1.3rem}
+.agent-article a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.agent-article .skip{position:absolute;left:1rem;top:-6rem}.agent-article .skip:focus{top:.7rem;z-index:20;background:#fff;color:#14191d;padding:.5rem}
+@media(max-width:740px){.agent-article .paired,.agent-article .toc ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap agent-article">
+<a class="skip" href="#article">本文へ移動</a>
+<div class="sitebar"><a class="brand" href="/">HTML Share</a><nav aria-label="サイト内"><a href="/">一覧</a><a href="/feed.xml">RSS</a></nav></div>
+<main id="article">
+<header class="top">
+<p class="kicker">Google Workspace</p>
+<h1>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</h1>
+<p><strong>Google Workspaceの中から、複数のアプリにまたがる仕事をGemini agentに任せられるようになります。</strong> 最初に展開されるのは一部の新規Business契約です。役割を持つ小さなエージェント「minis」は別の段階で提供されます。</p>
+<p>利用者と管理者向けに、どのプランで使えるか、誰の権限で動くか、社外への送信の前に何を確かめるかを整理します。まず、自分の契約と、アプリ内版・単体版のどちらが対象かを確認してください。</p>
+<p class="meta">2026年12月10日確認。12月9日付のWorkspace公式発表、12月10日付のGoogle Cloud公式発表と公式ヘルプを参照。実テナントでの動作、日本での個別の提供状況、請求額は未確認です。</p>
+</header>
+<nav class="toc" aria-label="記事の目次">
+<ol><li><a href="#plans">使えるプラン</a></li><li><a href="#workflow">依頼から送信まで</a></li><li><a href="#identity">2種類のminiの権限</a></li><li><a href="#governance">管理者と利用者が見る範囲</a></li><li><a href="#models">Google Cloudの外部モデル</a></li><li><a href="#pilot">小さく試す手順</a></li></ol>
+</nav>
+
+<section>
+<h2 id="plans">1. 新規Business Standard・Plusから。既存契約は順次</h2>
+<div class="paired">
+<div>
+<ul>
+<li><strong>新規の自己申込 Business Standard／Plus：</strong>Workspace内と、Web・モバイルの単体版に段階的に展開。</li>
+<li><strong>Business Starter：</strong>Web・モバイルの単体版のみ。GmailやDocsの中で使えるという意味ではありません。</li>
+<li><strong>既存の対象Business／Enterprise契約：</strong>今後数週間で順次展開。GoogleはPlusからのGemini Beta参加による早期アクセスも案内しています。</li>
+</ul>
+<p>対象外とされたのはEnterprise Starter、Workspace for Education、個人向けGoogle Oneです。初回展開の範囲であって、既存の別のGemini機能まで無効になるわけではありません。<a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Google Workspaceの発表</a></p>
+</div>
+<figure><img src="/assets/google-workspace-gemini-agent-minis-plans-v1.svg" width="680" height="278" alt="新規Standard・Plusはアプリ内と単体版、Starterは単体版のみ、既存の対象契約は順次展開" decoding="async"><figcaption>契約名に加えて、新規・既存と、どこから使うかを確認します。</figcaption></figure>
+</div>
+<p>minisについて、Workspaceの発表は<strong>Team minisからプレビューを始め、Personal minisとChat・Docs・メールでの複数人協働は後続の波で提供</strong>と記載しています。一方、<a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud側の発表</a>は両方をプレビューと案内しています。提供順の説明が異なるため、どちらも自社の画面に出るとは判断せず、実際の表示を確認してください。</p>
+</section>
+
+<section>
+<h2 id="workflow">2. 下調べは任せる。社外メールと招待は分けて承認する</h2>
+<p>従来の「このメールを要約して」と違い、Gemini agentには「取引先への訪問日程をまとめて」のように目的を渡します。過去のスレッドから候補者を確認し、文面を作り、担当者の承認を待ちます。メールの送信後、Gemini agentは返信を追って候補時間を整理します。会議招待を送る前に、担当者の確認がもう一度必要です。<a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Googleの外部日程調整例</a></p>
+<div class="paired">
+<figure><img src="/assets/google-workspace-gemini-agent-minis-layers-v1.svg" width="680" height="278" alt="入口はGmailやChat、実行は許可範囲の調査、出力は下書きや候補" loading="lazy" decoding="async"><figcaption>GmailやChatの画面から依頼します。対応する定期処理や長時間処理はクラウドで続きます。</figcaption></figure>
+<figure><img src="/assets/google-workspace-gemini-agent-minis-flow-v1.svg" width="680" height="278" alt="訪問の日程調整を任せ、最初の社外メールと後の会議招待を別々に承認する" loading="lazy" decoding="async"><figcaption>図は発表中の例です。すべての操作に同じ承認が付くという意味ではありません。</figcaption></figure>
+</div>
+<p>もう一つは、GmailのAI Inboxから重要なメールを委ね、Driveの進捗資料を踏まえた返信案を作る例です。月間のベンダーメールをSheetsで整理したり、プロジェクトのやり取りをSlidesにまとめたりする例もあります。最初から送信を任せるより、下書きや集計の中身を人が照合できる仕事から始める方が、誤りを見つけやすくなります。</p>
+</section>
+
+<section>
+<h2 id="identity">3. Personal miniは個人用。Team miniには専用のアカウントがある</h2>
+<figure><img src="/assets/google-workspace-gemini-agent-minis-identity-v1.png" width="1536" height="1024" alt="左は本人が選んで資料を渡すPersonal mini。右は自分の身分を持ち、共有されたフォルダだけを受け取るTeam mini" loading="lazy" decoding="async"><figcaption>生成した概念図。左は自分の仕事を委ねる相手、右はチームが必要な資料だけ共有する相手です。実物の画面ではありません。</figcaption></figure>
+<p><strong>Personal minis</strong>は自分のWorkspaceの利用者IDのもとで動く個人用の専門役です。使用を許可した資料やツールに限って作業を委ねます。文体ガイドと公開済み資料だけを渡し、文章の下書きを作らせるのが一例です。Workspaceの発表では明示承認なしに社外へ通信できないと説明しています。</p>
+<p><strong>Team minis</strong>には専用のWorkspaceアカウントとメールアドレス、Drive、Calendar、クラウドコンピューターがあります。初期状態で組織の非公開メールやファイルを読めるわけではありません。特定のフォルダ共有、必要なメールの転送、Chatへの招待で役割に必要な範囲を渡します。<a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">GoogleのID・アクセスの説明</a></p>
+<p>ChatのメンションやDocsのコメントから依頼し、提案編集の履歴を残す使い方も発表されています。ただしプレビューと段階展開の機能です。全員が参加するスペースへの招待や、広いフォルダへの共有を初期設定にしない方が、意図しない閲覧範囲の拡大を避けやすくなります。</p>
+</section>
+
+<section>
+<h2 id="governance">4. 人の承認と管理者の監督は役割が違う</h2>
+<div class="paired">
+<div>
+<p><strong>利用者による承認（HITL）</strong>は送信先や添付物など、目の前の操作を人が確認する仕組みです。<strong>組織としての監督（HOTL）</strong>は管理者が利用者、miniの担当者、付与権限、監査、利用量や支出を確認する仕組みです。二つは置き換えられません。</p>
+<p>Googleは<a href="https://gemini.admin.google.com/">Geminiの統合管理コンソール</a>を案内しています。Enterprise組織ではTeam miniの作成権限が既定でオフと説明されており、必要なグループだけに許可できます。テナントで実際に表示される項目と対象プランは別に確認してください。</p>
+</div>
+<figure><img src="/assets/google-workspace-gemini-agent-minis-controls-v1.svg" width="680" height="278" alt="利用者は操作を承認し、管理者は組織の権限や監査を見る。実行環境では処理と通信を隔離・検査する" loading="lazy" decoding="async"><figcaption>送信前の確認、組織単位の監督、実行環境の制御は別々の対策です。</figcaption></figure>
+</div>
+<p>Googleはコード実行などの一時的な隔離環境、外部ツールへの通信を検査するゲートウェイ、監査ログを説明しています。Workspaceの内容を明示許可なくGeminiの基盤モデルの学習に利用しないとしていますが、保存期間、利用地域、外部サービスに渡る情報まで同じ条件になるとは限りません。独自のDLP（機密情報の持ち出し防止）ポリシーは発表時点では今後の提供です。<a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Workspace公式</a>・<a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Cloud公式</a></p>
+<h3>Team miniの社外共有は設定で変わる</h3>
+<p><a href="https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/manage-custom-agents">Googleの権限設定ガイド</a>では、Gemini agentとPersonal miniの社内・社外共有には人の承認が必要です。一方、Team miniの社外共有は管理者が「常に許可」「利用者の承認を必須にする」「ブロック」から選べます。承認必須でも例外設定があり、日程調整例と同じ二段階で止まるとは限りません。</p>
+<p>確認場所はGoogle管理コンソールの <strong>AI and agents → Settings → Gemini agents → Agent activity permissions</strong> です。対象グループの <strong>External sharing</strong> と承認の例外を確認します。操作にはSecurity Settingsの管理者権限が必要です。</p>
+<h3>ベータでは既存の保護設定が及ばない範囲がある</h3>
+<p><a href="https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents">Workspaceの管理者向けヘルプ</a>によると、ベータ版の個人・チーム用エージェントでは、指示文・記憶・出力・外部連携のデータをWorkspace DLPで検査しません。Drive・Chat・Gmailなど、各アプリ内の操作には標準DLPが引き続き適用されます。</p>
+<p>端末や接続状況を条件にするContext-Aware Accessは、エージェントがバックグラウンドで行う操作には未適用です。Workspace Intelligenceをオフにしただけでは、エージェントがそのアプリのデータを参照するのを止められない場合があります。エージェントのタスク履歴などはVaultの対象外で、Data Regionsにも対応していません。こうした制御が必要な業務では、ベータに実データを渡さないのが無難です。</p>
+</section>
+
+<section>
+<h2 id="models">5. Claude・OpenAIの話は、Workspaceの提供表に混ぜない</h2>
+<div class="paired">
+<div>
+<p>Gemini agentはGemini 4 Neonに最適化されていますが、すべての工程をNeonで処理するとは限りません。Google Cloudは作業に応じてGemini 4 ArgonやHydrogenにも振り分けると説明しています。</p>
+<p>外部モデルの話には二次報道だけでなく、<a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">12月10日付のGoogle Cloud公式発表</a>があります。管理者の選択でClaude Opus 5.5／Sonnet 5.5を利用可能とし、OpenAIのモデルは発表翌週にGemini agent内でプレビューを始めるという予告です。Workspaceの全契約で表示される、または同日から使えるという意味ではありません。</p>
+</div>
+<figure><img src="/assets/google-workspace-gemini-agent-minis-models-v1.svg" width="680" height="278" alt="Workspaceには業務アプリでの利用枠があり、Cloud側には外部モデルを管理者が選ぶ案内がある。全Workspace契約への提供ではない" loading="lazy" decoding="async"><figcaption>「エージェントを使える」と「外部モデルを選べる」は別の条件です。</figcaption></figure>
+</div>
+<p>MCPは外部ツールに接続するための共通規格です。GoogleはJira、Microsoft 365、Salesforce、ServiceNow、Slackなどを接続例に挙げています。公式に接続例があるだけでは、自社で接続済み、読み取りと書き込みが同じ権限、追加料金なしとは言えません。連携先ごとの許可、監査が残る範囲、契約条件を確かめてから有効にします。<a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Workspace公式の接続例</a></p>
+</section>
+
+<section>
+<h2 id="pilot">6. 最初はテスト用の資料と下書きだけで試す</h2>
+<div class="paired">
+<div>
+<ol>
+<li><strong>契約と提供状況を見る。</strong> 管理コンソールの契約とGeminiの利用可否を照合し、対象者に入口が表示されるかを確認します。チーム用の作成が開放されていなければ待ちます。</li>
+<li><strong>共有はテスト用フォルダ1つに限る。</strong> 架空の取引先データだけを使い、外に出ない要約と返信案を試します。共有していない資料が結果に混じらず、候補日時や宛先の誤りを人が直せることを確かめます。</li>
+<li><strong>停止する人と手順を決める。</strong> 管理者は誰がデータアクセスを止め、誰が実行記録を確認するかを決めます。自動での対外送信は最初から許可しません。</li>
+</ol>
+</div>
+<figure><img src="/assets/google-workspace-gemini-agent-minis-pilot-v1.svg" width="680" height="278" alt="テスト用フォルダに範囲を絞り、共有範囲を確かめ、停止役と監査や支出の扱いを決める" loading="lazy" decoding="async"><figcaption>下書きだけでも、アクセス範囲と結果の質を確かめられます。</figcaption></figure>
+</div>
+<p><strong>Gemini Betaをオフにするだけでは既存のエージェントは止まりません。</strong> 新規作成は止まりますが、既存のエージェントは使い続けられます。停止したい場合は「Agent access controls」で組織部門やグループのデータアクセスを遮断します。すでに保持しているデータで処理中のタスクは完了する場合があります。削除は復元できないため、止める目的だけで先に削除しないでください。<a href="https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents#turn-off-agents-during-beta">Google公式の停止手順</a></p>
+<p><a href="https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/about-ai-usage-limits">公式ヘルプの利用上限</a>には、エージェント機能や契約に応じた利用枠が記載されています。英語のプラン名が似ていても、Google CloudのTeamプランとWorkspaceのBusiness契約は同じではありません。miniを追加した際の自社の利用枠と追加費用、制限に達した後の挙動は契約と管理画面で確認してください。承認や監査を確認できないなら、要約だけにとどめ、社外連絡は従来どおり人が扱う方が安全です。</p>
+</section>
+
+<aside aria-label="要点"><p><strong>判断の要点：</strong>自分の契約で使える場所を確認し、miniには必要な資料だけを共有します。社外送信と招待の承認は別に扱います。</p></aside>
+<section data-article-section="sources">
+<h2 id="sources">出典と確認範囲</h2>
+<ul>
+<li><a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace">Google Workspace公式：Gemini agent・minis、提供順、管理コンソール（12月9日）</a></li>
+<li><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent">Google Cloud公式：モデルの振り分け、外部モデル、IT側の管理（12月10日）</a></li>
+<li><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/">Google公式：Gemini agentの事業展開（12月9日）</a></li>
+<li><a href="https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents">Google Workspace公式ヘルプ：ベータ版の制限と停止</a></li>
+<li><a href="https://knowledge.workspace.google.com/admin/generative-ai/workspace-with-gemini/about-ai-usage-limits">Google Workspace公式ヘルプ：AI利用上限</a></li>
+</ul>
+<p>Googleが示した利用例を整理した記事です。実テナントでの承認画面、外部連携のアクセス権、利用量・請求を計測したものではありません。</p>
+</section>
+<nav aria-label="関連記事"><a href="/gemini-agent-2026-10">10月発表時点のGemini agent</a> · <a href="/gemini-4-neon-coding">モデルとしてのGemini 4 Neon</a></nav>
+</main>
+<footer><a href="/">HTML Shareの記事一覧</a></footer>
+</div>
+<script type="module" src="/assets/site.js"></script>
+</body>
+</html>

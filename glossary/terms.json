@@ -1456,6 +1456,49 @@
       "description": "確立済みのTLS接続の中で、証明書などの条件を改めて交渉し直す仕組み。認証に使う証明書を途中で切り替える場合があります。",
       "id": "tls-renegotiation",
       "term": "TLS再ネゴシエーション"
+    },
+    {
+      "aliases": [],
+      "category": "開発・運用",
+      "description": "Googleの業務向けAIエージェント。利用者から目的を受け取り、許可された業務アプリや資料を使って複数段階の作業を進めます。",
+      "id": "gemini-agent",
+      "term": "Gemini agent"
+    },
+    {
+      "aliases": [
+        "Team mini"
+      ],
+      "category": "開発・運用",
+      "description": "専用のGoogle Workspaceアカウントでチームの仕事を支援するエージェント。最初から非公開の情報を読めるわけではなく、役割に必要な資料や会話を共有します。",
+      "id": "workspace-team-minis",
+      "term": "Team minis"
+    },
+    {
+      "aliases": [
+        "Personal mini"
+      ],
+      "category": "開発・運用",
+      "description": "利用者の業務の一部を担当するGoogleの個人用エージェント。本人が渡したツールやデータの範囲で動きます。",
+      "id": "workspace-personal-minis",
+      "term": "Personal minis"
+    },
+    {
+      "aliases": [
+        "Human-in-the-loop"
+      ],
+      "category": "保護の仕組み",
+      "description": "AIが重要な操作を進める前に、人が途中で結果や操作内容を確かめる設計。たとえば、返信案の宛先と本文を人が承認してから送信します。",
+      "id": "human-in-the-loop",
+      "term": "HITL"
+    },
+    {
+      "aliases": [
+        "Human-over-the-loop"
+      ],
+      "category": "保護の仕組み",
+      "description": "人が個々の処理に毎回入る代わりに、ポリシー、記録、通知などでAIの活動全体を監督する設計。",
+      "id": "human-over-the-loop",
+      "term": "HOTL"
     }
   ],
   "version": 1
