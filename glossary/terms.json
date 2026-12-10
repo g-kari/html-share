@@ -1713,6 +1713,36 @@
    "description": "Microsoftのエージェント実行基盤。エージェントを隔離された環境で動かし、組織のデータを守りながらツールやコードを実行させるために使われる。",
    "id": "microsoft-execution-container",
    "term": "Microsoft Execution Container"
+  },
+  {
+   "aliases": [
+    "無検閲モデル",
+    "アブリタレーテッドモデル",
+    "abliterated models"
+   ],
+   "category": "AI基盤",
+   "description": "公開されているモデルの重みを改変し、安全のためのガードレールを弱めたり除いたりした派生モデル。攻撃側の観測報告で、AIペンテスト基盤と組み合わせて使われた例が報告されている。",
+   "id": "abliterated-model",
+   "term": "abliteratedモデル"
+  },
+  {
+   "aliases": [
+    "モデルガードレール"
+   ],
+   "category": "AI基盤",
+   "description": "言語モデルが危険な依頼に応じないようにする、安全のための制御の総称。提供元の設計や、つなぐ基盤側の文脈の付け方で効き方が変わる。",
+   "id": "guardrail",
+   "term": "ガードレール"
+  },
+  {
+   "aliases": [
+    "公開重みモデル",
+    "オープンウェイト"
+   ],
+   "category": "AI基盤",
+   "description": "学習済みの重み（パラメータ）が公開され、手元の環境でも動かせる言語モデル。重みが公開されていることと、安全制御の強さは別の話。",
+   "id": "open-weight-model",
+   "term": "オープンウェイトモデル"
   }
  ],
  "version": 1
