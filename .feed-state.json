@@ -446,6 +446,11 @@
       "published": "2026-12-02T17:39:03.000Z",
       "updated": "2026-12-02T17:39:03.000Z"
     },
+    "nginx-cve-2026-12-09.html": {
+      "fingerprint": "77116ba1dcb3a1ed1c502542b68b1754e0f4cc04dc758b3d7f09ae5cf4720a4f",
+      "published": "2026-12-10T07:09:46.000Z",
+      "updated": "2026-12-10T07:09:46.000Z"
+    },
     "nginx2shell.html": {
       "fingerprint": "f9bf34110dce8e04bcd5df61e22fb89b020edc0fad3c938afcdf089537a7c228",
       "published": "2026-11-18T17:45:48.000Z",
