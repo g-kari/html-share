@@ -130,7 +130,7 @@ html{font-size:112.5%}body{font-size:1rem}
 </figure>
 <div class="callout"><p><strong>「今回の一覧にない」だけで閉じない。</strong>既存実装には取得したopen alertsから消えたレコードを削除する処理がある。汎用化するなら、対象scope・取得の完全性・成功を記録し、解消履歴を残す必要がある。severityで絞った結果、pagination途中、認証エラーを「全部直った」と解釈しない。Dependabotの<code>FIXED</code>と<code>DISMISSED</code>／<code>AUTO_DISMISSED</code>も区別する。未検出を修正済みへ直結させない。<sup class="ref"><a href="#s28">[28]</a></sup><sup class="ref"><a href="#s30">[30]</a><a href="#s04">[4]</a></sup></p></div>
 <p class="prose">DefectDojoと共存するなら、<strong>修正状態を確定する台帳と、通知を送る側を決める。</strong>両方から独立してclose/reopenや通知を行う設計は避け、取得元のレコードIDと詳細へのリンクを残す。権限、期限つき例外、永続的な監査履歴も、入力源や利用者を増やす前に設計する。</p>
-<p class="prose"><strong>優先順位は重大度だけで決めない。</strong>設計案として、既に悪用が確認された脆弱性の一覧（KEV）等の情報、公開範囲、該当機能の利用、修正版の有無、対応期限を合わせて絞る。EPSSはCVEが今後30日間に実悪用される確率の推定で、個別環境の到達性や損害の大きさは示さない。脆弱性の深刻度を示すCVSSとの単純な掛け算にせず、判断材料を分けて残す。通知は新規・再発・悪用情報追加・修正版提供・例外期限切れなどの変化を対象にする。これは追加の運用設計案であり、各OSSの標準自動機能を保証するものではない。<sup class="ref"><a href="#s33">[33]</a></sup></p>
+<p class="prose"><strong>優先順位は重大度だけで決めない。</strong>設計案として、既に悪用が確認された脆弱性の一覧（KEV）等の情報、公開範囲、該当機能の利用、修正版の有無、対応期限を合わせて絞る。EPSSはCVEが今後30日間に実悪用される確率の推定で、個別環境の到達性や損害の大きさは示さない。脆弱性の深刻度を示す<a class="gloss" href="/glossary#term-cvss" title="脆弱性の深刻さを0から10の数値で表す共通の物差し。攻撃のしやすさと影響の大きさから計算され、版（v3.1やv4.0）と付けた組織をあわせて読みます。">CVSS</a>との単純な掛け算にせず、判断材料を分けて残す。通知は新規・再発・悪用情報追加・修正版提供・例外期限切れなどの変化を対象にする。これは追加の運用設計案であり、各OSSの標準自動機能を保証するものではない。<sup class="ref"><a href="#s33">[33]</a></sup></p>
 </section>
 
 <section id="technical" class="section">

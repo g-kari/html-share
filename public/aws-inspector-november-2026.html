@@ -59,7 +59,7 @@ table.aws-table td.svc{white-space:nowrap}
 </nav>
 
 <h2 id="about">概要</h2>
-<p>Amazon Inspectorは、ワークロードを自動で発見し、ソフトウェアの脆弱性と意図しないネットワーク露出を継続的にスキャンする脆弱性管理サービスです。対象はEC2インスタンス、ECRのコンテナイメージ、Lambda関数などで、検出結果（finding）には、その環境に合わせてNVDのCVSS基本値を調整したInspectorスコアが付きます。</p>
+<p>Amazon Inspectorは、ワークロードを自動で発見し、ソフトウェアの脆弱性と意図しないネットワーク露出を継続的にスキャンする脆弱性管理サービスです。対象はEC2インスタンス、ECRのコンテナイメージ、Lambda関数などで、検出結果（finding）には、その環境に合わせてNVDの<a class="gloss" href="/glossary#term-cvss" title="脆弱性の深刻さを0から10の数値で表す共通の物差し。攻撃のしやすさと影響の大きさから計算され、版（v3.1やv4.0）と付けた組織をあわせて読みます。">CVSS</a>基本値を調整したInspectorスコアが付きます。</p>
 <p>2026年11月のInspector関連の発表は4件です。スキャン対象にAMIが加わり（11月2日）、検出結果の優先付けに<a class="gloss" href="/glossary#term-runtime" title="プログラムを実行する土台となるソフトウェアや実行環境のこと。">ランタイム</a>到達性が入り（11月23日）、コード側のCode SecurityがGitHub Enterprise Serverとプライベート接続に対応し（11月19日）、管理面ではSecurity Hubの監視対象がGoogle Cloud Platformへ広がりました（11月17日）。分野別のまとめでは、AMIスキャンと到達性分析は<a href="/aws-compute-storage-november-2026">コンピュート・ストレージ記事</a>、残りの2件は<a href="/aws-security-november-2026">セキュリティ記事</a>に分かれて載っていたため、この記事に4件を集約し、公式ドキュメントで補って詳しくします。</p>
 <figure class="fig"><img src="/assets/aws-inspector-overview-v1.png" width="1600" height="900" loading="lazy" alt="Amazon Inspectorのスキャン対象。EC2インスタンス、ECRコンテナイメージ、Lambda関数、コードリポジトリに、11月2日からAMIが加わった"><figcaption>図：Inspectorのスキャン対象と11月の拡張。対象の追加、優先付け、管理面の3方向に広がりました。</figcaption></figure>
 

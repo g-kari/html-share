@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 06:21:26 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 07:09:46 GMT</lastBuildDate>
+    <item>
+      <title>NGINXの脆弱性6件（2026年12月9日公表）：条件に当てはまる構成が対象、修正は1.30.9／1.31.11</title>
+      <link>https://share.0g0.xyz/nginx-cve-2026-12-09</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/nginx-cve-2026-12-09</guid>
+      <description>2026年12月9日に公表されたNGINX Open SourceとNGINX Plusの脆弱性6件。CVEごとの該当条件、影響版、修正版、環境別の更新先と、設定を変えずに判定する確認コマンドを一次資料で整理します。</description>
+      <pubDate>Thu, 10 Dec 2026 07:09:46 GMT</pubDate>
+      <dcterms:created>2026-12-10T07:09:46.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T07:09:46.000Z</dcterms:modified>
+    </item>
     <item>
       <title>WebアプリのAIペンテスト｜OSS比較と診断の見方</title>
       <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>

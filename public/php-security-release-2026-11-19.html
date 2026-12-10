@@ -91,7 +91,7 @@ section[aria-labelledby="impact-detail"] .php-cve>summary{grid-template-columns:
 <section aria-labelledby="impact">
 <h2 id="impact">どんな問題が直ったか</h2>
 <p><a href="#impact-detail">17件の影響条件・対処・図解を見る</a></p>
-<p><a href="https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx">CVE-2026-115560</a>はPHP側の評価で<strong>Critical（CVSS v4.0で9.2）</strong>です。ファイルのアップロード進捗を利用し、同じログイン状態などの記録（セッション）を異なる保存形式で扱う一部の構成で、外部からPHPを動かしているプロセスの権限でコードを実行されるおそれがあります。コード実行に至るかは、アプリの作りにもよります。</p>
+<p><a href="https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx">CVE-2026-115560</a>はPHP側の評価で<strong>Critical（<a class="gloss" href="/glossary#term-cvss" title="脆弱性の深刻さを0から10の数値で表す共通の物差し。攻撃のしやすさと影響の大きさから計算され、版（v3.1やv4.0）と付けた組織をあわせて読みます。">CVSS</a> v4.0で9.2）</strong>です。ファイルのアップロード進捗を利用し、同じログイン状態などの記録（セッション）を異なる保存形式で扱う一部の構成で、外部からPHPを動かしているプロセスの権限でコードを実行されるおそれがあります。コード実行に至るかは、アプリの作りにもよります。</p>
 <p id="mitigation">更新後は、セッションにアップロード進捗を記録する機能が初期状態で無効になります。以前から明示的に有効にしている設定は別途確認してください。機能が不要なら、PHPの管理設定で <code>session.upload_progress.enabled</code> を無効にします。必要な場合は、同じセッション保存先を使うアプリや処理で保存形式をそろえます。保存形式を変えられない場合は、保存先を分けてください。この対処だけでは今回のほかの脆弱性は直りません。</p>
 <p>ほかの修正にはセッションファイルの扱いでコード実行につながり得る <strong><a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>-2026-126714</strong>、日時処理でコード実行につながり得る <strong>CVE-2026-129496</strong>、PHP-FPMでHTTPリクエストの区切りを誤って解釈する <strong>CVE-2026-129289</strong> があります。全件と対象系列は<a href="https://www.php.net/ChangeLog-8.php?check=202611192311">公式の変更履歴</a>で確認できます。ここに列挙しただけで、すべてが初期設定で悪用できるという意味ではありません。</p>
 <details id="list">
