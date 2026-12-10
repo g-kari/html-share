@@ -1,1434 +1,1462 @@
 {
-  "terms": [
-    {
-      "aliases": [
-        "Cloudflareの新CLI",
-        "Cloudflareコマンドラインツール"
-      ],
-      "category": "土台の技術",
-      "description": "端末からCloudflareの機能を操作する公式ツール。実行コマンドはcfで、設定の確認やサービスの管理に使います。",
-      "id": "cloudflare-cli",
-      "term": "Cloudflare CLI"
-    },
-    {
-      "aliases": [],
-      "category": "土台の技術",
-      "description": "プログラムを実行する土台となるソフトウェアや実行環境のこと。",
-      "id": "runtime",
-      "term": "ランタイム"
-    },
-    {
-      "aliases": [],
-      "category": "土台の技術",
-      "description": "Linuxカーネル（OSの中核部分）の中で、小さなプログラムを決められた地点で動かす仕組み。処理や通信を観察したり、条件に合う動きを差し止めたりするために使われます。",
-      "id": "ebpf",
-      "term": "eBPF"
-    },
-    {
-      "aliases": [],
-      "category": "土台の技術",
-      "description": "Isovalentが公開した、eBPFベースの監視と実行制御の基盤。プロセスや通信の動きを観察し、決めたルールに合わない動きを止めます。",
-      "id": "tetragon",
-      "term": "Tetragon"
-    },
-    {
-      "aliases": [
-        "脆弱なコードパス"
-      ],
-      "category": "土台の技術",
-      "description": "プログラムが処理を進めるときに通る命令の道筋のこと。「脆弱なコードパス」は、攻撃に使われる入力が通る特定の道筋を指します。",
-      "id": "codepath",
-      "term": "コードパス"
-    },
-    {
-      "aliases": [],
-      "category": "土台の技術",
-      "description": "eBPFプログラムをカーネルへ読み込む前に検査するLinuxの仕組み。終わらない処理や範囲外のメモリアクセスなど、安全でないプログラムを読み込み前に弾きます。",
-      "id": "verifier",
-      "term": "eBPF verifier"
-    },
-    {
-      "aliases": [
-        "upatch",
-        "マイクロパッチ"
-      ],
-      "category": "保護の仕組み",
-      "description": "恒久パッチが届くまでの間だけ使う、小さな緩和策。Shirudoの発表ではshield、本体リポジトリではupatch（マイクロパッチ）と呼びます。脆弱な経路を塞ぐ、脆弱なコードを修正済みのコードへ置き換える、といった働きをします。",
-      "id": "shield",
-      "term": "shield"
-    },
-    {
-      "aliases": [],
-      "category": "保護の仕組み",
-      "description": "実際には止めずに「止めるはずだった動き」を記録だけする状態。影響を確認したあと、実際に止める状態へ切り替えることが適用（Enforce）です。",
-      "id": "monitor-enforce",
-      "term": "監視モード"
-    },
-    {
-      "aliases": [
-        "Trusted Platform Module"
-      ],
-      "category": "保護の仕組み",
-      "description": "コンピュータに載るセキュリティ用のチップ。鍵の保管や、読み込まれたソフトウェアの記録を行い、あとから記録が改ざんされていないか確かめるために使います。",
-      "id": "tpm",
-      "term": "TPM"
-    },
-    {
-      "aliases": [
-        "構成証明"
-      ],
-      "category": "保護の仕組み",
-      "description": "「このマシンには、このソフトウェアや保護が読み込まれている」という証跡を提示すること。受け取った側は証跡を検証して、記録が改ざんされていないか確認できます。",
-      "id": "attest",
-      "term": "attest"
-    },
-    {
-      "aliases": [
-        "プル型配布"
-      ],
-      "category": "保護の仕組み",
-      "description": "OCIはコンテナイメージなどの配布形式を定めた標準で、レジストリはその配布物を置くサーバです。プル型配布は、配る側が対象へ送り込むのではなく、対象側が取りに行き、署名を確かめてから使う方式を指します。",
-      "id": "oci",
-      "term": "OCIレジストリ"
-    },
-    {
-      "aliases": [
-        "デーモン",
-        "ワンショットCLI"
-      ],
-      "category": "保護の仕組み",
-      "description": "デーモンは裏で動き続ける常駐プログラム、CLIはコマンドを打って操作する道具です。ワンショットCLIは、コマンドを1回実行して終わる形の操作を指します。",
-      "id": "daemon-cli",
-      "term": "常駐デーモン"
-    },
-    {
-      "aliases": [
-        "コントロールプレーン"
-      ],
-      "category": "保護の仕組み",
-      "description": "実際に処理を行う部分に対して、何をどう動かすかを決める部分のこと。",
-      "id": "control-plane",
-      "term": "制御プレーン"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "OpenJDKにある脆弱性の通称。細工した入力によって、本来できない上書きなどを引き起こす問題です。影響条件は当サイトのJava4Shell解説で扱っています。",
-      "id": "java4shell",
-      "term": "Java4Shell"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "Javaの実行環境のオープンソース実装。Javaプログラムはこの上で動きます。",
-      "id": "openjdk",
-      "term": "OpenJDK"
-    },
-    {
-      "aliases": [
-        "バイトコード"
-      ],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "Javaのソースコードを変換した中間形式のコード。実行環境がこれを読み込んで動かします。",
-      "id": "bytecode",
-      "term": "Javaバイトコード"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "バイナリデータを英数字などの文字列で表す変換方式。",
-      "id": "base64",
-      "term": "Base64"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "検索エンジンのソフトウェア。ログや文書の検索・集計に広く使われます。",
-      "id": "elasticsearch",
-      "term": "Elasticsearch"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "プログラム同士、またはカーネルとプログラムの間で、データの渡し方や呼び出し方を定めた約束事。約束が合わないと正しく連携できません。",
-      "id": "abi",
-      "term": "ABI"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "ローダーはプログラムや保護を読み込む仕組みです。署名付きローダーは、そのローダー自体が信頼できる署名を持つものに限られる仕組みを指します。",
-      "id": "signed-loader",
-      "term": "署名付きローダー"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "Linuxカーネル（OSの中核部分）自体への修正のこと。",
-      "id": "kernel-patch",
-      "term": "カーネルパッチ"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "正式版より前の公開段階。仕様や要件が変わる前提で、評価や検証のために出す状態を指します。",
-      "id": "prerelease",
-      "term": "プレリリース"
-    },
-    {
-      "aliases": [],
-      "category": "実証と導入条件に出てくる用語",
-      "description": "一つの成果物に複数のライセンスを併記し、利用する側が条件を選べる形。",
-      "id": "dual-license",
-      "term": "デュアルライセンス"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ一般",
-      "description": "本物そっくりのメールやサイトで、パスワードやカード情報などを入力させる手口。",
-      "id": "phishing",
-      "term": "フィッシング"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ一般",
-      "description": "利用者の意図に反する動作をする悪意のあるソフトウェアの総称。ウイルスやランサムウェアを含みます。",
-      "id": "malware",
-      "term": "マルウェア"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ一般",
-      "description": "感染した機器のデータを暗号化するなどして使えなくし、復旧と引き換えに金銭を要求するマルウェア。",
-      "id": "ransomware",
-      "term": "ランサムウェア"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ一般",
-      "description": "修正パッチがまだ提供されていない脆弱性や、その脆弱性を突く攻撃のこと。",
-      "id": "zeroday",
-      "term": "ゼロデイ"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ一般",
-      "description": "ソフトウェアを構成する部品（ライブラリ等）の一覧表。脆弱性の影響範囲を調べるために使います。",
-      "id": "sbom",
-      "term": "SBOM"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ一般",
-      "description": "ソフトウェアや製品が作られ、届けられるまでの供給の連なり。その途中の部品や配布経路が狙われる攻撃をサプライチェーン攻撃と呼びます。",
-      "id": "supply-chain",
-      "term": "サプライチェーン"
-    },
-    {
-      "aliases": [],
-      "category": "サービスと料金",
-      "description": "ChatGPTとの対話でウェブサイトや軽量なアプリを作り、そのまま公開・共有できるOpenAIの機能。Plus、Pro、Business、Enterpriseで利用できます。",
-      "id": "chatgpt-sites",
-      "term": "ChatGPT Sites"
-    },
-    {
-      "aliases": [],
-      "category": "サービスと料金",
-      "description": "作ったウェブサイトやアプリをサーバ上で公開し、アクセスできる状態に保つこと。トラフィックや保存量に応じて料金がかかる場合があります。",
-      "id": "hosting",
-      "term": "ホスティング"
-    },
-    {
-      "aliases": [
-        "独自ドメイン"
-      ],
-      "category": "サービスと料金",
-      "description": "自分で所有するドメイン名を、サービスの既定のアドレスの代わりにサイトの公開先として使うこと。ドメインの登録費用は別にかかります。",
-      "id": "custom-domain",
-      "term": "カスタムドメイン"
-    },
-    {
-      "aliases": [],
-      "category": "サービスと料金",
-      "description": "OpenAIやAnthropic、Googleなど複数社のAIモデルを、1つの画面で切り替えて使えるチャットサービス。運営は米国のT3 Tools。",
-      "id": "t3-chat",
-      "term": "T3 Chat"
-    },
-    {
-      "aliases": [
-        "Bring Your Own Key"
-      ],
-      "category": "サービスと料金",
-      "description": "サービス側の利用枠ではなく、利用者自身のAPIキーを持ち込んで使う方式。料金はキーの発行元へ直接支払います。",
-      "id": "byok",
-      "term": "BYOK"
-    },
-    {
-      "aliases": [],
-      "category": "土台の技術",
-      "description": "複数の端末や画面の間で、データの状態をそろえ続けるための仕組み。表示を手元で先に反映し、裏側でサーバと同期する形がよく使われます。",
-      "id": "sync-engine",
-      "term": "同期エンジン"
-    },
-    {
-      "aliases": [],
-      "category": "開発ツール",
-      "description": "Claude CodeやCodexなどのコーディングエージェントを、自分のマシンで動かしたまま、デスクトップ・Web・スマホの1つの画面から操作する無料のオープンソースアプリ。運営は米国のT3 Tools。",
-      "id": "t3-code",
-      "term": "T3 Code"
-    },
-    {
-      "aliases": [
-        "エージェントハーネス"
-      ],
-      "category": "開発ツール",
-      "description": "LLMに道具の呼び出しや結果の受け渡しを担わせ、エージェントとして動かすための実行基盤。Claude CodeやCodexの中核部分を指します。",
-      "id": "harness",
-      "term": "ハーネス"
-    },
-    {
-      "aliases": [
-        "ワークツリー",
-        "worktree"
-      ],
-      "category": "開発ツール",
-      "description": "1つのGitリポジトリから複数の作業フォルダを切り出す仕組み。フォルダごとに別のブランチを開けるため、複数の作業を並行して進められます。",
-      "id": "worktree",
-      "term": "Gitワークツリー"
-    },
-    {
-      "aliases": [],
-      "category": "開発ツール",
-      "description": "T3 Codeのリモート接続の仕組み。自分のマシンで動くエージェントへ、スマホやブラウザから接続するために使います。",
-      "id": "t3-connect",
-      "term": "T3 Connect"
-    },
-    {
-      "aliases": [
-        "Agent Client Protocol"
-      ],
-      "category": "開発ツール",
-      "description": "エージェントと、それを操作するクライアントの間の通信手順を定めたプロトコル。対応するエージェントは共通の方法で別の画面から操作できます。",
-      "id": "acp",
-      "term": "ACP"
-    },
-    {
-      "aliases": [],
-      "category": "開発ツール",
-      "description": "複数のコーディングエージェントを、タスクごとのGitワークツリーで並行実行するための無料のオープンソースのデスクトップアプリ。エージェント開発環境（ADE）を名乗ります。運営はStably。",
-      "id": "orca",
-      "term": "Orca"
-    },
-    {
-      "aliases": [
-        "Agent Development Environment",
-        "エージェント開発環境"
-      ],
-      "category": "開発ツール",
-      "description": "AIエージェントと一緒に開発するための環境。人間がコードを書くためのIDEに対し、エージェントの並行実行や作業場所の管理まで含めて設計されたものを指します。",
-      "id": "ade",
-      "term": "ADE"
-    },
-    {
-      "aliases": [],
-      "category": "開発ツール",
-      "description": "Orcaの中で動くボット。SlackやLinearなどから仕事を受け、利用者自身のマシンと契約でエージェントを動かし、プルリクエストを返します。",
-      "id": "orca-bots",
-      "term": "Orca Bots"
-    },
-    {
-      "aliases": [
-        "AIコーディングエージェント"
-      ],
-      "category": "開発ツール",
-      "description": "コードの読み書きやコマンド実行を自律的に進めるAIツール。Claude CodeやCodexなどが該当し、利用はモデルの提供元の契約に基づきます。",
-      "id": "coding-agent",
-      "term": "コーディングエージェント"
-    },
-    {
-      "aliases": [
-        "AgentCore"
-      ],
-      "category": "AI基盤",
-      "description": "AIエージェントの実行環境、メモリ、ID、ツールをまとめたAWSのマネージド基盤。エージェントを本番で動かすための土台を提供します。",
-      "id": "agentcore",
-      "term": "Amazon Bedrock AgentCore"
-    },
-    {
-      "aliases": [],
-      "category": "開発ツール",
-      "description": "AWSのサービスを自分のコンピュータやCI環境で再現するローカルエミュレータ。SDKやCLIの呼び出し先を変えるだけで、デプロイなしにテストできます。",
-      "id": "aws-emulator",
-      "term": "AWS Emulator"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ",
-      "description": "EKSのPodやECSタスクなどを、それぞれ専用の軽量仮想マシンでハードウェア分離して動かすAWSの仕組み。1台のインスタンスを共有しながら分離境界を保ちます。",
-      "id": "nitro-sandboxes",
-      "term": "Nitro Sandboxes"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "テキストを生成せず、選択肢ごとの確率を返す判断専用のオープンモデル。ルーティング、ツール選択、ガードレールのような細かい判断に使います。",
-      "id": "strands-decider",
-      "term": "Strands Decider"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ",
-      "description": "コーディングエージェントをOSレベルのサンドボックスで動かすオープンソース。ファイル、コマンド、ネットワーク、MCPの呼び出しをポリシーで検査します。",
-      "id": "strands-box",
-      "term": "Strands Box"
-    },
-    {
-      "aliases": [
-        "Lambda durable functions"
-      ],
-      "category": "コンピュート",
-      "description": "AWS Lambdaで、チェックポイントと自動リトライを持ち、最長1年動ける多段処理を書くための仕組み。途中で待機しても計算料金はかかりません。",
-      "id": "durable-functions",
-      "term": "durable functions"
-    },
-    {
-      "aliases": [
-        "Inspector"
-      ],
-      "category": "セキュリティ",
-      "description": "AWSの脆弱性管理サービス。EC2インスタンス、ECRのコンテナイメージ、Lambda関数、AMI、コードリポジトリを継続的にスキャンし、ソフトウェアの脆弱性と意図しないネットワーク露出を検出結果として報告します。",
-      "id": "amazon-inspector",
-      "term": "Amazon Inspector"
-    },
-    {
-      "aliases": [
-        "runtime reachability"
-      ],
-      "category": "セキュリティ",
-      "description": "脆弱なパッケージが実行時に実際に使われる場所にあるか、動いているかを判定し、検出結果の優先付けに使う分析。Amazon InspectorではECRのコンテナイメージとEC2インスタンスの検出結果に付きます。",
-      "id": "runtime-reachability",
-      "term": "ランタイム到達性分析"
-    },
-    {
-      "aliases": [
-        "AMI",
-        "Amazon Machine Image"
-      ],
-      "category": "コンピュート",
-      "description": "EC2インスタンスを起動するためのテンプレート。OSやソフトウェア一式を含みます。代表例がAmazon Machine Image（AMI）です。",
-      "id": "machine-image",
-      "term": "マシンイメージ"
-    },
-    {
-      "aliases": [
-        "JWT authorizer"
-      ],
-      "category": "セキュリティ",
-      "description": "Amazon API GatewayがJSON Web Token（JWT）をゲートウェイ自体で検証するオーソライザー。信頼する発行者、audience、署名アルゴリズム、追加クレームを設定で宣言し、Lambda関数なしでOIDC／OAuth 2.0のトークンを検証します。",
-      "id": "jwt-authorizer",
-      "term": "JWTオーソライザー"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ",
-      "description": "Amazon API Gatewayの機能。API Gateway、Application Load Balancer、CloudFrontの背後にあるAPIを、トラフィックログとサービス設定レコードから自動発見して台帳化し、セキュリティ態勢を評価します。発見したAPIのドキュメントポータルも作れます。",
-      "id": "api-portal",
-      "term": "API Portal"
-    },
-    {
-      "aliases": [
-        "shadow API"
-      ],
-      "category": "セキュリティ",
-      "description": "組織内に実在して到達できるのに、管理下に置かれていないAPI。API Portalでは発見されたAPIはすべてシャドウAPIとして台帳に現れ、昇格させることで管理対象になります。",
-      "id": "shadow-api",
-      "term": "シャドウAPI"
-    },
-    {
-      "aliases": [
-        "zombie API"
-      ],
-      "category": "セキュリティ",
-      "description": "管理対象のAPIのうち、長期間トラフィックがなく設定変更もないもの。API Portalでは、30日間トラフィックがなく、かつ裏付けリソースの設定変更が90日間ない管理対象APIを指します。",
-      "id": "zombie-api",
-      "term": "ゾンビAPI"
-    },
-    {
-      "aliases": [
-        "AI coworker"
-      ],
-      "category": "AI基盤",
-      "description": "人の同僚のように常駐し、チャットやメールで受けた仕事を自律的に進めるAIエージェントの呼び方。承認が要る場面だけ人に確認に戻る形が一般的です。",
-      "id": "ai-coworker",
-      "term": "AIコワーカー"
-    },
-    {
-      "aliases": [
-        "AG-UI Protocol"
-      ],
-      "category": "開発ツール",
-      "description": "エージェントと利用者向け画面をつなぐためのオープンなプロトコル。エージェントの状態やツールの実行、人の承認などを双方向にやり取りする形式を定めます。",
-      "id": "ag-ui",
-      "term": "AG-UI"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "xAIが2026年8月にベータ公開したAIコワーカー。各Botがクラウド上の専用コンピュータを持ち、既存ツールにサインインして働きます。このジャンルの起点とされる製品です。",
-      "id": "grok-bot",
-      "term": "Grok Bot"
-    },
-    {
-      "aliases": [],
-      "category": "土台の技術",
-      "description": "新しい版に入った修正を、古い版のソフトウェアに取り込んで直すこと。版番号は変わらないまま、特定の不具合や脆弱性への修正だけが反映されます。",
-      "id": "backport",
-      "term": "バックポート"
-    },
-    {
-      "aliases": [
-        "Partial Function Application",
-        "PFA"
-      ],
-      "category": "土台の技術",
-      "description": "関数の引数の一部を先に固定し、残りの引数を受け取る新しい関数（クロージャ）を作る書き方。PHP 8.6ではプレースホルダ ? と ... で書ける。",
-      "id": "partial-function-application",
-      "term": "部分関数適用"
-    },
-    {
-      "aliases": [
-        "SameSite属性"
-      ],
-      "category": "セキュリティ",
-      "description": "Cookieに付ける属性で、別のサイトからのリクエストにそのCookieを送る範囲を決める。Laxでは通常のクロスサイトPOSTにCookieが付かず、Strictでは別サイトからの遷移でも送られない。",
-      "id": "samesite",
-      "term": "SameSite"
-    },
-    {
-      "aliases": [
-        "セッション固定化"
-      ],
-      "category": "セキュリティ",
-      "description": "攻撃者が用意したセッションIDを被害者に使わせ、そのIDのままログインさせることでセッションを乗っ取る攻撃。サーバーが発行していないIDを拒否する strict mode が対策になる。",
-      "id": "session-fixation",
-      "term": "セッションフィクセーション"
-    },
-    {
-      "aliases": [
-        "polling"
-      ],
-      "category": "土台の技術",
-      "description": "複数の入出力先をまとめて監視し、読み書きできるようになったものを通知する仕組み。OSの epoll や kqueue を使うと、多数の接続を効率よく扱える。",
-      "id": "polling",
-      "term": "ポーリング"
-    },
-    {
-      "aliases": [
-        "コードモード",
-        "Code execution with MCP"
-      ],
-      "category": "土台の技術",
-      "description": "AIエージェントにツールを1つずつ呼ばせず、ツールを呼ぶコードを書かせてサンドボックスで実行する方式。ツール定義をモデルの文脈に常駐させる量を減らし、複数呼び出しの連鎖をコードの中で済ませる。",
-      "id": "code-mode",
-      "term": "Code Mode"
-    },
-    {
-      "aliases": [
-        "ストレージ容量"
-      ],
-      "category": "土台の技術",
-      "description": "サービス内にファイルを保存できる容量の枠のこと。ワークスペースやアカウント単位で上限が決まる場合、アップロードしたファイルの合計サイズがその枠を消費する。",
-      "id": "file-storage",
-      "term": "ファイルストレージ"
-    },
-    {
-      "aliases": [],
-      "category": "運用・障害対応",
-      "description": "障害やセキュリティ上の問題に対応するため、予定外にサービスを止めて行う保守作業のこと。原因の調査、修正の適用、安全性の確認が終わるまで再開しないことが多い。",
-      "id": "emergency-maintenance",
-      "term": "緊急メンテナンス"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ",
-      "description": "攻撃者がシステムへ繰り返し侵入するために仕掛ける、通常の認証を通らない裏口のこと。見つけた場合は除去と侵入経路の修正が再開の前提になる。",
-      "id": "backdoor",
-      "term": "バックドア"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "MCPサーバーが、ツールと一緒にAgent Skills（仕事の手順書）を公開できるようにするMCPの拡張。クライアントはスキルを必要な時だけ読み込み、内容はサーバーの更新に追従する。",
-      "id": "skills-over-mcp",
-      "term": "Skills over MCP"
-    },
-    {
-      "aliases": [
-        "スキル"
-      ],
-      "category": "AI基盤",
-      "description": "エージェントに特定の仕事の手順や知識を与えるための公開標準。SKILL.mdを中心に、指示・スクリプト・参考資料を1つのフォルダ（スキル）にまとめる。",
-      "id": "agent-skills",
-      "term": "Agent Skills"
-    },
-    {
-      "aliases": [
-        "Tasks"
-      ],
-      "category": "AI基盤",
-      "description": "MCPのツール呼び出しを非同期化する拡張。サーバーは最終結果の代わりにタスクIDと状態を返し、クライアントは状態を確認しながら結果を後から受け取る。",
-      "id": "mcp-tasks",
-      "term": "MCP Tasks"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "MCPサーバーが処理の途中で利用者へ入力や承認を求める仕組み。課金や削除のような確認が要る操作の前に、フォームやリンクで問い合わせてから処理を続ける。",
-      "id": "elicitation",
-      "term": "Elicitation"
-    },
-    {
-      "aliases": [
-        "Security Graph"
-      ],
-      "category": "セキュリティ",
-      "description": "Wizがクラウド環境の資産、公開状態、IDと権限、機密データを相互の関係として表したグラフ。検出結果を攻撃経路や到達可能性と結び付けて評価するために使う。",
-      "id": "wiz-security-graph",
-      "term": "Wiz Security Graph"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "OpenAIのDaybreakにおける防御側の仕組み。エージェントが脆弱性を調査して修正案（パッチ）を用意し、開発者のレビューとテストを経て取り込む流れを担う。",
-      "id": "daybreak-defense-factory",
-      "term": "Daybreak Defense Factory"
-    },
-    {
-      "aliases": [
-        "effective permissions"
-      ],
-      "category": "セキュリティ",
-      "description": "ポリシーや継承をすべて適用した結果として、実際に効いている権限のこと。設定上の許可の見た目と、実際に到達できる範囲がずれる場合の評価に使う。",
-      "id": "effective-permissions",
-      "term": "実効権限"
-    },
-    {
-      "aliases": [
-        "agentic remediation"
-      ],
-      "category": "AI基盤",
-      "description": "AIエージェントが検出結果の調査から修正案の作成までを担う修復の進め方。最終的な判断とマージは人が担う前提で語られることが多い。",
-      "id": "agentic-remediation",
-      "term": "エージェント型修復"
-    },
-    {
-      "aliases": [
-        "telemetry"
-      ],
-      "category": "土台の技術",
-      "description": "ソフトウェアや機器の利用状況や動作の記録を、開発元などへ送信して集める仕組み。利用状況データとも呼ばれる。",
-      "id": "telemetry",
-      "term": "テレメトリ"
-    },
-    {
-      "aliases": [],
-      "category": "サービスと料金",
-      "description": "製品の利用状況を分析するサービス。アプリに組み込んで、利用者の操作や利用量などのイベントを集計・可視化する。",
-      "id": "posthog",
-      "term": "PostHog"
-    },
-    {
-      "id": "fact-check",
-      "term": "ファクトチェック",
-      "aliases": [
-        "fact-check",
-        "factcheck"
-      ],
-      "category": "情報の検証",
-      "description": "主張や報道が事実かどうかを、一次資料や複数の出典と照合して確かめる作業。要素ごとに確認済み・未確認・否定できるなどに切り分けて示す。"
-    },
-    {
-      "id": "argument-injection",
-      "term": "引数インジェクション",
-      "aliases": [
-        "Argument Injection"
-      ],
-      "category": "セキュリティ",
-      "description": "プログラムへ渡す引数として解釈される値を外部から注入し、本来想定していないオプションや動作を引き起こす攻撃手法。"
-    },
-    {
-      "id": "code-page",
-      "term": "コードページ",
-      "aliases": [
-        "Code Page"
-      ],
-      "category": "土台の技術",
-      "description": "文字コードと文字の対応を定めた表。Windowsでは地域設定によって使うコードページが切り替わり、文字の変換規則も変わる。"
-    },
-    {
-      "id": "infinite-loop",
-      "term": "無限ループ",
-      "aliases": [
-        "Infinite Loop"
-      ],
-      "category": "土台の技術",
-      "description": "終了条件を満たさずに同じ処理を繰り返し続ける状態。その処理を行うプロセスが応答しなくなり、サービス停止につながることがある。"
-    },
-    {
-      "id": "heap-buffer-overflow",
-      "term": "ヒープバッファオーバーフロー",
-      "aliases": [
-        "Heap Buffer Overflow",
-        "ヒープオーバーフロー"
-      ],
-      "category": "セキュリティ",
-      "description": "ヒープ領域に確保したバッファの範囲を超えてデータを書き込む不具合。メモリが壊れ、プロセスの停止やコード実行につながることがある。"
-    },
-    {
-      "id": "named-capture",
-      "term": "名前付きキャプチャ",
-      "aliases": [
-        "Named Capture",
-        "名前付きグループ"
-      ],
-      "category": "土台の技術",
-      "description": "正規表現のキャプチャグループに名前を付ける書き方。番号ではなく名前で、一致した部分を参照できる。"
-    },
-    {
-      "aliases": [
-        "Memory poisoning",
-        "メモリ汚染"
-      ],
-      "category": "セキュリティ",
-      "description": "汚染された情報がAIのメモリや検索用の保存領域に入り込み、将来の回答や行動を歪める攻撃・現象。OWASP GenAI Security ProjectのASI06で扱われる。",
-      "id": "memory-poisoning",
-      "term": "メモリポイズニング"
-    },
-    {
-      "aliases": [
-        "Saved memories",
-        "保存したメモリ"
-      ],
-      "category": "AI基盤",
-      "description": "ChatGPTで、利用者が明示的に覚えるよう頼んだ詳細や、ChatGPTが有用な文脈として保存した詳細。チャット履歴とは別に保存される。",
-      "id": "saved-memory",
-      "term": "保存メモリ"
-    },
-    {
-      "aliases": [
-        "Project memory"
-      ],
-      "category": "AI基盤",
-      "description": "AIのプロジェクト単位で保持されるメモリ。案件ごとに参照範囲を分けるための単位で、製品ごとに分離の設定方法が異なる。",
-      "id": "project-memory",
-      "term": "プロジェクトメモリ"
-    },
-    {
-      "aliases": [
-        "競合状態",
-        "Race Condition"
-      ],
-      "category": "セキュリティ",
-      "description": "複数の処理が実行の順序やタイミングに依存して動き、想定外の順序で資源へ触れることで起きる不具合。処理の途中の状態へ外部から触れられる場合に、コード実行などへつながることがある。",
-      "id": "race-condition",
-      "term": "レースコンディション"
-    },
-    {
-      "aliases": [
-        "ECH"
-      ],
-      "category": "土台の技術",
-      "description": "TLS 1.3 の拡張で、接続先のサーバー名などを含む ClientHello の内側部分を暗号化する仕組み。設定情報は DNS の HTTPS レコードから得ることが多い。",
-      "id": "encrypted-client-hello",
-      "term": "Encrypted Client Hello"
-    },
-    {
-      "id": "ego-lite",
-      "term": "ego lite",
-      "aliases": [
-        "ego(lite)",
-        "エゴライト"
-      ],
-      "category": "開発ツール",
-      "description": "人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザ。エージェントはタスクごとの専用Spaceで動き、人間のタブを奪わない。開発はCitro Labs。"
-    },
-    {
-      "id": "ego-browser",
-      "term": "ego-browser",
-      "aliases": [],
-      "category": "開発ツール",
-      "description": "ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。"
-    },
-    {
-      "id": "cua-driver",
-      "term": "Cua Driver",
-      "aliases": [
-        "Cua"
-      ],
-      "category": "開発ツール",
-      "description": "AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。"
-    },
-    {
-      "id": "accessibility-tree",
-      "term": "アクセシビリティツリー",
-      "aliases": [
-        "アクセシビリティ ツリー"
-      ],
-      "category": "土台の技術",
-      "description": "OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。"
-    },
-    {
-      "aliases": [
-        "WASM",
-        "Wasm"
-      ],
-      "category": "土台の技術",
-      "description": "ブラウザーやその他の対応した実行環境で動かせるバイナリ形式。GoやRustなどのコードを、その環境に合わせてコンパイルする先として使われます。",
-      "id": "webassembly",
-      "term": "WebAssembly"
-    },
-    {
-      "aliases": [],
-      "category": "コンピュート",
-      "description": "Cloudflareが運用する実行環境で、HTTPリクエストなどに応じてアプリのコードを動かすサービス。",
-      "id": "cloudflare-workers",
-      "term": "Cloudflare Workers"
-    },
-    {
-      "aliases": [],
-      "category": "土台の技術",
-      "description": "Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。",
-      "id": "workerd",
-      "term": "workerd"
-    },
-    {
-      "aliases": [],
-      "category": "開発ツール",
-      "description": "Next.jsなどで使われるビルドツール。アプリのソースと依存関係を読み、実行や配信に使うファイルを生成します。",
-      "id": "turbopack",
-      "term": "Turbopack"
-    },
-    {
-      "aliases": [],
-      "category": "開発ツール",
-      "description": "Next.jsのビルド出力を、CloudflareやAWSなどの配備先に合わせて変換するためのアダプター群。",
-      "id": "opennext",
-      "term": "OpenNext"
-    },
-    {
-      "aliases": [
-        "Amplify"
-      ],
-      "category": "コンピュート",
-      "description": "AWS上でWebアプリを開発、配備、運用するためのサービス群。フレームワークに対応したホスティング機能があります。",
-      "id": "aws-amplify",
-      "term": "AWS Amplify"
-    },
-    {
-      "aliases": [
-        "Ergo 1.0"
-      ],
-      "category": "AI・開発",
-      "description": "Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。",
-      "id": "amazon-ergo",
-      "term": "Amazon Ergo"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "Trainium3とSRAMを用いたチップを組み合わせてAI推論を行う、AWSのシステム。",
-      "id": "trainium3sr",
-      "term": "Trainium3SR"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "自然言語で記述したルールを判定できる形にし、AIエージェントの動きを制御するAWSのサービス。",
-      "id": "aws-greenlight",
-      "term": "AWS Greenlight"
-    },
-    {
-      "aliases": [
-        "Bedrock Gateway"
-      ],
-      "category": "AI・開発",
-      "description": "モデルへのリクエストを集約し、利用者などの単位で費用上限を設けるAmazon Bedrockの機能。",
-      "id": "amazon-bedrock-gateway",
-      "term": "Amazon Bedrock Gateway"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "メモリ、スキル、予定をチームで共有できるKiroの作業環境。",
-      "id": "kiro-crew",
-      "term": "Kiro Crew"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "データや業務用語の関係をグラフにし、AIエージェントが関連情報をたどれるようにするAWSのサービス。",
-      "id": "aws-context",
-      "term": "AWS Context"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。",
-      "id": "aws-continuum",
-      "term": "AWS Continuum"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "文書作成やデータの分析などを支援するAWSのAI業務環境。",
-      "id": "aws-quick",
-      "term": "AWS Quick"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。",
-      "id": "amazon-connect-customer",
-      "term": "Amazon Connect Customer"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。",
-      "id": "aws-project-c2",
-      "term": "Project C2"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "Googleがクラウドサービスで提供するAIモデル。複数ファイルにわたるコードの編集など、いくつかの手順を伴う作業に使われます。",
-      "id": "gemini-4-neon",
-      "term": "Gemini 4 Neon"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "GoogleがApache 2.0で公開したGemma 4のモデル。モデル重みを取得して、自分のコンピューターで実行できます。",
-      "id": "gemma-4-12b",
-      "term": "Gemma 4 12B"
-    },
-    {
-      "aliases": [
-        "Antigravity"
-      ],
-      "category": "開発ツール",
-      "description": "GoogleのAI開発ツール。使うモデルに加えて、ファイル編集やテスト実行などの作業環境を提供します。",
-      "id": "google-antigravity",
-      "term": "Google Antigravity"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "Google DeepMindの研究用の仕組み。ソフトウェアが決められた性質を満たすか、人と複数のAIエージェントで証明します。",
-      "id": "alphaproof-code",
-      "term": "AlphaProof Code"
-    },
-    {
-      "aliases": [
-        "compatibility_date",
-        "Cloudflare Workersの互換性日付"
-      ],
-      "category": "コンピュート",
-      "description": "Cloudflare Workersで、いつまでに導入された既定の実行環境の変更を採用するかを決める設定。日付を変えた場合は、変更点を調べて検証してから再デプロイする。",
-      "id": "workers-compatibility-date",
-      "term": "Workers互換性日付"
-    },
-    {
-      "id": "mcp",
-      "term": "MCP",
-      "aliases": [
-        "Model Context Protocol"
-      ],
-      "category": "AI基盤",
-      "description": "AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。"
-    },
-    {
-      "id": "bind-mount",
-      "term": "バインドマウント",
-      "aliases": [
-        "bind mount"
-      ],
-      "category": "土台の技術",
-      "description": "ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。"
-    },
-    {
-      "id": "signature-verification",
-      "term": "署名検証",
-      "aliases": [],
-      "category": "保護の仕組み",
-      "description": "配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "AWSが顧客のデータセンター内に専用のAIインフラを構築し、運用まで担う提供形態。顧客は場所と電力を用意し、Amazon Bedrockなどを自社施設内で使える。",
-      "id": "aws-ai-factories",
-      "term": "AWS AI Factories"
-    },
-    {
-      "aliases": [
-        "Bedrock"
-      ],
-      "category": "AI基盤",
-      "description": "AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。",
-      "id": "amazon-bedrock",
-      "term": "Amazon Bedrock"
-    },
-    {
-      "aliases": [
-        "on-premises"
-      ],
-      "category": "土台の技術",
-      "description": "システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。",
-      "id": "on-premises",
-      "term": "オンプレミス"
-    },
-    {
-      "aliases": [],
-      "category": "セキュリティ",
-      "description": "データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。",
-      "id": "data-sovereignty",
-      "term": "データ主権"
-    },
-    {
-      "aliases": [
-        "Zero Operator Access"
-      ],
-      "category": "保護の仕組み",
-      "description": "基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。",
-      "id": "zero-operator-access",
-      "term": "ゼロオペレーターアクセス"
-    },
-    {
-      "aliases": [],
-      "category": "AI・開発",
-      "description": "Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。",
-      "id": "claude-managed-agents",
-      "term": "Claude Managed Agents"
-    },
-    {
-      "aliases": [
-        "PQC",
-        "ポスト量子暗号",
-        "Post-Quantum Cryptography"
-      ],
-      "category": "土台の技術",
-      "description": "量子コンピュータでも解読が難しいよう設計された暗号アルゴリズムの総称。NISTが標準化を進め、鍵交換用のML-KEMや署名用のML-DSAなどが標準になっている。",
-      "id": "post-quantum-cryptography",
-      "term": "耐量子計算機暗号"
-    },
-    {
-      "aliases": [
-        "量子計算機"
-      ],
-      "category": "土台の技術",
-      "description": "量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。",
-      "id": "quantum-computer",
-      "term": "量子コンピュータ"
-    },
-    {
-      "aliases": [
-        "米国国立標準技術研究所",
-        "National Institute of Standards and Technology"
-      ],
-      "category": "土台の技術",
-      "description": "米国の国立標準技術研究所。暗号アルゴリズムやセキュリティ基準の標準化を担い、耐量子計算機暗号の標準も策定した。",
-      "id": "nist",
-      "term": "NIST"
-    },
-    {
-      "aliases": [
-        "米国サイバーセキュリティ・インフラストラクチャセキュリティ庁",
-        "Cybersecurity and Infrastructure Security Agency"
-      ],
-      "category": "セキュリティ",
-      "description": "米国土安全保障省の機関で、サイバーセキュリティと重要インフラの保護を担う。セキュリティのガイダンスや注意喚起を公表する。",
-      "id": "cisa",
-      "term": "CISA"
-    },
-    {
-      "aliases": [
-        "FIPS 203"
-      ],
-      "category": "土台の技術",
-      "description": "NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。",
-      "id": "ml-kem",
-      "term": "ML-KEM"
-    },
-    {
-      "aliases": [
-        "FIPS 204"
-      ],
-      "category": "土台の技術",
-      "description": "NISTの耐量子計算機暗号標準の1つで、電子署名の主たる方式。連邦情報処理標準FIPS 204として公開され、格子暗号に基づく。",
-      "id": "ml-dsa",
-      "term": "ML-DSA"
-    },
-    {
-      "aliases": [
-        "FIPS 205"
-      ],
-      "category": "土台の技術",
-      "description": "NISTの耐量子計算機暗号標準の1つで、ハッシュ関数に基づく電子署名の方式。連邦情報処理標準FIPS 205として公開され、ML-DSAの予備と位置づけられている。",
-      "id": "slh-dsa",
-      "term": "SLH-DSA"
-    },
-    {
-      "aliases": [
-        "Shorのアルゴリズム",
-        "Shor's algorithm"
-      ],
-      "category": "土台の技術",
-      "description": "量子コンピュータで大きな数の素因数分解などを高速に解くアルゴリズム。RSA暗号や楕円曲線暗号の安全性の根拠を崩すため、耐量子計算機暗号への移行の理由になっている。",
-      "id": "shor-algorithm",
-      "term": "ショアのアルゴリズム"
-    },
-    {
-      "aliases": [
-        "HNDL",
-        "今集めて、後で解く"
-      ],
-      "category": "セキュリティ",
-      "description": "今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。",
-      "id": "harvest-now-decrypt-later",
-      "term": "Harvest Now, Decrypt Later"
-    },
-    {
-      "aliases": [
-        "Transport Layer Security"
-      ],
-      "category": "セキュリティ",
-      "description": "ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。",
-      "id": "tls",
-      "term": "TLS"
-    },
-    {
-      "aliases": [
-        "デジタル署名",
-        "Digital signature"
-      ],
-      "category": "セキュリティ",
-      "description": "配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。",
-      "id": "digital-signature",
-      "term": "電子署名"
-    },
-    {
-      "aliases": [
-        "X25519MLKEM768"
-      ],
-      "category": "セキュリティ",
-      "description": "従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。",
-      "id": "hybrid-key-exchange",
-      "term": "ハイブリッド鍵交換"
-    },
-    {
-      "aliases": [
-        "symlink"
-      ],
-      "category": "土台の技術",
-      "description": "ファイルやディレクトリへの参照を別のパスで表す仕組み。リンク先をたどって処理するため、リンク先が想定外の場所を指すと、意図しないファイルへのアクセスにつながることがある。",
-      "id": "symlink",
-      "term": "シンボリックリンク"
-    },
-    {
-      "aliases": [
-        "Privilege Escalation"
-      ],
-      "category": "セキュリティ",
-      "description": "利用者やプログラムが、本来持っていない高い権限を取得すること。一般ユーザーの権限から管理者や root の権限へ上がる場合を指すことが多い。",
-      "id": "privilege-escalation",
-      "term": "特権昇格"
-    },
-    {
-      "aliases": [
-        "OS Command Injection",
-        "コマンドインジェクション"
-      ],
-      "category": "セキュリティ",
-      "description": "入力が OS のコマンドとして解釈され、意図しないコマンドが実行される不具合。プログラムが外部コマンドを呼び出す箇所で、入力の検証が不足している場合に起きる。",
-      "id": "os-command-injection",
-      "term": "OSコマンドインジェクション"
-    },
-    {
-      "aliases": [],
-      "category": "データ分析",
-      "description": "アプリ内に組み込める分析用データベース。CSVやParquetなどをSQLで絞り込み、集計できる。",
-      "id": "duckdb",
-      "term": "DuckDB"
-    },
-    {
-      "aliases": [
-        "DuckDB Wasm"
-      ],
-      "category": "データ分析",
-      "description": "DuckDBをWebAssemblyにした実装。ブラウザ内でCSVなどをSQLで分析できる。",
-      "id": "duckdb-wasm",
-      "term": "DuckDB-Wasm"
-    },
-    {
-      "aliases": [
-        "Athena"
-      ],
-      "category": "データ分析",
-      "description": "Amazon S3などにあるデータを、サーバーを管理せずにSQLで分析できるAWSサービス。",
-      "id": "amazon-athena",
-      "term": "Amazon Athena"
-    },
-    {
-      "aliases": [
-        "Redshift"
-      ],
-      "category": "データ分析",
-      "description": "分析向けにデータを蓄積し、SQLで大規模に集計できるAWSのデータウェアハウス。",
-      "id": "amazon-redshift",
-      "term": "Amazon Redshift"
-    },
-    {
-      "aliases": [
-        "S3"
-      ],
-      "category": "データ分析",
-      "description": "データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。",
-      "id": "amazon-s3",
-      "term": "Amazon S3"
-    },
-    {
-      "aliases": [
-        "Parquet"
-      ],
-      "category": "データ分析",
-      "description": "同じ列の値をまとめて保存するファイル形式。必要な列だけを読みやすく、大量データの分析に向く。",
-      "id": "apache-parquet",
-      "term": "Apache Parquet"
-    },
-    {
-      "aliases": [
-        "Iceberg"
-      ],
-      "category": "データ分析",
-      "description": "オブジェクトストレージなどに置かれたデータファイルを、一つの表として管理するためのオープンなテーブル形式。",
-      "id": "apache-iceberg",
-      "term": "Apache Iceberg"
-    },
-    {
-      "aliases": [
-        "Airflow"
-      ],
-      "category": "データ分析",
-      "description": "処理の順序や実行予定を定義し、複数のタスクを自動実行できるワークフロー管理ツール。",
-      "id": "apache-airflow",
-      "term": "Apache Airflow"
-    },
-    {
-      "aliases": [
-        "Glue"
-      ],
-      "category": "データ分析",
-      "description": "データの一覧管理や、読み込み・整形・書き込みに使うAWSのサービス。",
-      "id": "aws-glue",
-      "term": "AWS Glue"
-    },
-    {
-      "aliases": [
-        "Integer Overflow"
-      ],
-      "category": "セキュリティ",
-      "description": "整数の計算結果が扱える範囲を超え、値が巻き戻ったり小さくなったりする不具合。大きさの計算で起きると、確保する領域が不足し、バッファオーバーフローにつながることがある。",
-      "id": "integer-overflow",
-      "term": "整数オーバーフロー"
-    },
-    {
-      "aliases": [
-        "Abstract Syntax Notation One"
-      ],
-      "category": "土台の技術",
-      "description": "データ構造を記述するための記法と、その符号化規則の総称。証明書や暗号メッセージの形式で広く使われ、OpenSSL などのライブラリが処理する。",
-      "id": "asn1",
-      "term": "ASN.1"
-    },
-    {
-      "aliases": [],
-      "category": "脆弱性情報",
-      "description": "公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。",
-      "id": "cve",
-      "term": "CVE"
-    },
-    {
-      "aliases": [],
-      "category": "保護の仕組み",
-      "description": "OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。",
-      "id": "codex-security",
-      "term": "Codex Security"
-    },
-    {
-      "aliases": [],
-      "category": "土台の技術",
-      "description": "アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。",
-      "id": "dependency-library",
-      "term": "依存ライブラリ"
-    },
-    {
-      "aliases": [
-        "Use After Free",
-        "UAF"
-      ],
-      "category": "セキュリティ",
-      "description": "解放したメモリ領域を、その後もプログラムが使い続ける不具合。停止やメモリの破壊、場合によっては意図しないコード実行につながることがある。",
-      "id": "use-after-free",
-      "term": "解放後使用"
-    },
-    {
-      "aliases": [
-        "Privacy-Enhanced Mail"
-      ],
-      "category": "土台の技術",
-      "description": "証明書や鍵などのデータを、Base64で符号化し、開始行と終了行で囲んで表すテキスト形式。OpenSSLなどのライブラリが読み書きする。",
-      "id": "pem",
-      "term": "PEM"
-    },
-    {
-      "aliases": [
-        "Range Requests",
-        "レンジリクエスト"
-      ],
-      "category": "土台の技術",
-      "description": "HTTPで応答の一部だけを求めるリクエスト。Rangeヘッダで範囲を指定し、サーバーは指定された部分だけを返す。",
-      "id": "range-request",
-      "term": "Rangeリクエスト"
-    },
-    {
-      "aliases": [
-        "HRR"
-      ],
-      "category": "土台の技術",
-      "description": "TLSのハンドシェイクで、サーバーがクライアントへ追加の情報を求めてやり直しを指示する応答。ClientHelloの受け入れ条件を調整するために送られる。",
-      "id": "hello-retry-request",
-      "term": "HelloRetryRequest"
-    },
-    {
-      "aliases": [
-        "ペンテスト",
-        "浸透テスト",
-        "Penetration Testing"
-      ],
-      "category": "セキュリティ",
-      "description": "持ち主が承認した範囲で、どのような被害が実際に起こり得るかを確認するセキュリティテスト。",
-      "id": "penetration-test",
-      "term": "ペネトレーションテスト"
-    },
-    {
-      "aliases": [
-        "Vulnerability Assessment"
-      ],
-      "category": "セキュリティ",
-      "description": "システムやアプリの弱点を調べ、修正や確認が必要な箇所を洗い出す作業。",
-      "id": "vulnerability-assessment",
-      "term": "脆弱性診断"
-    },
-    {
-      "aliases": [
-        "レッドチーム",
-        "Red Team Exercise"
-      ],
-      "category": "セキュリティ",
-      "description": "許可された条件で技術的な対策だけでなく、組織が異常に気づき対処できるかを確かめる演習。",
-      "id": "red-team",
-      "term": "レッドチーム演習"
-    },
-    {
-      "aliases": [
-        "Rules of Engagement",
-        "ROE"
-      ],
-      "category": "セキュリティ",
-      "description": "テストの対象と除外、実施時間、停止条件、連絡先などについて関係者が事前に合意した取り決め。",
-      "id": "rules-of-engagement",
-      "term": "実施ルール"
-    },
-    {
-      "aliases": [
-        "Penetration Testing as a Service"
-      ],
-      "category": "セキュリティ",
-      "description": "ペネトレーションテストの依頼、報告、修正後の確認などを専用のサービスで扱う提供形態。",
-      "id": "ptaas",
-      "term": "PTaaS"
-    },
-    {
-      "aliases": [
-        "Threat Modeling"
-      ],
-      "category": "セキュリティ",
-      "description": "設計や構成を見て、守るもの、想定される危険、対策の優先度を整理する作業。",
-      "id": "threat-modeling",
-      "term": "脅威モデリング"
-    },
-    {
-      "aliases": [
-        "アーテックス"
-      ],
-      "category": "セキュリティ",
-      "description": "外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。",
-      "id": "artex",
-      "term": "ARTEX"
-    },
-    {
-      "aliases": [
-        "ローカルLLM"
-      ],
-      "category": "AI基盤",
-      "description": "文章の入力や回答の生成を自分の端末で処理するAI。モデルのダウンロードや外部連携に通信を使うかは別に確認します。",
-      "id": "local-ai",
-      "term": "ローカルAI"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "自分の端末で言語モデルを動かすツール。コマンドでモデルを取得して実行でき、クラウド機能を止める設定があります。",
-      "id": "ollama",
-      "term": "Ollama"
-    },
-    {
-      "aliases": [],
-      "category": "AI基盤",
-      "description": "言語モデルを画面から選んで使うPC向けアプリ。ダウンロードしたモデルでローカル推論ができ、クラウドなどの選択肢とは別です。",
-      "id": "lm-studio",
-      "term": "LM Studio"
-    },
-    {
-      "aliases": [
-        "Application Security Verification Standard"
-      ],
-      "category": "セキュリティ",
-      "description": "認証やアクセス制御など、Webアプリで確認する安全対策の要件をまとめたOWASPの標準です。",
-      "id": "owasp-asvs",
-      "term": "OWASP ASVS"
-    },
-    {
-      "aliases": [
-        "オープンソースソフトウェア",
-        "Open Source Software"
-      ],
-      "category": "土台の技術",
-      "description": "ソースコードを入手でき、ライセンスの条件に沿って利用・改変・再配布できるソフトウェア。コードの公開だけでは利用条件は決まりません。",
-      "id": "oss",
-      "term": "OSS"
-    },
-    {
-      "aliases": [
-        "セルフホスト",
-        "Self-hosting"
-      ],
-      "category": "土台の技術",
-      "description": "サービスを自分が管理するPCやサーバーで動かす運用。外部のAIを使うか、データをどこに送るかは別の確認です。",
-      "id": "self-hosting",
-      "term": "自己ホスト"
-    }
-  ],
-  "version": 1
+ "terms": [
+  {
+   "aliases": [
+    "Cloudflareの新CLI",
+    "Cloudflareコマンドラインツール"
+   ],
+   "category": "土台の技術",
+   "description": "端末からCloudflareの機能を操作する公式ツール。実行コマンドはcfで、設定の確認やサービスの管理に使います。",
+   "id": "cloudflare-cli",
+   "term": "Cloudflare CLI"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "プログラムを実行する土台となるソフトウェアや実行環境のこと。",
+   "id": "runtime",
+   "term": "ランタイム"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "Linuxカーネル（OSの中核部分）の中で、小さなプログラムを決められた地点で動かす仕組み。処理や通信を観察したり、条件に合う動きを差し止めたりするために使われます。",
+   "id": "ebpf",
+   "term": "eBPF"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "Isovalentが公開した、eBPFベースの監視と実行制御の基盤。プロセスや通信の動きを観察し、決めたルールに合わない動きを止めます。",
+   "id": "tetragon",
+   "term": "Tetragon"
+  },
+  {
+   "aliases": [
+    "脆弱なコードパス"
+   ],
+   "category": "土台の技術",
+   "description": "プログラムが処理を進めるときに通る命令の道筋のこと。「脆弱なコードパス」は、攻撃に使われる入力が通る特定の道筋を指します。",
+   "id": "codepath",
+   "term": "コードパス"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "eBPFプログラムをカーネルへ読み込む前に検査するLinuxの仕組み。終わらない処理や範囲外のメモリアクセスなど、安全でないプログラムを読み込み前に弾きます。",
+   "id": "verifier",
+   "term": "eBPF verifier"
+  },
+  {
+   "aliases": [
+    "upatch",
+    "マイクロパッチ"
+   ],
+   "category": "保護の仕組み",
+   "description": "恒久パッチが届くまでの間だけ使う、小さな緩和策。Shirudoの発表ではshield、本体リポジトリではupatch（マイクロパッチ）と呼びます。脆弱な経路を塞ぐ、脆弱なコードを修正済みのコードへ置き換える、といった働きをします。",
+   "id": "shield",
+   "term": "shield"
+  },
+  {
+   "aliases": [],
+   "category": "保護の仕組み",
+   "description": "実際には止めずに「止めるはずだった動き」を記録だけする状態。影響を確認したあと、実際に止める状態へ切り替えることが適用（Enforce）です。",
+   "id": "monitor-enforce",
+   "term": "監視モード"
+  },
+  {
+   "aliases": [
+    "Trusted Platform Module"
+   ],
+   "category": "保護の仕組み",
+   "description": "コンピュータに載るセキュリティ用のチップ。鍵の保管や、読み込まれたソフトウェアの記録を行い、あとから記録が改ざんされていないか確かめるために使います。",
+   "id": "tpm",
+   "term": "TPM"
+  },
+  {
+   "aliases": [
+    "構成証明"
+   ],
+   "category": "保護の仕組み",
+   "description": "「このマシンには、このソフトウェアや保護が読み込まれている」という証跡を提示すること。受け取った側は証跡を検証して、記録が改ざんされていないか確認できます。",
+   "id": "attest",
+   "term": "attest"
+  },
+  {
+   "aliases": [
+    "プル型配布"
+   ],
+   "category": "保護の仕組み",
+   "description": "OCIはコンテナイメージなどの配布形式を定めた標準で、レジストリはその配布物を置くサーバです。プル型配布は、配る側が対象へ送り込むのではなく、対象側が取りに行き、署名を確かめてから使う方式を指します。",
+   "id": "oci",
+   "term": "OCIレジストリ"
+  },
+  {
+   "aliases": [
+    "デーモン",
+    "ワンショットCLI"
+   ],
+   "category": "保護の仕組み",
+   "description": "デーモンは裏で動き続ける常駐プログラム、CLIはコマンドを打って操作する道具です。ワンショットCLIは、コマンドを1回実行して終わる形の操作を指します。",
+   "id": "daemon-cli",
+   "term": "常駐デーモン"
+  },
+  {
+   "aliases": [
+    "コントロールプレーン"
+   ],
+   "category": "保護の仕組み",
+   "description": "実際に処理を行う部分に対して、何をどう動かすかを決める部分のこと。",
+   "id": "control-plane",
+   "term": "制御プレーン"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "OpenJDKにある脆弱性の通称。細工した入力によって、本来できない上書きなどを引き起こす問題です。影響条件は当サイトのJava4Shell解説で扱っています。",
+   "id": "java4shell",
+   "term": "Java4Shell"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "Javaの実行環境のオープンソース実装。Javaプログラムはこの上で動きます。",
+   "id": "openjdk",
+   "term": "OpenJDK"
+  },
+  {
+   "aliases": [
+    "バイトコード"
+   ],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "Javaのソースコードを変換した中間形式のコード。実行環境がこれを読み込んで動かします。",
+   "id": "bytecode",
+   "term": "Javaバイトコード"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "バイナリデータを英数字などの文字列で表す変換方式。",
+   "id": "base64",
+   "term": "Base64"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "検索エンジンのソフトウェア。ログや文書の検索・集計に広く使われます。",
+   "id": "elasticsearch",
+   "term": "Elasticsearch"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "プログラム同士、またはカーネルとプログラムの間で、データの渡し方や呼び出し方を定めた約束事。約束が合わないと正しく連携できません。",
+   "id": "abi",
+   "term": "ABI"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "ローダーはプログラムや保護を読み込む仕組みです。署名付きローダーは、そのローダー自体が信頼できる署名を持つものに限られる仕組みを指します。",
+   "id": "signed-loader",
+   "term": "署名付きローダー"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "Linuxカーネル（OSの中核部分）自体への修正のこと。",
+   "id": "kernel-patch",
+   "term": "カーネルパッチ"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "正式版より前の公開段階。仕様や要件が変わる前提で、評価や検証のために出す状態を指します。",
+   "id": "prerelease",
+   "term": "プレリリース"
+  },
+  {
+   "aliases": [],
+   "category": "実証と導入条件に出てくる用語",
+   "description": "一つの成果物に複数のライセンスを併記し、利用する側が条件を選べる形。",
+   "id": "dual-license",
+   "term": "デュアルライセンス"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ一般",
+   "description": "本物そっくりのメールやサイトで、パスワードやカード情報などを入力させる手口。",
+   "id": "phishing",
+   "term": "フィッシング"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ一般",
+   "description": "利用者の意図に反する動作をする悪意のあるソフトウェアの総称。ウイルスやランサムウェアを含みます。",
+   "id": "malware",
+   "term": "マルウェア"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ一般",
+   "description": "感染した機器のデータを暗号化するなどして使えなくし、復旧と引き換えに金銭を要求するマルウェア。",
+   "id": "ransomware",
+   "term": "ランサムウェア"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ一般",
+   "description": "修正パッチがまだ提供されていない脆弱性や、その脆弱性を突く攻撃のこと。",
+   "id": "zeroday",
+   "term": "ゼロデイ"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ一般",
+   "description": "ソフトウェアを構成する部品（ライブラリ等）の一覧表。脆弱性の影響範囲を調べるために使います。",
+   "id": "sbom",
+   "term": "SBOM"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ一般",
+   "description": "ソフトウェアや製品が作られ、届けられるまでの供給の連なり。その途中の部品や配布経路が狙われる攻撃をサプライチェーン攻撃と呼びます。",
+   "id": "supply-chain",
+   "term": "サプライチェーン"
+  },
+  {
+   "aliases": [],
+   "category": "サービスと料金",
+   "description": "ChatGPTとの対話でウェブサイトや軽量なアプリを作り、そのまま公開・共有できるOpenAIの機能。Plus、Pro、Business、Enterpriseで利用できます。",
+   "id": "chatgpt-sites",
+   "term": "ChatGPT Sites"
+  },
+  {
+   "aliases": [],
+   "category": "サービスと料金",
+   "description": "作ったウェブサイトやアプリをサーバ上で公開し、アクセスできる状態に保つこと。トラフィックや保存量に応じて料金がかかる場合があります。",
+   "id": "hosting",
+   "term": "ホスティング"
+  },
+  {
+   "aliases": [
+    "独自ドメイン"
+   ],
+   "category": "サービスと料金",
+   "description": "自分で所有するドメイン名を、サービスの既定のアドレスの代わりにサイトの公開先として使うこと。ドメインの登録費用は別にかかります。",
+   "id": "custom-domain",
+   "term": "カスタムドメイン"
+  },
+  {
+   "aliases": [],
+   "category": "サービスと料金",
+   "description": "OpenAIやAnthropic、Googleなど複数社のAIモデルを、1つの画面で切り替えて使えるチャットサービス。運営は米国のT3 Tools。",
+   "id": "t3-chat",
+   "term": "T3 Chat"
+  },
+  {
+   "aliases": [
+    "Bring Your Own Key"
+   ],
+   "category": "サービスと料金",
+   "description": "サービス側の利用枠ではなく、利用者自身のAPIキーを持ち込んで使う方式。料金はキーの発行元へ直接支払います。",
+   "id": "byok",
+   "term": "BYOK"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "複数の端末や画面の間で、データの状態をそろえ続けるための仕組み。表示を手元で先に反映し、裏側でサーバと同期する形がよく使われます。",
+   "id": "sync-engine",
+   "term": "同期エンジン"
+  },
+  {
+   "aliases": [],
+   "category": "開発ツール",
+   "description": "Claude CodeやCodexなどのコーディングエージェントを、自分のマシンで動かしたまま、デスクトップ・Web・スマホの1つの画面から操作する無料のオープンソースアプリ。運営は米国のT3 Tools。",
+   "id": "t3-code",
+   "term": "T3 Code"
+  },
+  {
+   "aliases": [
+    "エージェントハーネス"
+   ],
+   "category": "開発ツール",
+   "description": "LLMに道具の呼び出しや結果の受け渡しを担わせ、エージェントとして動かすための実行基盤。Claude CodeやCodexの中核部分を指します。",
+   "id": "harness",
+   "term": "ハーネス"
+  },
+  {
+   "aliases": [
+    "ワークツリー",
+    "worktree"
+   ],
+   "category": "開発ツール",
+   "description": "1つのGitリポジトリから複数の作業フォルダを切り出す仕組み。フォルダごとに別のブランチを開けるため、複数の作業を並行して進められます。",
+   "id": "worktree",
+   "term": "Gitワークツリー"
+  },
+  {
+   "aliases": [],
+   "category": "開発ツール",
+   "description": "T3 Codeのリモート接続の仕組み。自分のマシンで動くエージェントへ、スマホやブラウザから接続するために使います。",
+   "id": "t3-connect",
+   "term": "T3 Connect"
+  },
+  {
+   "aliases": [
+    "Agent Client Protocol"
+   ],
+   "category": "開発ツール",
+   "description": "エージェントと、それを操作するクライアントの間の通信手順を定めたプロトコル。対応するエージェントは共通の方法で別の画面から操作できます。",
+   "id": "acp",
+   "term": "ACP"
+  },
+  {
+   "aliases": [],
+   "category": "開発ツール",
+   "description": "複数のコーディングエージェントを、タスクごとのGitワークツリーで並行実行するための無料のオープンソースのデスクトップアプリ。エージェント開発環境（ADE）を名乗ります。運営はStably。",
+   "id": "orca",
+   "term": "Orca"
+  },
+  {
+   "aliases": [
+    "Agent Development Environment",
+    "エージェント開発環境"
+   ],
+   "category": "開発ツール",
+   "description": "AIエージェントと一緒に開発するための環境。人間がコードを書くためのIDEに対し、エージェントの並行実行や作業場所の管理まで含めて設計されたものを指します。",
+   "id": "ade",
+   "term": "ADE"
+  },
+  {
+   "aliases": [],
+   "category": "開発ツール",
+   "description": "Orcaの中で動くボット。SlackやLinearなどから仕事を受け、利用者自身のマシンと契約でエージェントを動かし、プルリクエストを返します。",
+   "id": "orca-bots",
+   "term": "Orca Bots"
+  },
+  {
+   "aliases": [
+    "AIコーディングエージェント"
+   ],
+   "category": "開発ツール",
+   "description": "コードの読み書きやコマンド実行を自律的に進めるAIツール。Claude CodeやCodexなどが該当し、利用はモデルの提供元の契約に基づきます。",
+   "id": "coding-agent",
+   "term": "コーディングエージェント"
+  },
+  {
+   "aliases": [
+    "AgentCore"
+   ],
+   "category": "AI基盤",
+   "description": "AIエージェントの実行環境、メモリ、ID、ツールをまとめたAWSのマネージド基盤。エージェントを本番で動かすための土台を提供します。",
+   "id": "agentcore",
+   "term": "Amazon Bedrock AgentCore"
+  },
+  {
+   "aliases": [],
+   "category": "開発ツール",
+   "description": "AWSのサービスを自分のコンピュータやCI環境で再現するローカルエミュレータ。SDKやCLIの呼び出し先を変えるだけで、デプロイなしにテストできます。",
+   "id": "aws-emulator",
+   "term": "AWS Emulator"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ",
+   "description": "EKSのPodやECSタスクなどを、それぞれ専用の軽量仮想マシンでハードウェア分離して動かすAWSの仕組み。1台のインスタンスを共有しながら分離境界を保ちます。",
+   "id": "nitro-sandboxes",
+   "term": "Nitro Sandboxes"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "テキストを生成せず、選択肢ごとの確率を返す判断専用のオープンモデル。ルーティング、ツール選択、ガードレールのような細かい判断に使います。",
+   "id": "strands-decider",
+   "term": "Strands Decider"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ",
+   "description": "コーディングエージェントをOSレベルのサンドボックスで動かすオープンソース。ファイル、コマンド、ネットワーク、MCPの呼び出しをポリシーで検査します。",
+   "id": "strands-box",
+   "term": "Strands Box"
+  },
+  {
+   "aliases": [
+    "Lambda durable functions"
+   ],
+   "category": "コンピュート",
+   "description": "AWS Lambdaで、チェックポイントと自動リトライを持ち、最長1年動ける多段処理を書くための仕組み。途中で待機しても計算料金はかかりません。",
+   "id": "durable-functions",
+   "term": "durable functions"
+  },
+  {
+   "aliases": [
+    "Inspector"
+   ],
+   "category": "セキュリティ",
+   "description": "AWSの脆弱性管理サービス。EC2インスタンス、ECRのコンテナイメージ、Lambda関数、AMI、コードリポジトリを継続的にスキャンし、ソフトウェアの脆弱性と意図しないネットワーク露出を検出結果として報告します。",
+   "id": "amazon-inspector",
+   "term": "Amazon Inspector"
+  },
+  {
+   "aliases": [
+    "runtime reachability"
+   ],
+   "category": "セキュリティ",
+   "description": "脆弱なパッケージが実行時に実際に使われる場所にあるか、動いているかを判定し、検出結果の優先付けに使う分析。Amazon InspectorではECRのコンテナイメージとEC2インスタンスの検出結果に付きます。",
+   "id": "runtime-reachability",
+   "term": "ランタイム到達性分析"
+  },
+  {
+   "aliases": [
+    "AMI",
+    "Amazon Machine Image"
+   ],
+   "category": "コンピュート",
+   "description": "EC2インスタンスを起動するためのテンプレート。OSやソフトウェア一式を含みます。代表例がAmazon Machine Image（AMI）です。",
+   "id": "machine-image",
+   "term": "マシンイメージ"
+  },
+  {
+   "aliases": [
+    "JWT authorizer"
+   ],
+   "category": "セキュリティ",
+   "description": "Amazon API GatewayがJSON Web Token（JWT）をゲートウェイ自体で検証するオーソライザー。信頼する発行者、audience、署名アルゴリズム、追加クレームを設定で宣言し、Lambda関数なしでOIDC／OAuth 2.0のトークンを検証します。",
+   "id": "jwt-authorizer",
+   "term": "JWTオーソライザー"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ",
+   "description": "Amazon API Gatewayの機能。API Gateway、Application Load Balancer、CloudFrontの背後にあるAPIを、トラフィックログとサービス設定レコードから自動発見して台帳化し、セキュリティ態勢を評価します。発見したAPIのドキュメントポータルも作れます。",
+   "id": "api-portal",
+   "term": "API Portal"
+  },
+  {
+   "aliases": [
+    "shadow API"
+   ],
+   "category": "セキュリティ",
+   "description": "組織内に実在して到達できるのに、管理下に置かれていないAPI。API Portalでは発見されたAPIはすべてシャドウAPIとして台帳に現れ、昇格させることで管理対象になります。",
+   "id": "shadow-api",
+   "term": "シャドウAPI"
+  },
+  {
+   "aliases": [
+    "zombie API"
+   ],
+   "category": "セキュリティ",
+   "description": "管理対象のAPIのうち、長期間トラフィックがなく設定変更もないもの。API Portalでは、30日間トラフィックがなく、かつ裏付けリソースの設定変更が90日間ない管理対象APIを指します。",
+   "id": "zombie-api",
+   "term": "ゾンビAPI"
+  },
+  {
+   "aliases": [
+    "AI coworker"
+   ],
+   "category": "AI基盤",
+   "description": "人の同僚のように常駐し、チャットやメールで受けた仕事を自律的に進めるAIエージェントの呼び方。承認が要る場面だけ人に確認に戻る形が一般的です。",
+   "id": "ai-coworker",
+   "term": "AIコワーカー"
+  },
+  {
+   "aliases": [
+    "AG-UI Protocol"
+   ],
+   "category": "開発ツール",
+   "description": "エージェントと利用者向け画面をつなぐためのオープンなプロトコル。エージェントの状態やツールの実行、人の承認などを双方向にやり取りする形式を定めます。",
+   "id": "ag-ui",
+   "term": "AG-UI"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "xAIが2026年8月にベータ公開したAIコワーカー。各Botがクラウド上の専用コンピュータを持ち、既存ツールにサインインして働きます。このジャンルの起点とされる製品です。",
+   "id": "grok-bot",
+   "term": "Grok Bot"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "新しい版に入った修正を、古い版のソフトウェアに取り込んで直すこと。版番号は変わらないまま、特定の不具合や脆弱性への修正だけが反映されます。",
+   "id": "backport",
+   "term": "バックポート"
+  },
+  {
+   "aliases": [
+    "Partial Function Application",
+    "PFA"
+   ],
+   "category": "土台の技術",
+   "description": "関数の引数の一部を先に固定し、残りの引数を受け取る新しい関数（クロージャ）を作る書き方。PHP 8.6ではプレースホルダ ? と ... で書ける。",
+   "id": "partial-function-application",
+   "term": "部分関数適用"
+  },
+  {
+   "aliases": [
+    "SameSite属性"
+   ],
+   "category": "セキュリティ",
+   "description": "Cookieに付ける属性で、別のサイトからのリクエストにそのCookieを送る範囲を決める。Laxでは通常のクロスサイトPOSTにCookieが付かず、Strictでは別サイトからの遷移でも送られない。",
+   "id": "samesite",
+   "term": "SameSite"
+  },
+  {
+   "aliases": [
+    "セッション固定化"
+   ],
+   "category": "セキュリティ",
+   "description": "攻撃者が用意したセッションIDを被害者に使わせ、そのIDのままログインさせることでセッションを乗っ取る攻撃。サーバーが発行していないIDを拒否する strict mode が対策になる。",
+   "id": "session-fixation",
+   "term": "セッションフィクセーション"
+  },
+  {
+   "aliases": [
+    "polling"
+   ],
+   "category": "土台の技術",
+   "description": "複数の入出力先をまとめて監視し、読み書きできるようになったものを通知する仕組み。OSの epoll や kqueue を使うと、多数の接続を効率よく扱える。",
+   "id": "polling",
+   "term": "ポーリング"
+  },
+  {
+   "aliases": [
+    "コードモード",
+    "Code execution with MCP"
+   ],
+   "category": "土台の技術",
+   "description": "AIエージェントにツールを1つずつ呼ばせず、ツールを呼ぶコードを書かせてサンドボックスで実行する方式。ツール定義をモデルの文脈に常駐させる量を減らし、複数呼び出しの連鎖をコードの中で済ませる。",
+   "id": "code-mode",
+   "term": "Code Mode"
+  },
+  {
+   "aliases": [
+    "ストレージ容量"
+   ],
+   "category": "土台の技術",
+   "description": "サービス内にファイルを保存できる容量の枠のこと。ワークスペースやアカウント単位で上限が決まる場合、アップロードしたファイルの合計サイズがその枠を消費する。",
+   "id": "file-storage",
+   "term": "ファイルストレージ"
+  },
+  {
+   "aliases": [],
+   "category": "運用・障害対応",
+   "description": "障害やセキュリティ上の問題に対応するため、予定外にサービスを止めて行う保守作業のこと。原因の調査、修正の適用、安全性の確認が終わるまで再開しないことが多い。",
+   "id": "emergency-maintenance",
+   "term": "緊急メンテナンス"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ",
+   "description": "攻撃者がシステムへ繰り返し侵入するために仕掛ける、通常の認証を通らない裏口のこと。見つけた場合は除去と侵入経路の修正が再開の前提になる。",
+   "id": "backdoor",
+   "term": "バックドア"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "MCPサーバーが、ツールと一緒にAgent Skills（仕事の手順書）を公開できるようにするMCPの拡張。クライアントはスキルを必要な時だけ読み込み、内容はサーバーの更新に追従する。",
+   "id": "skills-over-mcp",
+   "term": "Skills over MCP"
+  },
+  {
+   "aliases": [
+    "スキル"
+   ],
+   "category": "AI基盤",
+   "description": "エージェントに特定の仕事の手順や知識を与えるための公開標準。SKILL.mdを中心に、指示・スクリプト・参考資料を1つのフォルダ（スキル）にまとめる。",
+   "id": "agent-skills",
+   "term": "Agent Skills"
+  },
+  {
+   "aliases": [
+    "Tasks"
+   ],
+   "category": "AI基盤",
+   "description": "MCPのツール呼び出しを非同期化する拡張。サーバーは最終結果の代わりにタスクIDと状態を返し、クライアントは状態を確認しながら結果を後から受け取る。",
+   "id": "mcp-tasks",
+   "term": "MCP Tasks"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "MCPサーバーが処理の途中で利用者へ入力や承認を求める仕組み。課金や削除のような確認が要る操作の前に、フォームやリンクで問い合わせてから処理を続ける。",
+   "id": "elicitation",
+   "term": "Elicitation"
+  },
+  {
+   "aliases": [
+    "Security Graph"
+   ],
+   "category": "セキュリティ",
+   "description": "Wizがクラウド環境の資産、公開状態、IDと権限、機密データを相互の関係として表したグラフ。検出結果を攻撃経路や到達可能性と結び付けて評価するために使う。",
+   "id": "wiz-security-graph",
+   "term": "Wiz Security Graph"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "OpenAIのDaybreakにおける防御側の仕組み。エージェントが脆弱性を調査して修正案（パッチ）を用意し、開発者のレビューとテストを経て取り込む流れを担う。",
+   "id": "daybreak-defense-factory",
+   "term": "Daybreak Defense Factory"
+  },
+  {
+   "aliases": [
+    "effective permissions"
+   ],
+   "category": "セキュリティ",
+   "description": "ポリシーや継承をすべて適用した結果として、実際に効いている権限のこと。設定上の許可の見た目と、実際に到達できる範囲がずれる場合の評価に使う。",
+   "id": "effective-permissions",
+   "term": "実効権限"
+  },
+  {
+   "aliases": [
+    "agentic remediation"
+   ],
+   "category": "AI基盤",
+   "description": "AIエージェントが検出結果の調査から修正案の作成までを担う修復の進め方。最終的な判断とマージは人が担う前提で語られることが多い。",
+   "id": "agentic-remediation",
+   "term": "エージェント型修復"
+  },
+  {
+   "aliases": [
+    "telemetry"
+   ],
+   "category": "土台の技術",
+   "description": "ソフトウェアや機器の利用状況や動作の記録を、開発元などへ送信して集める仕組み。利用状況データとも呼ばれる。",
+   "id": "telemetry",
+   "term": "テレメトリ"
+  },
+  {
+   "aliases": [],
+   "category": "サービスと料金",
+   "description": "製品の利用状況を分析するサービス。アプリに組み込んで、利用者の操作や利用量などのイベントを集計・可視化する。",
+   "id": "posthog",
+   "term": "PostHog"
+  },
+  {
+   "id": "fact-check",
+   "term": "ファクトチェック",
+   "aliases": [
+    "fact-check",
+    "factcheck"
+   ],
+   "category": "情報の検証",
+   "description": "主張や報道が事実かどうかを、一次資料や複数の出典と照合して確かめる作業。要素ごとに確認済み・未確認・否定できるなどに切り分けて示す。"
+  },
+  {
+   "id": "argument-injection",
+   "term": "引数インジェクション",
+   "aliases": [
+    "Argument Injection"
+   ],
+   "category": "セキュリティ",
+   "description": "プログラムへ渡す引数として解釈される値を外部から注入し、本来想定していないオプションや動作を引き起こす攻撃手法。"
+  },
+  {
+   "id": "code-page",
+   "term": "コードページ",
+   "aliases": [
+    "Code Page"
+   ],
+   "category": "土台の技術",
+   "description": "文字コードと文字の対応を定めた表。Windowsでは地域設定によって使うコードページが切り替わり、文字の変換規則も変わる。"
+  },
+  {
+   "id": "infinite-loop",
+   "term": "無限ループ",
+   "aliases": [
+    "Infinite Loop"
+   ],
+   "category": "土台の技術",
+   "description": "終了条件を満たさずに同じ処理を繰り返し続ける状態。その処理を行うプロセスが応答しなくなり、サービス停止につながることがある。"
+  },
+  {
+   "id": "heap-buffer-overflow",
+   "term": "ヒープバッファオーバーフロー",
+   "aliases": [
+    "Heap Buffer Overflow",
+    "ヒープオーバーフロー"
+   ],
+   "category": "セキュリティ",
+   "description": "ヒープ領域に確保したバッファの範囲を超えてデータを書き込む不具合。メモリが壊れ、プロセスの停止やコード実行につながることがある。"
+  },
+  {
+   "id": "named-capture",
+   "term": "名前付きキャプチャ",
+   "aliases": [
+    "Named Capture",
+    "名前付きグループ"
+   ],
+   "category": "土台の技術",
+   "description": "正規表現のキャプチャグループに名前を付ける書き方。番号ではなく名前で、一致した部分を参照できる。"
+  },
+  {
+   "aliases": [
+    "Memory poisoning",
+    "メモリ汚染"
+   ],
+   "category": "セキュリティ",
+   "description": "汚染された情報がAIのメモリや検索用の保存領域に入り込み、将来の回答や行動を歪める攻撃・現象。OWASP GenAI Security ProjectのASI06で扱われる。",
+   "id": "memory-poisoning",
+   "term": "メモリポイズニング"
+  },
+  {
+   "aliases": [
+    "Saved memories",
+    "保存したメモリ"
+   ],
+   "category": "AI基盤",
+   "description": "ChatGPTで、利用者が明示的に覚えるよう頼んだ詳細や、ChatGPTが有用な文脈として保存した詳細。チャット履歴とは別に保存される。",
+   "id": "saved-memory",
+   "term": "保存メモリ"
+  },
+  {
+   "aliases": [
+    "Project memory"
+   ],
+   "category": "AI基盤",
+   "description": "AIのプロジェクト単位で保持されるメモリ。案件ごとに参照範囲を分けるための単位で、製品ごとに分離の設定方法が異なる。",
+   "id": "project-memory",
+   "term": "プロジェクトメモリ"
+  },
+  {
+   "aliases": [
+    "競合状態",
+    "Race Condition"
+   ],
+   "category": "セキュリティ",
+   "description": "複数の処理が実行の順序やタイミングに依存して動き、想定外の順序で資源へ触れることで起きる不具合。処理の途中の状態へ外部から触れられる場合に、コード実行などへつながることがある。",
+   "id": "race-condition",
+   "term": "レースコンディション"
+  },
+  {
+   "aliases": [
+    "ECH"
+   ],
+   "category": "土台の技術",
+   "description": "TLS 1.3 の拡張で、接続先のサーバー名などを含む ClientHello の内側部分を暗号化する仕組み。設定情報は DNS の HTTPS レコードから得ることが多い。",
+   "id": "encrypted-client-hello",
+   "term": "Encrypted Client Hello"
+  },
+  {
+   "id": "ego-lite",
+   "term": "ego lite",
+   "aliases": [
+    "ego(lite)",
+    "エゴライト"
+   ],
+   "category": "開発ツール",
+   "description": "人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザ。エージェントはタスクごとの専用Spaceで動き、人間のタブを奪わない。開発はCitro Labs。"
+  },
+  {
+   "id": "ego-browser",
+   "term": "ego-browser",
+   "aliases": [],
+   "category": "開発ツール",
+   "description": "ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。"
+  },
+  {
+   "id": "cua-driver",
+   "term": "Cua Driver",
+   "aliases": [
+    "Cua"
+   ],
+   "category": "開発ツール",
+   "description": "AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。"
+  },
+  {
+   "id": "accessibility-tree",
+   "term": "アクセシビリティツリー",
+   "aliases": [
+    "アクセシビリティ ツリー"
+   ],
+   "category": "土台の技術",
+   "description": "OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。"
+  },
+  {
+   "aliases": [
+    "WASM",
+    "Wasm"
+   ],
+   "category": "土台の技術",
+   "description": "ブラウザーやその他の対応した実行環境で動かせるバイナリ形式。GoやRustなどのコードを、その環境に合わせてコンパイルする先として使われます。",
+   "id": "webassembly",
+   "term": "WebAssembly"
+  },
+  {
+   "aliases": [],
+   "category": "コンピュート",
+   "description": "Cloudflareが運用する実行環境で、HTTPリクエストなどに応じてアプリのコードを動かすサービス。",
+   "id": "cloudflare-workers",
+   "term": "Cloudflare Workers"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。",
+   "id": "workerd",
+   "term": "workerd"
+  },
+  {
+   "aliases": [],
+   "category": "開発ツール",
+   "description": "Next.jsなどで使われるビルドツール。アプリのソースと依存関係を読み、実行や配信に使うファイルを生成します。",
+   "id": "turbopack",
+   "term": "Turbopack"
+  },
+  {
+   "aliases": [],
+   "category": "開発ツール",
+   "description": "Next.jsのビルド出力を、CloudflareやAWSなどの配備先に合わせて変換するためのアダプター群。",
+   "id": "opennext",
+   "term": "OpenNext"
+  },
+  {
+   "aliases": [
+    "Amplify"
+   ],
+   "category": "コンピュート",
+   "description": "AWS上でWebアプリを開発、配備、運用するためのサービス群。フレームワークに対応したホスティング機能があります。",
+   "id": "aws-amplify",
+   "term": "AWS Amplify"
+  },
+  {
+   "aliases": [
+    "Ergo 1.0"
+   ],
+   "category": "AI・開発",
+   "description": "Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。",
+   "id": "amazon-ergo",
+   "term": "Amazon Ergo"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "Trainium3とSRAMを用いたチップを組み合わせてAI推論を行う、AWSのシステム。",
+   "id": "trainium3sr",
+   "term": "Trainium3SR"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "自然言語で記述したルールを判定できる形にし、AIエージェントの動きを制御するAWSのサービス。",
+   "id": "aws-greenlight",
+   "term": "AWS Greenlight"
+  },
+  {
+   "aliases": [
+    "Bedrock Gateway"
+   ],
+   "category": "AI・開発",
+   "description": "モデルへのリクエストを集約し、利用者などの単位で費用上限を設けるAmazon Bedrockの機能。",
+   "id": "amazon-bedrock-gateway",
+   "term": "Amazon Bedrock Gateway"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "メモリ、スキル、予定をチームで共有できるKiroの作業環境。",
+   "id": "kiro-crew",
+   "term": "Kiro Crew"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "データや業務用語の関係をグラフにし、AIエージェントが関連情報をたどれるようにするAWSのサービス。",
+   "id": "aws-context",
+   "term": "AWS Context"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。",
+   "id": "aws-continuum",
+   "term": "AWS Continuum"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "文書作成やデータの分析などを支援するAWSのAI業務環境。",
+   "id": "aws-quick",
+   "term": "AWS Quick"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。",
+   "id": "amazon-connect-customer",
+   "term": "Amazon Connect Customer"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。",
+   "id": "aws-project-c2",
+   "term": "Project C2"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "Googleがクラウドサービスで提供するAIモデル。複数ファイルにわたるコードの編集など、いくつかの手順を伴う作業に使われます。",
+   "id": "gemini-4-neon",
+   "term": "Gemini 4 Neon"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "GoogleがApache 2.0で公開したGemma 4のモデル。モデル重みを取得して、自分のコンピューターで実行できます。",
+   "id": "gemma-4-12b",
+   "term": "Gemma 4 12B"
+  },
+  {
+   "aliases": [
+    "Antigravity"
+   ],
+   "category": "開発ツール",
+   "description": "GoogleのAI開発ツール。使うモデルに加えて、ファイル編集やテスト実行などの作業環境を提供します。",
+   "id": "google-antigravity",
+   "term": "Google Antigravity"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "Google DeepMindの研究用の仕組み。ソフトウェアが決められた性質を満たすか、人と複数のAIエージェントで証明します。",
+   "id": "alphaproof-code",
+   "term": "AlphaProof Code"
+  },
+  {
+   "aliases": [
+    "compatibility_date",
+    "Cloudflare Workersの互換性日付"
+   ],
+   "category": "コンピュート",
+   "description": "Cloudflare Workersで、いつまでに導入された既定の実行環境の変更を採用するかを決める設定。日付を変えた場合は、変更点を調べて検証してから再デプロイする。",
+   "id": "workers-compatibility-date",
+   "term": "Workers互換性日付"
+  },
+  {
+   "id": "mcp",
+   "term": "MCP",
+   "aliases": [
+    "Model Context Protocol"
+   ],
+   "category": "AI基盤",
+   "description": "AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。"
+  },
+  {
+   "id": "bind-mount",
+   "term": "バインドマウント",
+   "aliases": [
+    "bind mount"
+   ],
+   "category": "土台の技術",
+   "description": "ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。"
+  },
+  {
+   "id": "signature-verification",
+   "term": "署名検証",
+   "aliases": [],
+   "category": "保護の仕組み",
+   "description": "配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "AWSが顧客のデータセンター内に専用のAIインフラを構築し、運用まで担う提供形態。顧客は場所と電力を用意し、Amazon Bedrockなどを自社施設内で使える。",
+   "id": "aws-ai-factories",
+   "term": "AWS AI Factories"
+  },
+  {
+   "aliases": [
+    "Bedrock"
+   ],
+   "category": "AI基盤",
+   "description": "AWSの生成AI基盤サービス。Claudeなど複数の提供元のモデルを、共通のAPIで呼び出して使える。",
+   "id": "amazon-bedrock",
+   "term": "Amazon Bedrock"
+  },
+  {
+   "aliases": [
+    "on-premises"
+   ],
+   "category": "土台の技術",
+   "description": "システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。",
+   "id": "on-premises",
+   "term": "オンプレミス"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ",
+   "description": "データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。",
+   "id": "data-sovereignty",
+   "term": "データ主権"
+  },
+  {
+   "aliases": [
+    "Zero Operator Access"
+   ],
+   "category": "保護の仕組み",
+   "description": "基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。",
+   "id": "zero-operator-access",
+   "term": "ゼロオペレーターアクセス"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。",
+   "id": "claude-managed-agents",
+   "term": "Claude Managed Agents"
+  },
+  {
+   "aliases": [
+    "PQC",
+    "ポスト量子暗号",
+    "Post-Quantum Cryptography"
+   ],
+   "category": "土台の技術",
+   "description": "量子コンピュータでも解読が難しいよう設計された暗号アルゴリズムの総称。NISTが標準化を進め、鍵交換用のML-KEMや署名用のML-DSAなどが標準になっている。",
+   "id": "post-quantum-cryptography",
+   "term": "耐量子計算機暗号"
+  },
+  {
+   "aliases": [
+    "量子計算機"
+   ],
+   "category": "土台の技術",
+   "description": "量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。",
+   "id": "quantum-computer",
+   "term": "量子コンピュータ"
+  },
+  {
+   "aliases": [
+    "米国国立標準技術研究所",
+    "National Institute of Standards and Technology"
+   ],
+   "category": "土台の技術",
+   "description": "米国の国立標準技術研究所。暗号アルゴリズムやセキュリティ基準の標準化を担い、耐量子計算機暗号の標準も策定した。",
+   "id": "nist",
+   "term": "NIST"
+  },
+  {
+   "aliases": [
+    "米国サイバーセキュリティ・インフラストラクチャセキュリティ庁",
+    "Cybersecurity and Infrastructure Security Agency"
+   ],
+   "category": "セキュリティ",
+   "description": "米国土安全保障省の機関で、サイバーセキュリティと重要インフラの保護を担う。セキュリティのガイダンスや注意喚起を公表する。",
+   "id": "cisa",
+   "term": "CISA"
+  },
+  {
+   "aliases": [
+    "FIPS 203"
+   ],
+   "category": "土台の技術",
+   "description": "NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。",
+   "id": "ml-kem",
+   "term": "ML-KEM"
+  },
+  {
+   "aliases": [
+    "FIPS 204"
+   ],
+   "category": "土台の技術",
+   "description": "NISTの耐量子計算機暗号標準の1つで、電子署名の主たる方式。連邦情報処理標準FIPS 204として公開され、格子暗号に基づく。",
+   "id": "ml-dsa",
+   "term": "ML-DSA"
+  },
+  {
+   "aliases": [
+    "FIPS 205"
+   ],
+   "category": "土台の技術",
+   "description": "NISTの耐量子計算機暗号標準の1つで、ハッシュ関数に基づく電子署名の方式。連邦情報処理標準FIPS 205として公開され、ML-DSAの予備と位置づけられている。",
+   "id": "slh-dsa",
+   "term": "SLH-DSA"
+  },
+  {
+   "aliases": [
+    "Shorのアルゴリズム",
+    "Shor's algorithm"
+   ],
+   "category": "土台の技術",
+   "description": "量子コンピュータで大きな数の素因数分解などを高速に解くアルゴリズム。RSA暗号や楕円曲線暗号の安全性の根拠を崩すため、耐量子計算機暗号への移行の理由になっている。",
+   "id": "shor-algorithm",
+   "term": "ショアのアルゴリズム"
+  },
+  {
+   "aliases": [
+    "HNDL",
+    "今集めて、後で解く"
+   ],
+   "category": "セキュリティ",
+   "description": "今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。",
+   "id": "harvest-now-decrypt-later",
+   "term": "Harvest Now, Decrypt Later"
+  },
+  {
+   "aliases": [
+    "Transport Layer Security"
+   ],
+   "category": "セキュリティ",
+   "description": "ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。",
+   "id": "tls",
+   "term": "TLS"
+  },
+  {
+   "aliases": [
+    "デジタル署名",
+    "Digital signature"
+   ],
+   "category": "セキュリティ",
+   "description": "配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。",
+   "id": "digital-signature",
+   "term": "電子署名"
+  },
+  {
+   "aliases": [
+    "X25519MLKEM768"
+   ],
+   "category": "セキュリティ",
+   "description": "従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。",
+   "id": "hybrid-key-exchange",
+   "term": "ハイブリッド鍵交換"
+  },
+  {
+   "aliases": [
+    "symlink"
+   ],
+   "category": "土台の技術",
+   "description": "ファイルやディレクトリへの参照を別のパスで表す仕組み。リンク先をたどって処理するため、リンク先が想定外の場所を指すと、意図しないファイルへのアクセスにつながることがある。",
+   "id": "symlink",
+   "term": "シンボリックリンク"
+  },
+  {
+   "aliases": [
+    "Privilege Escalation"
+   ],
+   "category": "セキュリティ",
+   "description": "利用者やプログラムが、本来持っていない高い権限を取得すること。一般ユーザーの権限から管理者や root の権限へ上がる場合を指すことが多い。",
+   "id": "privilege-escalation",
+   "term": "特権昇格"
+  },
+  {
+   "aliases": [
+    "OS Command Injection",
+    "コマンドインジェクション"
+   ],
+   "category": "セキュリティ",
+   "description": "入力が OS のコマンドとして解釈され、意図しないコマンドが実行される不具合。プログラムが外部コマンドを呼び出す箇所で、入力の検証が不足している場合に起きる。",
+   "id": "os-command-injection",
+   "term": "OSコマンドインジェクション"
+  },
+  {
+   "aliases": [],
+   "category": "データ分析",
+   "description": "アプリ内に組み込める分析用データベース。CSVやParquetなどをSQLで絞り込み、集計できる。",
+   "id": "duckdb",
+   "term": "DuckDB"
+  },
+  {
+   "aliases": [
+    "DuckDB Wasm"
+   ],
+   "category": "データ分析",
+   "description": "DuckDBをWebAssemblyにした実装。ブラウザ内でCSVなどをSQLで分析できる。",
+   "id": "duckdb-wasm",
+   "term": "DuckDB-Wasm"
+  },
+  {
+   "aliases": [
+    "Athena"
+   ],
+   "category": "データ分析",
+   "description": "Amazon S3などにあるデータを、サーバーを管理せずにSQLで分析できるAWSサービス。",
+   "id": "amazon-athena",
+   "term": "Amazon Athena"
+  },
+  {
+   "aliases": [
+    "Redshift"
+   ],
+   "category": "データ分析",
+   "description": "分析向けにデータを蓄積し、SQLで大規模に集計できるAWSのデータウェアハウス。",
+   "id": "amazon-redshift",
+   "term": "Amazon Redshift"
+  },
+  {
+   "aliases": [
+    "S3"
+   ],
+   "category": "データ分析",
+   "description": "データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。",
+   "id": "amazon-s3",
+   "term": "Amazon S3"
+  },
+  {
+   "aliases": [
+    "Parquet"
+   ],
+   "category": "データ分析",
+   "description": "同じ列の値をまとめて保存するファイル形式。必要な列だけを読みやすく、大量データの分析に向く。",
+   "id": "apache-parquet",
+   "term": "Apache Parquet"
+  },
+  {
+   "aliases": [
+    "Iceberg"
+   ],
+   "category": "データ分析",
+   "description": "オブジェクトストレージなどに置かれたデータファイルを、一つの表として管理するためのオープンなテーブル形式。",
+   "id": "apache-iceberg",
+   "term": "Apache Iceberg"
+  },
+  {
+   "aliases": [
+    "Airflow"
+   ],
+   "category": "データ分析",
+   "description": "処理の順序や実行予定を定義し、複数のタスクを自動実行できるワークフロー管理ツール。",
+   "id": "apache-airflow",
+   "term": "Apache Airflow"
+  },
+  {
+   "aliases": [
+    "Glue"
+   ],
+   "category": "データ分析",
+   "description": "データの一覧管理や、読み込み・整形・書き込みに使うAWSのサービス。",
+   "id": "aws-glue",
+   "term": "AWS Glue"
+  },
+  {
+   "aliases": [
+    "Integer Overflow"
+   ],
+   "category": "セキュリティ",
+   "description": "整数の計算結果が扱える範囲を超え、値が巻き戻ったり小さくなったりする不具合。大きさの計算で起きると、確保する領域が不足し、バッファオーバーフローにつながることがある。",
+   "id": "integer-overflow",
+   "term": "整数オーバーフロー"
+  },
+  {
+   "aliases": [
+    "Abstract Syntax Notation One"
+   ],
+   "category": "土台の技術",
+   "description": "データ構造を記述するための記法と、その符号化規則の総称。証明書や暗号メッセージの形式で広く使われ、OpenSSL などのライブラリが処理する。",
+   "id": "asn1",
+   "term": "ASN.1"
+  },
+  {
+   "aliases": [],
+   "category": "脆弱性情報",
+   "description": "公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。",
+   "id": "cve",
+   "term": "CVE"
+  },
+  {
+   "aliases": [],
+   "category": "保護の仕組み",
+   "description": "OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。",
+   "id": "codex-security",
+   "term": "Codex Security"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。",
+   "id": "dependency-library",
+   "term": "依存ライブラリ"
+  },
+  {
+   "aliases": [
+    "Use After Free",
+    "UAF"
+   ],
+   "category": "セキュリティ",
+   "description": "解放したメモリ領域を、その後もプログラムが使い続ける不具合。停止やメモリの破壊、場合によっては意図しないコード実行につながることがある。",
+   "id": "use-after-free",
+   "term": "解放後使用"
+  },
+  {
+   "aliases": [
+    "Privacy-Enhanced Mail"
+   ],
+   "category": "土台の技術",
+   "description": "証明書や鍵などのデータを、Base64で符号化し、開始行と終了行で囲んで表すテキスト形式。OpenSSLなどのライブラリが読み書きする。",
+   "id": "pem",
+   "term": "PEM"
+  },
+  {
+   "aliases": [
+    "Range Requests",
+    "レンジリクエスト"
+   ],
+   "category": "土台の技術",
+   "description": "HTTPで応答の一部だけを求めるリクエスト。Rangeヘッダで範囲を指定し、サーバーは指定された部分だけを返す。",
+   "id": "range-request",
+   "term": "Rangeリクエスト"
+  },
+  {
+   "aliases": [
+    "HRR"
+   ],
+   "category": "土台の技術",
+   "description": "TLSのハンドシェイクで、サーバーがクライアントへ追加の情報を求めてやり直しを指示する応答。ClientHelloの受け入れ条件を調整するために送られる。",
+   "id": "hello-retry-request",
+   "term": "HelloRetryRequest"
+  },
+  {
+   "aliases": [
+    "ペンテスト",
+    "浸透テスト",
+    "Penetration Testing"
+   ],
+   "category": "セキュリティ",
+   "description": "持ち主が承認した範囲で、どのような被害が実際に起こり得るかを確認するセキュリティテスト。",
+   "id": "penetration-test",
+   "term": "ペネトレーションテスト"
+  },
+  {
+   "aliases": [
+    "Vulnerability Assessment"
+   ],
+   "category": "セキュリティ",
+   "description": "システムやアプリの弱点を調べ、修正や確認が必要な箇所を洗い出す作業。",
+   "id": "vulnerability-assessment",
+   "term": "脆弱性診断"
+  },
+  {
+   "aliases": [
+    "レッドチーム",
+    "Red Team Exercise"
+   ],
+   "category": "セキュリティ",
+   "description": "許可された条件で技術的な対策だけでなく、組織が異常に気づき対処できるかを確かめる演習。",
+   "id": "red-team",
+   "term": "レッドチーム演習"
+  },
+  {
+   "aliases": [
+    "Rules of Engagement",
+    "ROE"
+   ],
+   "category": "セキュリティ",
+   "description": "テストの対象と除外、実施時間、停止条件、連絡先などについて関係者が事前に合意した取り決め。",
+   "id": "rules-of-engagement",
+   "term": "実施ルール"
+  },
+  {
+   "aliases": [
+    "Penetration Testing as a Service"
+   ],
+   "category": "セキュリティ",
+   "description": "ペネトレーションテストの依頼、報告、修正後の確認などを専用のサービスで扱う提供形態。",
+   "id": "ptaas",
+   "term": "PTaaS"
+  },
+  {
+   "aliases": [
+    "Threat Modeling"
+   ],
+   "category": "セキュリティ",
+   "description": "設計や構成を見て、守るもの、想定される危険、対策の優先度を整理する作業。",
+   "id": "threat-modeling",
+   "term": "脅威モデリング"
+  },
+  {
+   "aliases": [
+    "アーテックス"
+   ],
+   "category": "セキュリティ",
+   "description": "外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。",
+   "id": "artex",
+   "term": "ARTEX"
+  },
+  {
+   "aliases": [
+    "ローカルLLM"
+   ],
+   "category": "AI基盤",
+   "description": "文章の入力や回答の生成を自分の端末で処理するAI。モデルのダウンロードや外部連携に通信を使うかは別に確認します。",
+   "id": "local-ai",
+   "term": "ローカルAI"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "自分の端末で言語モデルを動かすツール。コマンドでモデルを取得して実行でき、クラウド機能を止める設定があります。",
+   "id": "ollama",
+   "term": "Ollama"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "言語モデルを画面から選んで使うPC向けアプリ。ダウンロードしたモデルでローカル推論ができ、クラウドなどの選択肢とは別です。",
+   "id": "lm-studio",
+   "term": "LM Studio"
+  },
+  {
+   "aliases": [
+    "Application Security Verification Standard"
+   ],
+   "category": "セキュリティ",
+   "description": "認証やアクセス制御など、Webアプリで確認する安全対策の要件をまとめたOWASPの標準です。",
+   "id": "owasp-asvs",
+   "term": "OWASP ASVS"
+  },
+  {
+   "aliases": [
+    "オープンソースソフトウェア",
+    "Open Source Software"
+   ],
+   "category": "土台の技術",
+   "description": "ソースコードを入手でき、ライセンスの条件に沿って利用・改変・再配布できるソフトウェア。コードの公開だけでは利用条件は決まりません。",
+   "id": "oss",
+   "term": "OSS"
+  },
+  {
+   "aliases": [
+    "セルフホスト",
+    "Self-hosting"
+   ],
+   "category": "土台の技術",
+   "description": "サービスを自分が管理するPCやサーバーで動かす運用。外部のAIを使うか、データをどこに送るかは別の確認です。",
+   "id": "self-hosting",
+   "term": "自己ホスト"
+  },
+  {
+   "aliases": [
+    "Namespace",
+    "Kubernetes namespace"
+   ],
+   "category": "土台の技術",
+   "description": "Kubernetesでリソースを論理的に分ける単位。テナントや用途ごとに分け、権限の境界として使われます。",
+   "id": "namespace",
+   "term": "名前空間"
+  },
+  {
+   "aliases": [
+    "Server Name Indication"
+   ],
+   "category": "ネットワーク",
+   "description": "TLS接続の開始時に、接続先のホスト名をサーバーへ伝える仕組み。サーバーは名前ごとに証明書や設定を切り替えます。",
+   "id": "sni",
+   "term": "SNI"
+  },
+  {
+   "aliases": [
+    "TLS renegotiation"
+   ],
+   "category": "ネットワーク",
+   "description": "確立済みのTLS接続の中で、証明書などの条件を改めて交渉し直す仕組み。認証に使う証明書を途中で切り替える場合があります。",
+   "id": "tls-renegotiation",
+   "term": "TLS再ネゴシエーション"
+  }
+ ],
+ "version": 1
 }
