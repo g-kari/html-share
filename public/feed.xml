@@ -7,7 +7,18 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 09 Dec 2026 23:06:19 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:18:29 GMT</lastBuildDate>
+    <item>
+      <title>脆弱性レポート | 実悪用・修正版・対処</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
+      <description>最新の更新（2026年12月10日）：Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。 前回（2026年12月9日）：Exchange の実悪用済み Webメール問題と、12月の定例更新で修正された Exchange の別の問題を分けて追加。Android の12月告知からシステムの重大な3件と、端末のパッチ日付の見方を追加。 前々回（2026年12月3日）：TYPO3 CMS CVE-2026-125160（ベンダーが実悪用を確認、11月30日にCISA KEV追加）とDjangoの12月2日修正のHigh 2件（CVE-2026-124827／132092）を追加。既存のRejetto HFS CVE-2026-61500は11月30日のCISA KEV追加を追記。修正版と実悪用の確認範囲を区別。</description>
+      <pubDate>Thu, 10 Dec 2026 00:18:29 GMT</pubDate>
+      <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T00:18:29.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
     <item>
       <title>重要技術アップデート｜AI・開発ツール・MCP</title>
       <link>https://share.0g0.xyz/technology-updates</link>
@@ -81,17 +92,6 @@
       <pubDate>Wed, 09 Dec 2026 00:55:29 GMT</pubDate>
       <dcterms:created>2026-12-09T00:55:29.000Z</dcterms:created>
       <dcterms:modified>2026-12-09T00:55:29.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>脆弱性レポート | 実悪用・修正版・対処</title>
-      <link>https://share.0g0.xyz/vulnerabilities</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新（2026年12月9日）：Exchange の実悪用済み Webメール問題と、12月の定例更新で修正された Exchange の別の問題を分けて追加。Android の12月告知からシステムの重大な3件と、端末のパッチ日付の見方を追加。 前回（2026年12月3日）：TYPO3 CMS CVE-2026-125160（ベンダーが実悪用を確認、11月30日にCISA KEV追加）とDjangoの12月2日修正のHigh 2件（CVE-2026-124827／132092）を追加。既存のRejetto HFS CVE-2026-61500は11月30日のCISA KEV追加を追記。修正版と実悪用の確認範囲を区別。 前々回（2026年11月28日）：掲載範囲の見直しにより、2026-11-27にKEV 2026-11-25追加分として追加した関心技術外の10件を取り消した。内訳はMitel MiCollab AWV系列5件（CVE-2026-133275／133303／133311／133323／133324）、HPE Juniper Session Smart Conductor 1件（CVE-2026-103406）、Vates Xen Orchestra 1件（CVE-2026-133469）、Danfoss AK-SM 800A Series 3件（CVE-2023-25914／25915・CVE-2025-41450）。取り消したのはこの10件だけで、他の収録項目は変更していない。</description>
-      <pubDate>Wed, 09 Dec 2026 00:49:15 GMT</pubDate>
-      <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
-      <dcterms:modified>2026-12-09T00:49:15.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>
     <item>
       <title>Codex Securityで「入っている」と「影響を受ける」を見分ける</title>
