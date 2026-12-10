@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 00:27:17 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:57:05 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第12号（2026年12月10日）：NGINX Gateway Fabric の特権昇格・コード実行（8.8）と Node.js の TLS・HTTP/2 の欠陥（7.5）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-10</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-10</guid>
+      <description>2026年12月9日に公表された8件を掲載する監視の第12号。NGINX Gateway Fabric の4件（修正は共通で2.9.2）と Node.js の4件（修正は22.24.0／24.24.0／26.15.0）を、対象版・修正版・成立条件つきで整理した。</description>
+      <pubDate>Thu, 10 Dec 2026 00:57:05 GMT</pubDate>
+      <dcterms:created>2026-12-10T00:54:05.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T00:57:05.000Z</dcterms:modified>
+    </item>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
