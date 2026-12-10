@@ -7,15 +7,15 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 00:18:29 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:27:17 GMT</lastBuildDate>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
       <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新（2026年12月10日）：Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。 前回（2026年12月9日）：Exchange の実悪用済み Webメール問題と、12月の定例更新で修正された Exchange の別の問題を分けて追加。Android の12月告知からシステムの重大な3件と、端末のパッチ日付の見方を追加。 前々回（2026年12月3日）：TYPO3 CMS CVE-2026-125160（ベンダーが実悪用を確認、11月30日にCISA KEV追加）とDjangoの12月2日修正のHigh 2件（CVE-2026-124827／132092）を追加。既存のRejetto HFS CVE-2026-61500は11月30日のCISA KEV追加を追記。修正版と実悪用の確認範囲を区別。</description>
-      <pubDate>Thu, 10 Dec 2026 00:18:29 GMT</pubDate>
+      <description>最新の更新（2026年12月10日）：CVE-2026-125615の実悪用を製品別に明確化。Movable Typeでは観測。PowerCMSでの実悪用は未確認。 前回（2026年12月10日）：Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。 前々回（2026年12月9日）：Exchange の実悪用済み Webメール問題と、12月の定例更新で修正された Exchange の別の問題を分けて追加。Android の12月告知からシステムの重大な3件と、端末のパッチ日付の見方を追加。</description>
+      <pubDate>Thu, 10 Dec 2026 00:27:17 GMT</pubDate>
       <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T00:18:29.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-10T00:27:17.000Z</dcterms:modified>
       <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>
