@@ -7,24 +7,24 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 05:25:50 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 05:50:33 GMT</lastBuildDate>
     <item>
       <title>AIペンテストのOSS比較｜公開状況・ローカル対応・最近の観測</title>
       <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>
       <guid isPermaLink="true">https://share.0g0.xyz/ai-pentest-oss-guide</guid>
-      <description>ARTEXなど12件の公開状況と実際の観測を比較。日本語の検証記事、ローカルAIでの読み取り専用レビュー、Windows・Macの必要メモリの目安を図解。</description>
-      <pubDate>Thu, 10 Dec 2026 05:25:50 GMT</pubDate>
+      <description>AIペンテストの実測と導入条件を比較。ARTEXの観測、国内外の検証、社内システムを診断する際の確認事項、読み取り専用AIの機材目安を整理。</description>
+      <pubDate>Thu, 10 Dec 2026 05:50:33 GMT</pubDate>
       <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T05:25:50.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-10T05:50:33.000Z</dcterms:modified>
     </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 10 Dec 2026 04:26:06 GMT</pubDate>
+      <pubDate>Thu, 10 Dec 2026 05:28:58 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T04:26:06.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-10T05:28:58.000Z</dcterms:modified>
     </item>
     <item>
       <title>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</title>
