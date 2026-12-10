@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 04:23:10 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 05:25:50 GMT</lastBuildDate>
+    <item>
+      <title>AIペンテストのOSS比較｜公開状況・ローカル対応・最近の観測</title>
+      <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ai-pentest-oss-guide</guid>
+      <description>ARTEXなど12件の公開状況と実際の観測を比較。日本語の検証記事、ローカルAIでの読み取り専用レビュー、Windows・Macの必要メモリの目安を図解。</description>
+      <pubDate>Thu, 10 Dec 2026 05:25:50 GMT</pubDate>
+      <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T05:25:50.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Thu, 10 Dec 2026 04:26:06 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T04:26:06.000Z</dcterms:modified>
+    </item>
     <item>
       <title>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</title>
       <link>https://share.0g0.xyz/google-workspace-gemini-agent-minis</link>
@@ -16,15 +34,6 @@
       <pubDate>Thu, 10 Dec 2026 04:23:10 GMT</pubDate>
       <dcterms:created>2026-12-10T02:12:21.000Z</dcterms:created>
       <dcterms:modified>2026-12-10T04:23:10.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 10 Dec 2026 02:15:10 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T02:15:10.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第12号（2026年12月10日）：NGINX Gateway Fabric の特権昇格・コード実行（8.8）と Node.js の TLS・HTTP/2 の欠陥（7.5）</title>
@@ -54,15 +63,6 @@
       <pubDate>Wed, 09 Dec 2026 23:06:19 GMT</pubDate>
       <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
       <dcterms:modified>2026-12-09T23:06:19.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>AIペンテストのOSS比較｜公開状況・ローカル対応・最近の観測</title>
-      <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/ai-pentest-oss-guide</guid>
-      <description>Strix、Shannon、PentAGI、ARTEXなど12件の公開・観測状況を、ライセンス、AIの実行場所、実事案の証拠に分けて比較。Windowsでの防御向け点検手順も図解。</description>
-      <pubDate>Wed, 09 Dec 2026 12:05:55 GMT</pubDate>
-      <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
-      <dcterms:modified>2026-12-09T12:05:55.000Z</dcterms:modified>
     </item>
     <item>
       <title>AIペンテストは何をする？ ARTEXとAWS Continuumの違い</title>
