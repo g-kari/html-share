@@ -7,15 +7,15 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 05:50:33 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 06:21:26 GMT</lastBuildDate>
     <item>
-      <title>AIペンテストのOSS比較｜公開状況・ローカル対応・最近の観測</title>
+      <title>WebアプリのAIペンテスト｜OSS比較と診断の見方</title>
       <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>
       <guid isPermaLink="true">https://share.0g0.xyz/ai-pentest-oss-guide</guid>
-      <description>AIペンテストの実測と導入条件を比較。ARTEXの観測、国内外の検証、社内システムを診断する際の確認事項、読み取り専用AIの機材目安を整理。</description>
-      <pubDate>Thu, 10 Dec 2026 05:50:33 GMT</pubDate>
+      <description>一般的なWebアプリのAIペンテストを、架空の通販サイトのログインと注文履歴を例に解説。ARTEXの観測、国内外の実測、ローカルAIでできることを区別します。</description>
+      <pubDate>Thu, 10 Dec 2026 06:21:26 GMT</pubDate>
       <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T05:50:33.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-10T06:21:26.000Z</dcterms:modified>
     </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
