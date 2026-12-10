@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理</title>
+<meta name="description" content="Microsoft Copilotの自律型エージェントAutopilotを一次資料で整理。できること、責任者に必要なCopilotライセンス（定額）とCopilot Creditsの従量課金、Frontierでの提供状況と日本の未確認点をまとめた。">
+<link rel="canonical" href="https://share.0g0.xyz/microsoft-autopilot">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HTML Share">
+<meta property="og:title" content="Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理">
+<meta property="og:description" content="Microsoft Copilotの自律型エージェントAutopilotを一次資料で整理。できること、責任者に必要なCopilotライセンス（定額）とCopilot Creditsの従量課金、Frontierでの提供状況と日本の未確認点をまとめた。">
+<meta property="og:url" content="https://share.0g0.xyz/microsoft-autopilot">
+<meta property="og:image" content="https://share.0g0.xyz/assets/microsoft-autopilot-ogp-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Microsoft CopilotのAutopilot。指示を待たずに働き続ける常駐エージェント。料金は定額ライセンスとCopilot Creditsの従量課金、提供はFrontierでの段階展開中と書かれた画像">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理">
+<meta name="twitter:description" content="Microsoft Copilotの自律型エージェントAutopilotを一次資料で整理。できること、責任者に必要なCopilotライセンス（定額）とCopilot Creditsの従量課金、Frontierでの提供状況と日本の未確認点をまとめた。">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/microsoft-autopilot-ogp-v1.png">
+<meta name="twitter:image:alt" content="Microsoft CopilotのAutopilot。指示を待たずに働き続ける常駐エージェント。料金は定額ライセンスとCopilot Creditsの従量課金、提供はFrontierでの段階展開中と書かれた画像">
+<style>
+:root{--bg:#f4f4f5;--paper:#fff;--ink:#1c1c1f;--muted:#5a5a60;--accent:#c8102e;--line:#dddde1;--note:#f7f7f8;--space:24px;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1e1e20;--paper:#252528;--ink:#ececf0;--muted:#a7a7b0;--line:#3f3f46;--note:#2a2a2e}}
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--bg);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.9}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.skip{position:absolute;top:-100px;left:16px;z-index:2;background:var(--paper);padding:8px 16px}.skip:focus{top:8px}
+.page{max-width:960px;margin:auto;padding:28px 28px 64px}.site-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;font-size:14px}.article{background:var(--paper);border-radius:10px;padding:clamp(24px,5vw,56px);box-shadow:0 4px 22px #00000010}.flag{display:inline-block;color:var(--accent);border:1px solid var(--accent);padding:1px 10px;border-radius:3px;font-size:14px;font-weight:700}.meta{color:var(--muted);font-size:13px;margin:14px 0 20px}h1{font-size:clamp(26px,4.2vw,40px);font-weight:750;line-height:1.5;letter-spacing:.015em;margin:16px 0 18px;text-wrap:pretty}h2{font-size:23px;line-height:1.6;margin:0 0 16px}h3{font-size:17px;margin:28px 0 8px}p{margin:0 0 16px}.lead{font-size:18px;line-height:1.9}.takeaway{margin-top:28px;padding:20px 24px;border-left:4px solid var(--accent);background:var(--note)}.takeaway p{margin:0}.takeaway p+p{margin-top:10px}section{margin-top:44px}.source{font-size:13px;color:var(--muted);margin-top:16px}.source a{overflow-wrap:anywhere}figure{margin:24px 0}figure svg{display:block;width:100%;height:auto}figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.7}.svg-box{fill:var(--note);stroke:var(--line);stroke-width:1.5}.svg-title{fill:var(--ink);font-size:19px;font-weight:700}.svg-body{fill:var(--muted);font-size:15.5px}.svg-accent{fill:var(--accent)}.svg-arrow{stroke:var(--muted);stroke-width:2;fill:none;marker-end:url(#arr)}.table-wrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px;line-height:1.75}caption{text-align:left;font-weight:700;padding-bottom:10px}th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}thead th{background:var(--note)}ul{margin:0 0 16px;padding-left:1.3em}li+li{margin-top:8px}.unknown{background:var(--note);border:1px solid var(--line);border-radius:6px;padding:20px 24px}.references{border-top:1px solid var(--line);padding-top:28px}.references ul{margin:0;padding-left:1.2em}.references li{margin:10px 0}.references a{overflow-wrap:anywhere}.footnote{color:var(--muted);font-size:13px;margin-top:28px}.toc{background:var(--note);border:1px solid var(--line);border-radius:6px;padding:18px 22px;margin-top:28px}.toc p{margin:0 0 8px;font-weight:700}.toc ol{margin:0;padding-left:1.4em}.toc li+li{margin-top:4px}
+@media(max-width:600px){.page{padding:16px 12px 32px}.site-nav{padding:0 6px;margin-bottom:16px}.article{border-radius:8px;padding:24px 20px}.takeaway,.unknown{padding:18px}h2{font-size:21px}.lead{font-size:17px}section{margin-top:34px}.meta{font-size:12px}table{min-width:560px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff}.page{max-width:none;padding:0}.article{box-shadow:none;padding:0}.site-nav,.skip{display:none}a{color:inherit}}
+</style>
+</head>
+<body>
+<a class="skip" href="#article">本文へ移動</a>
+<div class="page">
+<nav class="site-nav" aria-label="サイト内ナビゲーション"><a href="/">html-share の記事一覧</a><a href="/feed.xml">新着RSS</a></nav>
+<main id="article" class="article">
+<header>
+<span class="flag">解説</span>
+<p class="meta">発表：2026年9月25日（Microsoft公式ブログ）／ Frontier展開開始：2026年11月17日<br>確認：2026年12月10日（一次資料）</p>
+<h1>Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理</h1>
+<p class="lead">AutopilotはMicrosoft Copilotの自律型エージェントです。名前と役割と目標を与えると、利用者が操作していない間もMicrosoft 365の中で仕事を進め続けます。この記事では、Autopilotに何ができ、どのプランでいくらかかり、いま誰が使えるのかを、Microsoftの公式発表、製品ドキュメント、価格ページで確かめて整理します。対象はMicrosoft 365を業務で使う組織の管理者と利用者です。</p>
+<p>確認範囲は2026年12月10日時点の一次資料で、実機での動作確認はしていません。Autopilot自体のクレジット消費量、日本のテナントでの提供時期、日本語対応の時期は、公式資料で確認できなかったため「未確認」と書きます。</p>
+<div class="takeaway">
+<p><strong>要点：</strong>使うには責任者となる利用者にMicrosoft Copilotライセンス（定額）が必要で、Autopilotの実行はCopilot Creditsの従量課金です。クレジットの単価は公表されていますが、Autopilotがどれだけ消費するかは公表されておらず、月額はまだ見積もれません。</p>
+<p>提供はFrontierプログラム参加組織への段階展開中で、当初は米国の対象顧客のみです。一般提供の時期は決まっていません。</p>
+</div>
+<nav class="toc" aria-label="この記事の目次">
+<p>目次</p>
+<ol>
+<li><a href="#difference">「頼んだ仕事を終わらせるAI」と「常駐する同僚」は別物です</a></li>
+<li><a href="#behavior">どこまで自分で動き、どこで人に確認するのか</a></li>
+<li><a href="#history">Scoutという前の名前と、OpenClawという出自</a></li>
+<li><a href="#pricing">料金は「定額ライセンス」と「従量課金」の二段構えです</a></li>
+<li><a href="#availability">いま使えるのは、Frontier参加の米国顧客からです</a></li>
+<li><a href="#governance">管理者が握るのは、IDと権限と監査と支出です</a></li>
+<li><a href="#design">なぜ「線」の姿をしているのか</a></li>
+<li><a href="#decision">自分の組織なら、どう判断するか</a></li>
+<li><a href="#sources">出典と確認範囲</a></li>
+</ol>
+</nav>
+</header>
+
+<section aria-labelledby="difference">
+<h2 id="difference">1. 「頼んだ仕事を終わらせるAI」と「常駐する同僚」は別物です</h2>
+<p>CopilotのChatは聞かれたことに答えます。Coworkは頼まれた仕事を最後まで仕上げます。Autopilotはその先で、役割を持って組織の中に常駐し、指示を待たずに働き続けます。公式ブログはAutopilotを「persistent, proactive and personal agent（常駐し、先回りし、個人に寄り添うエージェント）」と呼びます。</p>
+<p>Autopilotはテナントの中に自分のID、記憶、コンピューター、ワークスペースを持ちます。メッセージセンターの告知では自分のアカウントとストレージとメールボックスを持つとも書かれています。現れる場所はTeams、Outlook、チャット、チャンネル、文書の中で、同僚のように@メンションで呼べます。作成はCopilotアプリのHome画面から行い、やり取りはTeams、Copilotアプリ、Outlookで続けます。組織の文脈の理解にはMicrosoft IQ（Work IQ）が使われます。</p>
+<figure>
+<svg viewBox="0 0 920 396" role="img" aria-label="Autopilotの仕組みを示すレイヤー図。上の仕事の場所、その下のAutopilot、最下層の統制の3層で構成される">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-accent"></path></marker></defs>
+<rect class="svg-box" x="10" y="8" width="900" height="88" rx="8"></rect>
+<text class="svg-title" x="34" y="46">仕事の場所</text>
+<text class="svg-body" x="34" y="76">Teams、Outlook、チャットとチャンネル、文書（@メンションで同僚のように呼べる）</text>
+<line class="svg-arrow" x1="460" y1="100" x2="460" y2="126"></line>
+<rect class="svg-box" x="10" y="130" width="900" height="118" rx="8"></rect>
+<text class="svg-title" x="34" y="168">Autopilot（テナントに常駐）</text>
+<text class="svg-body" x="34" y="198">自分のID、記憶、コンピューター、ワークスペースを持つ</text>
+<text class="svg-body" x="34" y="226">チャンネルの監視、フォローアップ、定期作業を、指示を待たずに続ける</text>
+<line class="svg-arrow" x1="460" y1="252" x2="460" y2="278"></line>
+<rect class="svg-box" x="10" y="282" width="900" height="106" rx="8"></rect>
+<text class="svg-title" x="34" y="320">統制の層</text>
+<text class="svg-body" x="34" y="350">Entra Agent IDと管理責任者、権限は責任者の範囲、監査ログ、支出ポリシー</text>
+<text class="svg-body" x="34" y="376">目標と境界は人が決める</text>
+</svg>
+<figcaption>図1：Autopilotの置き場所。仕事の場所に現れ、テナントの中で常駐し、統制の層の上で動く。</figcaption>
+</figure>
+<p class="source">出典：<a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/">公式ブログ（2026年9月25日）</a>、<a href="https://msmessagecenter.com/MC1557730/">メッセージセンター告知MC1557730（転載）</a></p>
+</section>
+
+<section aria-labelledby="behavior">
+<h2 id="behavior">2. どこまで自分で動き、どこで人に確認するのか</h2>
+<p>公式ブログが挙げる仕事は、Teamsチャンネルの監視、スレッドやメールへのフォローアップ、定期的に繰り返す作業、数日空けてプロジェクトを再開することです。例として、サプライヤーレビューの全工程が挙げられています。スケジュールと、締め切りから逆算した作業計画（workback plan）を作り、準備、会議、フォローアップ、関係者への進捗確認までを担います。</p>
+<p>境界もあります。Autopilotが利用者の代わりに行う作業は、その利用者の権限の範囲で動きます。目標と境界は人が決め、重要な操作の前に確認させるかどうかも利用者が選べます。一方で、メッセージセンターの告知は、結果に影響する操作は自動チェックで審査されるものの、一部の操作は個別の確認なしに進むことがあると明記しています。何でも確認を求める設計ではなく、無確認で進む範囲もゼロではありません。</p>
+<figure>
+<svg viewBox="0 0 920 190" role="img" aria-label="Autopilotの動き方。チャンネルやメールの変化をきっかけに作業を進め、重要な操作は設定に応じて確認し、経過と結果を知らせる">
+<defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-accent"></path></marker></defs>
+<rect class="svg-box" x="8" y="30" width="200" height="110" rx="8"></rect>
+<text class="svg-title" x="28" y="66">きっかけ</text>
+<text class="svg-body" x="28" y="96">チャンネルやメール</text>
+<text class="svg-body" x="28" y="120">の変化、定期の時刻</text>
+<line class="svg-arrow" style="marker-end:url(#arr3)" x1="212" y1="85" x2="238" y2="85"></line>
+<rect class="svg-box" x="242" y="30" width="200" height="110" rx="8"></rect>
+<text class="svg-title" x="262" y="66">作業を進める</text>
+<text class="svg-body" x="262" y="96">監視、フォローアップ</text>
+<text class="svg-body" x="262" y="120">会議や準備の手配</text>
+<line class="svg-arrow" style="marker-end:url(#arr3)" x1="446" y1="85" x2="472" y2="85"></line>
+<rect class="svg-box" x="476" y="30" width="200" height="110" rx="8"></rect>
+<text class="svg-title" x="496" y="66">確認の関門</text>
+<text class="svg-body" x="496" y="96">重要な操作は確認</text>
+<text class="svg-body" x="496" y="120">（設定による）</text>
+<line class="svg-arrow" style="marker-end:url(#arr3)" x1="680" y1="85" x2="706" y2="85"></line>
+<rect class="svg-box" x="710" y="30" width="202" height="110" rx="8"></rect>
+<text class="svg-title" x="730" y="66">知らせる</text>
+<text class="svg-body" x="730" y="96">経過と結果を報告し</text>
+<text class="svg-body" x="730" y="120">判断は人に残す</text>
+<text class="svg-body" x="8" y="172">一部の操作は、自動チェックを経て、個別の確認なしに進むことがある（告知の記載）</text>
+</svg>
+<figcaption>図2：Autopilotの動き方。確認の関門はあるが、すべての操作が止まるわけではない。</figcaption>
+</figure>
+<p class="source">出典：<a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/">公式ブログ（2026年9月25日）</a>、<a href="https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/">Microsoft Copilot Blog（2026年11月17日）</a>、<a href="https://msmessagecenter.com/MC1557730/">メッセージセンター告知MC1557730（転載）</a></p>
+</section>
+
+<section aria-labelledby="history">
+<h2 id="history">3. Scoutという前の名前と、OpenClawという出自</h2>
+<p>Autopilotは2026年6月2日、Build 2026で「Microsoft Scout」として発表されました。このときMicrosoftは常時稼働するエージェントのカテゴリ自体を「Autopilots」と名付け、Scoutをその第一号としました。Scoutはオープンソースのエージェント技術OpenClawを基盤にしていることを、Microsoft自身が発表で明記しています。当時のScoutはWindowsとmacOSのデスクトップ体験で、Frontierプログラムへの登録、Intuneポリシーの設定、管理者の同意手続きが必要で、利用にはGitHub Copilotのライセンスも要りました。</p>
+<p>2026年9月25日、ScoutはAutopilotへ改称され、クラウドで動く形になりました。新しいCopilotの3つの柱、Home、Code、Autopilotの一つです。なお、端末の初期設定を行うWindows Autopilotとは無関係で、同名の別製品です。</p>
+<div class="table-wrap" role="region" aria-label="ScoutとAutopilotの違いの表。横にスクロールできます" tabindex="0">
+<table>
+<caption>Scout（2026年6月）とAutopilot（2026年9月）の違い</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">Scout</th><th scope="col">Autopilot</th></tr></thead>
+<tbody>
+<tr><th scope="row">動く場所</th><td>WindowsとmacOSのデスクトップ</td><td>Microsoft 365のクラウド（Teams、Outlook、Copilot）</td></tr>
+<tr><th scope="row">位置づけ</th><td>カテゴリ「Autopilots」の第一号</td><td>新しいCopilotの3つの柱の一つ</td></tr>
+<tr><th scope="row">当時の利用条件</th><td>Frontier登録、Intuneポリシー、管理者の同意、GitHub Copilotライセンス</td><td>Copilotライセンス（責任者）とCopilot Creditsの従量課金</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source">出典：<a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/">Microsoft Copilot Blog「Introducing Microsoft Scout」（2026年6月2日）</a>、<a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/">公式ブログ（2026年9月25日）</a></p>
+</section>
+
+<section aria-labelledby="pricing">
+<h2 id="pricing">4. 料金は「定額ライセンス」と「従量課金」の二段構えです</h2>
+<h3>責任者に必要なのは、Copilotライセンスという定額部分</h3>
+<p>メッセージセンターの告知MC1557730は、Autopilotの責任者となる利用者（agentが割り当てられる accountable user）に、Microsoft 365 Copilotライセンスが必要だとしています。このライセンスは、MicrosoftがUSL（user subscription license、利用者サブスクリプションライセンス）と呼ぶ定額部分です。企業向けの掲載価格は1ユーザー月額30.00ドル（年払い）で、ChatとWord、Excel、PowerPoint、Outlook、TeamsでのCopilot、モデルの選択、Auto（依頼ごとにモデルと推論の深さを振り分ける既定のモード）が含まれます。前提として、Microsoft 365 E3やE5、F1やF3、Business系、Office 365 E3やE5など、対象のMicrosoft 365プランが要ります。Microsoft 365 E7にはCopilotライセンスが含まれます。中小企業向けにはCopilot Businessという別の定額ライセンスもありますが、Autopilotの責任者として使えるかは告知に明記がなく、未確認です。</p>
+<h3>Autopilotの実行は、Copilot Creditsの従量課金</h3>
+<p>Autopilotの実行はUSLには含まれず、UBB（usage-based billing、従量課金）でCopilot Creditsを消費します。Microsoft Learnのライセンス解説は、UBBの体験はCopilot Creditsを消費し、利用にはUSLが必要だとしています。企業向けでは、管理者がMicrosoft 365管理センターで支出ポリシーを作るまでUBBは有効にならず、それまでは請求されません。</p>
+<p>Copilot Creditsの単価は公表されています。従量では1クレジット0.01ドル、前払いのパックでは25,000クレジットで月額200ドル（年払い、1クレジットあたり0.008ドル）です。パックの未使用分は翌月へ繰り越せません。</p>
+<figure>
+<svg viewBox="0 0 920 268" role="img" aria-label="Autopilotの料金の流れ。前提のMicrosoft 365プラン、定額のCopilotライセンス、管理者の支出ポリシー、従量のCopilot Credits消費の順に進む">
+<defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-accent"></path></marker></defs>
+<rect class="svg-box" x="8" y="30" width="200" height="130" rx="8"></rect>
+<text class="svg-title" x="28" y="66">前提</text>
+<text class="svg-body" x="28" y="96">対象のMicrosoft 365</text>
+<text class="svg-body" x="28" y="122">プラン（E3/E5など）</text>
+<line class="svg-arrow" style="marker-end:url(#arr2)" x1="212" y1="95" x2="238" y2="95"></line>
+<rect class="svg-box" x="242" y="30" width="200" height="130" rx="8"></rect>
+<text class="svg-title" x="262" y="66">定額（USL）</text>
+<text class="svg-body" x="262" y="96">Copilotライセンス</text>
+<text class="svg-body" x="262" y="122">$30.00/月・年払い</text>
+<line class="svg-arrow" style="marker-end:url(#arr2)" x1="446" y1="95" x2="472" y2="95"></line>
+<rect class="svg-box" x="476" y="30" width="200" height="130" rx="8"></rect>
+<text class="svg-title" x="496" y="66">管理者の設定</text>
+<text class="svg-body" x="496" y="96">支出ポリシーを作成</text>
+<text class="svg-body" x="496" y="122">企業では既定オフ</text>
+<line class="svg-arrow" style="marker-end:url(#arr2)" x1="680" y1="95" x2="706" y2="95"></line>
+<rect class="svg-box" x="710" y="30" width="202" height="130" rx="8"></rect>
+<text class="svg-title" x="730" y="66">従量（UBB）</text>
+<text class="svg-body" x="730" y="96">Autopilotの実行</text>
+<text class="svg-body" x="730" y="122">Creditsを消費</text>
+<rect class="svg-box" x="8" y="186" width="904" height="58" rx="8"></rect>
+<text class="svg-body" x="28" y="222">Autopilotの消費量は未公表のため、月額はまだ見積もれない</text>
+</svg>
+<figcaption>図3：料金の流れ。定額ライセンスだけでは動かず、管理者の支出ポリシーを経て、実行分が従量課金される。</figcaption>
+</figure>
+<div class="table-wrap" role="region" aria-label="Autopilotを使うためのプランと料金の表。横にスクロールできます" tabindex="0">
+<table>
+<caption>Autopilotを使うためのプランと料金（2026年12月10日確認）</caption>
+<thead><tr><th scope="col">層</th><th scope="col">内容</th><th scope="col">価格・条件</th></tr></thead>
+<tbody>
+<tr><th scope="row">前提</th><td>対象のMicrosoft 365プラン</td><td>Microsoft 365 E3/E5/F1/F3、Business系、Office 365 E3/E5など。Microsoft 365 E7にはCopilotライセンスが含まれる</td></tr>
+<tr><th scope="row">定額（USL）</th><td>Copilotライセンス。Autopilotの責任者に必須</td><td>企業向けの掲載価格は1ユーザー月額30.00ドル（年払い）</td></tr>
+<tr><th scope="row">従量（UBB）</th><td>Autopilotの実行。Copilot Creditsを消費</td><td>1クレジット0.01ドル。前払いパックは25,000クレジットで月額200ドル（年払い）。管理者の支出ポリシーが必要</td></tr>
+<tr><th scope="row">未確認</th><td>Autopilot自体のクレジット消費量</td><td>一次資料に掲載なし。月額の目安は出せない</td></tr>
+</tbody>
+</table>
+</div>
+<h3>月額の目安は、まだ出せません</h3>
+<p>見積りに必要な「Autopilotが1時間、あるいは1件の作業で何クレジット消費するか」は、今回確認した一次資料のどこにも載っていませんでした。Copilot Studioには生成回答1回で2クレジットといったレート表がありますが、これは別の製品の料金表で、Autopilotには当てはめられません。単価は分かっても消費量が分からないため、月額の目安は未確認とします。</p>
+<p class="source">出典：<a href="https://msmessagecenter.com/MC1557730/">メッセージセンター告知MC1557730（転載）</a>、<a href="https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing">Microsoft Learn「USLとUBB」</a>、<a href="https://www.microsoft.com/en-us/copilot/pricing/enterprise">Microsoft Copilot価格ページ（企業向け）</a>、<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing">Microsoft Learn「License options for Microsoft Copilot」</a>、<a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/microsoft-365/Microsoft-Copilot-Studio-Licensing-Guide-June-2026-PUB.pdf">Microsoft Copilot Studio Licensing Guide（2026年6月）</a></p>
+</section>
+
+<section aria-labelledby="availability">
+<h2 id="availability">5. いま使えるのは、Frontier参加の米国顧客からです</h2>
+<p>2026年11月17日、Microsoft Ignite 2026に合わせて、AutopilotはFrontier Publicでの段階展開を始めました。告知では、当初は対象となる米国の顧客に限られ、一般提供の時期は別途知らせるとされています。同じ日に、HomeとOffice in Copilotは一般提供になりましたが、Autopilotはそこに含まれていません。</p>
+<p>Autopilotは既定でオフです。管理者が管理センターでアクセスを有効にし、Copilot Creditsの請求ポリシーを設定し、セキュリティグループへ割り当てる。この3つがそろわないと、利用者はAutopilotを作れません。有効化の24時間前には、管理者へ通知が届きます。</p>
+<p>日本については日本マイクロソフトの公式ブログが11月のFrontier展開を伝えています。ただし、日本のテナントが当初の対象に含まれるか、日本語対応の時期は公式には示されていません。告知が示す当初の対象は米国の顧客です。</p>
+<figure>
+<svg viewBox="0 0 920 208" role="img" aria-label="Autopilotの提供タイムライン。2026年6月にScout発表、9月にAutopilotへ改称、11月にFrontier Publicで段階展開、一般提供は時期未定">
+<line x1="30" y1="104" x2="890" y2="104" stroke="var(--line)" stroke-width="3"></line>
+<circle cx="70" cy="104" r="10" class="svg-accent"></circle>
+<circle cx="350" cy="104" r="10" class="svg-accent"></circle>
+<circle cx="630" cy="104" r="10" class="svg-accent"></circle>
+<circle cx="850" cy="104" r="10" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"></circle>
+<text class="svg-title" x="30" y="52">2026-06-02</text>
+<text class="svg-body" x="30" y="78">Scout発表（Build）</text>
+<text class="svg-title" x="290" y="140">2026-09-25</text>
+<text class="svg-body" x="290" y="166">Autopilotへ改称</text>
+<text class="svg-body" x="290" y="190">プライベートプレビュー</text>
+<text class="svg-title" x="560" y="52">2026-11-17</text>
+<text class="svg-body" x="560" y="78">Frontier Publicで段階展開</text>
+<text class="svg-title" x="770" y="140">一般提供</text>
+<text class="svg-body" x="790" y="166">時期は未定</text>
+</svg>
+<figcaption>図4：提供の流れ。発表から半年で先行展開まで進んだが、一般提供の時期は示されていない。</figcaption>
+</figure>
+<p class="source">出典：<a href="https://msmessagecenter.com/MC1557730/">メッセージセンター告知MC1557730（転載）</a>、<a href="https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/">Microsoft Copilot Blog（2026年11月17日）</a></p>
+</section>
+
+<section aria-labelledby="governance">
+<h2 id="governance">6. 管理者が握るのは、IDと権限と監査と支出です</h2>
+<p>各AutopilotにはMicrosoft Entra Agent IDが自動で発行され、名前の付いた管理責任者（manager）が置かれます。IT部門はアクセス範囲を絞ることができ、いつでも停止できます。サインインと操作はAutopilot自身の名前でログに残ります。告知は必須のコントロールとして、Entra Agent ID、隔離された実行環境（MXC）、Microsoft 365の監査ログとAgent 365のコスト管理を挙げています。推奨されるコントロールにはEntra ID Governance、条件付きアクセス、Global Secure Access、Purviewの情報漏えい防止と内部リスク管理、Defender XDRが並びます。</p>
+<p>プレビュー段階の制約も告知に書かれています。Autopilotの会話は現時点ではeDiscovery、保持、訴訟ホールドの対象外です。メモリはこのリリースでは常時オンで、Microsoft 365 Copilotのパーソナライズ設定は適用されません。データ保護と監査の機能には、プレビューとしての制限があります。</p>
+<figure>
+<svg viewBox="0 0 920 240" role="img" aria-label="Autopilotの統制の構造。管理責任者が置かれ、AutopilotにはEntra Agent IDが発行され、操作は自分の名前で記録され、IT部門は範囲の限定と停止ができる">
+<rect class="svg-box" x="10" y="20" width="270" height="110" rx="8"></rect>
+<text class="svg-title" x="30" y="58">管理責任者（manager）</text>
+<text class="svg-body" x="30" y="88">名前の付いた人が</text>
+<text class="svg-body" x="30" y="112">目標と境界を決める</text>
+<line class="svg-arrow" style="marker-end:url(#arr)" x1="284" y1="75" x2="316" y2="75"></line>
+<rect class="svg-box" x="320" y="20" width="280" height="110" rx="8"></rect>
+<text class="svg-title" x="340" y="58">Autopilot</text>
+<text class="svg-body" x="340" y="88">Entra Agent IDを自動発行</text>
+<text class="svg-body" x="340" y="112">隔離された実行環境で動く</text>
+<line class="svg-arrow" style="marker-end:url(#arr)" x1="604" y1="75" x2="636" y2="75"></line>
+<rect class="svg-box" x="640" y="20" width="270" height="110" rx="8"></rect>
+<text class="svg-title" x="660" y="58">記録と制御</text>
+<text class="svg-body" x="660" y="88">操作は自分の名前で記録</text>
+<text class="svg-body" x="660" y="112">範囲の限定と停止が可能</text>
+<rect class="svg-box" x="10" y="156" width="900" height="58" rx="8"></rect>
+<text class="svg-body" x="30" y="192">プレビューの制約：会話はeDiscoveryと保持の対象外、メモリは常時オン</text>
+</svg>
+<figcaption>図5：統制の構造。責任者の名前で置かれ、IDで識別され、記録と停止の手段が用意される。</figcaption>
+</figure>
+<p class="source">出典：<a href="https://msmessagecenter.com/MC1557730/">メッセージセンター告知MC1557730（転載）</a>、<a href="https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/">Microsoft Copilot Blog（2026年11月17日）</a></p>
+</section>
+
+<section aria-labelledby="design">
+<h2 id="design">7. なぜ「線」の姿をしているのか</h2>
+<p>Microsoft Designの記事（2026年11月24日）は、Autopilotのキャラクターデザインを説明しています。思想は「主人公は利用者で、AIは相棒」というもので、Clippyの系譜を引きます。姿は「線」を共通の視覚言語とし、考え中、検索中、メールを読んでいる最中といった状態を、形と動きで伝えます。会議を動かす前に相手へ確認する、といった挙動そのものが信頼を作る、という考え方です。機能や料金の判断材料ではありませんが、いま何をしているかが見えることは、常駐するエージェントの前提になります。この段落は、一次資料の事実ではなく記事の判断です。</p>
+<figure>
+<svg viewBox="0 0 920 120" role="img" aria-label="線の姿で状態を伝える考え方の概念図。考え中、検索中、メールを読んでいる最中、送信といった状態が、形と動きの違いで示される">
+<path d="M40 84 q 30 -44 60 0 t 60 0" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"></path>
+<text class="svg-body" x="40" y="34">考え中</text>
+<circle cx="330" cy="70" r="20" fill="none" stroke="var(--accent)" stroke-width="4"></circle>
+<line x1="345" y1="85" x2="362" y2="102" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"></line>
+<text class="svg-body" x="296" y="34">検索中</text>
+<rect x="540" y="50" width="72" height="48" rx="4" fill="none" stroke="var(--accent)" stroke-width="4"></rect>
+<path d="M540 54 L576 82 L612 54" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"></path>
+<text class="svg-body" x="512" y="34">メールを読んでいる最中</text>
+<path d="M760 84 L872 84 M848 62 L872 84 L848 106" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+<text class="svg-body" x="752" y="34">送信</text>
+</svg>
+<figcaption>図6：状態を伝える「線」の考え方の概念図（Microsoftの実際の造形ではない）。いま何をしているかが、言葉ではなく形と動きで分かる、という設計である。</figcaption>
+</figure>
+<p class="source">出典：<a href="https://msft.it/6014xpz4Q">Microsoft Design「The Art of Playing a Supporting Role」（2026年11月24日）</a></p>
+</section>
+
+<section aria-labelledby="decision">
+<h2 id="decision">自分の組織なら、どう判断するか</h2>
+<p>Microsoft 365の統制、Entra IDやPurviewや監査をすでに運用している組織なら、Frontierで小さく試す価値はあります。社内の継続業務から始め、権限の範囲と支出ポリシーを先に決めるのが順序です。一方で、一般提供の前で、当初の対象は米国に限られ、従量の消費量も公表されていません。日本での提供条件が見えるまでは、本番の継続業務を載せる判断は急がない方がよい、というのがこの記事の結論です。</p>
+<p>要点を3つに絞ります。Autopilotは、役割を持って常駐する同僚型のエージェントです。料金は、責任者のCopilotライセンス（定額）と、実行分のCopilot Credits（従量）の二段構えです。提供はFrontierでの段階展開中で、一般提供と日本の条件は未定です。</p>
+</section>
+
+<section class="references" aria-labelledby="sources">
+<h2 id="sources">出典と確認範囲</h2>
+<p>確認日は2026年12月10日です。実機での動作確認はしていません。</p>
+<ul>
+<li><a href="https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/">公式ブログ「Introducing the new Copilot with Home, Code and Autopilot」（The Official Microsoft Blog、2026年9月25日）</a>。Autopilotの定義、できること、USLとUBBの区分。</li>
+<li><a href="https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/">Microsoft Copilot Blog「Copilot at Microsoft Ignite: Expanding what's possible with intelligence built for work」（2026年11月17日）</a>。Frontierへの展開開始、Entra Agent IDと管理責任者、監査。</li>
+<li><a href="https://msmessagecenter.com/MC1557730/">メッセージセンター告知MC1557730「Autopilot availability in Frontier」（2026年11月17日、転載）</a>。展開日程、当初は米国の顧客に限定、責任者のライセンス要件、管理者の有効化手順、必須と推奨のコントロール、プレビューの制約。</li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/plan/user-subscription-license-usage-based-billing">Microsoft Learn「Understanding the user subscription license (USL) and usage-based billing (UBB)」</a>。UBBの体験はCopilot Creditsを消費し、USLが必要であること。</li>
+<li><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416">Microsoft Copilot Blog「Evolution of the Copilot pricing model」（2026年9月25日）</a>。支出ポリシー、企業向けでは管理者がポリシーを作るまで請求されないこと。</li>
+<li><a href="https://www.microsoft.com/en-us/copilot/pricing/enterprise">Microsoft Copilot価格ページ（企業向け）</a>。Copilotライセンスの掲載価格は1ユーザー月額30.00ドル（年払い）。</li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-licensing">Microsoft Learn「License options for Microsoft Copilot」</a>。Copilotライセンスの前提となるMicrosoft 365プラン。</li>
+<li><a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/microsoft-365/Microsoft-Copilot-Studio-Licensing-Guide-June-2026-PUB.pdf">Microsoft Copilot Studio Licensing Guide（2026年6月）</a>。Copilot Creditsの単価、従量1クレジット0.01ドル、パックは25,000クレジットで月額200ドル。</li>
+<li><a href="https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/">Microsoft Copilot Blog「Introducing Microsoft Scout: Your always-on personal agent」（2026年6月2日）</a>。カテゴリ「Autopilots」の新設、Scoutの発表、OpenClawの採用。</li>
+<li><a href="https://msft.it/6014xpz4Q">Microsoft Design「The Art of Playing a Supporting Role」（2026年11月24日）</a>。キャラクターデザインの考え方。</li>
+</ul>
+<div class="unknown">
+<p><strong>未確認のまま残した点：</strong>Autopilot自体のクレジット消費量（作業あたり、時間あたり）。一般提供の時期。日本のテナントでの提供時期と日本語対応。Copilot BusinessライセンスがAutopilotの責任者の要件を満たすか。個人向けプランでの提供の有無。</p>
+</div>
+<p class="footnote">このページはMicrosoft公式情報の要約であり、Microsoftの公式記事ではありません。提供条件と価格は変更される可能性があります。</p>
+</section>
+</main>
+</div>
+</body>
+</html>
