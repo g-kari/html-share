@@ -31,6 +31,12 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:#fff}.page{max-width:none;padding:0}.article{box-shadow:none;padding:0}.site-nav,.skip{display:none}a{color:inherit}}
 </style>
+  <!-- html-share: social metadata -->
+
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <a class="skip" href="#article">本文へ移動</a>
@@ -39,12 +45,12 @@
 <main id="article" class="article">
 <header>
 <span class="flag">解説</span>
-<p class="meta">発表：2026年9月25日（Microsoft公式ブログ）／ Frontier展開開始：2026年11月17日<br>確認：2026年12月10日（一次資料）</p>
+<p class="meta">発表：2026年9月25日（Microsoft公式ブログ）／ <a class="gloss" href="/glossary#term-frontier-program" title="Microsoftの先行提供プログラム。参加組織は、新しいCopilot機能を一般提供より前に試し、フィードバックを返せる。提供は段階的に広がる。">Frontier</a>展開開始：2026年11月17日<br>確認：2026年12月10日（一次資料）</p>
 <h1>Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理</h1>
-<p class="lead">AutopilotはMicrosoft Copilotの自律型エージェントです。名前と役割と目標を与えると、利用者が操作していない間もMicrosoft 365の中で仕事を進め続けます。この記事では、Autopilotに何ができ、どのプランでいくらかかり、いま誰が使えるのかを、Microsoftの公式発表、製品ドキュメント、価格ページで確かめて整理します。対象はMicrosoft 365を業務で使う組織の管理者と利用者です。</p>
+<p class="lead"><a class="gloss" href="/glossary#term-autopilot" title="Microsoft Copilotの自律型エージェント。名前と役割と目標を与えると、TeamsやOutlookの中で常駐し、指示を待たずに仕事を進め続ける。2026年9月に発表され、当初はScoutという名前だった。">Autopilot</a>はMicrosoft Copilotの自律型エージェントです。名前と役割と目標を与えると、利用者が操作していない間もMicrosoft 365の中で仕事を進め続けます。この記事では、Autopilotに何ができ、どのプランでいくらかかり、いま誰が使えるのかを、Microsoftの公式発表、製品ドキュメント、価格ページで確かめて整理します。対象はMicrosoft 365を業務で使う組織の管理者と利用者です。</p>
 <p>確認範囲は2026年12月10日時点の一次資料で、実機での動作確認はしていません。Autopilot自体のクレジット消費量、日本のテナントでの提供時期、日本語対応の時期は、公式資料で確認できなかったため「未確認」と書きます。</p>
 <div class="takeaway">
-<p><strong>要点：</strong>使うには責任者となる利用者にMicrosoft Copilotライセンス（定額）が必要で、Autopilotの実行はCopilot Creditsの従量課金です。クレジットの単価は公表されていますが、Autopilotがどれだけ消費するかは公表されておらず、月額はまだ見積もれません。</p>
+<p><strong>要点：</strong>使うには責任者となる利用者にMicrosoft Copilotライセンス（定額）が必要で、Autopilotの実行は<a class="gloss" href="/glossary#term-copilot-credits" title="MicrosoftのAI機能の従量課金で消費される単位。従量では1クレジット0.01ドル、前払いパックでは25,000クレジットで月額200ドル（2026年12月確認）。製品ごとに消費量のレートが決まる。">Copilot Credits</a>の<a class="gloss" href="/glossary#term-ubb" title="MicrosoftのAI機能の従量課金の考え方。使った分だけCopilot Creditsを消費して請求される。定額のUSLと対になり、企業向けでは管理者の支出ポリシーがないと有効にならない。">従量課金</a>です。クレジットの単価は公表されていますが、Autopilotがどれだけ消費するかは公表されておらず、月額はまだ見積もれません。</p>
 <p>提供はFrontierプログラム参加組織への段階展開中で、当初は米国の対象顧客のみです。一般提供の時期は決まっていません。</p>
 </div>
 <nav class="toc" aria-label="この記事の目次">
@@ -66,7 +72,7 @@
 <section aria-labelledby="difference">
 <h2 id="difference">1. 「頼んだ仕事を終わらせるAI」と「常駐する同僚」は別物です</h2>
 <p>CopilotのChatは聞かれたことに答えます。Coworkは頼まれた仕事を最後まで仕上げます。Autopilotはその先で、役割を持って組織の中に常駐し、指示を待たずに働き続けます。公式ブログはAutopilotを「persistent, proactive and personal agent（常駐し、先回りし、個人に寄り添うエージェント）」と呼びます。</p>
-<p>Autopilotはテナントの中に自分のID、記憶、コンピューター、ワークスペースを持ちます。メッセージセンターの告知では自分のアカウントとストレージとメールボックスを持つとも書かれています。現れる場所はTeams、Outlook、チャット、チャンネル、文書の中で、同僚のように@メンションで呼べます。作成はCopilotアプリのHome画面から行い、やり取りはTeams、Copilotアプリ、Outlookで続けます。組織の文脈の理解にはMicrosoft IQ（Work IQ）が使われます。</p>
+<p>Autopilotはテナントの中に自分のID、記憶、コンピューター、ワークスペースを持ちます。メッセージセンターの告知では自分のアカウントとストレージとメールボックスを持つとも書かれています。現れる場所はTeams、Outlook、チャット、チャンネル、文書の中で、同僚のように@メンションで呼べます。作成はCopilotアプリのHome画面から行い、やり取りはTeams、Copilotアプリ、Outlookで続けます。組織の文脈の理解には<a class="gloss" href="/glossary#term-work-iq" title="Microsoft 365の仕事の文脈をCopilotが理解するための仕組みの総称。人、コンテンツ、記憶、業務知識、推論を組み合わせ、利用者の仕事に沿った応答や作業を支える。">Microsoft IQ</a>（Work IQ）が使われます。</p>
 <figure>
 <svg viewBox="0 0 920 396" role="img" aria-label="Autopilotの仕組みを示すレイヤー図。上の仕事の場所、その下のAutopilot、最下層の統制の3層で構成される">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-accent"></path></marker></defs>
@@ -124,7 +130,7 @@
 
 <section aria-labelledby="history">
 <h2 id="history">3. Scoutという前の名前と、OpenClawという出自</h2>
-<p>Autopilotは2026年6月2日、Build 2026で「Microsoft Scout」として発表されました。このときMicrosoftは常時稼働するエージェントのカテゴリ自体を「Autopilots」と名付け、Scoutをその第一号としました。Scoutはオープンソースのエージェント技術OpenClawを基盤にしていることを、Microsoft自身が発表で明記しています。当時のScoutはWindowsとmacOSのデスクトップ体験で、Frontierプログラムへの登録、Intuneポリシーの設定、管理者の同意手続きが必要で、利用にはGitHub Copilotのライセンスも要りました。</p>
+<p>Autopilotは2026年6月2日、Build 2026で「Microsoft Scout」として発表されました。このときMicrosoftは常時稼働するエージェントのカテゴリ自体を「Autopilots」と名付け、Scoutをその第一号としました。Scoutはオープンソースのエージェント技術<a class="gloss" href="/glossary#term-openclaw" title="オープンソースのエージェント技術。常時稼働する個人エージェントの基盤として知られ、Microsoft Scout（後のAutopilot）の基盤にも採用された。">OpenClaw</a>を基盤にしていることを、Microsoft自身が発表で明記しています。当時のScoutはWindowsとmacOSのデスクトップ体験で、Frontierプログラムへの登録、Intuneポリシーの設定、管理者の同意手続きが必要で、利用にはGitHub Copilotのライセンスも要りました。</p>
 <p>2026年9月25日、ScoutはAutopilotへ改称され、クラウドで動く形になりました。新しいCopilotの3つの柱、Home、Code、Autopilotの一つです。なお、端末の初期設定を行うWindows Autopilotとは無関係で、同名の別製品です。</p>
 <div class="table-wrap" role="region" aria-label="ScoutとAutopilotの違いの表。横にスクロールできます" tabindex="0">
 <table>
@@ -163,7 +169,7 @@
 <section aria-labelledby="pricing">
 <h2 id="pricing">4. 料金は「定額ライセンス」と「従量課金」の二段構えです</h2>
 <h3>責任者に必要なのは、Copilotライセンスという定額部分</h3>
-<p>メッセージセンターの告知MC1557730は、Autopilotの責任者となる利用者（agentが割り当てられる accountable user）に、Microsoft 365 Copilotライセンスが必要だとしています。このライセンスは、MicrosoftがUSL（user subscription license、利用者サブスクリプションライセンス）と呼ぶ定額部分です。企業向けの掲載価格は1ユーザー月額30.00ドル（年払い）で、ChatとWord、Excel、PowerPoint、Outlook、TeamsでのCopilot、モデルの選択、Auto（依頼ごとにモデルと推論の深さを振り分ける既定のモード）が含まれます。前提として、Microsoft 365 E3やE5、F1やF3、Business系、Office 365 E3やE5など、対象のMicrosoft 365プランが要ります。Microsoft 365 E7にはCopilotライセンスが含まれます。中小企業向けにはCopilot Businessという別の定額ライセンスもありますが、Autopilotの責任者として使えるかは告知に明記がなく、未確認です。</p>
+<p>メッセージセンターの告知MC1557730は、Autopilotの責任者となる利用者（agentが割り当てられる accountable user）に、Microsoft 365 Copilotライセンスが必要だとしています。このライセンスは、Microsoftが<a class="gloss" href="/glossary#term-usl" title="MicrosoftのAI機能の定額ライセンスの考え方。利用者ごとに契約するサブスクリプションで、Copilotライセンスがこれに当たる。従量課金のUBBと対になる。">USL</a>（user subscription license、利用者サブスクリプションライセンス）と呼ぶ定額部分です。企業向けの掲載価格は1ユーザー月額30.00ドル（年払い）で、ChatとWord、Excel、PowerPoint、Outlook、TeamsでのCopilot、モデルの選択、Auto（依頼ごとにモデルと推論の深さを振り分ける既定のモード）が含まれます。前提として、Microsoft 365 E3やE5、F1やF3、Business系、Office 365 E3やE5など、対象のMicrosoft 365プランが要ります。Microsoft 365 E7にはCopilotライセンスが含まれます。中小企業向けにはCopilot Businessという別の定額ライセンスもありますが、Autopilotの責任者として使えるかは告知に明記がなく、未確認です。</p>
 <h3>Autopilotの実行は、Copilot Creditsの従量課金</h3>
 <p>Autopilotの実行はUSLには含まれず、UBB（usage-based billing、従量課金）でCopilot Creditsを消費します。Microsoft Learnのライセンス解説は、UBBの体験はCopilot Creditsを消費し、利用にはUSLが必要だとしています。企業向けでは、管理者がMicrosoft 365管理センターで支出ポリシーを作るまでUBBは有効にならず、それまでは請求されません。</p>
 <p>Copilot Creditsの単価は公表されています。従量では1クレジット0.01ドル、前払いのパックでは25,000クレジットで月額200ドル（年払い、1クレジットあたり0.008ドル）です。パックの未使用分は翌月へ繰り越せません。</p>
@@ -240,7 +246,7 @@
 
 <section aria-labelledby="governance">
 <h2 id="governance">6. 管理者が握るのは、IDと権限と監査と支出です</h2>
-<p>各AutopilotにはMicrosoft Entra Agent IDが自動で発行され、名前の付いた管理責任者（manager）が置かれます。IT部門はアクセス範囲を絞ることができ、いつでも停止できます。サインインと操作はAutopilot自身の名前でログに残ります。告知は必須のコントロールとして、Entra Agent ID、隔離された実行環境（MXC）、Microsoft 365の監査ログとAgent 365のコスト管理を挙げています。推奨されるコントロールにはEntra ID Governance、条件付きアクセス、Global Secure Access、Purviewの情報漏えい防止と内部リスク管理、Defender XDRが並びます。</p>
+<p>各Autopilotには<a class="gloss" href="/glossary#term-entra-agent-id" title="Microsoft Entra IDがAIエージェントに発行するID。エージェントを人と同じように識別し、権限の管理や監査の対象にするために使われる。">Microsoft Entra Agent ID</a>が自動で発行され、名前の付いた管理責任者（manager）が置かれます。IT部門はアクセス範囲を絞ることができ、いつでも停止できます。サインインと操作はAutopilot自身の名前でログに残ります。告知は必須のコントロールとして、Entra Agent ID、隔離された実行環境（<a class="gloss" href="/glossary#term-microsoft-execution-container" title="Microsoftのエージェント実行基盤。エージェントを隔離された環境で動かし、組織のデータを守りながらツールやコードを実行させるために使われる。">MXC</a>）、Microsoft 365の監査ログとAgent 365のコスト管理を挙げています。推奨されるコントロールにはEntra ID Governance、条件付きアクセス、Global Secure Access、Purviewの情報漏えい防止と内部リスク管理、Defender XDRが並びます。</p>
 <p>プレビュー段階の制約も告知に書かれています。Autopilotの会話は現時点ではeDiscovery、保持、訴訟ホールドの対象外です。メモリはこのリリースでは常時オンで、Microsoft 365 Copilotのパーソナライズ設定は適用されません。データ保護と監査の機能には、プレビューとしての制限があります。</p>
 <figure>
 <svg viewBox="0 0 920 240" role="img" aria-label="Autopilotの統制の構造。管理責任者が置かれ、AutopilotにはEntra Agent IDが発行され、操作は自分の名前で記録され、IT部門は範囲の限定と停止ができる">
