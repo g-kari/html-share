@@ -7,24 +7,24 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 10 Dec 2026 02:12:21 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 04:23:10 GMT</lastBuildDate>
     <item>
       <title>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</title>
       <link>https://share.0g0.xyz/google-workspace-gemini-agent-minis</link>
       <guid isPermaLink="true">https://share.0g0.xyz/google-workspace-gemini-agent-minis</guid>
-      <description>2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、Personal minisとTeam minisの権限、送信前の承認、Google Cloudの外部モデルとの違い。</description>
-      <pubDate>Thu, 10 Dec 2026 02:12:21 GMT</pubDate>
+      <description>2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、minisとの違い、MCPコネクタとパートナープラグイン、権限・承認の確認点。</description>
+      <pubDate>Thu, 10 Dec 2026 04:23:10 GMT</pubDate>
       <dcterms:created>2026-12-10T02:12:21.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T02:12:21.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-10T04:23:10.000Z</dcterms:modified>
     </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 10 Dec 2026 01:02:12 GMT</pubDate>
+      <pubDate>Thu, 10 Dec 2026 02:15:10 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T01:02:12.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-10T02:15:10.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第12号（2026年12月10日）：NGINX Gateway Fabric の特権昇格・コード実行（8.8）と Node.js の TLS・HTTP/2 の欠陥（7.5）</title>
