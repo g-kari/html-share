@@ -1518,6 +1518,22 @@
       "description": "Gemini agent向けに、サービス提供元がMCPコネクタと、そのサービスで仕事を進めるための手順を組み合わせたもの。",
       "id": "gemini-partner-plugin",
       "term": "パートナープラグイン"
+    },
+    {
+      "aliases": [],
+      "category": "開発・運用",
+      "description": "ソースコードを調べたツールが、指摘内容やファイル名、行番号を共通の形式で渡すための規格。",
+      "id": "sarif",
+      "term": "SARIF"
+    },
+    {
+      "aliases": [
+        "LLM量子化"
+      ],
+      "category": "AI基盤",
+      "description": "モデル内部の数値を少ないビットで表して、保存容量や実行時の負荷を抑える方法。精度への影響は方式や用途によって変わります。",
+      "id": "llm-quantization",
+      "term": "量子化"
     }
   ],
   "version": 1
