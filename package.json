@@ -22,6 +22,6 @@
     "terser": "5.51.4"
   },
   "devDependencies": {
-    "jsdom": "31.0.1"
+    "jsdom": "31.1.0"
   }
 }
