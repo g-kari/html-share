@@ -12,7 +12,7 @@
     "build:deploy": "node scripts/prepare-deploy-history.mjs && npm run build"
   },
   "dependencies": {
-    "@animate-ui/react": "2.4.6",
+    "@animate-ui/react": "2.5.1",
     "entities": "9.0.0",
     "esbuild": "0.28.2",
     "motion": "14.14.0",
