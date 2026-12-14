@@ -2,6 +2,24 @@
  "terms": [
   {
    "aliases": [
+    "リモートコード実行"
+   ],
+   "category": "脆弱性情報",
+   "description": "外部の相手が、端末やサーバー上で意図しないコードを実行させられる問題。単にアプリが落ちるだけでは、コード実行が可能だとは判断できません。",
+   "id": "rce",
+   "term": "RCE"
+  },
+  {
+   "aliases": [
+    "Project Phoenix"
+   ],
+   "category": "土台の技術",
+   "description": "DiscordがRustで作り直した公式アプリ。2026年12月にデスクトップとモバイルで先行アクセスが始まりました。",
+   "id": "discord-phoenix",
+   "term": "Discord Phoenix"
+  },
+  {
+   "aliases": [
     "Cloudflareの新CLI",
     "Cloudflareコマンドラインツール"
    ],
