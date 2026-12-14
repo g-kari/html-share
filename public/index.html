@@ -119,14 +119,14 @@
       <p><a class="rss" href="/feed.xml">RSSで新規公開・更新を購読</a></p>
       <p><a class="rss" href="/glossary">用語集</a> — 記事に出てくる専門用語の短い説明</p>
       <p><a class="rss" href="/vulnerabilities-feed.xml">脆弱性レポート 更新RSSを購読</a> · <a class="rss" href="/security-incidents-feed.xml">漏洩・セキュリティ事案レポート 更新RSSを購読</a> · <a class="rss" href="/emergency-maintenance-feed.xml">緊急メンテナンス続報 更新RSSを購読</a></p>
-      <p class="count">125 pages</p>
+      <p class="count">126 pages</p>
     </header>
     <div id="site-guide-fallback" class="site-guide" aria-label="ページの探し方と購読">
       <details class="guide-item" data-guide-section="reports"><summary>よく読むレポートへ</summary><div><p>更新を追いたいページを直接開けます。</p><ul><li><a href="/technology-updates">技術アップデート</a></li><li><a href="/vulnerabilities">重要な脆弱性</a></li><li><a href="/security-incidents">情報流出・セキュリティ事案</a></li><li><a href="/emergency-maintenance-2026-11">緊急メンテナンス続報</a></li></ul></div></details>
       <details class="guide-item" data-guide-section="search"><summary>本文まで探す・更新を受け取る</summary><div><p>下の検索はスペース区切りのAND検索です。RSSは申込みなしで購読アプリに追加できます。</p><ul><li><a href="#site-search">本文を検索する</a></li><li><a href="/feed.xml">全ページの更新RSS</a></li><li><a href="/vulnerabilities-feed.xml">脆弱性の更新RSS</a></li><li><a href="/security-incidents-feed.xml">事案の更新RSS</a></li><li><a href="/emergency-maintenance-feed.xml">緊急メンテナンスの更新RSS</a></li></ul></div></details>
     </div>
     <div id="site-guide-enhanced" aria-label="ページの探し方と購読" hidden></div>
-    <form id="site-search" class="search" role="search" data-index="/assets/search/index-2accab9524e3dc08.json" hidden>
+    <form id="site-search" class="search" role="search" data-index="/assets/search/index-9edaa5111f6c7f73.json" hidden>
       <label for="search-query">タイトル・本文を検索</label>
       <div class="search-controls">
         <input id="search-query" name="q" type="search" placeholder="例：Cloudflare 日本語" maxlength="200" enterkeyhint="search" autocomplete="off" aria-describedby="search-help search-status">
@@ -142,6 +142,22 @@
     <section id="page-list" class="grid" aria-label="共有ページ一覧">
 
       <article class="card">
+        <a href="/discord-phoenix-rce-fact-check">
+          <h2>DiscordのRust版にRCE？ Phoenixで確認できたこと</h2>
+          <p>Discord公式のRust版「Phoenix」は先行配布中です。Phoenix本体のRCEは公開資料では未確認。別のDiscord関連の脆弱性と、自分の端末で確認する手順を整理します。</p>
+          <code>/discord-phoenix-rce-fact-check</code>
+        </a>
+      </article>
+
+      <article class="card">
+        <a href="/glossary">
+          <h2>用語集：HTML Shareの記事に出てくる専門用語</h2>
+          <p>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</p>
+          <code>/glossary</code>
+        </a>
+      </article>
+
+      <article class="card">
         <a href="/cve-watch-2026-12-13">
           <h2>CVE監視 第13号（2026年12月13日）：PHP の未認証コード実行2件（CVSS 9.2）に Metasploit モジュール公開、修正は 8.2.35／8.3.36／8.4.27／8.5.12</h2>
           <p>PHP 本体の未認証コード実行2件（CVE-2026-109618、CVE-2026-109619。いずれも CVSS 9.2、CISA KEV 掲載）に Metasploit モジュールが公開された。対象版・修正版・成立条件と、更新できない場合の設定緩和を公式アドバイザリ原文で整理した第13号。</p>
@@ -154,14 +170,6 @@
           <h2>WebアプリのAIペンテスト｜OSS比較と診断の見方</h2>
           <p>一般的なWebアプリのAIペンテストを、架空の通販サイトのログインと注文履歴を例に解説。公開基盤の実力と実測、ARTEXの観測、コード監査との違いを区別します。</p>
           <code>/ai-pentest-oss-guide</code>
-        </a>
-      </article>
-
-      <article class="card">
-        <a href="/glossary">
-          <h2>用語集：HTML Shareの記事に出てくる専門用語</h2>
-          <p>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</p>
-          <code>/glossary</code>
         </a>
       </article>
 
