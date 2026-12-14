@@ -87,6 +87,7 @@
 <li><a href="#announced">公式の発表とRCE情報</a></li>
 <li><a href="#products">別件のCVEとの違い</a></li>
 <li><a href="#check">端末の確認手順</a></li>
+<li><a href="#public-channel-search" data-copy="toc">公開投稿がウェブ検索に出る条件</a></li>
 </ul></nav>
 <section class="ph-section" aria-labelledby="announced">
 <h2 id="announced" data-copy="title1">Rust版は公式。Phoenix本体のRCEは未確認</h2>
@@ -134,6 +135,26 @@
   </figure>
 </div>
 <p data-copy="close" class="ph-after">新しい報告を判断するときは、対象の製品名、影響するビルド、公式または発見者の公開資料を確認します。その三つが結び付くまでは、SNSの投稿だけで影響範囲を決めないでください。</p>
+</section>
+<section class="ph-section" aria-labelledby="public-channel-search">
+<h2 id="public-channel-search" data-copy="title">別件：Discordの公開投稿がウェブ検索に出る条件</h2>
+<div class="ph-split">
+<div>
+<p data-copy="intro">これはDiscordの公開設定の変更で、Phoenixの脆弱性ではありません。2026年12月15日の規約改定後、管理者が選んだ公開チャンネルの新しい投稿の一部が、順次Googleなどの検索結果に出ることがあります。対象はサーバー自体が「発見対象」に設定されている場合に限られます。 <span class="ph-ref">（<a href="https://discord.com/safety/important-policy-updates">Discordの規約改定告知</a>）</span></p>
+<p data-copy="scope">DM、非公開サーバー、非公開チャンネル、閲覧者をロールで制限したチャンネルは対象外です。ウェブに載る投稿にはユーザー名やアバターは付きませんが、本文に書いた情報は残ります。投稿前にチャンネル上部の「発見対象」ラベルを見てください。ただし、ラベルがあっても要約だけが対象の場合があります。</p>
+<p><strong data-copy="controlTitle">検索に載せたくない場合</strong></p>
+<ol class="ph-list">
+<li data-copy="navigate">PCのDiscordアプリかブラウザ版で、ユーザー設定 → データ＆プライバシーを開きます。</li>
+<li data-copy="toggle">「ウェブページで発見対象チャンネルのメッセージコンテンツを表示」をオフにします。変更はスマホを含むアカウント全体に適用されます。</li>
+</ol>
+</div>
+<figure class="ph-figure">
+<img src="/assets/discord-phoenix-web-search-v1.webp" width="1080" height="720" alt="対象の公開投稿はウェブ検索に出ることがあり、DMや非公開チャンネルはこの機能の対象外と対比した図。" decoding="async" loading="lazy">
+<figcaption data-copy="caption">すべての公開投稿が対象になるわけではありません。DMや非公開チャンネルは、この機能ではウェブ検索に載りません。</figcaption>
+</figure>
+</div>
+<p class="ph-after" data-copy="past">検索に載る対象かどうかは、投稿を送った時点の設定で決まります。機能開始後にオンのまま送った対象投稿には、後からオフにしても効きません。すでに掲載された投稿をDiscordのウェブページから消すには、元の投稿を個別に削除します。検索結果のコピーが消えるまでには時間がかかる場合があります。 <span class="ph-ref">（<a href="https://support.discord.com/hc/ja/articles/44302319454359">Discord公式の設定ガイド</a>）</span></p>
+<p data-copy="summary">この設定で止められるのは個々の投稿のウェブ表示です。公開チャンネルの会話をまとめた「チャンネル要約」は別の機能です。</p>
 </section>
 <footer class="ph-sources" aria-labelledby="sources">
 <h2 id="sources" data-copy="references">一次資料</h2>
