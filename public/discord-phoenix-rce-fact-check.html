@@ -65,6 +65,12 @@
 @media print{.sitebar,.ph-skip,nav.toc{display:none!important}.ph-section{break-inside:auto}.ph-figure,tr{break-inside:avoid}.ph-wrap{max-width:none}}
 </style>
 <script type="module" src="/assets/site.js"></script>
+  <!-- html-share: social metadata -->
+
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <a class="ph-skip" href="#article">本文へ</a>
@@ -75,7 +81,7 @@
 <p class="kicker">セキュリティ / 事実確認</p>
 <h1 data-copy="title">DiscordのRust版にRCE？ Phoenixで確認できたこと</h1>
 <p class="ph-meta"><time datetime="2026-12-14">2026年12月14日</time> 確認</p>
-<p data-copy="summary" class="ph-conclusion">Discord公式のRust版「Phoenix」は先行配布中です。Phoenix本体のRCEは公開資料では未確認。別のDiscord関連の脆弱性と、自分の端末で確認する手順を整理します。</p>
+<p data-copy="summary" class="ph-conclusion">Discord公式のRust版「Phoenix」は先行配布中です。Phoenix本体の<a class="gloss" href="/glossary#term-rce" title="外部の相手が、端末やサーバー上で意図しないコードを実行させられる問題。単にアプリが落ちるだけでは、コード実行が可能だとは判断できません。">RCE</a>は公開資料では未確認。別のDiscord関連の脆弱性と、自分の端末で確認する手順を整理します。</p>
 </header>
 <nav class="toc" aria-label="目次"><ul>
 <li><a href="#announced">公式の発表とRCE情報</a></li>
@@ -86,9 +92,9 @@
 <h2 id="announced" data-copy="title1">Rust版は公式。Phoenix本体のRCEは未確認</h2>
 <div class="ph-split">
 <div>
-<p data-copy="lead">DiscordがRustで作り直した公式アプリが、Discord Phoenixです。Discordは12月11日（日本時間）、Nitro会員向けの先行アクセス開始を告知しました。一部の非Nitro利用者にも試験配布する方針です。対象はWindows、macOS、Linux、iOS、Androidで、この先行アクセスにブラウザ版は含まれません。 <span class="ph-ref">（<a href="https://discord.com/announcements/889960284020699156/1580724934261481522">公式発表</a> / <a href="https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access">対象端末</a>）</span></p>
+<p data-copy="lead">DiscordがRustで作り直した公式アプリが、<a class="gloss" href="/glossary#term-discord-phoenix" title="DiscordがRustで作り直した公式アプリ。2026年12月にデスクトップとモバイルで先行アクセスが始まりました。">Discord Phoenix</a>です。Discordは12月11日（日本時間）、Nitro会員向けの先行アクセス開始を告知しました。一部の非Nitro利用者にも試験配布する方針です。対象はWindows、macOS、Linux、iOS、Androidで、この先行アクセスにブラウザ版は含まれません。 <span class="ph-ref">（<a href="https://discord.com/announcements/889960284020699156/1580724934261481522">公式発表</a> / <a href="https://support.discord.com/hc/en-us/articles/45653406599575-How-to-Try-Discord-Phoenix-with-Nitro-Early-Access">対象端末</a>）</span></p>
 <p data-copy="rce">RCE（リモートコード実行）は、外部の相手が端末やサーバーに意図しないプログラムを実行させられる問題です。アプリがクラッシュしたという報告だけで、RCEとは判断できません。</p>
-<p data-copy="evidence">2026年12月14日（日本時間）にDiscordの公式告知と、CVE・GitHubで公開された脆弱性情報を照合しました。今回の情報をPhoenix本体のRCEと結び付ける公開資料は見つかりませんでした。影響するOS・ビルド、利用者の操作が必要かどうか、修正版、実際の悪用は未確認です。未確認は「安全」と同じではありません。 <span class="ph-ref">（<a href="https://discord.com/security">Discordの報告窓口</a>）</span></p>
+<p data-copy="evidence">2026年12月14日（日本時間）にDiscordの公式告知と、<a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>・GitHubで公開された脆弱性情報を照合しました。今回の情報をPhoenix本体のRCEと結び付ける公開資料は見つかりませんでした。影響するOS・ビルド、利用者の操作が必要かどうか、修正版、実際の悪用は未確認です。未確認は「安全」と同じではありません。 <span class="ph-ref">（<a href="https://discord.com/security">Discordの報告窓口</a>）</span></p>
 <p data-copy="x_note">Xで見つかった12月11日付の投稿は、PhoenixがDMなどを端末内に暗号化せずに保存するという指摘でした。確認できたのは公開引用の範囲です。端末内に置かれるデータの話で、外部からコードを実行できるという報告ではありません。保存されるデータの範囲、影響ビルド、修正の有無は未確認です。 <span class="ph-ref">（<a href="https://x.com/GetHoneGG/status/2131389102092091489">Xの投稿</a>）</span></p>
 </div>
 <figure class="ph-figure">

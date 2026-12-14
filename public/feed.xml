@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Sun, 13 Dec 2026 00:51:40 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 05:26:07 GMT</lastBuildDate>
+    <item>
+      <title>DiscordのRust版にRCE？ Phoenixで確認できたこと</title>
+      <link>https://share.0g0.xyz/discord-phoenix-rce-fact-check</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/discord-phoenix-rce-fact-check</guid>
+      <description>Discord公式のRust版「Phoenix」は先行配布中です。Phoenix本体のRCEは公開資料では未確認。別のDiscord関連の脆弱性と、自分の端末で確認する手順を整理します。</description>
+      <pubDate>Mon, 14 Dec 2026 05:26:07 GMT</pubDate>
+      <dcterms:created>2026-12-14T05:26:07.000Z</dcterms:created>
+      <dcterms:modified>2026-12-14T05:26:07.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Sun, 13 Dec 2026 00:59:26 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-13T00:59:26.000Z</dcterms:modified>
+    </item>
     <item>
       <title>CVE監視 第13号（2026年12月13日）：PHP の未認証コード実行2件（CVSS 9.2）に Metasploit モジュール公開、修正は 8.2.35／8.3.36／8.4.27／8.5.12</title>
       <link>https://share.0g0.xyz/cve-watch-2026-12-13</link>
@@ -25,15 +43,6 @@
       <pubDate>Thu, 10 Dec 2026 14:47:53 GMT</pubDate>
       <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
       <dcterms:modified>2026-12-10T14:47:53.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 10 Dec 2026 11:16:10 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T11:16:10.000Z</dcterms:modified>
     </item>
     <item>
       <title>Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理</title>
