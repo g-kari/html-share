@@ -286,10 +286,20 @@
       "published": "2026-12-10T00:54:05.000Z",
       "updated": "2026-12-10T00:57:05.000Z"
     },
+    "cve-watch-2026-12-13.html": {
+      "fingerprint": "77732d918037d9813b62a45f27afe260446c7100b4ceb25953d710f366b0a91e",
+      "published": "2026-12-13T00:51:40.000Z",
+      "updated": "2026-12-13T00:51:40.000Z"
+    },
     "devsecops-oss.html": {
       "fingerprint": "7f317107f631f85865de795313404d4abc4cdce28fd3fea2dc40f7832d835d9e",
       "published": "2026-11-05T03:13:34.000Z",
       "updated": "2026-11-05T05:54:35.000Z"
+    },
+    "discord-phoenix-rce-fact-check.html": {
+      "fingerprint": "87511e9779f6e3dd7e4f0d08f73cdf12418e324a5c54ee39617d9d861fc70b99",
+      "published": "2026-12-14T05:26:07.000Z",
+      "updated": "2026-12-14T05:51:32.000Z"
     },
     "dsh-ollama-cloud.html": {
       "fingerprint": "3983f85f4dcd9c0003b95314b5cf3f61cb575448be472d6acd3c4db40f4351ae",
@@ -357,9 +367,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "32e693200db244634b8882cfd127171832f0c20f1d81282b9ef20c491034ea33",
+      "fingerprint": "7c789567856fb6937f555c370f385e47dc0411e32181c2a27e21ac71677abc01",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-10T11:16:10.000Z"
+      "updated": "2026-12-14T05:29:20.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",

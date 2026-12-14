@@ -174,7 +174,7 @@
       <header class="intro">
         <p class="dateline">公開資料の確認日：<time datetime="2026-10-22">2026年10月22日</time></p>
         <h1>PHP2Shellの修正状況と<br>追加不具合の読み分け</h1>
-        <p class="lead">既知2件は修正済み。追加のRCE報告と不具合は、条件・確度を分けて確認します。</p>
+        <p class="lead">既知2件は修正済み。追加の<a class="gloss" href="/glossary#term-rce" title="外部の相手が、端末やサーバー上で意図しないコードを実行させられる問題。単にアプリが落ちるだけでは、コード実行が可能だとは判断できません。">RCE</a>報告と不具合は、条件・確度を分けて確認します。</p>
         <p class="note"><strong>訂正・追記：</strong>初版は追加のRCE報告を取りこぼしていました。該当節を追加し、結論を訂正します。<a class="footnote" href="#src-jackalsyn">[13]</a></p>
         <div class="conclusion">
           <p><strong>PHP2Shellの既知2CVEは、PHP 8.2.35・8.3.36・8.4.27・8.5.12で修正されています。</strong>一方、追加のRCE・不具合報告も確認しています。<a class="footnote" href="#src-jackalsyn">[13]</a><a class="footnote" href="#src-php">[1]</a><a class="footnote" href="#src-24488">[4]</a><a class="footnote" href="#src-24492">[6]</a><a class="footnote" href="#src-24493">[7]</a></p>
@@ -214,7 +214,7 @@
         </figure>
         <ul>
           <li><strong>確認できたこと：</strong>既知2CVEの修正版が公開され、追加のSimpleXML二重解放には再現・検証の記録があります。</li>
-          <li><strong>判定が残ること：</strong>OOMやセッションの報告は、調査時点でトリアージ待ちです。報告の存在と、セキュリティ上の影響確定は別です。</li>
+          <li><strong>判定が残ること：</strong><a class="gloss" href="/glossary#term-out-of-memory-error" title="プログラムが必要なメモリを確保できなくなる状態。確保の失敗をきっかけに処理の中断や異常終了が起き、その過程の不整合が別の不具合につながることがある。">OOM</a>やセッションの報告は、調査時点でトリアージ待ちです。報告の存在と、セキュリティ上の影響確定は別です。</li>
           <li><strong>確認が残ること：</strong>追加記事に対応する独立した第三者再現、公式認定、追加CVE・追加リリースは今回未確認です。<a class="footnote" href="#src-advisories">[17]</a></li>
         </ul>
         <details>
