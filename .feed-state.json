@@ -126,6 +126,11 @@
       "published": "2026-10-13T06:12:48.000Z",
       "updated": "2026-10-14T02:32:43.000Z"
     },
+    "aws-network-firewall-agentic-threat-defense.html": {
+      "fingerprint": "d6948aa978c7882db3ec016119c14b9baf735828957329bb0851b58658a0a01d",
+      "published": "2026-12-15T06:55:00.000Z",
+      "updated": "2026-12-15T06:55:00.000Z"
+    },
     "aws-network-november-2026.html": {
       "fingerprint": "a0937aeca7994c05574ab9d75b895c45da9587ae5bcbec04adf9670a88f07c73",
       "published": "2026-11-24T11:47:34.000Z",
@@ -367,9 +372,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "7c789567856fb6937f555c370f385e47dc0411e32181c2a27e21ac71677abc01",
+      "fingerprint": "96c0d7acb6139f7b9614e06c1dac28f2f08a7cfb8be0d1a3226faf0350cde255",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-14T05:29:20.000Z"
+      "updated": "2026-12-15T06:06:12.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
