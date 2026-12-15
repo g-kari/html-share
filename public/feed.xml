@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 15 Dec 2026 07:32:12 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 08:36:53 GMT</lastBuildDate>
+    <item>
+      <title>公開資産のペンテストを考える｜GMO Flatt Securityの講演資料</title>
+      <link>https://share.0g0.xyz/flatt-ai-pentest-slides</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/flatt-ai-pentest-slides</guid>
+      <description>GMO Flatt Securityの2026年11月5日の講演資料。個別アプリの脆弱性診断と、複数の公開資産を見渡すペンテストの違いを読むなら、スライド21ページから。</description>
+      <pubDate>Tue, 15 Dec 2026 08:36:53 GMT</pubDate>
+      <dcterms:created>2026-12-15T08:36:53.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T08:36:53.000Z</dcterms:modified>
+    </item>
     <item>
       <title>AWS Network Firewall、AI攻撃基盤への通信を遮断</title>
       <link>https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</link>
