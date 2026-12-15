@@ -1,6 +1,11 @@
 {
   "version": 1,
   "pages": {
+    "abema-developer-conference-2026.html": {
+      "fingerprint": "64a023ccd62411ea9accfd3f4a027ffe23c9fc9d24eca7c9519eb17044b9b8c8",
+      "published": "2026-12-15T17:23:37.000Z",
+      "updated": "2026-12-15T17:23:37.000Z"
+    },
     "ai-bot-agents-2026.html": {
       "fingerprint": "2e654b4fe69bc46828ffe6346d36cadad5d75c680cb6744914d22122d5d7ac4b",
       "published": "2026-11-24T22:58:28.000Z",
@@ -382,9 +387,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "0eb6eb9dfdec7206c86d82a86cf7b28e4f541be0560a7b7d6b43d8222f3bd2e4",
+      "fingerprint": "fd606bf59a39b562f988bffcaee8c67772954034b4bef9823027a74130f12d0a",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-15T13:11:41.000Z"
+      "updated": "2026-12-15T14:37:38.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
