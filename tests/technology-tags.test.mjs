@@ -15,6 +15,10 @@ const keys = (record, kind) => automaticTags(record).filter((item) => item.kind 
 const record = (title, lead = "", category = "agent", extra = {}) => ({ title, lead, category, ...extra });
 
 const existingProducts = {
+  "cloudflare-workers-pq-key-exchange-20261215": ["cloudflare-workers"],
+  "openai-self-serve-fine-tuning-20261215": ["other"],
+  "aws-service-sunset-20261215": ["other"],
+  "workers-ai-deepseek-flash-1214-20261214": ["other"],
   "cloudflare-access-public-paths-20261209": ["cloudflare-access"],
   "claude-managed-agents-custom-tool-approval-20261209": ["claude-managed-agents"],
   "aws-agentcore-commerce-buyer-approval-20261209": ["agentcore-payments"],
@@ -167,6 +171,10 @@ test("all authored records have deterministic product/domain/change dimensions",
 
 test("current change tags distinguish pricing, fixes, public weights, GA, beta and correction", () => {
   const expected = {
+    "cloudflare-workers-pq-key-exchange-20261215": ["update"],
+    "openai-self-serve-fine-tuning-20261215": ["deprecation"],
+    "aws-service-sunset-20261215": ["lifecycle", "deprecation"],
+    "workers-ai-deepseek-flash-1214-20261214": ["release"],
     "claude-code-21340-managed-mcp": ["update"],
     "cloudflare-cf-cli-1-ga-20261208": ["release", "ga", "compatibility"],
     "cloudflare-access-public-paths-20261209": ["release","security"],

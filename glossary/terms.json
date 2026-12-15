@@ -1,6 +1,32 @@
 {
  "terms": [
   {
+   "aliases": [
+    "Firehose"
+   ],
+   "category": "土台の技術",
+   "description": "ログなどのデータを受け取り、指定したサービスへ継続的に送るAWSのサービスです。選べる送信先とサービス自体の提供状況は別です。",
+   "id": "amazon-data-firehose",
+   "term": "Amazon Data Firehose"
+  },
+  {
+   "aliases": [
+    "fine-tuning",
+    "ファインチューニング"
+   ],
+   "category": "土台の技術",
+   "description": "学習済みのモデルを、用途に合わせた例でさらに学習させること。学習済みモデルを使って回答を得る推論とは別の処理です。",
+   "id": "ai-fine-tuning",
+   "term": "追加学習"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "DeepSeekが公開したモデルの系列です。Cloudflare Workers AIで使うときは、指定したIDがどの版を実行するか提供元で確認します。",
+   "id": "deepseek-v4-1-flash",
+   "term": "DeepSeek V4.1 Flash"
+  },
+  {
    "aliases": [],
    "category": "土台の技術",
    "description": "対応するブラウザーで、Webアプリのインストールをページ内から案内する仕組みです。インストールするかどうかは、ブラウザーが表示する確認画面で利用者が選びます。",

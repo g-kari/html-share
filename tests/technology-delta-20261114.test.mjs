@@ -15,8 +15,8 @@ const ids = [
   'deepgram-nova3-japanese-20261112',
 ];
 test('November 14 delta keeps records, cards and official sources aligned', () => {
-  assert.equal(data.records.length, 126);
-  assert.equal(data.changes.length, 24);
+  assert.equal(data.records.filter(r => r.date <= "2026-12-09").length, 126);
+  assert.equal(data.changes.filter(change => change.date <= "2026-12-10").length, 24);
   for (const id of ids) {
     const matches = data.records.filter(r => r.id === id);
     assert.equal(matches.length, 1, id);
@@ -111,17 +111,16 @@ test('December 9 report adds three verified topics and retains prior records', (
   assert.ok(doc.querySelector('img[src="/assets/technology-updates-20261209-checkpoints.webp"][alt]'));
 });
 
-test('December 10 report records four source-verified changes and matches its cover and count', async () => {
+test('December 10 report records four source-verified changes and retains its original cover assets', async () => {
   const ids = ['cloudflare-access-public-paths-20261209', 'claude-managed-agents-custom-tool-approval-20261209',
     'aws-agentcore-commerce-buyer-approval-20261209', 'cohere-transcribe-2-japanese-20261207'];
-  assert.deepEqual(data.records.slice(0, 4).map(r => r.id), ids);
-  assert.deepEqual(data.records.slice(0, 4).map(r => r.date), ['2026-12-09', '2026-12-09', '2026-12-09', '2026-12-07']);
-  assert.deepEqual(data.changes[0].record_ids, ids);
-  assert.equal(data.changes[0].date, '2026-12-10');
-  const scope = doc.querySelector('aside[aria-label="確認範囲"]');
-  assert.equal(Number(scope.textContent.match(/今回の確認は追加(\d+)項目/)?.[1]), ids.length);
-  assert.match(scope.textContent, /126項目 \/ 8分野/);
-  for (const r of data.records.slice(0, 4)) {
+  const historical = data.records.filter(r => ids.includes(r.id));
+  assert.deepEqual(historical.map(r => r.id), ids);
+  assert.deepEqual(historical.map(r => r.date), ['2026-12-09', '2026-12-09', '2026-12-09', '2026-12-07']);
+  const change = data.changes.find(x => x.date === '2026-12-10');
+  assert.deepEqual(change.record_ids, ids);
+  assert.ok(doc.querySelector('#history').textContent.includes(change.summary));
+  for (const r of historical) {
     const card = doc.getElementById(r.id);
     assert.equal(card.dataset.category, r.category);
     assert.equal(card.querySelector('h3').textContent, r.title);
@@ -130,14 +129,34 @@ test('December 10 report records four source-verified changes and matches its co
     assert.equal(card.querySelector('.test p').textContent, r.test);
     assert.deepEqual([...card.querySelectorAll('.sources a')].map(x => [x.textContent, x.href]), r.sources);
   }
-  assert.match(data.records[0].lead, /認証とAccessのポリシー判定が行われません/);
-  assert.match(data.records[1].facts.join(' '), /always_allow が既定/);
-  assert.match(data.records[2].facts.join(' '), /日本の利用条件.*未確認/);
-  assert.match(data.records[3].facts.join(' '), /辞書登録は公式仕様で非対応/);
-  assert.ok(doc.querySelector('meta[property="og:image"][content$="technology-updates-20261210-ogp.webp"]'));
-  assert.ok(doc.querySelector('meta[property="og:image:height"][content="630"]'));
+  assert.match(historical[0].lead, /認証とAccessのポリシー判定が行われません/);
+  assert.match(historical[1].facts.join(' '), /always_allow が既定/);
+  assert.match(historical[2].facts.join(' '), /日本の利用条件.*未確認/);
+  assert.match(historical[3].facts.join(' '), /辞書登録は公式仕様で非対応/);
   assert.ok(doc.querySelector('img[src="/assets/technology-updates-20261210-checkpoints.webp"][alt]'));
   for (const name of ['ogp','checkpoints']) {
     await access(new URL(`../public/assets/technology-updates-20261210-${name}.webp`, import.meta.url));
   }
+});
+
+test('December 16 report distinguishes the four scopes and keeps figures outside dynamic cards', async () => {
+  const ids = ['cloudflare-workers-pq-key-exchange-20261215', 'openai-self-serve-fine-tuning-20261215',
+    'aws-service-sunset-20261215', 'workers-ai-deepseek-flash-1214-20261214'];
+  const change = data.changes.find(x => x.date === '2026-12-16');
+  assert.deepEqual(change.record_ids, ids);
+  assert.ok(doc.querySelector('#history').textContent.includes(change.summary));
+  for (const id of ids) {
+    const r = data.records.find(x => x.id === id);
+    const card = doc.getElementById(id);
+    const src = `/assets/technology-updates-${id}.webp`;
+    assert.equal(card.querySelector('h3').textContent, r.title);
+    assert.deepEqual([...card.querySelectorAll('.sources a')].map(x => [x.textContent, x.href]), r.sources);
+    assert.ok(!card.querySelector('img'));
+    assert.ok(doc.querySelector(`section[aria-labelledby="fig-title-${id}"] img[src="${src}"][alt]`));
+    await access(new URL('../public' + src, import.meta.url));
+  }
+  const ogp = 'https://share.0g0.xyz/assets/technology-updates-20261216-ogp.webp';
+  assert.ok(doc.querySelector(`meta[property="og:image"][content="${ogp}"]`));
+  assert.ok(doc.querySelector(`meta[name="twitter:image"][content="${ogp}"]`));
+  await access(new URL('../public/assets/technology-updates-20261216-ogp.webp', import.meta.url));
 });
