@@ -3,6 +3,20 @@
   {
    "aliases": [],
    "category": "保護の仕組み",
+   "description": "CognitionのDevinにあるセキュリティ機能。脆弱性情報とリポジトリを照合し、指摘の整理や修正案づくりを支援します。",
+   "id": "devin-security",
+   "term": "Devin Security"
+  },
+  {
+   "aliases": [],
+   "category": "保護の仕組み",
+   "description": "GMO Flatt Securityが提供するセキュリティ診断・修正支援のサービスです。",
+   "id": "takumi",
+   "term": "Takumi"
+  },
+  {
+   "aliases": [],
+   "category": "保護の仕組み",
    "description": "アプリの実行に必要なファイルを中心に収め、シェルやパッケージ管理ツールなどを省いたコンテナイメージ。デバッグ用の種類にはシェルが入るものがあります。",
    "id": "distroless",
    "term": "Distroless"
