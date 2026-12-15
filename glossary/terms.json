@@ -1,6 +1,29 @@
 {
  "terms": [
   {
+   "aliases": [],
+   "category": "保護の仕組み",
+   "description": "アプリの実行に必要なファイルを中心に収め、シェルやパッケージ管理ツールなどを省いたコンテナイメージ。デバッグ用の種類にはシェルが入るものがあります。",
+   "id": "distroless",
+   "term": "Distroless"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "サーバーを自分で管理せずにコンテナを動かせるAWSの実行サービスです。",
+   "id": "aws-fargate",
+   "term": "AWS Fargate"
+  },
+  {
+   "aliases": [
+    "ECSタスクロール"
+   ],
+   "category": "保護の仕組み",
+   "description": "Amazon ECSでアプリに与えるIAMの権限。アプリがアクセスできるAWSサービスや操作を決めるために使います。",
+   "id": "ecs-task-role",
+   "term": "タスクロール"
+  },
+  {
    "aliases": [
     "リモートコード実行"
    ],
