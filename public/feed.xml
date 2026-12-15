@@ -7,7 +7,61 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Mon, 14 Dec 2026 05:51:32 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:45:42 GMT</lastBuildDate>
+    <item>
+      <title>Distrolessで何が減る？ AWS Fargateで確かめたこと</title>
+      <link>https://share.0g0.xyz/ntt-fargate-distroless</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ntt-fargate-distroless</guid>
+      <description>NTT西日本の技術ブログが、Fargate上で通常のDebianイメージとDistrolessを比較した検証です。</description>
+      <pubDate>Tue, 15 Dec 2026 12:45:42 GMT</pubDate>
+      <dcterms:created>2026-12-15T12:45:42.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T12:45:42.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>公開資産のペンテストを考える｜GMO Flatt Securityの講演資料</title>
+      <link>https://share.0g0.xyz/flatt-ai-pentest-slides</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/flatt-ai-pentest-slides</guid>
+      <description>GMO Flatt Securityの2026年11月5日の講演資料。個別アプリの脆弱性診断と、複数の公開資産を見渡すペンテストの違いを読むなら、スライド21ページから。</description>
+      <pubDate>Tue, 15 Dec 2026 08:36:53 GMT</pubDate>
+      <dcterms:created>2026-12-15T08:36:53.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T08:36:53.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>AWS Network Firewall、AI攻撃基盤への通信を遮断</title>
+      <link>https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</guid>
+      <description>Active Threat Defenseへの検知指標追加。既存VPCで適用される条件、管理画面で見る設定、Webアプリ防御との違いを解説。</description>
+      <pubDate>Tue, 15 Dec 2026 07:32:12 GMT</pubDate>
+      <dcterms:created>2026-12-15T06:55:00.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T07:32:12.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ペンテストはどこまで、どの頻度で行う？</title>
+      <link>https://share.0g0.xyz/web-pentest-public-assets</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/web-pentest-public-assets</guid>
+      <description>公開Web資産の棚卸し、外部ペンテスト、機能ごとの脆弱性診断を分けて考えるための実務ガイド。</description>
+      <pubDate>Tue, 15 Dec 2026 07:32:12 GMT</pubDate>
+      <dcterms:created>2026-12-15T06:58:29.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T07:32:12.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Tue, 15 Dec 2026 06:06:12 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T06:06:12.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>WebアプリのAIペンテスト｜OSS比較と診断の見方</title>
+      <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ai-pentest-oss-guide</guid>
+      <description>一般的なWebアプリのAIペンテストを、架空の通販サイトのログインと注文履歴を例に解説。公開基盤の実力と実測、ARTEXの観測、コード監査との違いを区別します。</description>
+      <pubDate>Tue, 15 Dec 2026 06:01:37 GMT</pubDate>
+      <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T06:01:37.000Z</dcterms:modified>
+    </item>
     <item>
       <title>DiscordのRust版にRCE？ Phoenixで確認できたこと</title>
       <link>https://share.0g0.xyz/discord-phoenix-rce-fact-check</link>
@@ -18,15 +72,6 @@
       <dcterms:modified>2026-12-14T05:51:32.000Z</dcterms:modified>
     </item>
     <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Mon, 14 Dec 2026 05:29:20 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-14T05:29:20.000Z</dcterms:modified>
-    </item>
-    <item>
       <title>CVE監視 第13号（2026年12月13日）：PHP の未認証コード実行2件（CVSS 9.2）に Metasploit モジュール公開、修正は 8.2.35／8.3.36／8.4.27／8.5.12</title>
       <link>https://share.0g0.xyz/cve-watch-2026-12-13</link>
       <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-13</guid>
@@ -34,15 +79,6 @@
       <pubDate>Sun, 13 Dec 2026 00:51:40 GMT</pubDate>
       <dcterms:created>2026-12-13T00:51:40.000Z</dcterms:created>
       <dcterms:modified>2026-12-13T00:51:40.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>WebアプリのAIペンテスト｜OSS比較と診断の見方</title>
-      <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/ai-pentest-oss-guide</guid>
-      <description>一般的なWebアプリのAIペンテストを、架空の通販サイトのログインと注文履歴を例に解説。公開基盤の実力と実測、ARTEXの観測、コード監査との違いを区別します。</description>
-      <pubDate>Thu, 10 Dec 2026 14:47:53 GMT</pubDate>
-      <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T14:47:53.000Z</dcterms:modified>
     </item>
     <item>
       <title>Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理</title>

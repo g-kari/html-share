@@ -1,22 +1,41 @@
 {
  "terms": [
   {
-   "aliases": [
-    "脅威情報"
-   ],
-   "category": "セキュリティ",
-   "description": "攻撃や脆弱性についての情報を整理し、自分のシステムに影響しそうか、何を先に調べるかを判断する材料。",
-   "id": "threat-intelligence",
-   "term": "脅威インテリジェンス"
+   "aliases": [],
+   "category": "保護の仕組み",
+   "description": "CognitionのDevinにあるセキュリティ機能。脆弱性情報とリポジトリを照合し、指摘の整理や修正案づくりを支援します。",
+   "id": "devin-security",
+   "term": "Devin Security"
+  },
+  {
+   "aliases": [],
+   "category": "保護の仕組み",
+   "description": "GMO Flatt Securityが提供するセキュリティ診断・修正支援のサービスです。",
+   "id": "takumi",
+   "term": "Takumi"
+  },
+  {
+   "aliases": [],
+   "category": "保護の仕組み",
+   "description": "アプリの実行に必要なファイルを中心に収め、シェルやパッケージ管理ツールなどを省いたコンテナイメージ。デバッグ用の種類にはシェルが入るものがあります。",
+   "id": "distroless",
+   "term": "Distroless"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "サーバーを自分で管理せずにコンテナを動かせるAWSの実行サービスです。",
+   "id": "aws-fargate",
+   "term": "AWS Fargate"
   },
   {
    "aliases": [
-    "グレー・ボックス診断"
+    "ECSタスクロール"
    ],
-   "category": "セキュリティ",
-   "description": "診断担当にテスト用アカウントや仕様の一部を渡し、外から見ただけでは確認しづらい機能も調べる診断。",
-   "id": "gray-box-assessment",
-   "term": "グレーボックス診断"
+   "category": "保護の仕組み",
+   "description": "Amazon ECSでアプリに与えるIAMの権限。アプリがアクセスできるAWSサービスや操作を決めるために使います。",
+   "id": "ecs-task-role",
+   "term": "タスクロール"
   },
   {
    "aliases": [
@@ -1798,6 +1817,34 @@
    "description": "プログラムが必要なメモリを確保できなくなる状態。確保の失敗をきっかけに処理の中断や異常終了が起き、その過程の不整合が別の不具合につながることがある。",
    "id": "out-of-memory-error",
    "term": "メモリ不足エラー"
+  },
+  {
+   "aliases": [
+    "水平展開",
+    "横移動"
+   ],
+   "category": "セキュリティ",
+   "description": "侵害した端末やアカウントを足場に、同じネットワーク内の別のシステムへ移動を広げる行為。権限昇格と組み合わさると、被害が1台から組織全体へ広がります。",
+   "id": "lateral-movement",
+   "term": "ラテラルムーブメント"
+  },
+  {
+   "aliases": [
+    "攻撃クラスタ"
+   ],
+   "category": "セキュリティ",
+   "description": "攻撃を行う個人や集団を、調査側が追跡する単位で指す呼び方。同一とみなす範囲は調査組織ごとに異なり、GTIGのUNC7228とMicrosoftのSTORM-0940のように、同じ活動に別の名前が付くことがあります。",
+   "id": "threat-actor",
+   "term": "脅威アクター"
+  },
+  {
+   "aliases": [
+    "ウェブシェル"
+   ],
+   "category": "セキュリティ",
+   "description": "Webサーバー上に置かれ、HTTP経由でコマンド実行やファイル操作を受け付ける不正なスクリプト。侵入後の操作の足場に使われます。",
+   "id": "web-shell",
+   "term": "Webシェル"
   }
  ],
  "version": 1

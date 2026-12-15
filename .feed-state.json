@@ -27,9 +27,9 @@
       "updated": "2026-11-15T18:17:07.000Z"
     },
     "ai-pentest-oss-guide.html": {
-      "fingerprint": "2bf5ff24d3b3f456d9c35615e3b65352b920629a875b085df1fd9170ef039a29",
+      "fingerprint": "4056226a9612d34909e6d08503df7be87365da3b28a578bdc3eb1f23db44c3d3",
       "published": "2026-12-09T12:05:55.000Z",
-      "updated": "2026-12-10T14:47:53.000Z"
+      "updated": "2026-12-15T06:01:37.000Z"
     },
     "all-code-is-slop.html": {
       "fingerprint": "0ebb803435420d3d8b4786cc84676d75f94b98d615afe73c9c40067b2a6230e3",
@@ -125,6 +125,11 @@
       "fingerprint": "a8be10b31b2c9658204ba82591f86004f6621c774a07a0bbd0dc272c497eb180",
       "published": "2026-10-13T06:12:48.000Z",
       "updated": "2026-10-14T02:32:43.000Z"
+    },
+    "aws-network-firewall-agentic-threat-defense.html": {
+      "fingerprint": "e478d413d4ab90bd772f162f6f65abb9c7bea156f5914406cc10b16e8a1a377a",
+      "published": "2026-12-15T06:55:00.000Z",
+      "updated": "2026-12-15T07:32:12.000Z"
     },
     "aws-network-november-2026.html": {
       "fingerprint": "a0937aeca7994c05574ab9d75b895c45da9587ae5bcbec04adf9670a88f07c73",
@@ -346,6 +351,11 @@
       "published": "2026-10-21T10:03:01.000Z",
       "updated": "2026-10-27T08:59:28.000Z"
     },
+    "flatt-ai-pentest-slides.html": {
+      "fingerprint": "11d02a1579c79a070f8d9508aa53fbeb66d47915bc2d9bcaccb4e748d315cb4e",
+      "published": "2026-12-15T08:36:53.000Z",
+      "updated": "2026-12-15T08:36:53.000Z"
+    },
     "gemini-4-neon-coding.html": {
       "fingerprint": "3dd7aa05f1a23be14b8098c4f717452300ea6200e1573792fd26c5f53043db58",
       "published": "2026-12-02T17:51:57.000Z",
@@ -367,9 +377,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "7c789567856fb6937f555c370f385e47dc0411e32181c2a27e21ac71677abc01",
+      "fingerprint": "96c0d7acb6139f7b9614e06c1dac28f2f08a7cfb8be0d1a3226faf0350cde255",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-14T05:29:20.000Z"
+      "updated": "2026-12-15T06:06:12.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
@@ -475,6 +485,11 @@
       "fingerprint": "11f360881e19bccb962e3ffae94b1d0a71c3a37c6d44829959f92cd2387598d7",
       "published": "2026-11-24T23:40:59.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
+    },
+    "ntt-fargate-distroless.html": {
+      "fingerprint": "f655a6fd806bf18018062694b8d931d98b3267ec23eada16df7d90e943e92324",
+      "published": "2026-12-15T12:45:42.000Z",
+      "updated": "2026-12-15T12:45:42.000Z"
     },
     "openai-claude-enterprise.html": {
       "fingerprint": "ea0efa79a910ec22c07678fa428c824b5667a1336f1b847f7e8ffd26f28c78b0",
@@ -615,6 +630,11 @@
       "fingerprint": "c974ac3cfdcf317198108495e1a90be840d6f20214a7854ad22c80148d46a709",
       "published": "2026-10-06T05:47:01.000Z",
       "updated": "2026-12-10T00:27:17.000Z"
+    },
+    "web-pentest-public-assets.html": {
+      "fingerprint": "01fb63fe611809c547b0794d512e3f7c7462b955d5f2856135f259f93f070f60",
+      "published": "2026-12-15T06:58:29.000Z",
+      "updated": "2026-12-15T07:32:12.000Z"
     },
     "windows-hybrid-extra.html": {
       "fingerprint": "babaaa4192fb553d24f0eac3e856d674eb9d30866bd9a9c0162611af1c2906f0",
