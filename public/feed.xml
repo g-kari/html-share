@@ -7,24 +7,24 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 15 Dec 2026 07:21:10 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 07:32:12 GMT</lastBuildDate>
     <item>
       <title>AWS Network Firewall、AI攻撃基盤への通信を遮断</title>
       <link>https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</link>
       <guid isPermaLink="true">https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</guid>
       <description>Active Threat Defenseへの検知指標追加。既存VPCで適用される条件、管理画面で見る設定、Webアプリ防御との違いを解説。</description>
-      <pubDate>Tue, 15 Dec 2026 07:21:10 GMT</pubDate>
+      <pubDate>Tue, 15 Dec 2026 07:32:12 GMT</pubDate>
       <dcterms:created>2026-12-15T06:55:00.000Z</dcterms:created>
-      <dcterms:modified>2026-12-15T07:21:10.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-15T07:32:12.000Z</dcterms:modified>
     </item>
     <item>
       <title>ペンテストはどこまで、どの頻度で行う？</title>
       <link>https://share.0g0.xyz/web-pentest-public-assets</link>
       <guid isPermaLink="true">https://share.0g0.xyz/web-pentest-public-assets</guid>
       <description>公開Web資産の棚卸し、外部ペンテスト、機能ごとの脆弱性診断を分けて考えるための実務ガイド。</description>
-      <pubDate>Tue, 15 Dec 2026 07:21:10 GMT</pubDate>
+      <pubDate>Tue, 15 Dec 2026 07:32:12 GMT</pubDate>
       <dcterms:created>2026-12-15T06:58:29.000Z</dcterms:created>
-      <dcterms:modified>2026-12-15T07:21:10.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-15T07:32:12.000Z</dcterms:modified>
     </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
