@@ -2,6 +2,13 @@
  "terms": [
   {
    "aliases": [],
+   "category": "土台の技術",
+   "description": "対応するブラウザーで、Webアプリのインストールをページ内から案内する仕組みです。インストールするかどうかは、ブラウザーが表示する確認画面で利用者が選びます。",
+   "id": "web-install-api",
+   "term": "Web Install API"
+  },
+  {
+   "aliases": [],
    "category": "保護の仕組み",
    "description": "CognitionのDevinにあるセキュリティ機能。脆弱性情報とリポジトリを照合し、指摘の整理や修正案づくりを支援します。",
    "id": "devin-security",
