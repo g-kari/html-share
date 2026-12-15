@@ -382,9 +382,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "53ee3365a2215f76107447fb90ecb2e3e9e7fae7367e6d10e39b8faf784e648b",
+      "fingerprint": "0eb6eb9dfdec7206c86d82a86cf7b28e4f541be0560a7b7d6b43d8222f3bd2e4",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-15T12:48:32.000Z"
+      "updated": "2026-12-15T13:11:41.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
@@ -635,6 +635,11 @@
       "fingerprint": "c974ac3cfdcf317198108495e1a90be840d6f20214a7854ad22c80148d46a709",
       "published": "2026-10-06T05:47:01.000Z",
       "updated": "2026-12-10T00:27:17.000Z"
+    },
+    "web-install-api-chrome-edge.html": {
+      "fingerprint": "a4785f20d970dfc447f1105b4409c1e3f141da199a3ecf464e8693ccf918051c",
+      "published": "2026-12-15T14:34:32.000Z",
+      "updated": "2026-12-15T14:34:32.000Z"
     },
     "web-pentest-public-assets.html": {
       "fingerprint": "01fb63fe611809c547b0794d512e3f7c7462b955d5f2856135f259f93f070f60",

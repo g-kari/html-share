@@ -42,43 +42,10 @@
 </header>
 
 <!-- html-share: glossary terms -->
-<h2>保護の仕組み</h2>
-<dl>
-  <dt id="term-devin-security">Devin Security</dt>
-  <dd>CognitionのDevinにあるセキュリティ機能。脆弱性情報とリポジトリを照合し、指摘の整理や修正案づくりを支援します。</dd>
-  <dt id="term-takumi">Takumi</dt>
-  <dd>GMO Flatt Securityが提供するセキュリティ診断・修正支援のサービスです。</dd>
-  <dt id="term-distroless">Distroless</dt>
-  <dd>アプリの実行に必要なファイルを中心に収め、シェルやパッケージ管理ツールなどを省いたコンテナイメージ。デバッグ用の種類にはシェルが入るものがあります。</dd>
-  <dt id="term-ecs-task-role">タスクロール</dt>
-  <dd>Amazon ECSでアプリに与えるIAMの権限。アプリがアクセスできるAWSサービスや操作を決めるために使います。</dd>
-  <dt id="term-shield">shield</dt>
-  <dd>恒久パッチが届くまでの間だけ使う、小さな緩和策。Shirudoの発表ではshield、本体リポジトリではupatch（マイクロパッチ）と呼びます。脆弱な経路を塞ぐ、脆弱なコードを修正済みのコードへ置き換える、といった働きをします。</dd>
-  <dt id="term-monitor-enforce">監視モード</dt>
-  <dd>実際には止めずに「止めるはずだった動き」を記録だけする状態。影響を確認したあと、実際に止める状態へ切り替えることが適用（Enforce）です。</dd>
-  <dt id="term-tpm">TPM</dt>
-  <dd>コンピュータに載るセキュリティ用のチップ。鍵の保管や、読み込まれたソフトウェアの記録を行い、あとから記録が改ざんされていないか確かめるために使います。</dd>
-  <dt id="term-attest">attest</dt>
-  <dd>「このマシンには、このソフトウェアや保護が読み込まれている」という証跡を提示すること。受け取った側は証跡を検証して、記録が改ざんされていないか確認できます。</dd>
-  <dt id="term-oci">OCIレジストリ</dt>
-  <dd>OCIはコンテナイメージなどの配布形式を定めた標準で、レジストリはその配布物を置くサーバです。プル型配布は、配る側が対象へ送り込むのではなく、対象側が取りに行き、署名を確かめてから使う方式を指します。</dd>
-  <dt id="term-daemon-cli">常駐デーモン</dt>
-  <dd>デーモンは裏で動き続ける常駐プログラム、CLIはコマンドを打って操作する道具です。ワンショットCLIは、コマンドを1回実行して終わる形の操作を指します。</dd>
-  <dt id="term-control-plane">制御プレーン</dt>
-  <dd>実際に処理を行う部分に対して、何をどう動かすかを決める部分のこと。</dd>
-  <dt id="term-signature-verification">署名検証</dt>
-  <dd>配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。</dd>
-  <dt id="term-zero-operator-access">ゼロオペレーターアクセス</dt>
-  <dd>基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。</dd>
-  <dt id="term-codex-security">Codex Security</dt>
-  <dd>OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。</dd>
-  <dt id="term-human-in-the-loop">HITL</dt>
-  <dd>AIが重要な操作を進める前に、人が途中で結果や操作内容を確かめる設計。たとえば、返信案の宛先と本文を人が承認してから送信します。</dd>
-  <dt id="term-human-over-the-loop">HOTL</dt>
-  <dd>人が個々の処理に毎回入る代わりに、ポリシー、記録、通知などでAIの活動全体を監督する設計。</dd>
-</dl>
 <h2>土台の技術</h2>
 <dl>
+  <dt id="term-web-install-api">Web Install API</dt>
+  <dd>対応するブラウザーで、Webアプリのインストールをページ内から案内する仕組みです。インストールするかどうかは、ブラウザーが表示する確認画面で利用者が選びます。</dd>
   <dt id="term-aws-fargate">AWS Fargate</dt>
   <dd>サーバーを自分で管理せずにコンテナを動かせるAWSの実行サービスです。</dd>
   <dt id="term-discord-phoenix">Discord Phoenix</dt>
@@ -167,6 +134,41 @@
   <dd>C言語で、通常の関数呼び出しの戻り手順を経ずに、前に保存した実行位置へ処理を飛ばす仕組み。エラー時に深い呼び出しから一気に抜けるために使われるが、途中の後片付けが飛ばされるため、状態の不整合を招くことがある。</dd>
   <dt id="term-out-of-memory-error">メモリ不足エラー</dt>
   <dd>プログラムが必要なメモリを確保できなくなる状態。確保の失敗をきっかけに処理の中断や異常終了が起き、その過程の不整合が別の不具合につながることがある。</dd>
+</dl>
+<h2>保護の仕組み</h2>
+<dl>
+  <dt id="term-devin-security">Devin Security</dt>
+  <dd>CognitionのDevinにあるセキュリティ機能。脆弱性情報とリポジトリを照合し、指摘の整理や修正案づくりを支援します。</dd>
+  <dt id="term-takumi">Takumi</dt>
+  <dd>GMO Flatt Securityが提供するセキュリティ診断・修正支援のサービスです。</dd>
+  <dt id="term-distroless">Distroless</dt>
+  <dd>アプリの実行に必要なファイルを中心に収め、シェルやパッケージ管理ツールなどを省いたコンテナイメージ。デバッグ用の種類にはシェルが入るものがあります。</dd>
+  <dt id="term-ecs-task-role">タスクロール</dt>
+  <dd>Amazon ECSでアプリに与えるIAMの権限。アプリがアクセスできるAWSサービスや操作を決めるために使います。</dd>
+  <dt id="term-shield">shield</dt>
+  <dd>恒久パッチが届くまでの間だけ使う、小さな緩和策。Shirudoの発表ではshield、本体リポジトリではupatch（マイクロパッチ）と呼びます。脆弱な経路を塞ぐ、脆弱なコードを修正済みのコードへ置き換える、といった働きをします。</dd>
+  <dt id="term-monitor-enforce">監視モード</dt>
+  <dd>実際には止めずに「止めるはずだった動き」を記録だけする状態。影響を確認したあと、実際に止める状態へ切り替えることが適用（Enforce）です。</dd>
+  <dt id="term-tpm">TPM</dt>
+  <dd>コンピュータに載るセキュリティ用のチップ。鍵の保管や、読み込まれたソフトウェアの記録を行い、あとから記録が改ざんされていないか確かめるために使います。</dd>
+  <dt id="term-attest">attest</dt>
+  <dd>「このマシンには、このソフトウェアや保護が読み込まれている」という証跡を提示すること。受け取った側は証跡を検証して、記録が改ざんされていないか確認できます。</dd>
+  <dt id="term-oci">OCIレジストリ</dt>
+  <dd>OCIはコンテナイメージなどの配布形式を定めた標準で、レジストリはその配布物を置くサーバです。プル型配布は、配る側が対象へ送り込むのではなく、対象側が取りに行き、署名を確かめてから使う方式を指します。</dd>
+  <dt id="term-daemon-cli">常駐デーモン</dt>
+  <dd>デーモンは裏で動き続ける常駐プログラム、CLIはコマンドを打って操作する道具です。ワンショットCLIは、コマンドを1回実行して終わる形の操作を指します。</dd>
+  <dt id="term-control-plane">制御プレーン</dt>
+  <dd>実際に処理を行う部分に対して、何をどう動かすかを決める部分のこと。</dd>
+  <dt id="term-signature-verification">署名検証</dt>
+  <dd>配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。</dd>
+  <dt id="term-zero-operator-access">ゼロオペレーターアクセス</dt>
+  <dd>基盤を運用する事業者のオペレーターが顧客データにアクセスできないようにする設計。運用の担当とデータの参照を分離する。</dd>
+  <dt id="term-codex-security">Codex Security</dt>
+  <dd>OpenAIのコードセキュリティ調査ツール。コードの調査や指摘の根拠確認などに利用できます。</dd>
+  <dt id="term-human-in-the-loop">HITL</dt>
+  <dd>AIが重要な操作を進める前に、人が途中で結果や操作内容を確かめる設計。たとえば、返信案の宛先と本文を人が承認してから送信します。</dd>
+  <dt id="term-human-over-the-loop">HOTL</dt>
+  <dd>人が個々の処理に毎回入る代わりに、ポリシー、記録、通知などでAIの活動全体を監督する設計。</dd>
 </dl>
 <h2>脆弱性情報</h2>
 <dl>
