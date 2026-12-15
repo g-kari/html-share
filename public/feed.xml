@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 15 Dec 2026 14:34:32 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 17:23:37 GMT</lastBuildDate>
+    <item>
+      <title>ABEMAの配信と開発を支えるプラットフォーム｜講演スライド</title>
+      <link>https://share.0g0.xyz/abema-developer-conference-2026</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/abema-developer-conference-2026</guid>
+      <description>ABEMA Developer Conference 2026の講演資料（全70枚）です。視聴者に映像を届ける仕組みと、開発者が安全に変更を反映するための仕組みを紹介しています。</description>
+      <pubDate>Tue, 15 Dec 2026 17:23:37 GMT</pubDate>
+      <dcterms:created>2026-12-15T17:23:37.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T17:23:37.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Tue, 15 Dec 2026 14:37:38 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T14:37:38.000Z</dcterms:modified>
+    </item>
     <item>
       <title>Web Install API：Webアプリのインストールボタンをページ内に置ける</title>
       <link>https://share.0g0.xyz/web-install-api-chrome-edge</link>
@@ -16,15 +34,6 @@
       <pubDate>Tue, 15 Dec 2026 14:34:32 GMT</pubDate>
       <dcterms:created>2026-12-15T14:34:32.000Z</dcterms:created>
       <dcterms:modified>2026-12-15T14:34:32.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Tue, 15 Dec 2026 13:11:41 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-15T13:11:41.000Z</dcterms:modified>
     </item>
     <item>
       <title>Devin Securityで何ができる？ Takumiとの違いと選び方</title>
