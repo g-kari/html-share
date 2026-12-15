@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 15 Dec 2026 06:01:37 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 06:55:00 GMT</lastBuildDate>
+    <item>
+      <title>AWS Network Firewall、AI攻撃基盤への通信を遮断</title>
+      <link>https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</guid>
+      <description>Active Threat Defenseへの検知指標追加。既存VPCで適用される条件、管理画面で見る設定、Webアプリ防御との違いを解説。</description>
+      <pubDate>Tue, 15 Dec 2026 06:55:00 GMT</pubDate>
+      <dcterms:created>2026-12-15T06:55:00.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T06:55:00.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Tue, 15 Dec 2026 06:06:12 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T06:06:12.000Z</dcterms:modified>
+    </item>
     <item>
       <title>WebアプリのAIペンテスト｜OSS比較と診断の見方</title>
       <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>
@@ -25,15 +43,6 @@
       <pubDate>Mon, 14 Dec 2026 05:51:32 GMT</pubDate>
       <dcterms:created>2026-12-14T05:26:07.000Z</dcterms:created>
       <dcterms:modified>2026-12-14T05:51:32.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Mon, 14 Dec 2026 05:29:20 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-14T05:29:20.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第13号（2026年12月13日）：PHP の未認証コード実行2件（CVSS 9.2）に Metasploit モジュール公開、修正は 8.2.35／8.3.36／8.4.27／8.5.12</title>
