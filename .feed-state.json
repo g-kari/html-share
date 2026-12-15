@@ -486,6 +486,11 @@
       "published": "2026-11-24T23:40:59.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "ntt-fargate-distroless.html": {
+      "fingerprint": "f655a6fd806bf18018062694b8d931d98b3267ec23eada16df7d90e943e92324",
+      "published": "2026-12-15T12:45:42.000Z",
+      "updated": "2026-12-15T12:45:42.000Z"
+    },
     "openai-claude-enterprise.html": {
       "fingerprint": "ea0efa79a910ec22c07678fa428c824b5667a1336f1b847f7e8ffd26f28c78b0",
       "published": "2026-11-18T07:25:58.000Z",

@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 15 Dec 2026 08:36:53 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 12:45:42 GMT</lastBuildDate>
+    <item>
+      <title>Distrolessで何が減る？ AWS Fargateで確かめたこと</title>
+      <link>https://share.0g0.xyz/ntt-fargate-distroless</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ntt-fargate-distroless</guid>
+      <description>NTT西日本の技術ブログが、Fargate上で通常のDebianイメージとDistrolessを比較した検証です。</description>
+      <pubDate>Tue, 15 Dec 2026 12:45:42 GMT</pubDate>
+      <dcterms:created>2026-12-15T12:45:42.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T12:45:42.000Z</dcterms:modified>
+    </item>
     <item>
       <title>公開資産のペンテストを考える｜GMO Flatt Securityの講演資料</title>
       <link>https://share.0g0.xyz/flatt-ai-pentest-slides</link>

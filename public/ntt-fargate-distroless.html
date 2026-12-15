@@ -28,6 +28,18 @@
 .bookmark figure img{display:block;width:100%;height:auto}
 .bookmark figcaption{font-size:.9rem;margin-top:.45rem;color:var(--muted)}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:title" content="Distrolessで何が減る？ AWS Fargateで確かめたこと">
+  <meta property="og:description" content="NTT西日本の技術ブログが、Fargate上で通常のDebianイメージとDistrolessを比較した検証です。">
+  <meta property="og:url" content="https://share.0g0.xyz/ntt-fargate-distroless">
+  <meta name="twitter:title" content="Distrolessで何が減る？ AWS Fargateで確かめたこと">
+  <meta name="twitter:description" content="NTT西日本の技術ブログが、Fargate上で通常のDebianイメージとDistrolessを比較した検証です。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <div class="wrap bookmark">
@@ -41,7 +53,7 @@
 </header>
 <section aria-labelledby="read">
 <h2 id="read"><a href="https://engineers.ntt-west.co.jp/entry/2026/12/15/093000#4-検証結果のまとめ">まずは「4. 検証結果のまとめ」へ</a></h2>
-<p>Distrolessに替えてもアプリに与えた権限や通信できる相手は自動で変わりません。Fargateを運用しているなら、タスクロールに不要なS3アクセスがないか、通信先を必要な相手に絞っているかを確認するときに役立ちます。</p>
+<p><a class="gloss" href="/glossary#term-distroless" title="アプリの実行に必要なファイルを中心に収め、シェルやパッケージ管理ツールなどを省いたコンテナイメージ。デバッグ用の種類にはシェルが入るものがあります。">Distroless</a>に替えてもアプリに与えた権限や通信できる相手は自動で変わりません。Fargateを運用しているなら、<a class="gloss" href="/glossary#term-ecs-task-role" title="Amazon ECSでアプリに与えるIAMの権限。アプリがアクセスできるAWSサービスや操作を決めるために使います。">タスクロール</a>に不要な<a class="gloss" href="/glossary#term-amazon-s3" title="データをオブジェクトとして保存するAWSのサービス。分析用データや配信ファイルの置き場に使う。">S3</a>アクセスがないか、通信先を必要な相手に絞っているかを確認するときに役立ちます。</p>
 <figure>
 <img src="/assets/ntt-fargate-distroless-reading-v1.jpg" width="1120" height="560" alt="コンテナに何を入れるか、どのデータに触れられるか、どこへ通信できるかはそれぞれ別の設定です。" decoding="async">
 <figcaption>コンテナ内の道具を減らすことと、アプリの権限や通信先を絞ることは別です。</figcaption>
