@@ -1892,6 +1892,31 @@
    "description": "JavaScriptなどのファイルをまとめるRust製のビルドツールです。Vite 8では内部で使われます。",
    "id": "rolldown",
    "term": "Rolldown"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "クラウドの利用量や支出を把握し、技術・事業・財務の担当者が協力して費用と価値を管理する取り組みです。",
+   "id": "finops",
+   "term": "FinOps"
+  },
+  {
+   "aliases": [
+    "Cost Explorer"
+   ],
+   "category": "土台の技術",
+   "description": "AWSのコストと使用量をアカウント、サービスなどの単位で集計して調べる機能です。",
+   "id": "aws-cost-explorer",
+   "term": "AWS Cost Explorer"
+  },
+  {
+   "aliases": [
+    "Data Hub"
+   ],
+   "category": "土台の技術",
+   "description": "AWSが管理する請求・使用量の明細データを、リソース別や時間単位などで分析するための機能です。",
+   "id": "aws-billing-data-hub",
+   "term": "AWS Billing and Cost Management Data Hub"
   }
  ],
  "version": 1
