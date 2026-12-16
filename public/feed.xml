@@ -7,7 +7,27 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Tue, 15 Dec 2026 23:17:36 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:24:37 GMT</lastBuildDate>
+    <item>
+      <title>脆弱性レポート | 実悪用・修正版・対処</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
+      <description>最新の更新（2026年12月16日）：ONLYOFFICE Workspaceの実悪用と、自前GitLab・ExifToolの臨時更新を追加。配備の種類と対処を区別。 前回（2026年12月10日）：CVE-2026-125615の実悪用を製品別に明確化。Movable Typeでは観測。PowerCMSでの実悪用は未確認。 前々回（2026年12月10日）：Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。</description>
+      <pubDate>Wed, 16 Dec 2026 00:24:37 GMT</pubDate>
+      <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T00:24:37.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Tue, 15 Dec 2026 23:20:27 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T23:20:27.000Z</dcterms:modified>
+    </item>
     <item>
       <title>重要技術アップデート｜AI・開発ツール・MCP</title>
       <link>https://share.0g0.xyz/technology-updates</link>
@@ -25,15 +45,6 @@
       <pubDate>Tue, 15 Dec 2026 17:23:37 GMT</pubDate>
       <dcterms:created>2026-12-15T17:23:37.000Z</dcterms:created>
       <dcterms:modified>2026-12-15T17:23:37.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Tue, 15 Dec 2026 14:37:38 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-15T14:37:38.000Z</dcterms:modified>
     </item>
     <item>
       <title>Web Install API：Webアプリのインストールボタンをページ内に置ける</title>
@@ -151,17 +162,6 @@
       <pubDate>Thu, 10 Dec 2026 00:57:05 GMT</pubDate>
       <dcterms:created>2026-12-10T00:54:05.000Z</dcterms:created>
       <dcterms:modified>2026-12-10T00:57:05.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>脆弱性レポート | 実悪用・修正版・対処</title>
-      <link>https://share.0g0.xyz/vulnerabilities</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新（2026年12月10日）：CVE-2026-125615の実悪用を製品別に明確化。Movable Typeでは観測。PowerCMSでの実悪用は未確認。 前回（2026年12月10日）：Cisco メール機器と IIS の実悪用、別の Windows HTTP.sys 修正、PowerCMS、Chrome Stable、Node.js の12月修正を追加。 前々回（2026年12月9日）：Exchange の実悪用済み Webメール問題と、12月の定例更新で修正された Exchange の別の問題を分けて追加。Android の12月告知からシステムの重大な3件と、端末のパッチ日付の見方を追加。</description>
-      <pubDate>Thu, 10 Dec 2026 00:27:17 GMT</pubDate>
-      <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
-      <dcterms:modified>2026-12-10T00:27:17.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>
     <item>
       <title>AIペンテストは何をする？ ARTEXとAWS Continuumの違い</title>
