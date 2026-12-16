@@ -168,6 +168,7 @@
         "gitlab-96893": "5c6df724206f910b7c860c22b420714b774df5dba214bf2c5a6ebf4d2d8f3da1",
         "gitlab-97229": "8f6a936f2ca18a0133bf14812cc5c8bc85a1dff609a2cadf3ef1b8f7ee523681",
         "gitlab-ai-gateway-template-escape": "5e50a3d18b626de79909181e6f0fefaac17f674c8b81eb94ad4d26049945b345",
+        "gitlab-exiftool-151084": "a5d1ba1b5a15b505ca88e4ba512a355478b9a4eadb0db194d25aac926828b74c",
         "gitlab-exploited-repository-api-file-read": "7e4570f922221db47a07868bfaec02eb40843955ed1cb2e93de325ae8c34cea9",
         "gitlab-onigmo-unauthenticated-rce-110264": "41b0d3e23da8ccabd803caee93ed4f8c4c3fb222c2a201bbd1a474db6ac21270",
         "gitpython-remote-pull-refspec-command-injection": "be00e67ab809671b58084be4dd88bc3b31bcabf6adcbd89167b85f331ed539f1",
@@ -286,6 +287,7 @@
         "obot-catalog-static-secret-vmcp-and-group-boundaries": "8f09b2d9ee7cea8dacf05bce4e0e6e00526d41c82849a02e28fbf13309faab9d",
         "oj-uaf-iterator-and-symbol-cache-boundaries": "b49c6ede5582825b5e3987fc035ed98224d27c495ec1b988123934014bbdffa3",
         "onlyoffice-upload-jwt-traversal-october-kev-followup": "86a5cba68f10d50a21d6cb339118c4247779dca68cad790d53fcf94d421c2356",
+        "onlyoffice-workspace-mono-142119": "8b7aea44f23ba92ec87f6ae5aa8b08fcfbece5033a0bcddd803f18b47b59a91a",
         "openapi-python-client-generation-injection": "4c07046eaba05f218c128edb3787de46e09cb9d091cd92d841f9e556853c247d",
         "openhands-sdk-exposed-unauthenticated-sandbox": "88856351055ec7e934e913069077cf4011ae977d9edf182d921ef61145f01188",
         "openoffice-java-document-rce": "68dc10ceafd6e7cd6585835b65d0ed414f4db6813eb13aa87b21504ab53cb5c3",
@@ -1143,6 +1145,15 @@
             "powercms-jvn47533099-125615"
           ],
           "date": "2026-12-10"
+        },
+        {
+          "signature": "bcba446515c21a319b1d68952636f24ed91a900786fae7a0faca24602400fab1",
+          "summary": "ONLYOFFICE Workspaceの実悪用と、自前GitLab・ExifToolの臨時更新を追加。配備の種類と対処を区別。",
+          "ids": [
+            "gitlab-exiftool-151084",
+            "onlyoffice-workspace-mono-142119"
+          ],
+          "date": "2026-12-16"
         }
       ],
       "items": [
@@ -2394,9 +2405,26 @@
           ],
           "published": "2026-12-10T00:27:17.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "40b5e7e8538de89ad33db875424469069df7e49b97fdbf98ebdf26f40b14df5f",
+          "summary": "ONLYOFFICE Workspaceの実悪用と、自前GitLab・ExifToolの臨時更新を追加。配備の種類と対処を区別。",
+          "journal": [
+            {
+              "signature": "bcba446515c21a319b1d68952636f24ed91a900786fae7a0faca24602400fab1",
+              "summary": "ONLYOFFICE Workspaceの実悪用と、自前GitLab・ExifToolの臨時更新を追加。配備の種類と対処を区別。",
+              "ids": [
+                "gitlab-exiftool-151084",
+                "onlyoffice-workspace-mono-142119"
+              ],
+              "date": "2026-12-16"
+            }
+          ],
+          "published": "2026-12-16T00:24:37.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "29e6f625f1e10843558c4b6bc28f5154b361e7ce"
+      "cursor": "7066ba56fd06ce7f50b0906a836ee75706b2cc50"
     },
     "security-incidents": {
       "records": {
