@@ -1,6 +1,20 @@
 {
  "terms": [
   {
+   "aliases": [],
+   "category": "セキュリティ",
+   "description": "プログラムを隔離し、ファイルやネットワークへのアクセスを制限する仕組み。制限の対象や許可方法は製品・設定によって異なります。",
+   "id": "software-sandbox",
+   "term": "サンドボックス"
+  },
+  {
+   "aliases": [],
+   "category": "AI・開発",
+   "description": "メインのAIエージェントから作業の一部を任される補助エージェント。委譲先の数や使える機能は、製品や設定によって異なります。",
+   "id": "ai-subagent",
+   "term": "サブエージェント"
+  },
+  {
    "aliases": [
     "Firehose"
    ],
