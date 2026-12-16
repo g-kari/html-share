@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 16 Dec 2026 00:24:37 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 01:19:16 GMT</lastBuildDate>
+    <item>
+      <title>Viteの開発サーバーを公開していたら何を確認するか｜CVE-2026-140097</title>
+      <link>https://share.0g0.xyz/vite-cve-2026-140097</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/vite-cve-2026-140097</guid>
+      <description>Vite開発サーバーの脆弱性 CVE-2026-140097。対象の見分け方、Vite 8.2系の更新先、公開していた場合の初動を整理。</description>
+      <pubDate>Wed, 16 Dec 2026 01:19:16 GMT</pubDate>
+      <dcterms:created>2026-12-16T01:19:16.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T01:19:16.000Z</dcterms:modified>
+    </item>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
