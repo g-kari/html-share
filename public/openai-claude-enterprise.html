@@ -136,7 +136,7 @@ details{border-block:1px solid var(--rule);padding:12px 0;margin:18px 0}details+
         <thead><tr><th scope="col">観点</th><th scope="col">Codex（OpenAI）</th><th scope="col">Claude Code（Anthropic）</th></tr></thead>
         <tbody>
           <tr><th scope="row">実行場所</th><td>ローカルまたはクラウド環境。クラウド実行ではリポジトリをチェックアウトする形がある。</td><td>ローカル環境で必要なファイルを参照する構成と、クラウド上の実行セッションがある。</td></tr>
-          <tr><th scope="row">ファイル制御</th><td>サンドボックス、承認ポリシー、ネットワーク、管理設定による制限を設計する。</td><td>Managed settings、ファイルのRead/Deny設定、許可済みツール等を設計する。</td></tr>
+          <tr><th scope="row">ファイル制御</th><td><a class="gloss" href="/glossary#term-software-sandbox" title="プログラムを隔離し、ファイルやネットワークへのアクセスを制限する仕組み。制限の対象や許可方法は製品・設定によって異なります。">サンドボックス</a>、承認ポリシー、ネットワーク、管理設定による制限を設計する。</td><td>Managed settings、ファイルのRead/Deny設定、許可済みツール等を設計する。</td></tr>
           <tr><th scope="row">検査ポイント</th><td>Prisma AIRS統合はCodexの新規ユーザーテキストを対象にし、ツール応答・ファイル等を網羅しない。別の仕組みと併用する。</td><td>Inference hooksはユーザー入力に加えてツール結果やアップロードされたテキストの検査を支援する。</td></tr>
           <tr><th scope="row">推奨運用</th><td colspan="2"><span class="data-label infer">判断</span>機密ファイルを読み取り不可にする、トークンや秘密鍵を端末側で検出する、クラウド実行用のリポジトリ権限を分離する、外部接続先を制限する。</td></tr>
         </tbody>

@@ -64,7 +64,7 @@ table.aws-table td.svc{white-space:nowrap}
 
 <h2 id="nitro">Nitro Sandboxes：Podごとに専用microVM（11月9日）</h2>
 <p>Nitro Sandboxesは、Nitro Hypervisorが管理する軽量VMです。EKSのPod、ECSのタスク、EC2上の軽量VM（その中で動くAIエージェントを含む）を、それぞれハードウェア分離された専用VMで動かせます。1台のEC2インスタンスのリソースを共有しながら、ワークロードごとにNitroの分離境界を持てるため、信頼できないコードやマルチテナント、規制対象のワークロードを安全に載せられます。</p>
-<p>性能はネイティブに近いEC2性能とされ、暗号学的証明（アテステーション）で完全性を確かめたサンドボックスにだけシークレットを渡す、といった使い方も示されています。LLMが生成したコードを隔離環境で実行しつつ、1台のインスタンスを複数のエージェントワークロードで共有して利用率を上げる、というのが公式の想定です。有効化はEKSではRuntimeClassの指定で、追加料金はありません。分離の考え方は<a href="/aws-strands-november-2026">Strands Box</a>（OSレベルのサンドボックス）とは層が違い、こちらはハイパーバイザ層の分離です。</p>
+<p>性能はネイティブに近いEC2性能とされ、暗号学的証明（アテステーション）で完全性を確かめた<a class="gloss" href="/glossary#term-software-sandbox" title="プログラムを隔離し、ファイルやネットワークへのアクセスを制限する仕組み。制限の対象や許可方法は製品・設定によって異なります。">サンドボックス</a>にだけシークレットを渡す、といった使い方も示されています。LLMが生成したコードを隔離環境で実行しつつ、1台のインスタンスを複数のエージェントワークロードで共有して利用率を上げる、というのが公式の想定です。有効化はEKSではRuntimeClassの指定で、追加料金はありません。分離の考え方は<a href="/aws-strands-november-2026">Strands Box</a>（OSレベルのサンドボックス）とは層が違い、こちらはハイパーバイザ層の分離です。</p>
 <figure class="fig"><img src="/assets/aws-eks-nitro-fig-v1.png" width="1600" height="880" loading="lazy" alt="Nitro Sandboxesの分離。ホスト上の各Podが専用Firecracker microVMと専用カーネルを持つ"><figcaption>図：Nitro Sandboxesの分離単位。PodごとにmicroVMと専用カーネルを持ちます。</figcaption></figure>
 
 <h2 id="eks">EKS本体の変更</h2>

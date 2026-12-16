@@ -63,7 +63,7 @@ main{min-width:0;background:var(--paper);padding:32px 34px;border-radius:14px;bo
 <p class="doc-p">Unity 2022.3系のVRChatプロジェクトはその版とBuilt-in設定を維持する。本手順は非公式のCoplayDev/MCP for Unity v10.2.0を使う。Unity 2021.3 LTS以上が対応範囲。<a class="ref" href="#source-3">[3]</a> Unity Technologies公式MCPはUnity 6以上とAI Assistant等が条件なので、今回の接続のためだけに更新しない。<a class="ref" href="#source-4">[4]</a></p>
 <p class="doc-p">Blenderは非公式のahujasid/mcp-for-blender 2.1.3を使う。Blender Lab公式MCPとは別製品で、アドオンとサーバーを混ぜない。<a class="ref" href="#source-5">[5]</a></p>
 <h3>先に守ること</h3>
-<p class="doc-p">接続するとPythonやC#経由で強力な編集・コード実行が可能になる。Tunnelは通信経路を保護するが、PC内の実行をサンドボックス化しない。管理者として起動しない。専用Windowsユーザーや検証用コピーを使い、秘密・個人資料を同じ実行環境に置かない。すべての待受をloopbackに限定し、最初は読むだけの確認から始める。</p>
+<p class="doc-p">接続するとPythonやC#経由で強力な編集・コード実行が可能になる。Tunnelは通信経路を保護するが、PC内の実行を<a class="gloss" href="/glossary#term-software-sandbox" title="プログラムを隔離し、ファイルやネットワークへのアクセスを制限する仕組み。制限の対象や許可方法は製品・設定によって異なります。">サンドボックス</a>化しない。管理者として起動しない。専用Windowsユーザーや検証用コピーを使い、秘密・個人資料を同じ実行環境に置かない。すべての待受をloopbackに限定し、最初は読むだけの確認から始める。</p>
 </section>
 <section id="prepare"><h2>2. OpenAI側とWindowsの準備</h2>
 <h3>2-1. 先に利用画面を確認する</h3>
