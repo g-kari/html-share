@@ -60,7 +60,7 @@
 <section id="roles">
 <h2>四つの名前は、四つの役割</h2>
 <div class="table" tabindex="0" role="region" aria-label="構成要素の役割。横スクロール可能"><table><caption>モデル、実行基盤、推論サービス、別の対話サービスを分ける</caption><thead><tr><th scope="col">要素</th><th scope="col">担当するもの</th><th scope="col">単独では保証しないもの</th></tr></thead><tbody>
-<tr><th scope="row">DSH</th><td>会話、ツール、ファイル・シェル操作、サブエージェント、状態保存を組み合わせるローカルのharness</td><td>モデル推論を無料にすること、任意プラグインの安全性、全送信先の一括プライバシー保証</td></tr>
+<tr><th scope="row">DSH</th><td>会話、ツール、ファイル・シェル操作、<a class="gloss" href="/glossary#term-ai-subagent" title="メインのAIエージェントから作業の一部を任される補助エージェント。委譲先の数や使える機能は、製品や設定によって異なります。">サブエージェント</a>、状態保存を組み合わせるローカルのharness</td><td>モデル推論を無料にすること、任意プラグインの安全性、全送信先の一括プライバシー保証</td></tr>
 <tr><th scope="row">DeepSeek-V4.1-Flash</th><td>入力を読み、文章やコード、ツール呼び出しを生成するモデル</td><td>ツール実行の権限管理、差分の正しさ、本番操作の承認</td></tr>
 <tr><th scope="row">Ollama Cloud</th><td>モデルをホストしてAPIで提供。認証、利用量、課金、推論データの処理方針</td><td>ローカルDSHのログ、別の検索API、第三者ツールやChatGPTのデータ方針</td></tr>
 <tr><th scope="row">ChatGPT</th><td>別の対話・作業環境。相談、調査、別視点のレビューなどに使う構成が考えられる</td><td>投稿だけから具体的な分担は確定しない。DSHと自動で会話・履歴が連携するとも言えない</td></tr>

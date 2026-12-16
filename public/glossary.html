@@ -42,6 +42,120 @@
 </header>
 
 <!-- html-share: glossary terms -->
+<h2>セキュリティ</h2>
+<dl>
+  <dt id="term-software-sandbox">サンドボックス</dt>
+  <dd>プログラムを隔離し、ファイルやネットワークへのアクセスを制限する仕組み。制限の対象や許可方法は製品・設定によって異なります。</dd>
+  <dt id="term-nitro-sandboxes">Nitro Sandboxes</dt>
+  <dd>EKSのPodやECSタスクなどを、それぞれ専用の軽量仮想マシンでハードウェア分離して動かすAWSの仕組み。1台のインスタンスを共有しながら分離境界を保ちます。</dd>
+  <dt id="term-strands-box">Strands Box</dt>
+  <dd>コーディングエージェントをOSレベルのサンドボックスで動かすオープンソース。ファイル、コマンド、ネットワーク、MCPの呼び出しをポリシーで検査します。</dd>
+  <dt id="term-amazon-inspector">Amazon Inspector</dt>
+  <dd>AWSの脆弱性管理サービス。EC2インスタンス、ECRのコンテナイメージ、Lambda関数、AMI、コードリポジトリを継続的にスキャンし、ソフトウェアの脆弱性と意図しないネットワーク露出を検出結果として報告します。</dd>
+  <dt id="term-runtime-reachability">ランタイム到達性分析</dt>
+  <dd>脆弱なパッケージが実行時に実際に使われる場所にあるか、動いているかを判定し、検出結果の優先付けに使う分析。Amazon InspectorではECRのコンテナイメージとEC2インスタンスの検出結果に付きます。</dd>
+  <dt id="term-jwt-authorizer">JWTオーソライザー</dt>
+  <dd>Amazon API GatewayがJSON Web Token（JWT）をゲートウェイ自体で検証するオーソライザー。信頼する発行者、audience、署名アルゴリズム、追加クレームを設定で宣言し、Lambda関数なしでOIDC／OAuth 2.0のトークンを検証します。</dd>
+  <dt id="term-api-portal">API Portal</dt>
+  <dd>Amazon API Gatewayの機能。API Gateway、Application Load Balancer、CloudFrontの背後にあるAPIを、トラフィックログとサービス設定レコードから自動発見して台帳化し、セキュリティ態勢を評価します。発見したAPIのドキュメントポータルも作れます。</dd>
+  <dt id="term-shadow-api">シャドウAPI</dt>
+  <dd>組織内に実在して到達できるのに、管理下に置かれていないAPI。API Portalでは発見されたAPIはすべてシャドウAPIとして台帳に現れ、昇格させることで管理対象になります。</dd>
+  <dt id="term-zombie-api">ゾンビAPI</dt>
+  <dd>管理対象のAPIのうち、長期間トラフィックがなく設定変更もないもの。API Portalでは、30日間トラフィックがなく、かつ裏付けリソースの設定変更が90日間ない管理対象APIを指します。</dd>
+  <dt id="term-samesite">SameSite</dt>
+  <dd>Cookieに付ける属性で、別のサイトからのリクエストにそのCookieを送る範囲を決める。Laxでは通常のクロスサイトPOSTにCookieが付かず、Strictでは別サイトからの遷移でも送られない。</dd>
+  <dt id="term-session-fixation">セッションフィクセーション</dt>
+  <dd>攻撃者が用意したセッションIDを被害者に使わせ、そのIDのままログインさせることでセッションを乗っ取る攻撃。サーバーが発行していないIDを拒否する strict mode が対策になる。</dd>
+  <dt id="term-backdoor">バックドア</dt>
+  <dd>攻撃者がシステムへ繰り返し侵入するために仕掛ける、通常の認証を通らない裏口のこと。見つけた場合は除去と侵入経路の修正が再開の前提になる。</dd>
+  <dt id="term-wiz-security-graph">Wiz Security Graph</dt>
+  <dd>Wizがクラウド環境の資産、公開状態、IDと権限、機密データを相互の関係として表したグラフ。検出結果を攻撃経路や到達可能性と結び付けて評価するために使う。</dd>
+  <dt id="term-effective-permissions">実効権限</dt>
+  <dd>ポリシーや継承をすべて適用した結果として、実際に効いている権限のこと。設定上の許可の見た目と、実際に到達できる範囲がずれる場合の評価に使う。</dd>
+  <dt id="term-argument-injection">引数インジェクション</dt>
+  <dd>プログラムへ渡す引数として解釈される値を外部から注入し、本来想定していないオプションや動作を引き起こす攻撃手法。</dd>
+  <dt id="term-heap-buffer-overflow">ヒープバッファオーバーフロー</dt>
+  <dd>ヒープ領域に確保したバッファの範囲を超えてデータを書き込む不具合。メモリが壊れ、プロセスの停止やコード実行につながることがある。</dd>
+  <dt id="term-memory-poisoning">メモリポイズニング</dt>
+  <dd>汚染された情報がAIのメモリや検索用の保存領域に入り込み、将来の回答や行動を歪める攻撃・現象。OWASP GenAI Security ProjectのASI06で扱われる。</dd>
+  <dt id="term-race-condition">レースコンディション</dt>
+  <dd>複数の処理が実行の順序やタイミングに依存して動き、想定外の順序で資源へ触れることで起きる不具合。処理の途中の状態へ外部から触れられる場合に、コード実行などへつながることがある。</dd>
+  <dt id="term-data-sovereignty">データ主権</dt>
+  <dd>データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。</dd>
+  <dt id="term-cisa">CISA</dt>
+  <dd>米国土安全保障省の機関で、サイバーセキュリティと重要インフラの保護を担う。セキュリティのガイダンスや注意喚起を公表する。</dd>
+  <dt id="term-harvest-now-decrypt-later">Harvest Now, Decrypt Later</dt>
+  <dd>今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。</dd>
+  <dt id="term-tls">TLS</dt>
+  <dd>ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。</dd>
+  <dt id="term-digital-signature">電子署名</dt>
+  <dd>配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。</dd>
+  <dt id="term-hybrid-key-exchange">ハイブリッド鍵交換</dt>
+  <dd>従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。</dd>
+  <dt id="term-privilege-escalation">特権昇格</dt>
+  <dd>利用者やプログラムが、本来持っていない高い権限を取得すること。一般ユーザーの権限から管理者や root の権限へ上がる場合を指すことが多い。</dd>
+  <dt id="term-os-command-injection">OSコマンドインジェクション</dt>
+  <dd>入力が OS のコマンドとして解釈され、意図しないコマンドが実行される不具合。プログラムが外部コマンドを呼び出す箇所で、入力の検証が不足している場合に起きる。</dd>
+  <dt id="term-integer-overflow">整数オーバーフロー</dt>
+  <dd>整数の計算結果が扱える範囲を超え、値が巻き戻ったり小さくなったりする不具合。大きさの計算で起きると、確保する領域が不足し、バッファオーバーフローにつながることがある。</dd>
+  <dt id="term-use-after-free">解放後使用</dt>
+  <dd>解放したメモリ領域を、その後もプログラムが使い続ける不具合。停止やメモリの破壊、場合によっては意図しないコード実行につながることがある。</dd>
+  <dt id="term-penetration-test">ペネトレーションテスト</dt>
+  <dd>持ち主が承認した範囲で、どのような被害が実際に起こり得るかを確認するセキュリティテスト。</dd>
+  <dt id="term-vulnerability-assessment">脆弱性診断</dt>
+  <dd>システムやアプリの弱点を調べ、修正や確認が必要な箇所を洗い出す作業。</dd>
+  <dt id="term-red-team">レッドチーム演習</dt>
+  <dd>許可された条件で技術的な対策だけでなく、組織が異常に気づき対処できるかを確かめる演習。</dd>
+  <dt id="term-rules-of-engagement">実施ルール</dt>
+  <dd>テストの対象と除外、実施時間、停止条件、連絡先などについて関係者が事前に合意した取り決め。</dd>
+  <dt id="term-ptaas">PTaaS</dt>
+  <dd>ペネトレーションテストの依頼、報告、修正後の確認などを専用のサービスで扱う提供形態。</dd>
+  <dt id="term-threat-modeling">脅威モデリング</dt>
+  <dd>設計や構成を見て、守るもの、想定される危険、対策の優先度を整理する作業。</dd>
+  <dt id="term-artex">ARTEX</dt>
+  <dd>外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。</dd>
+  <dt id="term-owasp-asvs">OWASP ASVS</dt>
+  <dd>認証やアクセス制御など、Webアプリで確認する安全対策の要件をまとめたOWASPの標準です。</dd>
+  <dt id="term-ocsp">OCSP</dt>
+  <dd>証明書が失効していないかを、発行局の応答サーバーへ問い合わせて確かめる仕組み。TLSの接続時に使います。</dd>
+  <dt id="term-ocsp-stapling">OCSPステープリング</dt>
+  <dd>証明書の失効確認の結果をサーバー側が取得してTLSの握手に添える仕組み。クライアントが発行局へ問い合わせる手間を省きます。NGINXではssl_staplingで切り替えます。</dd>
+  <dt id="term-uninitialized-memory">未初期化メモリ</dt>
+  <dd>確保しただけで値が書き込まれていないメモリ領域。残っていた以前のデータが読み出されると、意図しない情報が漏れる原因になります。</dd>
+  <dt id="term-lateral-movement">ラテラルムーブメント</dt>
+  <dd>侵害した端末やアカウントを足場に、同じネットワーク内の別のシステムへ移動を広げる行為。権限昇格と組み合わさると、被害が1台から組織全体へ広がります。</dd>
+  <dt id="term-threat-actor">脅威アクター</dt>
+  <dd>攻撃を行う個人や集団を、調査側が追跡する単位で指す呼び方。同一とみなす範囲は調査組織ごとに異なり、GTIGのUNC7228とMicrosoftのSTORM-0940のように、同じ活動に別の名前が付くことがあります。</dd>
+  <dt id="term-web-shell">Webシェル</dt>
+  <dd>Webサーバー上に置かれ、HTTP経由でコマンド実行やファイル操作を受け付ける不正なスクリプト。侵入後の操作の足場に使われます。</dd>
+</dl>
+<h2>AI・開発</h2>
+<dl>
+  <dt id="term-ai-subagent">サブエージェント</dt>
+  <dd>メインのAIエージェントから作業の一部を任される補助エージェント。委譲先の数や使える機能は、製品や設定によって異なります。</dd>
+  <dt id="term-amazon-ergo">Amazon Ergo</dt>
+  <dd>Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。</dd>
+  <dt id="term-trainium3sr">Trainium3SR</dt>
+  <dd>Trainium3とSRAMを用いたチップを組み合わせてAI推論を行う、AWSのシステム。</dd>
+  <dt id="term-aws-greenlight">AWS Greenlight</dt>
+  <dd>自然言語で記述したルールを判定できる形にし、AIエージェントの動きを制御するAWSのサービス。</dd>
+  <dt id="term-amazon-bedrock-gateway">Amazon Bedrock Gateway</dt>
+  <dd>モデルへのリクエストを集約し、利用者などの単位で費用上限を設けるAmazon Bedrockの機能。</dd>
+  <dt id="term-kiro-crew">Kiro Crew</dt>
+  <dd>メモリ、スキル、予定をチームで共有できるKiroの作業環境。</dd>
+  <dt id="term-aws-context">AWS Context</dt>
+  <dd>データや業務用語の関係をグラフにし、AIエージェントが関連情報をたどれるようにするAWSのサービス。</dd>
+  <dt id="term-aws-continuum">AWS Continuum</dt>
+  <dd>クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。</dd>
+  <dt id="term-aws-quick">AWS Quick</dt>
+  <dd>文書作成やデータの分析などを支援するAWSのAI業務環境。</dd>
+  <dt id="term-amazon-connect-customer">Amazon Connect Customer</dt>
+  <dd>問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。</dd>
+  <dt id="term-aws-project-c2">Project C2</dt>
+  <dd>AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。</dd>
+  <dt id="term-claude-managed-agents">Claude Managed Agents</dt>
+  <dd>Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。</dd>
+</dl>
 <h2>土台の技術</h2>
 <dl>
   <dt id="term-amazon-data-firehose">Amazon Data Firehose</dt>
@@ -342,91 +456,6 @@
   <dt id="term-open-weight-model">オープンウェイトモデル</dt>
   <dd>学習済みの重み（パラメータ）が公開され、手元の環境でも動かせる言語モデル。重みが公開されていることと、安全制御の強さは別の話。</dd>
 </dl>
-<h2>セキュリティ</h2>
-<dl>
-  <dt id="term-nitro-sandboxes">Nitro Sandboxes</dt>
-  <dd>EKSのPodやECSタスクなどを、それぞれ専用の軽量仮想マシンでハードウェア分離して動かすAWSの仕組み。1台のインスタンスを共有しながら分離境界を保ちます。</dd>
-  <dt id="term-strands-box">Strands Box</dt>
-  <dd>コーディングエージェントをOSレベルのサンドボックスで動かすオープンソース。ファイル、コマンド、ネットワーク、MCPの呼び出しをポリシーで検査します。</dd>
-  <dt id="term-amazon-inspector">Amazon Inspector</dt>
-  <dd>AWSの脆弱性管理サービス。EC2インスタンス、ECRのコンテナイメージ、Lambda関数、AMI、コードリポジトリを継続的にスキャンし、ソフトウェアの脆弱性と意図しないネットワーク露出を検出結果として報告します。</dd>
-  <dt id="term-runtime-reachability">ランタイム到達性分析</dt>
-  <dd>脆弱なパッケージが実行時に実際に使われる場所にあるか、動いているかを判定し、検出結果の優先付けに使う分析。Amazon InspectorではECRのコンテナイメージとEC2インスタンスの検出結果に付きます。</dd>
-  <dt id="term-jwt-authorizer">JWTオーソライザー</dt>
-  <dd>Amazon API GatewayがJSON Web Token（JWT）をゲートウェイ自体で検証するオーソライザー。信頼する発行者、audience、署名アルゴリズム、追加クレームを設定で宣言し、Lambda関数なしでOIDC／OAuth 2.0のトークンを検証します。</dd>
-  <dt id="term-api-portal">API Portal</dt>
-  <dd>Amazon API Gatewayの機能。API Gateway、Application Load Balancer、CloudFrontの背後にあるAPIを、トラフィックログとサービス設定レコードから自動発見して台帳化し、セキュリティ態勢を評価します。発見したAPIのドキュメントポータルも作れます。</dd>
-  <dt id="term-shadow-api">シャドウAPI</dt>
-  <dd>組織内に実在して到達できるのに、管理下に置かれていないAPI。API Portalでは発見されたAPIはすべてシャドウAPIとして台帳に現れ、昇格させることで管理対象になります。</dd>
-  <dt id="term-zombie-api">ゾンビAPI</dt>
-  <dd>管理対象のAPIのうち、長期間トラフィックがなく設定変更もないもの。API Portalでは、30日間トラフィックがなく、かつ裏付けリソースの設定変更が90日間ない管理対象APIを指します。</dd>
-  <dt id="term-samesite">SameSite</dt>
-  <dd>Cookieに付ける属性で、別のサイトからのリクエストにそのCookieを送る範囲を決める。Laxでは通常のクロスサイトPOSTにCookieが付かず、Strictでは別サイトからの遷移でも送られない。</dd>
-  <dt id="term-session-fixation">セッションフィクセーション</dt>
-  <dd>攻撃者が用意したセッションIDを被害者に使わせ、そのIDのままログインさせることでセッションを乗っ取る攻撃。サーバーが発行していないIDを拒否する strict mode が対策になる。</dd>
-  <dt id="term-backdoor">バックドア</dt>
-  <dd>攻撃者がシステムへ繰り返し侵入するために仕掛ける、通常の認証を通らない裏口のこと。見つけた場合は除去と侵入経路の修正が再開の前提になる。</dd>
-  <dt id="term-wiz-security-graph">Wiz Security Graph</dt>
-  <dd>Wizがクラウド環境の資産、公開状態、IDと権限、機密データを相互の関係として表したグラフ。検出結果を攻撃経路や到達可能性と結び付けて評価するために使う。</dd>
-  <dt id="term-effective-permissions">実効権限</dt>
-  <dd>ポリシーや継承をすべて適用した結果として、実際に効いている権限のこと。設定上の許可の見た目と、実際に到達できる範囲がずれる場合の評価に使う。</dd>
-  <dt id="term-argument-injection">引数インジェクション</dt>
-  <dd>プログラムへ渡す引数として解釈される値を外部から注入し、本来想定していないオプションや動作を引き起こす攻撃手法。</dd>
-  <dt id="term-heap-buffer-overflow">ヒープバッファオーバーフロー</dt>
-  <dd>ヒープ領域に確保したバッファの範囲を超えてデータを書き込む不具合。メモリが壊れ、プロセスの停止やコード実行につながることがある。</dd>
-  <dt id="term-memory-poisoning">メモリポイズニング</dt>
-  <dd>汚染された情報がAIのメモリや検索用の保存領域に入り込み、将来の回答や行動を歪める攻撃・現象。OWASP GenAI Security ProjectのASI06で扱われる。</dd>
-  <dt id="term-race-condition">レースコンディション</dt>
-  <dd>複数の処理が実行の順序やタイミングに依存して動き、想定外の順序で資源へ触れることで起きる不具合。処理の途中の状態へ外部から触れられる場合に、コード実行などへつながることがある。</dd>
-  <dt id="term-data-sovereignty">データ主権</dt>
-  <dd>データがどの国や組織の法規制と管理の下に置かれるかという考え方。保存場所や処理場所を自国・自組織の管理下に置く要件の根拠になる。</dd>
-  <dt id="term-cisa">CISA</dt>
-  <dd>米国土安全保障省の機関で、サイバーセキュリティと重要インフラの保護を担う。セキュリティのガイダンスや注意喚起を公表する。</dd>
-  <dt id="term-harvest-now-decrypt-later">Harvest Now, Decrypt Later</dt>
-  <dd>今は解読できない暗号化データを先に収集して保存しておき、将来、量子コンピュータなどで解読できるようになった時点で中身を読む手口。長期保存が必要なデータの早期移行が求められる理由の1つ。</dd>
-  <dt id="term-tls">TLS</dt>
-  <dd>ネットワーク上の通信に暗号化と認証を加える規格。HTTPSはHTTPの通信をTLSで保護する。</dd>
-  <dt id="term-digital-signature">電子署名</dt>
-  <dd>配布元や署名者を公開鍵で確認し、署名後にデータが改ざんされていないかを検証する仕組み。文書やソフトウェア更新などに使う。</dd>
-  <dt id="term-hybrid-key-exchange">ハイブリッド鍵交換</dt>
-  <dd>従来方式と耐量子方式を組み合わせて通信の鍵を作る仕組み。TLSのX25519MLKEM768は、X25519とML-KEM-768を組み合わせる。</dd>
-  <dt id="term-privilege-escalation">特権昇格</dt>
-  <dd>利用者やプログラムが、本来持っていない高い権限を取得すること。一般ユーザーの権限から管理者や root の権限へ上がる場合を指すことが多い。</dd>
-  <dt id="term-os-command-injection">OSコマンドインジェクション</dt>
-  <dd>入力が OS のコマンドとして解釈され、意図しないコマンドが実行される不具合。プログラムが外部コマンドを呼び出す箇所で、入力の検証が不足している場合に起きる。</dd>
-  <dt id="term-integer-overflow">整数オーバーフロー</dt>
-  <dd>整数の計算結果が扱える範囲を超え、値が巻き戻ったり小さくなったりする不具合。大きさの計算で起きると、確保する領域が不足し、バッファオーバーフローにつながることがある。</dd>
-  <dt id="term-use-after-free">解放後使用</dt>
-  <dd>解放したメモリ領域を、その後もプログラムが使い続ける不具合。停止やメモリの破壊、場合によっては意図しないコード実行につながることがある。</dd>
-  <dt id="term-penetration-test">ペネトレーションテスト</dt>
-  <dd>持ち主が承認した範囲で、どのような被害が実際に起こり得るかを確認するセキュリティテスト。</dd>
-  <dt id="term-vulnerability-assessment">脆弱性診断</dt>
-  <dd>システムやアプリの弱点を調べ、修正や確認が必要な箇所を洗い出す作業。</dd>
-  <dt id="term-red-team">レッドチーム演習</dt>
-  <dd>許可された条件で技術的な対策だけでなく、組織が異常に気づき対処できるかを確かめる演習。</dd>
-  <dt id="term-rules-of-engagement">実施ルール</dt>
-  <dd>テストの対象と除外、実施時間、停止条件、連絡先などについて関係者が事前に合意した取り決め。</dd>
-  <dt id="term-ptaas">PTaaS</dt>
-  <dd>ペネトレーションテストの依頼、報告、修正後の確認などを専用のサービスで扱う提供形態。</dd>
-  <dt id="term-threat-modeling">脅威モデリング</dt>
-  <dd>設計や構成を見て、守るもの、想定される危険、対策の優先度を整理する作業。</dd>
-  <dt id="term-artex">ARTEX</dt>
-  <dd>外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。</dd>
-  <dt id="term-owasp-asvs">OWASP ASVS</dt>
-  <dd>認証やアクセス制御など、Webアプリで確認する安全対策の要件をまとめたOWASPの標準です。</dd>
-  <dt id="term-ocsp">OCSP</dt>
-  <dd>証明書が失効していないかを、発行局の応答サーバーへ問い合わせて確かめる仕組み。TLSの接続時に使います。</dd>
-  <dt id="term-ocsp-stapling">OCSPステープリング</dt>
-  <dd>証明書の失効確認の結果をサーバー側が取得してTLSの握手に添える仕組み。クライアントが発行局へ問い合わせる手間を省きます。NGINXではssl_staplingで切り替えます。</dd>
-  <dt id="term-uninitialized-memory">未初期化メモリ</dt>
-  <dd>確保しただけで値が書き込まれていないメモリ領域。残っていた以前のデータが読み出されると、意図しない情報が漏れる原因になります。</dd>
-  <dt id="term-lateral-movement">ラテラルムーブメント</dt>
-  <dd>侵害した端末やアカウントを足場に、同じネットワーク内の別のシステムへ移動を広げる行為。権限昇格と組み合わさると、被害が1台から組織全体へ広がります。</dd>
-  <dt id="term-threat-actor">脅威アクター</dt>
-  <dd>攻撃を行う個人や集団を、調査側が追跡する単位で指す呼び方。同一とみなす範囲は調査組織ごとに異なり、GTIGのUNC7228とMicrosoftのSTORM-0940のように、同じ活動に別の名前が付くことがあります。</dd>
-  <dt id="term-web-shell">Webシェル</dt>
-  <dd>Webサーバー上に置かれ、HTTP経由でコマンド実行やファイル操作を受け付ける不正なスクリプト。侵入後の操作の足場に使われます。</dd>
-</dl>
 <h2>コンピュート</h2>
 <dl>
   <dt id="term-durable-functions">durable functions</dt>
@@ -449,31 +478,6 @@
 <dl>
   <dt id="term-fact-check">ファクトチェック</dt>
   <dd>主張や報道が事実かどうかを、一次資料や複数の出典と照合して確かめる作業。要素ごとに確認済み・未確認・否定できるなどに切り分けて示す。</dd>
-</dl>
-<h2>AI・開発</h2>
-<dl>
-  <dt id="term-amazon-ergo">Amazon Ergo</dt>
-  <dd>Amazonが公開した重みを持つ言語モデル。コードの修正や、ツールを使って複数の手順を進める作業を想定しています。</dd>
-  <dt id="term-trainium3sr">Trainium3SR</dt>
-  <dd>Trainium3とSRAMを用いたチップを組み合わせてAI推論を行う、AWSのシステム。</dd>
-  <dt id="term-aws-greenlight">AWS Greenlight</dt>
-  <dd>自然言語で記述したルールを判定できる形にし、AIエージェントの動きを制御するAWSのサービス。</dd>
-  <dt id="term-amazon-bedrock-gateway">Amazon Bedrock Gateway</dt>
-  <dd>モデルへのリクエストを集約し、利用者などの単位で費用上限を設けるAmazon Bedrockの機能。</dd>
-  <dt id="term-kiro-crew">Kiro Crew</dt>
-  <dd>メモリ、スキル、予定をチームで共有できるKiroの作業環境。</dd>
-  <dt id="term-aws-context">AWS Context</dt>
-  <dd>データや業務用語の関係をグラフにし、AIエージェントが関連情報をたどれるようにするAWSのサービス。</dd>
-  <dt id="term-aws-continuum">AWS Continuum</dt>
-  <dd>クラウド環境やソフトウェアのセキュリティ上の問題を継続して見つけ、優先度付けや対処を支援するAWSのサービス。</dd>
-  <dt id="term-aws-quick">AWS Quick</dt>
-  <dd>文書作成やデータの分析などを支援するAWSのAI業務環境。</dd>
-  <dt id="term-amazon-connect-customer">Amazon Connect Customer</dt>
-  <dd>問い合わせ対応やケース管理を支援するAWSの顧客サービス基盤。</dd>
-  <dt id="term-aws-project-c2">Project C2</dt>
-  <dd>AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。</dd>
-  <dt id="term-claude-managed-agents">Claude Managed Agents</dt>
-  <dd>Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。</dd>
 </dl>
 <h2>データ分析</h2>
 <dl>
