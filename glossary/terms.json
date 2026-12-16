@@ -1878,6 +1878,20 @@
    "description": "Webサーバー上に置かれ、HTTP経由でコマンド実行やファイル操作を受け付ける不正なスクリプト。侵入後の操作の足場に使われます。",
    "id": "web-shell",
    "term": "Webシェル"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "Webアプリを開発するときのサーバーと、公開用ファイルを作るビルド機能を備えたツールです。",
+   "id": "vite",
+   "term": "Vite"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "JavaScriptなどのファイルをまとめるRust製のビルドツールです。Vite 8では内部で使われます。",
+   "id": "rolldown",
+   "term": "Rolldown"
   }
  ],
  "version": 1
