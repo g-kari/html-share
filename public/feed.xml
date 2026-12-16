@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 16 Dec 2026 01:53:13 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 17:39:40 GMT</lastBuildDate>
+    <item>
+      <title>10Xのセキュリティチームは何をAIに任せるのか</title>
+      <link>https://share.0g0.xyz/10x-security-team-ai</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/10x-security-team-ai</guid>
+      <description>10X Product Blogで、セキュリティ上の課題を探す調査と、どの課題に取り組むかを決める判断をどう分けているかを読む。</description>
+      <pubDate>Wed, 16 Dec 2026 17:39:40 GMT</pubDate>
+      <dcterms:created>2026-12-16T17:39:40.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T17:39:40.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Wed, 16 Dec 2026 01:56:32 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T01:56:32.000Z</dcterms:modified>
+    </item>
     <item>
       <title>AWSの請求が増えたら、どのリソースまで追える？｜AWS Ops Agent for FinOps</title>
       <link>https://share.0g0.xyz/aws-ops-agent-finops</link>
@@ -16,15 +34,6 @@
       <pubDate>Wed, 16 Dec 2026 01:53:13 GMT</pubDate>
       <dcterms:created>2026-12-16T01:53:13.000Z</dcterms:created>
       <dcterms:modified>2026-12-16T01:53:13.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Wed, 16 Dec 2026 01:22:13 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-16T01:22:13.000Z</dcterms:modified>
     </item>
     <item>
       <title>Viteの開発サーバーを公開していたら何を確認するか｜CVE-2026-140097</title>

@@ -1,6 +1,11 @@
 {
   "version": 1,
   "pages": {
+    "10x-security-team-ai.html": {
+      "fingerprint": "403fa755673eeb8b8c91bf0889e3f1bee021c5163f1887f2d56a1e5c3c169c3b",
+      "published": "2026-12-16T17:39:40.000Z",
+      "updated": "2026-12-16T17:39:40.000Z"
+    },
     "abema-developer-conference-2026.html": {
       "fingerprint": "64a023ccd62411ea9accfd3f4a027ffe23c9fc9d24eca7c9519eb17044b9b8c8",
       "published": "2026-12-15T17:23:37.000Z",
@@ -392,9 +397,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "0c5646690c49ee3012edf87661ea2309e18a4936b879ce4f8b15e4d4d3676cb9",
+      "fingerprint": "8ba271f6dbdf6f0c373187156a2e64b4876d88c037d0b282f655d3153551367f",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-16T01:22:13.000Z"
+      "updated": "2026-12-16T01:56:32.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
