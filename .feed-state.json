@@ -626,6 +626,11 @@
       "published": "2026-09-28T15:03:36.000Z",
       "updated": "2026-09-28T15:38:43.000Z"
     },
+    "vite-cve-2026-140097.html": {
+      "fingerprint": "357380ede957ec5441d41be0890624d6fc16a9129d093f04c6524662b2f12c5c",
+      "published": "2026-12-16T01:19:16.000Z",
+      "updated": "2026-12-16T01:19:16.000Z"
+    },
     "vitest-browser-mode-pilot.html": {
       "fingerprint": "975f0db2f20cbe97de0d77fc76e5ead07865e367c948730f08b98e2c68a9b39b",
       "published": "2026-11-19T19:11:41.000Z",
