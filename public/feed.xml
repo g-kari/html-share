@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 16 Dec 2026 17:39:40 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 17:52:59 GMT</lastBuildDate>
+    <item>
+      <title>ARTEXの検証は68分、AIのAPI費用は0.74ドル。その数字で何が分かる？</title>
+      <link>https://share.0g0.xyz/artex-apc-case-study</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/artex-apc-case-study</guid>
+      <description>エーピーコミュニケーションズ（APC）は、自社の閉じた検証環境で、既知の脆弱性が残るファイアウォールの管理者権限が取得されたと報告した。</description>
+      <pubDate>Wed, 16 Dec 2026 17:52:59 GMT</pubDate>
+      <dcterms:created>2026-12-16T17:52:59.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T17:52:59.000Z</dcterms:modified>
+    </item>
     <item>
       <title>10Xのセキュリティチームは何をAIに任せるのか</title>
       <link>https://share.0g0.xyz/10x-security-team-ai</link>

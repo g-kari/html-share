@@ -16,6 +16,18 @@
 <meta name="twitter:image" content="https://share.0g0.xyz/assets/artex-apc-ogp-v1.webp">
 <meta name="twitter:image:alt" content="閉じた検証環境でのARTEXの測定値、68分と0.74ドル。">
 <style>figure.apc-figure{margin:1.25rem 0}.apc-figure img,.apc-figure svg{display:block;width:100%;height:auto} .apc-figure svg{color-scheme:light} .apc-figure figcaption{margin-top:.5rem}</style>
+  <!-- html-share: social metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:title" content="ARTEXの検証は68分、AIのAPI費用は0.74ドル。その数字で何が分かる？">
+  <meta property="og:description" content="エーピーコミュニケーションズ（APC）は、自社の閉じた検証環境で、既知の脆弱性が残るファイアウォールの管理者権限が取得されたと報告した。">
+  <meta property="og:url" content="https://share.0g0.xyz/artex-apc-case-study">
+  <meta name="twitter:title" content="ARTEXの検証は68分、AIのAPI費用は0.74ドル。その数字で何が分かる？">
+  <meta name="twitter:description" content="エーピーコミュニケーションズ（APC）は、自社の閉じた検証環境で、既知の脆弱性が残るファイアウォールの管理者権限が取得されたと報告した。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <div class="wrap">
@@ -24,7 +36,7 @@
 <header><h1>ARTEXの検証は68分、AIのAPI費用は0.74ドル。その数字で何が分かる？</h1><p>エーピーコミュニケーションズ（APC）は、自社の閉じた検証環境で、既知の脆弱性が残るファイアウォールの管理者権限が取得されたと報告した。</p><p>この事例を、自社のWebアプリにAI診断を導入する担当者向けに読み解く。2026年12月17日にAPCの報告とメーカー告知を照合した。独自の再現や性能測定はしていない。</p></header>
 <section><h2 id="measurement">68分と0.74ドルは、既知の弱点を対象にした1回の結果</h2>
 <figure class="apc-figure"><img src="/assets/artex-apc-body-v1.webp" width="1050" height="700" alt="手元のPCでARTEXを操作し、推論はクラウドAIで実施。1回の検証は68分、API費用は0.74ドル。"><figcaption>図：手元のPCとクラウドAIは別。時間と費用はこの検証1回の値。</figcaption></figure>
-<p>APCが示したのは、ARTEXを使った1回の所要時間と、外部AIのAPI消費額。0.74ドルはモデルAPIの費用に限られ、診断サービス料金や検証環境費、人が結果を確認する工数は含まない。複数回の平均や、ほかのシステムでの見落とし率も分からない。 <a href="#sources">測定値の出典</a></p><p>手元のWindows PCで動いたのはARTEXで、モデルの推論はOpenRouter経由のクラウドサービスで行われた。手元で操作できることと、データが端末の外に出ないことは別だ。この事例から、ローカルモデルで同等の結果が出るか、どれだけのメモリが要るかは判断できない。</p></section>
+<p>APCが示したのは、<a class="gloss" href="/glossary#term-artex" title="外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。">ARTEX</a>を使った1回の所要時間と、外部AIのAPI消費額。0.74ドルはモデルAPIの費用に限られ、診断サービス料金や検証環境費、人が結果を確認する工数は含まない。複数回の平均や、ほかのシステムでの見落とし率も分からない。 <a href="#sources">測定値の出典</a></p><p>手元のWindows PCで動いたのはARTEXで、モデルの推論はOpenRouter経由のクラウドサービスで行われた。手元で操作できることと、データが端末の外に出ないことは別だ。この事例から、ローカルモデルで同等の結果が出るか、どれだけのメモリが要るかは判断できない。</p></section>
 <section><h2 id="web-app">自社Webアプリでは、費用の前に検出の質を比べる</h2>
 <figure class="apc-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 226" role="img" aria-label="AI診断の評価では検出、見落としと誤検出、人が確認する時間を別々に見る。">
 <rect width="520" height="226" fill="#fbfaf7"/><path d="M22 52H498M22 109H498M22 162H498" stroke="#c6c2bb" stroke-width="2"/>
@@ -33,7 +45,7 @@
 <text x="24" y="143" font-size="24" font-weight="700">見落とし・誤検出</text><text x="268" y="143" font-size="22">正解と照合する</text>
 <text x="24" y="196" font-size="24" font-weight="700">人の確認時間</text><text x="268" y="196" font-size="22">根拠を読んで判断</text></g></svg>
 <figcaption>図：評価の軸は、見つけた件数、見落としと誤検出、人が確認する時間。</figcaption></figure>
-<p>たとえば注文履歴のあるWebアプリなら、アカウントAにはAの注文しか見えないという仕様を、架空データを使った通常の権限テストで確かめる。ペンテスト支援の評価では、答えが分かっているケースを対象に、報告がどの画面やルールを指しているか、人が妥当性を判断できる根拠があるかを見る。既知の事例で見つけられた件数と、見落とし、誤検出、人による確認時間を分けて記録する。</p>
+<p>たとえば注文履歴のあるWebアプリなら、アカウントAにはAの注文しか見えないという仕様を、架空データを使った通常の権限テストで確かめる。<a class="gloss" href="/glossary#term-penetration-test" title="持ち主が承認した範囲で、どのような被害が実際に起こり得るかを確認するセキュリティテスト。">ペンテスト</a>支援の評価では、答えが分かっているケースを対象に、報告がどの画面やルールを指しているか、人が妥当性を判断できる根拠があるかを見る。既知の事例で見つけられた件数と、見落とし、誤検出、人による確認時間を分けて記録する。</p>
 <p>PAN-OSの事例を読むときは、VPNの利用有無だけで判断しない。メーカーが対象としているのはWeb管理画面。利用中の版を2件の告知の修正表と照合し、管理画面へのアクセスを信頼済みの管理ネットワークに制限しているかを確認する。 <a href="https://security.paloaltonetworks.com/CVE-2024-0012">CVE-2024-0012</a>・<a href="https://security.paloaltonetworks.com/CVE-2024-9474">CVE-2024-9474</a></p></section>
 <section id="sources" data-article-section="sources"><h2>出典と確認範囲</h2>
 <p>測定値はAPCの報告に基づく。未知の脆弱性の発見能力、一般のWebアプリでの検出率、ローカル推論の性能は、この事例では未確認。</p><ul><li><a href="https://techblog.ap-com.co.jp/">APC 技術ブログ</a>、2026年12月16日のARTEX検証報告</li>
