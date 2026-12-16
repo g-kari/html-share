@@ -151,6 +151,11 @@
       "published": "2026-11-24T11:47:34.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "aws-ops-agent-finops.html": {
+      "fingerprint": "e439cf0f1881da62795df6a54903d8e78a22499798f291cb523e7d501a3edccf",
+      "published": "2026-12-16T01:53:13.000Z",
+      "updated": "2026-12-16T01:53:13.000Z"
+    },
     "aws-reinvent-2026-ergo.html": {
       "fingerprint": "ea649033bf0c2fff91982bb1ce94884cbe94cb259212c6bab2bdca6ef48e31fc",
       "published": "2026-12-02T17:53:14.000Z",
@@ -387,9 +392,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "ef5edf4427249850b0e288b4e94a7e11c3720a2bf587c130baa164a1a2bc4d45",
+      "fingerprint": "0c5646690c49ee3012edf87661ea2309e18a4936b879ce4f8b15e4d4d3676cb9",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-15T23:20:27.000Z"
+      "updated": "2026-12-16T01:22:13.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
