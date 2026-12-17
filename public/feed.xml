@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 17 Dec 2026 11:19:18 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 14:41:18 GMT</lastBuildDate>
+    <item>
+      <title>PHPのセキュリティ更新：修正版と設定の自己判定（2026年12月17日）</title>
+      <link>https://share.0g0.xyz/php-security-release-2026-12-17</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/php-security-release-2026-12-17</guid>
+      <description>2026年12月17日公開のPHP修正版8.2.37〜8.6.1とCVE 15件。Critical 5件の成立条件を、見るべきコマンドと設定ファイルで自分の環境が該当するか判定できる形でまとめます。</description>
+      <pubDate>Thu, 17 Dec 2026 14:41:18 GMT</pubDate>
+      <dcterms:created>2026-12-17T14:41:18.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T14:41:18.000Z</dcterms:modified>
+    </item>
     <item>
       <title>Gemini Titaniumはペンテストをどこまで進めたか。WizとGoogleの公表値を読む | HTML Share</title>
       <link>https://share.0g0.xyz/gemini-titanium-pentest</link>
