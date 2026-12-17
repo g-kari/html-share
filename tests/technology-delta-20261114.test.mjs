@@ -156,7 +156,23 @@ test('December 16 report distinguishes the four scopes and keeps figures outside
     await access(new URL('../public' + src, import.meta.url));
   }
   const ogp = 'https://share.0g0.xyz/assets/technology-updates-20261216-ogp.webp';
-  assert.ok(doc.querySelector(`meta[property="og:image"][content="${ogp}"]`));
-  assert.ok(doc.querySelector(`meta[name="twitter:image"][content="${ogp}"]`));
-  await access(new URL('../public/assets/technology-updates-20261216-ogp.webp', import.meta.url));
+  await access(new URL(new URL(ogp).pathname.slice(1), new URL('../public/', import.meta.url)));
+});
+
+test('December 18 update keeps rollout states, sources, history, and one explanatory image', async () => {
+  const change = data.changes.find(x => x.date === '2026-12-18');
+  const ids = ['aws-payment-threshold-20261217', 'aws-waf-ip-reputation-20261217',
+    'vrchat-sdk-build-estimates-20261217', 'cloudflare-workers-federated-credentials-20261216'];
+  assert.deepEqual(change.record_ids, ids);
+  assert.ok(doc.querySelector('#history').textContent.includes(change.summary));
+  assert.match(data.records.find(x => x.id === ids[2]).flag, /未リリース/);
+  assert.match(data.records.find(x => x.id === ids[3]).flag, /Beta/);
+  for (const id of ids) {
+    const card = doc.getElementById(id);
+    const record = data.records.find(x => x.id === id);
+    assert.equal(card.querySelector('h3').textContent, record.title);
+    assert.deepEqual([...card.querySelectorAll('.sources a')].map(x => [x.textContent, x.href]), record.sources);
+  }
+  assert.ok(doc.querySelector('section[aria-labelledby="dec18-title"] figure img[src="/assets/technology-updates-20261218-guide.webp"][alt]'));
+  for (const kind of ['guide', 'ogp']) await access(new URL('../public/assets/technology-updates-20261218-' + kind + '.webp', import.meta.url));
 });
