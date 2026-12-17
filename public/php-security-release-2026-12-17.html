@@ -10,18 +10,39 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="PHPのセキュリティ更新：修正版と設定の自己判定（2026年12月17日）">
 <meta property="og:description" content="PHP 8.2.37〜8.6.1がCVE 15件を修正。Criticalは条件つきなので、コマンドと設定ファイルで自分の環境を判定できます。">
-<meta property="og:image" content="https://share.0g0.xyz/assets/php-security-update-2026-12-17-ogp-v1.jpg">
+<meta property="og:image" content="https://share.0g0.xyz/assets/php-security-release-2026-12-17-ogp-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PHPセキュリティ更新 2026年12月17日、修正版8.2.37から8.6.1、CVE 15件">
+<meta property="og:image:alt" content="PHPセキュリティ更新、2026年12月17日、CVE 15件。使用中の系列、配布元の修正、稼働中の版を確認">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://share.0g0.xyz/assets/php-security-update-2026-12-17-ogp-v1.jpg">
-<meta name="twitter:image:alt" content="PHPセキュリティ更新 2026年12月17日、修正版8.2.37から8.6.1、CVE 15件">
-<style>:root{--accent:#c8102e;--accent-dark:#ff4d4f}
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/php-security-release-2026-12-17-ogp-v2.jpg">
+<meta name="twitter:image:alt" content="PHPセキュリティ更新、2026年12月17日、CVE 15件。使用中の系列、配布元の修正、稼働中の版を確認">
+<style>
+.php-article{--php-rule:color-mix(in srgb,currentColor 26%,transparent)}
+.php-article header p,.php-article section>p,.php-article section>ul,.php-article section>ol{max-inline-size:75ch;line-height:1.8}
+.php-article header>p:nth-of-type(2){border-inline-start:3px solid currentColor;padding-inline-start:.85rem}
+.php-article section{margin-block:2.6rem;padding-block-start:1rem;border-block-start:1px solid var(--php-rule)}
+.php-article h2{max-inline-size:42ch;line-height:1.4}
+.php-article h3{line-height:1.5;margin-block-start:1.8rem}
+.php-jump{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-block:1.25rem;padding-block:.7rem;border-block:1px solid var(--php-rule)}
+.php-jump a{display:inline-flex;align-items:center;min-block-size:2.25rem;text-underline-offset:.2em}
+.php-article figure{max-inline-size:680px;margin:1.15rem 0 1.4rem}
+.php-article figure :is(svg,img){display:block;width:100%;height:auto}
+.php-article figure img{border:1px solid var(--php-rule)}
+.php-article figcaption{margin-block-start:.4rem;line-height:1.65}
+.php-scroll{max-inline-size:100%;overflow:auto;margin-block:1rem}
+.php-scroll:focus-visible,.php-jump a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.php-table caption{text-align:left;line-height:1.65;margin-block-end:.65rem}
+.php-table thead th{border-block-end:2px solid currentColor}
+.php-table tbody tr:nth-child(even){background:color-mix(in srgb,currentColor 4%,transparent)}
+.php-table :is(td,th){overflow-wrap:anywhere}
+.php-table.php-wide{min-inline-size:34rem}
+.php-article pre{max-inline-size:100%}
+
 .php-table{border-collapse:collapse;width:100%;margin:1rem 0}
 .php-table :is(td,th){padding:.45rem .6rem;border-bottom:1px solid #808080;text-align:left;vertical-align:top}
-figure svg{display:block;width:100%;height:auto;border:1px solid #727272;background:#fff}
+
 pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 .judge td:first-child{font-weight:700;white-space:nowrap}
 </style>
@@ -37,24 +58,25 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 </head>
 <body><div class="wrap">
 <nav class="sitebar" aria-label="サイト内"><a href="/">html-share</a> <a href="/">記事一覧</a> <a href="/feed.xml">RSS</a></nav>
-<main>
+<main class="php-article">
 <header>
 <h1 id="top">PHPのセキュリティ更新：修正版と設定の自己判定</h1>
 <p>2026年12月17日23時（日本時間）に公開された内容を、同日23時20分ごろにPHP公式発表と公式のセキュリティ勧告で確認しました。OSのパッケージやDockerイメージの配布状況は、この時点で未確認です。</p>
-<p><strong>PHP 8.2.37、8.3.38、8.4.29、8.5.14、8.6.1が公開され、<a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a> 15件を修正しました。</strong>最高の深刻度はCriticalで、最も高い数値はPHP公式勧告の<a class="gloss" href="/glossary#term-cvss" title="脆弱性の深刻さを0から10の数値で表す共通の物差し。攻撃のしやすさと影響の大きさから計算され、版（v3.1やv4.0）と付けた組織をあわせて読みます。">CVSS</a> v4.0で9.3です。ただしCriticalの5件はいずれも、mod_php、<a class="gloss" href="/glossary#term-gb18030" title="中国で使われる文字コードの規格。マルチバイト文字の後続バイトにASCIIのバイトが含まれることがあり、文字列の escaping やシェルの解釈で文字コードの扱いが問題になる場合があります。">gb18030</a>という接続文字コード、JITの有効化など、条件がそろった環境で問題になるものでした。事前発表の「既定以外の設定や一般的でない構成に限られる」という説明と、実際の条件はおおむね一致します。</p>
+<p><strong>PHP 8.2.37、8.3.38、8.4.29、8.5.14、8.6.1が公開され、<a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a> 15件を修正しました。</strong></p>
+<p>最高の深刻度はCriticalで、最も高い数値はPHP公式勧告の<a class="gloss" href="/glossary#term-cvss" title="脆弱性の深刻さを0から10の数値で表す共通の物差し。攻撃のしやすさと影響の大きさから計算され、版（v3.1やv4.0）と付けた組織をあわせて読みます。">CVSS</a> v4.0で9.3です。ただしCriticalの5件はいずれも、mod_php、<a class="gloss" href="/glossary#term-gb18030" title="中国で使われる文字コードの規格。マルチバイト文字の後続バイトにASCIIのバイトが含まれることがあり、文字列の escaping やシェルの解釈で文字コードの扱いが問題になる場合があります。">gb18030</a>という接続文字コード、JITの有効化など、条件がそろった環境で問題になるものでした。事前発表の「既定以外の設定や一般的でない構成に限られる」という説明と、実際の条件はおおむね一致します。</p>
 <p>この記事では、まず使っている系列の修正版を確認し、次に「見るべきコマンド」と「見るべき設定ファイル」で自分の設定が条件に当たるかを判定し、最後に更新と再確認の手順を示します。最初の一手は、稼働中のPHPの版を調べることです。インストールした版ではなく、実際に動いている版を見ます。</p>
+<nav class="php-jump" aria-label="目的別に読む">
+<a href="#versions">修正版を探す</a><a href="#critical">重要な5件の対象条件を見る</a><a href="#commands">稼働中の版を調べる</a><a href="#update">更新後を確認する</a>
+</nav>
 </header>
 
 <section aria-labelledby="versions">
 <h2 id="versions">1. 公開された修正版は系列ごとに1つです</h2>
 <figure>
-<svg viewBox="0 0 640 150" role="img" aria-label="使っている系列から修正版への対応図。8.2は8.2.37、8.3は8.3.38、8.4は8.4.29、8.5は8.5.14、8.6は8.6.1へ更新する">
-<rect x="10" y="20" width="130" height="110" fill="#eef1f6"/><text x="24" y="50" font-size="15">使っている系列</text><text x="24" y="78" font-size="14">8.2 / 8.3 / 8.4</text><text x="24" y="102" font-size="14">8.5 / 8.6</text>
-<path d="M150 75 H300" stroke="#333" stroke-width="2" marker-end="url(#arr1)"/><defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#333"/></marker></defs>
-<rect x="310" y="20" width="320" height="110" fill="#fdf3e3"/><text x="324" y="50" font-size="15">2026年12月17日の修正版</text><text x="324" y="78" font-size="14">8.2.37 / 8.3.38 / 8.4.29</text><text x="324" y="102" font-size="14">8.5.14 / 8.6.1</text>
-</svg>
+<svg viewBox="0 0 340 185" role="img" aria-label="使っている系列を変えずに更新。8.6 → 8.6.1、8.5 → 8.5.14。8.4 → 8.4.29、8.3 → 8.3.38。8.2 → 8.2.37、上流PHPの修正版" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="185" fill="#fff"/><path d="M15 16H48" stroke="#a40019" stroke-width="4"/><text x="15" y="40" fill="#171717" font-size="15" font-weight="700">使っている系列を変えずに更新</text><path d="M15 55H325" stroke="#777" stroke-width=".55"/><text x="17" y="81" fill="#91152c" font-weight="700" font-size="11.5">8.6 → 8.6.1</text><text x="139" y="81" fill="#171717" font-size="11.4">8.5 → 8.5.14</text><path d="M15 99H325" stroke="#777" stroke-width=".55"/><text x="17" y="125" fill="#91152c" font-weight="700" font-size="11.5">8.4 → 8.4.29</text><text x="139" y="125" fill="#171717" font-size="11.4">8.3 → 8.3.38</text><path d="M15 143H325" stroke="#777" stroke-width=".55"/><text x="17" y="169" fill="#91152c" font-weight="700" font-size="11.5">8.2 → 8.2.37</text><text x="139" y="169" fill="#171717" font-size="11.4">上流PHPの修正版</text></svg>
 <figcaption>系列を変える必要はありません。使っている系列の修正版へ上げます。</figcaption>
 </figure>
+<div class="php-scroll" tabindex="0" role="region" aria-label="系列別の修正版">
 <table class="php-table"><caption>PHPプロジェクトが2026年12月17日に公開した修正版。OS独自のパッケージ版とは別です。</caption>
 <thead><tr><th scope="col">使用中の系列</th><th scope="col">修正版</th><th scope="col">直前の版</th></tr></thead>
 <tbody>
@@ -64,6 +86,7 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 <tr><th scope="row">8.3</th><td>8.3.38</td><td>8.3.37</td></tr>
 <tr><th scope="row">8.2</th><td>8.2.37</td><td>8.2.36</td></tr>
 </tbody></table>
+</div>
 <p>15件すべてで、影響を受けるのは各系列の修正版より前の版、修正版は上の表の版です。PHP 8.1以前はPHPプロジェクトのサポート対象外で、今回の修正版はありません。PHP 8.2のセキュリティサポートは2026年12月31日で終わるため、8.2を使っている場合は今回の更新とは別に、系列そのものの移行計画が必要です。</p>
 <p>出典：<a href="https://www.php.net/archive/2026.php">PHP公式の発表（2026年12月17日）</a>、<a href="https://www.php.net/ChangeLog-8.php">PHP公式の変更履歴</a>、<a href="https://www.php.net/supported-versions.php">サポート対象の系列</a>。</p>
 </section>
@@ -71,16 +94,11 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 <section aria-labelledby="overview">
 <h2 id="overview">2. 15件の内訳は、機能ごとに危険の形が違います</h2>
 <figure>
-<svg viewBox="0 0 640 170" role="img" aria-label="入口から影響までの流れ図。Webリクエストや外部データが、Apacheモジュール、MySQL接続、シェル escaping、JITなどの機能を通るときに問題になり、更新で止める">
-<rect x="10" y="55" width="130" height="60" fill="#eef1f6"/><text x="24" y="82" font-size="14">入口</text><text x="24" y="104" font-size="13">リクエスト・外部データ</text>
-<path d="M145 85 H225" stroke="#333" stroke-width="2"/>
-<rect x="230" y="30" width="180" height="110" fill="#fdecec"/><text x="244" y="58" font-size="14">影響を受ける機能</text><text x="244" y="80" font-size="13">mod_php / mysqlnd</text><text x="244" y="100" font-size="13">シェル escaping / JIT</text><text x="244" y="120" font-size="13">FPM / セッション / SOAP</text>
-<path d="M415 85 H495" stroke="#333" stroke-width="2"/>
-<rect x="500" y="55" width="130" height="60" fill="#e9f6ec"/><text x="514" y="82" font-size="14">防御</text><text x="514" y="104" font-size="13">修正版へ更新</text>
-</svg>
+<svg viewBox="0 0 340 185" role="img" aria-label="15件の内訳と確認の順番。Critical 5件、機能と設定を先に確認。High 3件、停止や容量への影響を確認。Moderate 7件、使っている機能を照合" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="185" fill="#fff"/><path d="M15 16H48" stroke="#a40019" stroke-width="4"/><text x="15" y="40" fill="#171717" font-size="15" font-weight="700">15件の内訳と確認の順番</text><path d="M15 55H325" stroke="#777" stroke-width=".55"/><text x="17" y="81" fill="#91152c" font-weight="700" font-size="11.5">Critical 5件</text><text x="139" y="81" fill="#171717" font-size="11.4">機能と設定を先に確認</text><path d="M15 99H325" stroke="#777" stroke-width=".55"/><text x="17" y="125" fill="#91152c" font-weight="700" font-size="11.5">High 3件</text><text x="139" y="125" fill="#171717" font-size="11.4">停止や容量への影響を確認</text><path d="M15 143H325" stroke="#777" stroke-width=".55"/><text x="17" y="169" fill="#91152c" font-weight="700" font-size="11.5">Moderate 7件</text><text x="139" y="169" fill="#171717" font-size="11.4">使っている機能を照合</text></svg>
 <figcaption>どの機能を使うかで、該当するCVEと先に見る設定が変わります。</figcaption>
 </figure>
-<table class="php-table"><caption>CVE 15件の一覧。深刻度とCVSSはPHP公式勧告（GitHubのphp/php-srcセキュリティ勧告）の評価です。実環境での悪用確認は、確認した範囲ではいずれも未確認です。</caption>
+<div class="php-scroll" tabindex="0" role="region" aria-label="CVE 15件の一覧">
+<table class="php-table php-wide"><caption>CVE 15件の一覧。深刻度とCVSSはPHP公式勧告（GitHubのphp/php-srcセキュリティ勧告）の評価です。実環境での悪用確認は、確認した範囲ではいずれも未確認です。</caption>
 <thead><tr><th scope="col">CVE</th><th scope="col">機能と問題</th><th scope="col">深刻度（CVSS v4.0）</th><th scope="col">条件の要点</th></tr></thead>
 <tbody>
 <tr><td>CVE-2026-151070</td><td>mysqlnd：gb18030接続で文字列の escaping が崩れ、SQL injectionにつながる</td><td>Critical 9.3</td><td>接続文字コードがgb18030</td></tr>
@@ -99,20 +117,14 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 <tr><td>CVE-2026-150728</td><td>セッション：filesハンドラとstrict modeでパスの存在が漏れる</td><td>Moderate 6.3</td><td>session.use_strict_mode有効＋filesハンドラ</td></tr>
 <tr><td>CVE-2026-150387</td><td>PHP-FPM：同梱のstatus.htmlに状態値をHTMLとして差し込み、XSSになる</td><td>Moderate 5.3</td><td>status.htmlの配置と運用者の閲覧</td></tr>
 </tbody></table>
+</div>
 <p>CVSSは深刻さの指標で、自分の環境の該当性とは別です。次の節で、Critical 5件について「どの設定がどうなっていれば該当するか」を1件ずつ書きます。</p>
 </section>
 
 <section aria-labelledby="critical">
 <h2 id="critical">3. Critical 5件は、設定を見れば「該当しない」と言えるものがあります</h2>
 <figure>
-<svg viewBox="0 0 640 190" role="img" aria-label="Critical 5件の判定の分岐図。実行形態がFPMならApacheの2件は対象外、接続文字コードがutf8mb4ならgb18030の件は対象外、JITが無効ならJITの件は対象外になる">
-<rect x="230" y="10" width="180" height="34" fill="#eef1f6"/><text x="252" y="33" font-size="14">自分の環境の設定を見る</text>
-<path d="M320 44 V70" stroke="#333" stroke-width="2"/>
-<rect x="30" y="75" width="170" height="46" fill="#e9f6ec"/><text x="44" y="95" font-size="13">FPM実行 → Apache 2件は対象外</text><text x="44" y="113" font-size="13">utf8mb4 → gb18030件は対象外</text>
-<rect x="240" y="75" width="170" height="46" fill="#fdf3e3"/><text x="254" y="95" font-size="13">JIT無効 → JITの件は対象外</text><text x="254" y="113" font-size="13">C／UTF-8ロケール → 検証済みの</text>
-<rect x="450" y="75" width="160" height="46" fill="#fdecec"/><text x="464" y="95" font-size="13">条件がそろう場合</text><text x="464" y="113" font-size="13">更新を最優先にする</text>
-<path d="M320 121 V150" stroke="#333" stroke-width="2"/><text x="180" y="172" font-size="13">どの場合も、修正版への更新自体は系列の全利用者が対象です</text>
-</svg>
+<svg viewBox="0 0 340 229" role="img" aria-label="高い深刻度でも、対象は構成で変わる。Apacheの2件、mod_phpか、FPMか。MySQL接続、接続文字コードはgb18030か。OPcache、JITは有効か。シェル連携、文字コードと入力を確認" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="229" fill="#fff"/><path d="M15 16H48" stroke="#a40019" stroke-width="4"/><text x="15" y="40" fill="#171717" font-size="15" font-weight="700">高い深刻度でも、対象は構成で変わる</text><path d="M15 55H325" stroke="#777" stroke-width=".55"/><text x="17" y="81" fill="#91152c" font-weight="700" font-size="11.5">Apacheの2件</text><text x="139" y="81" fill="#171717" font-size="11.4">mod_phpか、FPMか</text><path d="M15 99H325" stroke="#777" stroke-width=".55"/><text x="17" y="125" fill="#91152c" font-weight="700" font-size="11.5">MySQL接続</text><text x="139" y="125" fill="#171717" font-size="11.4">接続文字コードはgb18030か</text><path d="M15 143H325" stroke="#777" stroke-width=".55"/><text x="17" y="169" fill="#91152c" font-weight="700" font-size="11.5">OPcache</text><text x="139" y="169" fill="#171717" font-size="11.4">JITは有効か</text><path d="M15 187H325" stroke="#777" stroke-width=".55"/><text x="17" y="213" fill="#91152c" font-weight="700" font-size="11.5">シェル連携</text><text x="139" y="213" fill="#171717" font-size="11.4">文字コードと入力を確認</text></svg>
 <figcaption>Criticalの「条件に当たらない」は、そのCVEの話です。更新不要という意味ではありません。</figcaption>
 </figure>
 
@@ -144,14 +156,7 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 <section aria-labelledby="commands">
 <h2 id="commands">4. 見るべきコマンドは、インストール済みの版と稼働中の版を分けて確認します</h2>
 <figure>
-<svg viewBox="0 0 640 160" role="img" aria-label="確認の順序図。php --iniで設定ファイルの場所を知り、php -vとphp-fpmの版で稼働中を確認し、パッケージの版と照合し、更新後に同じコマンドで再確認する">
-<rect x="10" y="50" width="140" height="56" fill="#eef1f6"/><text x="24" y="74" font-size="13">1. 設定の場所</text><text x="24" y="94" font-size="13">php --ini</text>
-<path d="M155 78 H215" stroke="#333" stroke-width="2"/>
-<rect x="220" y="50" width="150" height="56" fill="#fdf3e3"/><text x="234" y="74" font-size="13">2. 稼働中の版</text><text x="234" y="94" font-size="13">php -v / FPMの版</text>
-<path d="M375 78 H435" stroke="#333" stroke-width="2"/>
-<rect x="440" y="50" width="190" height="56" fill="#e9f6ec"/><text x="454" y="74" font-size="13">3. パッケージと照合し</text><text x="454" y="94" font-size="13">更新後に同じ手順で再確認</text>
-<text x="24" y="140" font-size="13">パッケージを更新しても、再起動していないワーカーは古い版のまま動きます</text>
-</svg>
+<svg viewBox="0 0 340 185" role="img" aria-label="ターミナルとWebで別々に確認。ターミナル、php -v → CLIの版。実際のサービス、Web／FPM側の実効値。パッケージ・イメージ、インストール済みの版" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="185" fill="#fff"/><path d="M15 16H48" stroke="#a40019" stroke-width="4"/><text x="15" y="40" fill="#171717" font-size="15" font-weight="700">ターミナルとWebで別々に確認</text><path d="M15 55H325" stroke="#777" stroke-width=".55"/><text x="17" y="81" fill="#91152c" font-weight="700" font-size="11.5">ターミナル</text><text x="139" y="81" fill="#171717" font-size="11.4">php -v → CLIの版</text><path d="M15 99H325" stroke="#777" stroke-width=".55"/><text x="17" y="125" fill="#91152c" font-weight="700" font-size="11.5">実際のサービス</text><text x="139" y="125" fill="#171717" font-size="11.4">Web／FPM側の実効値</text><path d="M15 143H325" stroke="#777" stroke-width=".55"/><text x="17" y="169" fill="#91152c" font-weight="700" font-size="11.5">パッケージ・イメージ</text><text x="139" y="169" fill="#171717" font-size="11.4">インストール済みの版</text></svg>
 <figcaption>版の確認は「入れた版」と「動いている版」の2回に分けて行います。</figcaption>
 </figure>
 <p>すべて読み取り専用の確認です。WebサーバーやPHP-FPMのプロセスから見た版と、シェルで見るCLIの版は別物の場合があるため、両方を確認します。</p>
@@ -182,17 +187,12 @@ docker compose images</code></pre>
 <section aria-labelledby="config-files">
 <h2 id="config-files">5. 見るべき設定ファイルは、php --iniで場所を確定してから開きます</h2>
 <figure>
-<svg viewBox="0 0 640 180" role="img" aria-label="設定ファイルの階層図。php.iniがPHP全体、FPMのプール設定がワーカーと状態ページ、Webサーバーの設定が実行形態とErrorDocumentを決める">
-<rect x="200" y="8" width="240" height="36" fill="#eef1f6"/><text x="232" y="32" font-size="14">Webサーバー設定（実行形態）</text>
-<rect x="200" y="58" width="240" height="36" fill="#fdf3e3"/><text x="222" y="82" font-size="14">FPMプール設定（ワーカー）</text>
-<rect x="200" y="108" width="240" height="36" fill="#e9f6ec"/><text x="246" y="132" font-size="14">php.ini（PHPの実効値）</text>
-<path d="M320 44 V58 M320 94 V108" stroke="#333" stroke-width="2"/>
-<text x="60" y="172" font-size="13">設定ファイルに書かれていない項目には、PHPの既定値が効いています</text>
-</svg>
+<svg viewBox="0 0 340 185" role="img" aria-label="設定を決める3つの場所。PHPの設定、php.ini と追加の設定ファイル。PHP-FPMの設定、対象サービスのプール設定。Webサーバーの設定、PHPの実行方式とApacheの設定" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="185" fill="#fff"/><path d="M15 16H48" stroke="#a40019" stroke-width="4"/><text x="15" y="40" fill="#171717" font-size="15" font-weight="700">設定を決める3つの場所</text><path d="M15 55H325" stroke="#777" stroke-width=".55"/><text x="17" y="81" fill="#91152c" font-weight="700" font-size="11.5">PHPの設定</text><text x="139" y="81" fill="#171717" font-size="11.4">php.ini と追加の設定ファイル</text><path d="M15 99H325" stroke="#777" stroke-width=".55"/><text x="17" y="125" fill="#91152c" font-weight="700" font-size="11.5">PHP-FPMの設定</text><text x="139" y="125" fill="#171717" font-size="11.4">対象サービスのプール設定</text><path d="M15 143H325" stroke="#777" stroke-width=".55"/><text x="17" y="169" fill="#91152c" font-weight="700" font-size="11.5">Webサーバーの設定</text><text x="139" y="169" fill="#171717" font-size="11.4">PHPの実行方式とApacheの設定</text></svg>
 <figcaption>どのファイルのどの項目が条件に関わるかを、層ごとに分けます。</figcaption>
 </figure>
 <p>php.iniの場所は環境で異なります。<code>php --ini</code>で、その実行形態が読む設定ファイルと追加のiniの場所を確定してから開きます。Debian系の代表的な配置は<code>/etc/php/8.4/fpm/php.ini</code>、<code>/etc/php/8.4/cli/php.ini</code>、<code>/etc/php/8.4/apache2/php.ini</code>で、単一ファイルの配置では<code>/etc/php.ini</code>が使われます。FPM用、CLI用、Apache用でファイルが分かれているため、直す対象の実行形態のファイルを必ず見ます。</p>
-<table class="php-table"><caption>今回の条件に関わる設定項目。コメントアウトされている行や、行自体が無い場合は、既定値が効いています。</caption>
+<div class="php-scroll" tabindex="0" role="region" aria-label="設定ファイルと設定項目">
+<table class="php-table php-wide"><caption>今回の条件に関わる設定項目。コメントアウトされている行や、行自体が無い場合は、既定値が効いています。</caption>
 <thead><tr><th scope="col">設定</th><th scope="col">既定値</th><th scope="col">関係するCVEと見方</th></tr></thead>
 <tbody>
 <tr><td><code>opcache.jit_buffer_size</code> / <code>opcache.jit</code></td><td><code>0</code> / <code>disable</code>（8.5以降）</td><td>CVE-2026-150691。実効値が有効側ならJITの件が要確認</td></tr>
@@ -205,6 +205,7 @@ docker compose images</code></pre>
 <tr><td><code>sendmail_path</code></td><td>配置による</td><td>CVE-2026-128988。シェル経由のsendmail呼び出しがあるかを見る</td></tr>
 <tr><td><code>expose_php</code></td><td>有効（<code>On</code>）</td><td>版の露出そのものは脆弱性ではないが、外部から版を推測されにくくする設定として確認する</td></tr>
 </tbody></table>
+</div>
 <h3>PHP-FPMのプール設定</h3>
 <p><code>/etc/php/8.4/fpm/pool.d/www.conf</code>などで、次の項目を見ます。</p>
 <pre><code>grep -nE 'pm\.status_path|request_terminate_timeout|php_admin_value|php_value' /etc/php/8.4/fpm/pool.d/www.conf</code></pre>
@@ -223,15 +224,11 @@ docker compose images</code></pre>
 <section aria-labelledby="self-check">
 <h2 id="self-check">6. 自己判定は、コマンドの出力と設定の値で「該当しない」を言い切れる形にします</h2>
 <figure>
-<svg viewBox="0 0 640 150" role="img" aria-label="判定の3区分図。出力や値が条件に当たらなければ該当しない、当たれば要確認または該当する前提で対処し、実効値が取れなければ要確認のままにする">
-<rect x="10" y="40" width="190" height="60" fill="#e9f6ec"/><text x="24" y="66" font-size="14">該当しない</text><text x="24" y="88" font-size="13">条件の値になっていない</text>
-<rect x="225" y="40" width="190" height="60" fill="#fdf3e3"/><text x="239" y="66" font-size="14">要確認</text><text x="239" y="88" font-size="13">実効値が取れない・経路が不明</text>
-<rect x="440" y="40" width="190" height="60" fill="#fdecec"/><text x="454" y="66" font-size="14">該当する前提で対処</text><text x="454" y="88" font-size="13">条件と利用がそろっている</text>
-<text x="120" y="130" font-size="13">設定ファイルに書かれていない項目は、既定値で判定します</text>
-</svg>
+<svg viewBox="0 0 340 185" role="img" aria-label="値を確認できたかで判断を分ける。条件に当たらない、そのCVEは非該当。条件に当たる、対策・更新を優先。実効値が分からない、非該当とせず、追加で確認" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="185" fill="#fff"/><path d="M15 16H48" stroke="#a40019" stroke-width="4"/><text x="15" y="40" fill="#171717" font-size="15" font-weight="700">値を確認できたかで判断を分ける</text><path d="M15 55H325" stroke="#777" stroke-width=".55"/><text x="17" y="81" fill="#91152c" font-weight="700" font-size="11.5">条件に当たらない</text><text x="139" y="81" fill="#171717" font-size="11.4">そのCVEは非該当</text><path d="M15 99H325" stroke="#777" stroke-width=".55"/><text x="17" y="125" fill="#91152c" font-weight="700" font-size="11.5">条件に当たる</text><text x="139" y="125" fill="#171717" font-size="11.4">対策・更新を優先</text><path d="M15 143H325" stroke="#777" stroke-width=".55"/><text x="17" y="169" fill="#91152c" font-weight="700" font-size="11.5">実効値が分からない</text><text x="139" y="169" fill="#171717" font-size="11.4">非該当とせず、追加で確認</text></svg>
 <figcaption>「書かれていない」は「分からない」ではなく、既定値が効いているという判定材料です。</figcaption>
 </figure>
-<table class="php-table judge"><caption>条件が絡むCVEごとの判定表。実効値は<code>php -i</code>の対象実行形態の値、またはWeb側の<code>phpinfo()</code>で取ります。</caption>
+<div class="php-scroll" tabindex="0" role="region" aria-label="CVEごとの自己判定">
+<table class="php-table php-wide judge"><caption>条件が絡むCVEごとの判定表。実効値は<code>php -i</code>の対象実行形態の値、またはWeb側の<code>phpinfo()</code>で取ります。</caption>
 <thead><tr><th scope="col">CVE</th><th scope="col">見るもの</th><th scope="col">こうなら「該当しない」</th><th scope="col">こうなら「要確認・対処」</th></tr></thead>
 <tbody>
 <tr><td>151113</td><td><code>Server API</code>とApacheの<code>ErrorDocument</code></td><td>FPMまたはCGIで実行。mod_phpで400エラーの応答が静的・既定なら、実証された400の経路のみ除外</td><td>mod_phpで、PHP処理中に別のPHP処理が始まる経路がある。PHPで処理するErrorDocumentなどを確認</td></tr>
@@ -245,22 +242,14 @@ docker compose images</code></pre>
 <tr><td>150739</td><td>アプリの<code>getTransitions</code>呼び出し</td><td>引数なし、または自前で計算した値だけを渡している。対象がUTCやAsia/Tokyoなど夏時間のないタイムゾーンだけ</td><td>リクエスト由来のタイムスタンプを、夏時間のあるタイムゾーンで渡している</td></tr>
 <tr><td>151055・151056</td><td>SOAPのWSDLの出所</td><td>外部のWSDLを読み込まない、または自前で管理するWSDLだけ</td><td>利用者や外部から渡されたWSDLをSoapClientやSoapServerで読み込む</td></tr>
 </tbody></table>
+</div>
 <p>実効値が取れない場合は「該当しない」ではなく「要確認」です。特にFPMとCLIで設定ファイルが分かれる環境では、CLIの<code>php -i</code>だけでWeb側を判定しないでください。</p>
 </section>
 
 <section aria-labelledby="update">
 <h2 id="update">7. 更新は上流・配布元・稼働中の3段階で確認します</h2>
 <figure>
-<svg viewBox="0 0 640 170" role="img" aria-label="更新の流れ図。上流の修正版の公開、配布元からの入手、インストール、サービスの再起動、稼働中の版の再確認という順序">
-<rect x="10" y="55" width="110" height="56" fill="#eef1f6"/><text x="24" y="80" font-size="13">上流の修正版</text><text x="24" y="100" font-size="13">12月17日公開済み</text>
-<path d="M125 83 H165" stroke="#333" stroke-width="2"/>
-<rect x="170" y="55" width="110" height="56" fill="#fdf3e3"/><text x="184" y="80" font-size="13">配布元から入手</text><text x="184" y="100" font-size="13">OS・Dockerは未確認</text>
-<path d="M285 83 H325" stroke="#333" stroke-width="2"/>
-<rect x="330" y="55" width="130" height="56" fill="#fdf3e3"/><text x="344" y="80" font-size="13">入れて再起動する</text><text x="344" y="100" font-size="13">FPM・Apacheを再起動</text>
-<path d="M465 83 H505" stroke="#333" stroke-width="2"/>
-<rect x="510" y="55" width="120" height="56" fill="#e9f6ec"/><text x="524" y="80" font-size="13">稼働中を再確認</text><text x="524" y="100" font-size="13">Web側の実効値</text>
-<text x="90" y="145" font-size="13">代表的な1台で先に確認し、問題がなければ残りへ広げます</text>
-</svg>
+<img src="/assets/php-security-release-2026-12-17-flow-v2.jpg" width="1200" height="614" alt="更新の3つの確認先。PHP公式の修正版、OSやイメージの配布、自分の環境で稼働中の版の順に確認します" loading="lazy" decoding="async">
 <figcaption>「入れた」と「動いている」は別です。再起動と再確認までが更新です。</figcaption>
 </figure>
 <ol>
@@ -275,12 +264,7 @@ docker compose images</code></pre>
 <section aria-labelledby="not-applicable">
 <h2 id="not-applicable">8. 対応が不要・対象外になる場合もあります</h2>
 <figure>
-<svg viewBox="0 0 640 140" role="img" aria-label="対象外の例の図。PHPを使っていない、すでに修正版以上である、対象の機能を使っていない場合は、その項目の対応は不要になる">
-<rect x="10" y="40" width="190" height="56" fill="#eef1f6"/><text x="24" y="64" font-size="13">PHPを使っていない</text><text x="24" y="84" font-size="13">この更新の対象外</text>
-<rect x="225" y="40" width="190" height="56" fill="#eef1f6"/><text x="239" y="64" font-size="13">すでに修正版以上</text><text x="239" y="84" font-size="13">稼働中の版で確認する</text>
-<rect x="440" y="40" width="190" height="56" fill="#eef1f6"/><text x="454" y="64" font-size="13">対象機能を使わない</text><text x="454" y="84" font-size="13">そのCVEは該当しない</text>
-<text x="90" y="125" font-size="13">ただしPHP 8.1以前は、対象外ではなくサポート終了です</text>
-</svg>
+<svg viewBox="0 0 340 185" role="img" aria-label="対象外と更新先がない状態は別。PHPを使っていない、今回のPHP更新の対象外。すでに修正済み、稼働中の版で確認。上流のサポート対象外、修正版を待たず移行を検討" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="185" fill="#fff"/><path d="M15 16H48" stroke="#a40019" stroke-width="4"/><text x="15" y="40" fill="#171717" font-size="15" font-weight="700">対象外と更新先がない状態は別</text><path d="M15 55H325" stroke="#777" stroke-width=".55"/><text x="17" y="81" fill="#91152c" font-weight="700" font-size="11.5">PHPを使っていない</text><text x="139" y="81" fill="#171717" font-size="11.4">今回のPHP更新の対象外</text><path d="M15 99H325" stroke="#777" stroke-width=".55"/><text x="17" y="125" fill="#91152c" font-weight="700" font-size="11.5">すでに修正済み</text><text x="139" y="125" fill="#171717" font-size="11.4">稼働中の版で確認</text><path d="M15 143H325" stroke="#777" stroke-width=".55"/><text x="17" y="169" fill="#91152c" font-weight="700" font-size="11.5">上流のサポート対象外</text><text x="139" y="169" fill="#171717" font-size="11.4">修正版を待たず移行を検討</text></svg>
 <figcaption>対象外とサポート終了は違います。8.1以前は移行が必要です。</figcaption>
 </figure>
 <ul>
