@@ -1,6 +1,15 @@
 {
  "terms": [
   {
+   "aliases": [
+    "S3 Files"
+   ],
+   "category": "土台の技術",
+   "description": "Amazon S3のバケットをLinuxのファイルシステムとして扱い、ファイル操作とS3オブジェクトの変更を同期するAWSの機能です。",
+   "id": "amazon-s3-files",
+   "term": "Amazon S3 Files"
+  },
+  {
    "aliases": [],
    "category": "セキュリティ",
    "description": "プログラムを隔離し、ファイルやネットワークへのアクセスを制限する仕組み。制限の対象や許可方法は製品・設定によって異なります。",
