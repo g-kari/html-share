@@ -2016,6 +2016,22 @@
    "description": "モデルへの入力や付属データに指示を紛れ込ませ、AIエージェントに本来と異なる行動を取らせる攻撃。直接入力する形と、外部データを経由する間接的な形がある。",
    "id": "prompt-injection",
    "term": "プロンプトインジェクション"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "Google DeepMindが2026年12月に発表した、防御用途に特化したフロンティアモデル。脆弱性の発見やペンテストなどを対象に訓練され、審査済みパートナー向けのFairwind Beaconで提供される。",
+   "id": "gemini-titanium",
+   "term": "Gemini Titanium"
+  },
+  {
+   "aliases": [
+    "Fairwind"
+   ],
+   "category": "サービスと料金",
+   "description": "Googleのサイバー防御プログラムFairwindの上位の提供枠。強い攻撃能力を持つモデルを、追加の審査と管理を通過した組織に限って提供する。",
+   "id": "fairwind-beacon",
+   "term": "Fairwind Beacon"
   }
  ],
  "version": 1
