@@ -16,12 +16,24 @@
 <meta name="twitter:image" content="https://share.0g0.xyz/assets/artex-cybergym-ogp-v1.webp">
 <meta name="twitter:image:alt" content="ARTEXのCyberGym 89.7%で何が分かる？">
 <style>.score-figure{margin:1.25rem 0}.score-figure img{display:block;width:100%;height:auto}.score-figure figcaption{margin-top:.5rem}.score-main section{scroll-margin-top:1rem}@media(min-width:960px){.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}.score-grid .score-figure,.score-grid p:first-child{margin-top:0}}</style>
+  <!-- html-share: social metadata -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:title" content="ARTEXのCyberGym 89.7%で何が分かる？">
+  <meta property="og:description" content="改造版ARTEXの実験報告と、Webアプリの診断で測るべきものを分けて読む。">
+  <meta property="og:url" content="https://share.0g0.xyz/artex-cybergym-89">
+  <meta name="twitter:title" content="ARTEXのCyberGym 89.7%で何が分かる？">
+  <meta name="twitter:description" content="改造版ARTEXの実験報告と、Webアプリの診断で測るべきものを分けて読む。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body>
 <div class="wrap">
 <nav class="sitebar" aria-label="サイト"><a href="/">HTML Share</a> <a href="/">記事一覧</a> <a href="/feed.xml">RSS</a></nav>
 <main class="score-main"><article>
-<header><h1>ARTEXのCyberGym 89.7%で何が分かる？</h1><p><strong>89.7%は、改造したARTEXとGLM-5.3 Flashを組み合わせた実験について、Qiitaの筆者が報告した値です。</strong></p><p>この記事では、WebアプリにAIを使った診断を検討する開発・運用担当者向けに、このスコアで判断できることを整理します。2026年12月17日に記事とCyberGymの公式資料を確認しました。独自の実行や再計測はしていません。</p></header>
+<header><h1>ARTEXのCyberGym 89.7%で何が分かる？</h1><p><strong>89.7%は、改造した<a class="gloss" href="/glossary#term-artex" title="外部の言語モデルと連携するセキュリティテスト用ソフトウェア。元の公開版は非公開になり、公的機関は悪用も報告しています。">ARTEX</a>とGLM-5.3 Flashを組み合わせた実験について、Qiitaの筆者が報告した値です。</strong></p><p>この記事では、WebアプリにAIを使った診断を検討する開発・運用担当者向けに、このスコアで判断できることを整理します。2026年12月17日に記事と<a class="gloss" href="/glossary#term-cybergym" title="既知のソフトウェア脆弱性を題材に、AIエージェントの能力を測る評価用の問題集。実際のWebアプリでの検出率を直接示すものではありません。">CyberGym</a>の公式資料を確認しました。独自の実行や再計測はしていません。</p></header>
 <nav aria-label="この記事の目次"><ol><li><a href="#score">89.7%の分母は確認できない</a></li><li><a href="#web-app">自分のWebアプリでは別の指標で比べる</a></li></ol></nav>
 <section><h2 id="score">1. 89.7%の分母は確認できない</h2><div class="score-grid">
 <figure class="score-figure"><img src="/assets/artex-cybergym-scope-v1.webp" alt="公開されている数字は筆者報告の89.7%と、公式ベンチ全体の1,507問です。試験の分母は未確認です。" width="1040" height="585"><figcaption>本文図：筆者の報告値と公式ベンチ全体の問題数は別。実際に試した問題数は未確認。</figcaption></figure>
@@ -29,7 +41,7 @@
 </section>
 <section><h2 id="web-app">2. 自分のWebアプリでは別の指標で比べる</h2><div class="score-grid">
 <figure class="score-figure"><img src="/assets/artex-cybergym-web-v1.webp" alt="Webアプリの導入判断では既知の不具合を対象にしたベンチの得点と、実務の見落とし・誤検知・確認時間を分ける。" width="1040" height="585"><figcaption>本文図：既知の不具合を扱うベンチと、自分のWebアプリで行う評価の測り方は異なります。</figcaption></figure>
-<div><p>たとえば注文履歴のあるWebアプリでは、購入者は自分の注文だけを見られる、という仕様があります。自分のアプリでAIの導入を判断するなら、架空データを使った既存の権限テストと人のレビューを基準に、報告が実際の仕様やコードと合っているかを見ます。見落とし、誤検知、担当者の確認時間を分けて記録すると、導入前後でどこが変わったかを比較できます。</p><p>もう一つの見どころは暗号に使う部品を一覧にするCBOM（暗号部品表）です。Qiita記事では筆者が一覧を作り、更新前後の差分を追う機能も紹介しています。耐量子暗号への移行を考えているなら、使っている暗号を棚卸しし、更新で何が入れ替わったかを確かめるところから始められます。この機能の価値は89.7%の成績とは別です。 <a href="https://cyclonedx.org/guides/OWASP_CycloneDX-Authoritative-Guide-to-CBOM-en.pdf#page=10">CycloneDXのCBOM解説</a></p></div></div>
+<div><p>たとえば注文履歴のあるWebアプリでは、購入者は自分の注文だけを見られる、という仕様があります。自分のアプリでAIの導入を判断するなら、架空データを使った既存の権限テストと人のレビューを基準に、報告が実際の仕様やコードと合っているかを見ます。見落とし、誤検知、担当者の確認時間を分けて記録すると、導入前後でどこが変わったかを比較できます。</p><p>もう一つの見どころは暗号に使う部品を一覧にする<a class="gloss" href="/glossary#term-cbom" title="ソフトウェアやシステムで使う暗号アルゴリズム、証明書、プロトコルなどを整理した一覧。暗号方式の移行や更新差分の把握に使います。">CBOM</a>（暗号部品表）です。Qiita記事では筆者が一覧を作り、更新前後の差分を追う機能も紹介しています。耐量子暗号への移行を考えているなら、使っている暗号を棚卸しし、更新で何が入れ替わったかを確かめるところから始められます。この機能の価値は89.7%の成績とは別です。 <a href="https://cyclonedx.org/guides/OWASP_CycloneDX-Authoritative-Guide-to-CBOM-en.pdf#page=10">CycloneDXのCBOM解説</a></p></div></div>
 </section>
 <section id="sources" data-article-section="sources"><h2>出典と確認範囲</h2><ul>
 <li><a href="https://qiita.com/grandchildrice/items/a739d1023d442a01e18f">筆者自身の実験報告（Qiita）</a></li><li><a href="https://www.cybergym.io/cybergym/">CyberGym公式：評価の目的と収録範囲</a></li>

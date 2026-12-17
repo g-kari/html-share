@@ -61,6 +61,11 @@
       "published": "2026-12-16T17:52:59.000Z",
       "updated": "2026-12-16T17:52:59.000Z"
     },
+    "artex-cybergym-89.html": {
+      "fingerprint": "0dc296da95c6b7fa1726f71399bead8e88eee5d8d8812065cce096820f1b1ca3",
+      "published": "2026-12-17T06:58:38.000Z",
+      "updated": "2026-12-17T06:58:38.000Z"
+    },
     "avermedia-redirect-attack-2026-11.html": {
       "fingerprint": "2014099f3743ffeb551d9af781312bb2373f9b98b30102d8ac8e9eb8e23c399d",
       "published": "2026-11-26T17:49:54.000Z",
@@ -407,9 +412,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "347ed802b343905977818f6d3513e8ec1f5b3f8d42f6281dbca4dbdba5933251",
+      "fingerprint": "dfa477d6bf1db20e81a9ae030f09e60f7070cfd6392a4b55911042189eb57d22",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-17T00:59:34.000Z"
+      "updated": "2026-12-17T01:39:46.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
