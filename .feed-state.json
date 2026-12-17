@@ -591,6 +591,11 @@
       "published": "2026-11-19T14:16:03.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "php-security-release-2026-12-17.html": {
+      "fingerprint": "517b779fe50f8d59cd1897ceedd98b20663f0879603773406324b72a0de8f134",
+      "published": "2026-12-17T14:41:18.000Z",
+      "updated": "2026-12-17T14:41:18.000Z"
+    },
     "php2shell-patch-status.html": {
       "fingerprint": "abd9f40dcd8c55bd9834e790552aedcbb37cd879fbc34bccbf5e20aecadd56b8",
       "published": "2026-10-22T09:26:00.000Z",
