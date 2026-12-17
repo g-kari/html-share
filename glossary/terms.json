@@ -2,6 +2,23 @@
  "terms": [
   {
    "aliases": [
+    "暗号部品表",
+    "Cryptography Bill of Materials"
+   ],
+   "category": "セキュリティ",
+   "description": "ソフトウェアやシステムで使う暗号アルゴリズム、証明書、プロトコルなどを整理した一覧。暗号方式の移行や更新差分の把握に使います。",
+   "id": "cbom",
+   "term": "CBOM"
+  },
+  {
+   "aliases": [],
+   "category": "セキュリティ",
+   "description": "既知のソフトウェア脆弱性を題材に、AIエージェントの能力を測る評価用の問題集。実際のWebアプリでの検出率を直接示すものではありません。",
+   "id": "cybergym",
+   "term": "CyberGym"
+  },
+  {
+   "aliases": [
     "S3 Files"
    ],
    "category": "土台の技術",
