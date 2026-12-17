@@ -118,7 +118,7 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 
 <h3>Apacheモジュールの2件（CVE-2026-151113、CVE-2026-150630）</h3>
 <p>どちらも apache2handler、つまりApacheの中でPHPを動かすmod_phpだけの問題です。PHP-FPMとPHP-CGIは、影響を受けるApache内のリクエスト処理を使わないため対象外です。</p>
-<p><strong>WordPressのパーマリンクやLaravelの標準的なURL書き換えだけでは、この2件の成立条件を満たしません。</strong> たとえば記事のURLが<code>/news/sample/</code>なら、Apacheは通常、PHPの処理が始まる前に<code>mod_rewrite</code>でリクエストを<code>index.php</code>に振り分けます。</p>
+<p><strong><a class="gloss" href="/glossary#term-wordpress" title="PHPで動作し、記事やページを管理・公開できるソフトウェア。">WordPress</a>の<a class="gloss" href="/glossary#term-permalink" title="個々の記事やページに割り当てる、継続して利用できるURL。">パーマリンク</a>や<a class="gloss" href="/glossary#term-laravel" title="PHPでWebアプリケーションを開発するためのフレームワーク。">Laravel</a>の標準的なURL書き換えだけでは、この2件の成立条件を満たしません。</strong> たとえば記事のURLが<code>/news/sample/</code>なら、Apacheは通常、PHPの処理が始まる前に<code>mod_rewrite</code>でリクエストを<code>index.php</code>に振り分けます。</p>
 <p><a href="https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q">CVE-2026-151113</a>で問題になるのは、最初のPHP処理が終わる前に、Apacheが内部リダイレクトで別のPHP処理を始める場合です。<a href="https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r">CVE-2026-150630</a>では、<code>virtual()</code>やSSIで取り込んだPHPスクリプトが途中で止まり、呼び出し元の処理が続くことが条件です。mod_phpを使っている場合は、標準の書き換えルールに加えて、次の設定とコードを確認してください。</p>
 <p>参考：<a href="https://httpd.apache.org/docs/current/rewrite/tech.html">ApacheがURLを書き換えるタイミング</a>、<a href="https://developer.wordpress.org/reference/classes/wp_rewrite/mod_rewrite_rules/">WordPressの書き換えルール</a>、<a href="https://github.com/laravel/laravel/blob/13.x/public/.htaccess">Laravel 13の標準設定</a>（2026年12月18日確認）。</p>
 <ul>
