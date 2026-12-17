@@ -118,6 +118,9 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 
 <h3>Apacheモジュールの2件（CVE-2026-151113、CVE-2026-150630）</h3>
 <p>どちらも apache2handler、つまりApacheの中でPHPを動かすmod_phpだけの問題です。PHP-FPMとPHP-CGIは、影響を受けるApache内のリクエスト処理を使わないため対象外です。</p>
+<p><strong>WordPressのパーマリンクやLaravelの標準的なURL書き換えだけでは、この2件の成立条件を満たしません。</strong> たとえば記事のURLが<code>/news/sample/</code>なら、Apacheは通常、PHPの処理が始まる前に<code>mod_rewrite</code>でリクエストを<code>index.php</code>に振り分けます。</p>
+<p><a href="https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q">CVE-2026-151113</a>で問題になるのは、最初のPHP処理が終わる前に、Apacheが内部リダイレクトで別のPHP処理を始める場合です。<a href="https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r">CVE-2026-150630</a>では、<code>virtual()</code>やSSIで取り込んだPHPスクリプトが途中で止まり、呼び出し元の処理が続くことが条件です。mod_phpを使っている場合は、標準の書き換えルールに加えて、次の設定とコードを確認してください。</p>
+<p>参考：<a href="https://httpd.apache.org/docs/current/rewrite/tech.html">ApacheがURLを書き換えるタイミング</a>、<a href="https://developer.wordpress.org/reference/classes/wp_rewrite/mod_rewrite_rules/">WordPressの書き換えルール</a>、<a href="https://github.com/laravel/laravel/blob/13.x/public/.htaccess">Laravel 13の標準設定</a>（2026年12月18日確認）。</p>
 <ul>
 <li>CVE-2026-151113：実証された経路は、PHPが処理するローカルの<code>ErrorDocument 400</code>（例：<code>ErrorDocument 400 /err.php</code>）があり、到達できるPHPのURLでmultipartの解析が有効なことです。Apacheの設定ファイル（<code>/etc/apache2/</code>配下や<code>/etc/httpd/conf/httpd.conf</code>など）と仮想ホスト設定で、<code>ErrorDocument</code>の飛び先がPHPになっていないかを見ます。静的ファイルやApache既定のエラー応答なら、この経路は該当しません。ただし内部リダイレクトの経路はほかにもあるため、mod_php自体を使っている場合は更新を優先します。</li>
 <li>CVE-2026-150630：アプリが<code>virtual()</code>でPHPの<a class="gloss" href="/glossary#term-subrequest" title="1つのリクエストを処理する途中で、サーバー内部で発行する補助的なリクエスト。認証の確認や応答の前後への挿入などに使います。">サブリクエスト</a>を実行する、またはSSIでPHPを取り込む経路があり、その取り込みが中断されることが条件です。<code>ErrorDocument</code>は不要です。コード側で<code>virtual(</code>の利用を検索し、Apache設定でSSIの有効化を見ます。どちらの経路もなければ、実証された形では該当しません。</li>
@@ -231,7 +234,7 @@ docker compose images</code></pre>
 <table class="php-table judge"><caption>条件が絡むCVEごとの判定表。実効値は<code>php -i</code>の対象実行形態の値、またはWeb側の<code>phpinfo()</code>で取ります。</caption>
 <thead><tr><th scope="col">CVE</th><th scope="col">見るもの</th><th scope="col">こうなら「該当しない」</th><th scope="col">こうなら「要確認・対処」</th></tr></thead>
 <tbody>
-<tr><td>151113</td><td><code>Server API</code>とApacheの<code>ErrorDocument</code></td><td>FPMまたはCGIで実行している。またはmod_phpでもエラー応答が静的・既定</td><td>mod_phpで、PHPが処理するローカルのErrorDocumentがある</td></tr>
+<tr><td>151113</td><td><code>Server API</code>とApacheの<code>ErrorDocument</code></td><td>FPMまたはCGIで実行。mod_phpで400エラーの応答が静的・既定なら、実証された400の経路のみ除外</td><td>mod_phpで、PHP処理中に別のPHP処理が始まる経路がある。PHPで処理するErrorDocumentなどを確認</td></tr>
 <tr><td>150630</td><td>コード内の<code>virtual(</code>とSSI設定</td><td>FPM実行。またはmod_phpでもvirtual()とSSIの経路が無い</td><td>mod_phpでvirtual()やSSIによるPHPの取り込みがある</td></tr>
 <tr><td>151070</td><td>DB接続の文字コード</td><td>接続がutf8mb4などgb18030以外で、設定にもコードにもgb18030が無い</td><td>接続がgb18030で、escapingかエミュレートされたプリペアドステートメントを使っている</td></tr>
 <tr><td>150691</td><td><code>opcache.jit_buffer_size</code>と<code>opcache.jit</code>の実効値</td><td><code>0</code>または<code>disable</code>（行が無ければ既定でこちら）</td><td>JITが有効で、FPMやmod_phpの共有構成</td></tr>
