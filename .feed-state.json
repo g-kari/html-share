@@ -407,9 +407,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "011f4b7daa52b87b0cbb4873fb1fa9f57f3ec4b6b4449e649edfe22547662f2c",
+      "fingerprint": "347ed802b343905977818f6d3513e8ec1f5b3f8d42f6281dbca4dbdba5933251",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-16T23:15:00.000Z"
+      "updated": "2026-12-17T00:59:34.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
@@ -595,6 +595,11 @@
       "fingerprint": "0a2e58f37d4b68df2f5c019a6e7b65fc82b3062e5e56ea9aebaa7925060f1d95",
       "published": "2026-10-28T16:12:54.000Z",
       "updated": "2026-10-28T16:12:54.000Z"
+    },
+    "s3-files-ecs.html": {
+      "fingerprint": "3c1ca665e01687018fae45ff2af01636265881d7b0884c785ce70cceae744f38",
+      "published": "2026-12-17T01:37:01.000Z",
+      "updated": "2026-12-17T01:37:01.000Z"
     },
     "sam-altman-stanford-cs153.html": {
       "fingerprint": "00a8ce98864ae6213602d93402e56a6e751a1350029e49647266c33bbeac4b39",

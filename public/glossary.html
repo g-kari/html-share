@@ -42,6 +42,121 @@
 </header>
 
 <!-- html-share: glossary terms -->
+<h2>土台の技術</h2>
+<dl>
+  <dt id="term-amazon-s3-files">Amazon S3 Files</dt>
+  <dd>Amazon S3のバケットをLinuxのファイルシステムとして扱い、ファイル操作とS3オブジェクトの変更を同期するAWSの機能です。</dd>
+  <dt id="term-amazon-data-firehose">Amazon Data Firehose</dt>
+  <dd>ログなどのデータを受け取り、指定したサービスへ継続的に送るAWSのサービスです。選べる送信先とサービス自体の提供状況は別です。</dd>
+  <dt id="term-ai-fine-tuning">追加学習</dt>
+  <dd>学習済みのモデルを、用途に合わせた例でさらに学習させること。学習済みモデルを使って回答を得る推論とは別の処理です。</dd>
+  <dt id="term-deepseek-v4-1-flash">DeepSeek V4.1 Flash</dt>
+  <dd>DeepSeekが公開したモデルの系列です。Cloudflare Workers AIで使うときは、指定したIDがどの版を実行するか提供元で確認します。</dd>
+  <dt id="term-web-install-api">Web Install API</dt>
+  <dd>対応するブラウザーで、Webアプリのインストールをページ内から案内する仕組みです。インストールするかどうかは、ブラウザーが表示する確認画面で利用者が選びます。</dd>
+  <dt id="term-aws-fargate">AWS Fargate</dt>
+  <dd>サーバーを自分で管理せずにコンテナを動かせるAWSの実行サービスです。</dd>
+  <dt id="term-discord-phoenix">Discord Phoenix</dt>
+  <dd>DiscordがRustで作り直した公式アプリ。2026年12月にデスクトップとモバイルで先行アクセスが始まりました。</dd>
+  <dt id="term-cloudflare-cli">Cloudflare CLI</dt>
+  <dd>端末からCloudflareの機能を操作する公式ツール。実行コマンドはcfで、設定の確認やサービスの管理に使います。</dd>
+  <dt id="term-runtime">ランタイム</dt>
+  <dd>プログラムを実行する土台となるソフトウェアや実行環境のこと。</dd>
+  <dt id="term-ebpf">eBPF</dt>
+  <dd>Linuxカーネル（OSの中核部分）の中で、小さなプログラムを決められた地点で動かす仕組み。処理や通信を観察したり、条件に合う動きを差し止めたりするために使われます。</dd>
+  <dt id="term-tetragon">Tetragon</dt>
+  <dd>Isovalentが公開した、eBPFベースの監視と実行制御の基盤。プロセスや通信の動きを観察し、決めたルールに合わない動きを止めます。</dd>
+  <dt id="term-codepath">コードパス</dt>
+  <dd>プログラムが処理を進めるときに通る命令の道筋のこと。「脆弱なコードパス」は、攻撃に使われる入力が通る特定の道筋を指します。</dd>
+  <dt id="term-verifier">eBPF verifier</dt>
+  <dd>eBPFプログラムをカーネルへ読み込む前に検査するLinuxの仕組み。終わらない処理や範囲外のメモリアクセスなど、安全でないプログラムを読み込み前に弾きます。</dd>
+  <dt id="term-sync-engine">同期エンジン</dt>
+  <dd>複数の端末や画面の間で、データの状態をそろえ続けるための仕組み。表示を手元で先に反映し、裏側でサーバと同期する形がよく使われます。</dd>
+  <dt id="term-backport">バックポート</dt>
+  <dd>新しい版に入った修正を、古い版のソフトウェアに取り込んで直すこと。版番号は変わらないまま、特定の不具合や脆弱性への修正だけが反映されます。</dd>
+  <dt id="term-partial-function-application">部分関数適用</dt>
+  <dd>関数の引数の一部を先に固定し、残りの引数を受け取る新しい関数（クロージャ）を作る書き方。PHP 8.6ではプレースホルダ ? と ... で書ける。</dd>
+  <dt id="term-polling">ポーリング</dt>
+  <dd>複数の入出力先をまとめて監視し、読み書きできるようになったものを通知する仕組み。OSの epoll や kqueue を使うと、多数の接続を効率よく扱える。</dd>
+  <dt id="term-code-mode">Code Mode</dt>
+  <dd>AIエージェントにツールを1つずつ呼ばせず、ツールを呼ぶコードを書かせてサンドボックスで実行する方式。ツール定義をモデルの文脈に常駐させる量を減らし、複数呼び出しの連鎖をコードの中で済ませる。</dd>
+  <dt id="term-file-storage">ファイルストレージ</dt>
+  <dd>サービス内にファイルを保存できる容量の枠のこと。ワークスペースやアカウント単位で上限が決まる場合、アップロードしたファイルの合計サイズがその枠を消費する。</dd>
+  <dt id="term-telemetry">テレメトリ</dt>
+  <dd>ソフトウェアや機器の利用状況や動作の記録を、開発元などへ送信して集める仕組み。利用状況データとも呼ばれる。</dd>
+  <dt id="term-code-page">コードページ</dt>
+  <dd>文字コードと文字の対応を定めた表。Windowsでは地域設定によって使うコードページが切り替わり、文字の変換規則も変わる。</dd>
+  <dt id="term-infinite-loop">無限ループ</dt>
+  <dd>終了条件を満たさずに同じ処理を繰り返し続ける状態。その処理を行うプロセスが応答しなくなり、サービス停止につながることがある。</dd>
+  <dt id="term-named-capture">名前付きキャプチャ</dt>
+  <dd>正規表現のキャプチャグループに名前を付ける書き方。番号ではなく名前で、一致した部分を参照できる。</dd>
+  <dt id="term-encrypted-client-hello">Encrypted Client Hello</dt>
+  <dd>TLS 1.3 の拡張で、接続先のサーバー名などを含む ClientHello の内側部分を暗号化する仕組み。設定情報は DNS の HTTPS レコードから得ることが多い。</dd>
+  <dt id="term-accessibility-tree">アクセシビリティツリー</dt>
+  <dd>OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。</dd>
+  <dt id="term-webassembly">WebAssembly</dt>
+  <dd>ブラウザーやその他の対応した実行環境で動かせるバイナリ形式。GoやRustなどのコードを、その環境に合わせてコンパイルする先として使われます。</dd>
+  <dt id="term-workerd">workerd</dt>
+  <dd>Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。</dd>
+  <dt id="term-bind-mount">バインドマウント</dt>
+  <dd>ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。</dd>
+  <dt id="term-on-premises">オンプレミス</dt>
+  <dd>システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。</dd>
+  <dt id="term-post-quantum-cryptography">耐量子計算機暗号</dt>
+  <dd>量子コンピュータでも解読が難しいよう設計された暗号アルゴリズムの総称。NISTが標準化を進め、鍵交換用のML-KEMや署名用のML-DSAなどが標準になっている。</dd>
+  <dt id="term-quantum-computer">量子コンピュータ</dt>
+  <dd>量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。</dd>
+  <dt id="term-nist">NIST</dt>
+  <dd>米国の国立標準技術研究所。暗号アルゴリズムやセキュリティ基準の標準化を担い、耐量子計算機暗号の標準も策定した。</dd>
+  <dt id="term-ml-kem">ML-KEM</dt>
+  <dd>NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。</dd>
+  <dt id="term-ml-dsa">ML-DSA</dt>
+  <dd>NISTの耐量子計算機暗号標準の1つで、電子署名の主たる方式。連邦情報処理標準FIPS 204として公開され、格子暗号に基づく。</dd>
+  <dt id="term-slh-dsa">SLH-DSA</dt>
+  <dd>NISTの耐量子計算機暗号標準の1つで、ハッシュ関数に基づく電子署名の方式。連邦情報処理標準FIPS 205として公開され、ML-DSAの予備と位置づけられている。</dd>
+  <dt id="term-shor-algorithm">ショアのアルゴリズム</dt>
+  <dd>量子コンピュータで大きな数の素因数分解などを高速に解くアルゴリズム。RSA暗号や楕円曲線暗号の安全性の根拠を崩すため、耐量子計算機暗号への移行の理由になっている。</dd>
+  <dt id="term-symlink">シンボリックリンク</dt>
+  <dd>ファイルやディレクトリへの参照を別のパスで表す仕組み。リンク先をたどって処理するため、リンク先が想定外の場所を指すと、意図しないファイルへのアクセスにつながることがある。</dd>
+  <dt id="term-asn1">ASN.1</dt>
+  <dd>データ構造を記述するための記法と、その符号化規則の総称。証明書や暗号メッセージの形式で広く使われ、OpenSSL などのライブラリが処理する。</dd>
+  <dt id="term-dependency-library">依存ライブラリ</dt>
+  <dd>アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。</dd>
+  <dt id="term-pem">PEM</dt>
+  <dd>証明書や鍵などのデータを、Base64で符号化し、開始行と終了行で囲んで表すテキスト形式。OpenSSLなどのライブラリが読み書きする。</dd>
+  <dt id="term-range-request">Rangeリクエスト</dt>
+  <dd>HTTPで応答の一部だけを求めるリクエスト。Rangeヘッダで範囲を指定し、サーバーは指定された部分だけを返す。</dd>
+  <dt id="term-hello-retry-request">HelloRetryRequest</dt>
+  <dd>TLSのハンドシェイクで、サーバーがクライアントへ追加の情報を求めてやり直しを指示する応答。ClientHelloの受け入れ条件を調整するために送られる。</dd>
+  <dt id="term-oss">OSS</dt>
+  <dd>ソースコードを入手でき、ライセンスの条件に沿って利用・改変・再配布できるソフトウェア。コードの公開だけでは利用条件は決まりません。</dd>
+  <dt id="term-self-hosting">自己ホスト</dt>
+  <dd>サービスを自分が管理するPCやサーバーで動かす運用。外部のAIを使うか、データをどこに送るかは別の確認です。</dd>
+  <dt id="term-namespace">名前空間</dt>
+  <dd>Kubernetesでリソースを論理的に分ける単位。テナントや用途ごとに分け、権限の境界として使われます。</dd>
+  <dt id="term-null-byte">ヌル文字</dt>
+  <dd>値が0のバイト。文字列の終わりの目印として扱う処理が多く、想定外の場所に含まれると、文字列の扱いが食い違って不具合の原因になります。</dd>
+  <dt id="term-subrequest">サブリクエスト</dt>
+  <dd>1つのリクエストを処理する途中で、サーバー内部で発行する補助的なリクエスト。認証の確認や応答の前後への挿入などに使います。</dd>
+  <dt id="term-longjmp">longjmp</dt>
+  <dd>C言語で、通常の関数呼び出しの戻り手順を経ずに、前に保存した実行位置へ処理を飛ばす仕組み。エラー時に深い呼び出しから一気に抜けるために使われるが、途中の後片付けが飛ばされるため、状態の不整合を招くことがある。</dd>
+  <dt id="term-out-of-memory-error">メモリ不足エラー</dt>
+  <dd>プログラムが必要なメモリを確保できなくなる状態。確保の失敗をきっかけに処理の中断や異常終了が起き、その過程の不整合が別の不具合につながることがある。</dd>
+  <dt id="term-vite">Vite</dt>
+  <dd>Webアプリを開発するときのサーバーと、公開用ファイルを作るビルド機能を備えたツールです。</dd>
+  <dt id="term-rolldown">Rolldown</dt>
+  <dd>JavaScriptなどのファイルをまとめるRust製のビルドツールです。Vite 8では内部で使われます。</dd>
+  <dt id="term-finops">FinOps</dt>
+  <dd>クラウドの利用量や支出を把握し、技術・事業・財務の担当者が協力して費用と価値を管理する取り組みです。</dd>
+  <dt id="term-aws-cost-explorer">AWS Cost Explorer</dt>
+  <dd>AWSのコストと使用量をアカウント、サービスなどの単位で集計して調べる機能です。</dd>
+  <dt id="term-aws-billing-data-hub">AWS Billing and Cost Management Data Hub</dt>
+  <dd>AWSが管理する請求・使用量の明細データを、リソース別や時間単位などで分析するための機能です。</dd>
+  <dt id="term-middleware">ミドルウェア</dt>
+  <dd>アプリ本体の処理の前後で、リクエストの受け付けや認可チェックなどの共通処理を担う層。フレームワークによっては、ここでの判定結果が後段の処理の前提になる。</dd>
+  <dt id="term-oci-artifact">OCIアーティファクト</dt>
+  <dd>OCI の形式で配布される成果物。コンテナイメージのほか、Compose の定義のような関連ファイルもアーティファクトとしてレジストリから配布されることがある。</dd>
+</dl>
 <h2>セキュリティ</h2>
 <dl>
   <dt id="term-software-sandbox">サンドボックス</dt>
@@ -155,119 +270,6 @@
   <dd>AIと自動推論を組み合わせ、ソフトウェアの欠陥発見を支援するAWSの取り組み。</dd>
   <dt id="term-claude-managed-agents">Claude Managed Agents</dt>
   <dd>Anthropicのエージェント実行基盤。計画、コードの実行、ツールの呼び出しを含め、長時間の多段階タスクを担う。</dd>
-</dl>
-<h2>土台の技術</h2>
-<dl>
-  <dt id="term-amazon-data-firehose">Amazon Data Firehose</dt>
-  <dd>ログなどのデータを受け取り、指定したサービスへ継続的に送るAWSのサービスです。選べる送信先とサービス自体の提供状況は別です。</dd>
-  <dt id="term-ai-fine-tuning">追加学習</dt>
-  <dd>学習済みのモデルを、用途に合わせた例でさらに学習させること。学習済みモデルを使って回答を得る推論とは別の処理です。</dd>
-  <dt id="term-deepseek-v4-1-flash">DeepSeek V4.1 Flash</dt>
-  <dd>DeepSeekが公開したモデルの系列です。Cloudflare Workers AIで使うときは、指定したIDがどの版を実行するか提供元で確認します。</dd>
-  <dt id="term-web-install-api">Web Install API</dt>
-  <dd>対応するブラウザーで、Webアプリのインストールをページ内から案内する仕組みです。インストールするかどうかは、ブラウザーが表示する確認画面で利用者が選びます。</dd>
-  <dt id="term-aws-fargate">AWS Fargate</dt>
-  <dd>サーバーを自分で管理せずにコンテナを動かせるAWSの実行サービスです。</dd>
-  <dt id="term-discord-phoenix">Discord Phoenix</dt>
-  <dd>DiscordがRustで作り直した公式アプリ。2026年12月にデスクトップとモバイルで先行アクセスが始まりました。</dd>
-  <dt id="term-cloudflare-cli">Cloudflare CLI</dt>
-  <dd>端末からCloudflareの機能を操作する公式ツール。実行コマンドはcfで、設定の確認やサービスの管理に使います。</dd>
-  <dt id="term-runtime">ランタイム</dt>
-  <dd>プログラムを実行する土台となるソフトウェアや実行環境のこと。</dd>
-  <dt id="term-ebpf">eBPF</dt>
-  <dd>Linuxカーネル（OSの中核部分）の中で、小さなプログラムを決められた地点で動かす仕組み。処理や通信を観察したり、条件に合う動きを差し止めたりするために使われます。</dd>
-  <dt id="term-tetragon">Tetragon</dt>
-  <dd>Isovalentが公開した、eBPFベースの監視と実行制御の基盤。プロセスや通信の動きを観察し、決めたルールに合わない動きを止めます。</dd>
-  <dt id="term-codepath">コードパス</dt>
-  <dd>プログラムが処理を進めるときに通る命令の道筋のこと。「脆弱なコードパス」は、攻撃に使われる入力が通る特定の道筋を指します。</dd>
-  <dt id="term-verifier">eBPF verifier</dt>
-  <dd>eBPFプログラムをカーネルへ読み込む前に検査するLinuxの仕組み。終わらない処理や範囲外のメモリアクセスなど、安全でないプログラムを読み込み前に弾きます。</dd>
-  <dt id="term-sync-engine">同期エンジン</dt>
-  <dd>複数の端末や画面の間で、データの状態をそろえ続けるための仕組み。表示を手元で先に反映し、裏側でサーバと同期する形がよく使われます。</dd>
-  <dt id="term-backport">バックポート</dt>
-  <dd>新しい版に入った修正を、古い版のソフトウェアに取り込んで直すこと。版番号は変わらないまま、特定の不具合や脆弱性への修正だけが反映されます。</dd>
-  <dt id="term-partial-function-application">部分関数適用</dt>
-  <dd>関数の引数の一部を先に固定し、残りの引数を受け取る新しい関数（クロージャ）を作る書き方。PHP 8.6ではプレースホルダ ? と ... で書ける。</dd>
-  <dt id="term-polling">ポーリング</dt>
-  <dd>複数の入出力先をまとめて監視し、読み書きできるようになったものを通知する仕組み。OSの epoll や kqueue を使うと、多数の接続を効率よく扱える。</dd>
-  <dt id="term-code-mode">Code Mode</dt>
-  <dd>AIエージェントにツールを1つずつ呼ばせず、ツールを呼ぶコードを書かせてサンドボックスで実行する方式。ツール定義をモデルの文脈に常駐させる量を減らし、複数呼び出しの連鎖をコードの中で済ませる。</dd>
-  <dt id="term-file-storage">ファイルストレージ</dt>
-  <dd>サービス内にファイルを保存できる容量の枠のこと。ワークスペースやアカウント単位で上限が決まる場合、アップロードしたファイルの合計サイズがその枠を消費する。</dd>
-  <dt id="term-telemetry">テレメトリ</dt>
-  <dd>ソフトウェアや機器の利用状況や動作の記録を、開発元などへ送信して集める仕組み。利用状況データとも呼ばれる。</dd>
-  <dt id="term-code-page">コードページ</dt>
-  <dd>文字コードと文字の対応を定めた表。Windowsでは地域設定によって使うコードページが切り替わり、文字の変換規則も変わる。</dd>
-  <dt id="term-infinite-loop">無限ループ</dt>
-  <dd>終了条件を満たさずに同じ処理を繰り返し続ける状態。その処理を行うプロセスが応答しなくなり、サービス停止につながることがある。</dd>
-  <dt id="term-named-capture">名前付きキャプチャ</dt>
-  <dd>正規表現のキャプチャグループに名前を付ける書き方。番号ではなく名前で、一致した部分を参照できる。</dd>
-  <dt id="term-encrypted-client-hello">Encrypted Client Hello</dt>
-  <dd>TLS 1.3 の拡張で、接続先のサーバー名などを含む ClientHello の内側部分を暗号化する仕組み。設定情報は DNS の HTTPS レコードから得ることが多い。</dd>
-  <dt id="term-accessibility-tree">アクセシビリティツリー</dt>
-  <dd>OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。</dd>
-  <dt id="term-webassembly">WebAssembly</dt>
-  <dd>ブラウザーやその他の対応した実行環境で動かせるバイナリ形式。GoやRustなどのコードを、その環境に合わせてコンパイルする先として使われます。</dd>
-  <dt id="term-workerd">workerd</dt>
-  <dd>Cloudflare Workersの土台になっているオープンソースのJavaScriptとWebAssemblyの実行環境。ローカルでも動かせます。</dd>
-  <dt id="term-bind-mount">バインドマウント</dt>
-  <dd>ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。</dd>
-  <dt id="term-on-premises">オンプレミス</dt>
-  <dd>システムやデータを、クラウド事業者の施設ではなく自社（自組織）の施設や設備で運用する形態。</dd>
-  <dt id="term-post-quantum-cryptography">耐量子計算機暗号</dt>
-  <dd>量子コンピュータでも解読が難しいよう設計された暗号アルゴリズムの総称。NISTが標準化を進め、鍵交換用のML-KEMや署名用のML-DSAなどが標準になっている。</dd>
-  <dt id="term-quantum-computer">量子コンピュータ</dt>
-  <dd>量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。</dd>
-  <dt id="term-nist">NIST</dt>
-  <dd>米国の国立標準技術研究所。暗号アルゴリズムやセキュリティ基準の標準化を担い、耐量子計算機暗号の標準も策定した。</dd>
-  <dt id="term-ml-kem">ML-KEM</dt>
-  <dd>NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。</dd>
-  <dt id="term-ml-dsa">ML-DSA</dt>
-  <dd>NISTの耐量子計算機暗号標準の1つで、電子署名の主たる方式。連邦情報処理標準FIPS 204として公開され、格子暗号に基づく。</dd>
-  <dt id="term-slh-dsa">SLH-DSA</dt>
-  <dd>NISTの耐量子計算機暗号標準の1つで、ハッシュ関数に基づく電子署名の方式。連邦情報処理標準FIPS 205として公開され、ML-DSAの予備と位置づけられている。</dd>
-  <dt id="term-shor-algorithm">ショアのアルゴリズム</dt>
-  <dd>量子コンピュータで大きな数の素因数分解などを高速に解くアルゴリズム。RSA暗号や楕円曲線暗号の安全性の根拠を崩すため、耐量子計算機暗号への移行の理由になっている。</dd>
-  <dt id="term-symlink">シンボリックリンク</dt>
-  <dd>ファイルやディレクトリへの参照を別のパスで表す仕組み。リンク先をたどって処理するため、リンク先が想定外の場所を指すと、意図しないファイルへのアクセスにつながることがある。</dd>
-  <dt id="term-asn1">ASN.1</dt>
-  <dd>データ構造を記述するための記法と、その符号化規則の総称。証明書や暗号メッセージの形式で広く使われ、OpenSSL などのライブラリが処理する。</dd>
-  <dt id="term-dependency-library">依存ライブラリ</dt>
-  <dd>アプリが処理の一部を任せる外部のソフトウェア部品。アプリが直接使うものと、その部品がさらに使うものがあります。</dd>
-  <dt id="term-pem">PEM</dt>
-  <dd>証明書や鍵などのデータを、Base64で符号化し、開始行と終了行で囲んで表すテキスト形式。OpenSSLなどのライブラリが読み書きする。</dd>
-  <dt id="term-range-request">Rangeリクエスト</dt>
-  <dd>HTTPで応答の一部だけを求めるリクエスト。Rangeヘッダで範囲を指定し、サーバーは指定された部分だけを返す。</dd>
-  <dt id="term-hello-retry-request">HelloRetryRequest</dt>
-  <dd>TLSのハンドシェイクで、サーバーがクライアントへ追加の情報を求めてやり直しを指示する応答。ClientHelloの受け入れ条件を調整するために送られる。</dd>
-  <dt id="term-oss">OSS</dt>
-  <dd>ソースコードを入手でき、ライセンスの条件に沿って利用・改変・再配布できるソフトウェア。コードの公開だけでは利用条件は決まりません。</dd>
-  <dt id="term-self-hosting">自己ホスト</dt>
-  <dd>サービスを自分が管理するPCやサーバーで動かす運用。外部のAIを使うか、データをどこに送るかは別の確認です。</dd>
-  <dt id="term-namespace">名前空間</dt>
-  <dd>Kubernetesでリソースを論理的に分ける単位。テナントや用途ごとに分け、権限の境界として使われます。</dd>
-  <dt id="term-null-byte">ヌル文字</dt>
-  <dd>値が0のバイト。文字列の終わりの目印として扱う処理が多く、想定外の場所に含まれると、文字列の扱いが食い違って不具合の原因になります。</dd>
-  <dt id="term-subrequest">サブリクエスト</dt>
-  <dd>1つのリクエストを処理する途中で、サーバー内部で発行する補助的なリクエスト。認証の確認や応答の前後への挿入などに使います。</dd>
-  <dt id="term-longjmp">longjmp</dt>
-  <dd>C言語で、通常の関数呼び出しの戻り手順を経ずに、前に保存した実行位置へ処理を飛ばす仕組み。エラー時に深い呼び出しから一気に抜けるために使われるが、途中の後片付けが飛ばされるため、状態の不整合を招くことがある。</dd>
-  <dt id="term-out-of-memory-error">メモリ不足エラー</dt>
-  <dd>プログラムが必要なメモリを確保できなくなる状態。確保の失敗をきっかけに処理の中断や異常終了が起き、その過程の不整合が別の不具合につながることがある。</dd>
-  <dt id="term-vite">Vite</dt>
-  <dd>Webアプリを開発するときのサーバーと、公開用ファイルを作るビルド機能を備えたツールです。</dd>
-  <dt id="term-rolldown">Rolldown</dt>
-  <dd>JavaScriptなどのファイルをまとめるRust製のビルドツールです。Vite 8では内部で使われます。</dd>
-  <dt id="term-finops">FinOps</dt>
-  <dd>クラウドの利用量や支出を把握し、技術・事業・財務の担当者が協力して費用と価値を管理する取り組みです。</dd>
-  <dt id="term-aws-cost-explorer">AWS Cost Explorer</dt>
-  <dd>AWSのコストと使用量をアカウント、サービスなどの単位で集計して調べる機能です。</dd>
-  <dt id="term-aws-billing-data-hub">AWS Billing and Cost Management Data Hub</dt>
-  <dd>AWSが管理する請求・使用量の明細データを、リソース別や時間単位などで分析するための機能です。</dd>
-  <dt id="term-middleware">ミドルウェア</dt>
-  <dd>アプリ本体の処理の前後で、リクエストの受け付けや認可チェックなどの共通処理を担う層。フレームワークによっては、ここでの判定結果が後段の処理の前提になる。</dd>
-  <dt id="term-oci-artifact">OCIアーティファクト</dt>
-  <dd>OCI の形式で配布される成果物。コンテナイメージのほか、Compose の定義のような関連ファイルもアーティファクトとしてレジストリから配布されることがある。</dd>
 </dl>
 <h2>保護の仕組み</h2>
 <dl>
