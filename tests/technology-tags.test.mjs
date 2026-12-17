@@ -15,6 +15,10 @@ const keys = (record, kind) => automaticTags(record).filter((item) => item.kind 
 const record = (title, lead = "", category = "agent", extra = {}) => ({ title, lead, category, ...extra });
 
 const existingProducts = {
+  "aws-payment-threshold-20261217": ["aws-billing"],
+  "aws-waf-ip-reputation-20261217": ["aws-waf"],
+  "vrchat-sdk-build-estimates-20261217": ["vrchat"],
+  "cloudflare-workers-federated-credentials-20261216": ["cloudflare-workers"],
   "cloudflare-workers-pq-key-exchange-20261215": ["cloudflare-workers"],
   "openai-self-serve-fine-tuning-20261215": ["other"],
   "aws-service-sunset-20261215": ["other"],
@@ -172,6 +176,10 @@ test("all authored records have deterministic product/domain/change dimensions",
 
 test("current change tags distinguish pricing, fixes, public weights, GA, beta and correction", () => {
   const expected = {
+    "aws-payment-threshold-20261217": ["pricing"],
+    "aws-waf-ip-reputation-20261217": ["feature", "security"],
+    "vrchat-sdk-build-estimates-20261217": ["update"],
+    "cloudflare-workers-federated-credentials-20261216": ["preview","security"],
     "cloudflare-workers-pq-key-exchange-20261215": ["update"],
     "openai-self-serve-fine-tuning-20261215": ["deprecation"],
     "aws-service-sunset-20261215": ["lifecycle", "deprecation"],
