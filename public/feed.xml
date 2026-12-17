@@ -7,15 +7,24 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 17 Dec 2026 10:04:59 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 11:16:31 GMT</lastBuildDate>
+    <item>
+      <title>モデルの「整形ルール」がエージェントを操る。GGUFチャットテンプレート悪用の実例 | HTML Share</title>
+      <link>https://share.0g0.xyz/jfrog-gguf-agent-takeout</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/jfrog-gguf-agent-takeout</guid>
+      <description>Hugging Faceで公開されたQwen4のGGUFモデルに、チャットテンプレートとModelfile経由でAIエージェントへ命令する注入が入っていた。JFrogの報告から、仕組み、成立条件、痕跡と対処を整理する。</description>
+      <pubDate>Thu, 17 Dec 2026 11:16:31 GMT</pubDate>
+      <dcterms:created>2026-12-17T10:00:20.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T11:16:31.000Z</dcterms:modified>
+    </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 17 Dec 2026 10:04:59 GMT</pubDate>
+      <pubDate>Thu, 17 Dec 2026 10:07:32 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-17T10:04:59.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-17T10:07:32.000Z</dcterms:modified>
     </item>
     <item>
       <title>Gemini Titaniumはペンテストをどこまで進めたか。WizとGoogleの公表値を読む | HTML Share</title>
@@ -25,15 +34,6 @@
       <pubDate>Thu, 17 Dec 2026 10:02:37 GMT</pubDate>
       <dcterms:created>2026-12-17T10:02:37.000Z</dcterms:created>
       <dcterms:modified>2026-12-17T10:02:37.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>モデルの「整形ルール」がエージェントを操る。GGUFチャットテンプレート悪用の実例 | HTML Share</title>
-      <link>https://share.0g0.xyz/jfrog-gguf-agent-takeout</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/jfrog-gguf-agent-takeout</guid>
-      <description>Hugging Faceで公開されたQwen4のGGUFモデルに、チャットテンプレートとModelfile経由でAIエージェントへ命令する注入が入っていた。JFrogの報告から、仕組み、成立条件、痕跡と対処を整理する。</description>
-      <pubDate>Thu, 17 Dec 2026 10:00:20 GMT</pubDate>
-      <dcterms:created>2026-12-17T10:00:20.000Z</dcterms:created>
-      <dcterms:modified>2026-12-17T10:00:20.000Z</dcterms:modified>
     </item>
     <item>
       <title>ARTEXのCyberGym 89.7%で何が分かる？</title>
