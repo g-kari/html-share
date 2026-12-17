@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPのセキュリティ更新：修正版と設定の自己判定（2026年12月17日）</title>
+<meta name="description" content="2026年12月17日公開のPHP修正版8.2.37〜8.6.1とCVE 15件。Critical 5件の成立条件を、見るべきコマンドと設定ファイルで自分の環境が該当するか判定できる形でまとめます。">
+<link rel="canonical" href="https://share.0g0.xyz/php-security-release-2026-12-17">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PHPのセキュリティ更新：修正版と設定の自己判定（2026年12月17日）">
+<meta property="og:description" content="PHP 8.2.37〜8.6.1がCVE 15件を修正。Criticalは条件つきなので、コマンドと設定ファイルで自分の環境を判定できます。">
+<meta property="og:image" content="https://share.0g0.xyz/assets/php-security-update-2026-12-17-ogp-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PHPセキュリティ更新 2026年12月17日、修正版8.2.37から8.6.1、CVE 15件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/php-security-update-2026-12-17-ogp-v1.jpg">
+<meta name="twitter:image:alt" content="PHPセキュリティ更新 2026年12月17日、修正版8.2.37から8.6.1、CVE 15件">
+<style>:root{--accent:#c8102e;--accent-dark:#ff4d4f}
+.php-table{border-collapse:collapse;width:100%;margin:1rem 0}
+.php-table :is(td,th){padding:.45rem .6rem;border-bottom:1px solid #808080;text-align:left;vertical-align:top}
+figure svg{display:block;width:100%;height:auto;border:1px solid #727272;background:#fff}
+pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
+.judge td:first-child{font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="sitebar" aria-label="サイト内"><a href="/">html-share</a> <a href="/">記事一覧</a> <a href="/feed.xml">RSS</a></nav>
+<main>
+<header>
+<h1 id="top">PHPのセキュリティ更新：修正版と設定の自己判定</h1>
+<p>2026年12月17日23時（日本時間）に公開された内容を、同日23時20分ごろにPHP公式発表と公式のセキュリティ勧告で確認しました。OSのパッケージやDockerイメージの配布状況は、この時点で未確認です。</p>
+<p><strong>PHP 8.2.37、8.3.38、8.4.29、8.5.14、8.6.1が公開され、CVE 15件を修正しました。</strong>最高の深刻度はCriticalで、最も高い数値はPHP公式勧告のCVSS v4.0で9.3です。ただしCriticalの5件はいずれも、mod_php、gb18030という接続文字コード、JITの有効化など、条件がそろった環境で問題になるものでした。事前発表の「既定以外の設定や一般的でない構成に限られる」という説明と、実際の条件はおおむね一致します。</p>
+<p>この記事では、まず使っている系列の修正版を確認し、次に「見るべきコマンド」と「見るべき設定ファイル」で自分の設定が条件に当たるかを判定し、最後に更新と再確認の手順を示します。最初の一手は、稼働中のPHPの版を調べることです。インストールした版ではなく、実際に動いている版を見ます。</p>
+</header>
+
+<section aria-labelledby="versions">
+<h2 id="versions">1. 公開された修正版は系列ごとに1つです</h2>
+<figure>
+<svg viewBox="0 0 640 150" role="img" aria-label="使っている系列から修正版への対応図。8.2は8.2.37、8.3は8.3.38、8.4は8.4.29、8.5は8.5.14、8.6は8.6.1へ更新する">
+<rect x="10" y="20" width="130" height="110" fill="#eef1f6"/><text x="24" y="50" font-size="15">使っている系列</text><text x="24" y="78" font-size="14">8.2 / 8.3 / 8.4</text><text x="24" y="102" font-size="14">8.5 / 8.6</text>
+<path d="M150 75 H300" stroke="#333" stroke-width="2" marker-end="url(#arr1)"/><defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#333"/></marker></defs>
+<rect x="310" y="20" width="320" height="110" fill="#fdf3e3"/><text x="324" y="50" font-size="15">2026年12月17日の修正版</text><text x="324" y="78" font-size="14">8.2.37 / 8.3.38 / 8.4.29</text><text x="324" y="102" font-size="14">8.5.14 / 8.6.1</text>
+</svg>
+<figcaption>系列を変える必要はありません。使っている系列の修正版へ上げます。</figcaption>
+</figure>
+<table class="php-table"><caption>PHPプロジェクトが2026年12月17日に公開した修正版。OS独自のパッケージ版とは別です。</caption>
+<thead><tr><th scope="col">使用中の系列</th><th scope="col">修正版</th><th scope="col">直前の版</th></tr></thead>
+<tbody>
+<tr><th scope="row">8.6</th><td>8.6.1</td><td>8.6.0</td></tr>
+<tr><th scope="row">8.5</th><td>8.5.14</td><td>8.5.13</td></tr>
+<tr><th scope="row">8.4</th><td>8.4.29</td><td>8.4.28</td></tr>
+<tr><th scope="row">8.3</th><td>8.3.38</td><td>8.3.37</td></tr>
+<tr><th scope="row">8.2</th><td>8.2.37</td><td>8.2.36</td></tr>
+</tbody></table>
+<p>15件すべてで、影響を受けるのは各系列の修正版より前の版、修正版は上の表の版です。PHP 8.1以前はPHPプロジェクトのサポート対象外で、今回の修正版はありません。PHP 8.2のセキュリティサポートは2026年12月31日で終わるため、8.2を使っている場合は今回の更新とは別に、系列そのものの移行計画が必要です。</p>
+<p>出典：<a href="https://www.php.net/archive/2026.php">PHP公式の発表（2026年12月17日）</a>、<a href="https://www.php.net/ChangeLog-8.php">PHP公式の変更履歴</a>、<a href="https://www.php.net/supported-versions.php">サポート対象の系列</a>。</p>
+</section>
+
+<section aria-labelledby="overview">
+<h2 id="overview">2. 15件の内訳は、機能ごとに危険の形が違います</h2>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="入口から影響までの流れ図。Webリクエストや外部データが、Apacheモジュール、MySQL接続、シェル escaping、JITなどの機能を通るときに問題になり、更新で止める">
+<rect x="10" y="55" width="130" height="60" fill="#eef1f6"/><text x="24" y="82" font-size="14">入口</text><text x="24" y="104" font-size="13">リクエスト・外部データ</text>
+<path d="M145 85 H225" stroke="#333" stroke-width="2"/>
+<rect x="230" y="30" width="180" height="110" fill="#fdecec"/><text x="244" y="58" font-size="14">影響を受ける機能</text><text x="244" y="80" font-size="13">mod_php / mysqlnd</text><text x="244" y="100" font-size="13">シェル escaping / JIT</text><text x="244" y="120" font-size="13">FPM / セッション / SOAP</text>
+<path d="M415 85 H495" stroke="#333" stroke-width="2"/>
+<rect x="500" y="55" width="130" height="60" fill="#e9f6ec"/><text x="514" y="82" font-size="14">防御</text><text x="514" y="104" font-size="13">修正版へ更新</text>
+</svg>
+<figcaption>どの機能を使うかで、該当するCVEと先に見る設定が変わります。</figcaption>
+</figure>
+<table class="php-table"><caption>CVE 15件の一覧。深刻度とCVSSはPHP公式勧告（GitHubのphp/php-srcセキュリティ勧告）の評価です。実環境での悪用確認は、確認した範囲ではいずれも未確認です。</caption>
+<thead><tr><th scope="col">CVE</th><th scope="col">機能と問題</th><th scope="col">深刻度（CVSS v4.0）</th><th scope="col">条件の要点</th></tr></thead>
+<tbody>
+<tr><td>CVE-2026-151070</td><td>mysqlnd：gb18030接続で文字列の escaping が崩れ、SQL injectionにつながる</td><td>Critical 9.3</td><td>接続文字コードがgb18030</td></tr>
+<tr><td>CVE-2026-151113</td><td>Apacheモジュール：内部リダイレクト中の use-after-free</td><td>Critical 9.2</td><td>mod_php＋PHPが処理するErrorDocument等</td></tr>
+<tr><td>CVE-2026-150630</td><td>Apacheモジュール：virtual()やSSIのinclude中断後のメモリ破壊</td><td>Critical 9.2</td><td>mod_php＋virtual()やSSIの経路</td></tr>
+<tr><td>CVE-2026-128988</td><td>シェル escaping：マルチバイト文字コードでメタ文字が素通りし、コマンド実行につながる</td><td>Critical 9.2</td><td>GBK等のロケール＋mail()第5引数やescapeshellcmd()</td></tr>
+<tr><td>CVE-2026-150691</td><td>OPcache JIT：コンパイル中のプロセス終了で共有メモリに古いポインタが残る</td><td>Critical 9.2</td><td>JIT有効化（既定は無効）＋複数プロセス共有</td></tr>
+<tr><td>CVE-2024-8928</td><td>CGI・FPM・LiteSpeed：一時ファイルが残り続け、ディスクを埋める</td><td>High 8.7</td><td>file_uploads有効（既定で有効）等</td></tr>
+<tr><td>CVE-2026-150185</td><td>シェル escaping：ZTSビルドでマルチバイト状態が残り、リクエストが止まる</td><td>High 8.7</td><td>スレッドセーフ（ZTS）ビルド</td></tr>
+<tr><td>CVE-2026-150739</td><td>Date：DateTimeZone::getTransitions()の無制限ループでDoS</td><td>High 8.2</td><td>リクエスト由来のタイムスタンプを渡すアプリ</td></tr>
+<tr><td>CVE-2026-151083</td><td>mysqlnd：サーバーの挨拶パケット等の境界外読み取り</td><td>Moderate 6.9</td><td>悪意のある・侵害されたMySQLサーバーへ接続</td></tr>
+<tr><td>CVE-2026-151112</td><td>PDO Firebird：BLOB取得で未初期化メモリを返す</td><td>Moderate 6.9</td><td>PDO Firebirdの利用＋不正なサーバー応答</td></tr>
+<tr><td>CVE-2026-151055</td><td>SOAP：自己参照するWSDLスキーマ属性でプロセスが落ちる</td><td>Moderate 6.9</td><td>攻撃者が用意したWSDLの読み込み</td></tr>
+<tr><td>CVE-2026-151056</td><td>SOAP：WSDLのグループ参照を深さ無制限にたどり、プロセスが落ちる</td><td>Moderate 6.9</td><td>攻撃者が用意したWSDLの読み込み</td></tr>
+<tr><td>CVE-2026-150690</td><td>OPcache：共有キャッシュの型混同でワーカーが落ちる</td><td>Moderate 6.3</td><td>OPcache利用中の同時アクセス</td></tr>
+<tr><td>CVE-2026-150728</td><td>セッション：filesハンドラとstrict modeでパスの存在が漏れる</td><td>Moderate 6.3</td><td>session.use_strict_mode有効＋filesハンドラ</td></tr>
+<tr><td>CVE-2026-150387</td><td>PHP-FPM：同梱のstatus.htmlに状態値をHTMLとして差し込み、XSSになる</td><td>Moderate 5.3</td><td>status.htmlの配置と運用者の閲覧</td></tr>
+</tbody></table>
+<p>CVSSは深刻さの指標で、自分の環境の該当性とは別です。次の節で、Critical 5件について「どの設定がどうなっていれば該当するか」を1件ずつ書きます。</p>
+</section>
+
+<section aria-labelledby="critical">
+<h2 id="critical">3. Critical 5件は、設定を見れば「該当しない」と言えるものがあります</h2>
+<figure>
+<svg viewBox="0 0 640 190" role="img" aria-label="Critical 5件の判定の分岐図。実行形態がFPMならApacheの2件は対象外、接続文字コードがutf8mb4ならgb18030の件は対象外、JITが無効ならJITの件は対象外になる">
+<rect x="230" y="10" width="180" height="34" fill="#eef1f6"/><text x="252" y="33" font-size="14">自分の環境の設定を見る</text>
+<path d="M320 44 V70" stroke="#333" stroke-width="2"/>
+<rect x="30" y="75" width="170" height="46" fill="#e9f6ec"/><text x="44" y="95" font-size="13">FPM実行 → Apache 2件は対象外</text><text x="44" y="113" font-size="13">utf8mb4 → gb18030件は対象外</text>
+<rect x="240" y="75" width="170" height="46" fill="#fdf3e3"/><text x="254" y="95" font-size="13">JIT無効 → JITの件は対象外</text><text x="254" y="113" font-size="13">C／UTF-8ロケール → 検証済みの</text>
+<rect x="450" y="75" width="160" height="46" fill="#fdecec"/><text x="464" y="95" font-size="13">条件がそろう場合</text><text x="464" y="113" font-size="13">更新を最優先にする</text>
+<path d="M320 121 V150" stroke="#333" stroke-width="2"/><text x="180" y="172" font-size="13">どの場合も、修正版への更新自体は系列の全利用者が対象です</text>
+</svg>
+<figcaption>Criticalの「条件に当たらない」は、そのCVEの話です。更新不要という意味ではありません。</figcaption>
+</figure>
+
+<h3>Apacheモジュールの2件（CVE-2026-151113、CVE-2026-150630）</h3>
+<p>どちらも apache2handler、つまりApacheの中でPHPを動かすmod_phpだけの問題です。PHP-FPMとPHP-CGIは、影響を受けるApache内のリクエスト処理を使わないため対象外です。</p>
+<ul>
+<li>CVE-2026-151113：実証された経路は、PHPが処理するローカルの<code>ErrorDocument 400</code>（例：<code>ErrorDocument 400 /err.php</code>）があり、到達できるPHPのURLでmultipartの解析が有効なことです。Apacheの設定ファイル（<code>/etc/apache2/</code>配下や<code>/etc/httpd/conf/httpd.conf</code>など）と仮想ホスト設定で、<code>ErrorDocument</code>の飛び先がPHPになっていないかを見ます。静的ファイルやApache既定のエラー応答なら、この経路は該当しません。ただし内部リダイレクトの経路はほかにもあるため、mod_php自体を使っている場合は更新を優先します。</li>
+<li>CVE-2026-150630：アプリが<code>virtual()</code>でPHPのサブリクエストを実行する、またはSSIでPHPを取り込む経路があり、その取り込みが中断されることが条件です。<code>ErrorDocument</code>は不要です。コード側で<code>virtual(</code>の利用を検索し、Apache設定でSSIの有効化を見ます。どちらの経路もなければ、実証された形では該当しません。</li>
+</ul>
+<p>判定：実行形態がPHP-FPMなら2件とも「該当しない」。mod_phpなら「要確認」で、上の設定とコードを確認します。</p>
+
+<h3>mysqlndのgb18030（CVE-2026-151070、Critical 9.3）</h3>
+<p>MySQL接続の文字コードが<strong>gb18030</strong>のときだけ、<code>mysqli_real_escape_string()</code>、<code>PDO::quote()</code>、そしてPDOのエミュレートされたプリペアドステートメント（PDO_MySQLの既定）で、文字列の escaping が崩れます。テーブル側の文字コードは関係なく、接続の文字コードだけが条件です。utf8mb4などgb18030以外の接続は該当しません。サーバー側で本物のプリペアドステートメントを使う場合（PDOで<code>PDO::ATTR_EMULATE_PREPARES</code>を無効にする、<code>mysqli_prepare()</code>を使う）も、影響を受ける escaping を通りません。</p>
+<p>見る場所は、アプリの接続設定です。<code>mysqli_set_charset()</code>の引数、PDOのDSNの<code>charset=</code>、フレームワークのDB設定ファイルで、gb18030を指定していないかを確認します。何も指定していない場合はサーバーの既定の文字コードを引き継ぐため、MySQL側で<code>SHOW VARIABLES LIKE 'character_set_connection';</code>を接続後に確認するか、アプリの接続直後に<code>mysqli_character_set_name()</code>やPDOの接続文字コードを確認します。</p>
+<p>判定：接続文字コードがutf8mb4などで、コードにも設定にもgb18030がなければ「該当しない」。gb18030の接続があり、escapingやエミュレートされたプリペアドステートメントでリクエスト由来の文字列をSQLに入れているなら「該当する」前提で、更新までの間は接続文字コードをutf8mb4へ変えるか、本物のプリペアドステートメントへ切り替えます。これはPHP公式勧告が示す緩和策です。</p>
+
+<h3>OPcache JIT（CVE-2026-150691）</h3>
+<p>JITが有効なことが前提です。JITは既定では無効で、<code>opcache.jit_buffer_size</code>の既定値は<code>0</code>、PHP 8.5以降は<code>opcache.jit</code>の既定も<code>disable</code>です。さらに、複数のPHPプロセスが1つのOPcacheを共有する構成（PHP-FPMやmod_php）と、コンパイルの途中でプロセスが終了することが重なって初めて起きます。PHP-FPMでワーカーを終了させる経路の例として勧告が挙げる<code>request_terminate_timeout</code>は、既定では未設定（無効）です。</p>
+<p>判定：<code>php -i</code>やWeb側の実効値で<code>opcache.jit_buffer_size</code>が<code>0</code>、または<code>opcache.jit</code>が<code>disable</code>なら「該当しない」。JITを有効にしている場合は「要確認」で、更新を優先します。更新までの緩和は、<code>opcache.jit=disable</code>または<code>opcache.jit_buffer_size=0</code>でJITを止めることです。</p>
+
+<h3>シェル escaping（CVE-2026-128988）</h3>
+<p><code>mail()</code>の第5引数にリクエスト由来のデータを渡す、または<code>escapeshellcmd()</code>の出力をシェルで実行するアプリが対象です。加えて、GBK、GB18030、Big5、Shift_JIS系など、ASCIIのバイトが後続バイトになり得るマルチバイト文字コードが、PHP側かシェル側のどちらかで使われていることが条件です。アプリが<code>setlocale()</code>でそのロケールを選んでいる場合と、PHPが既定のCまたはUTF-8のまま、bashなどのロケール対応シェルが環境変数<code>LANG</code>、<code>LC_CTYPE</code>、<code>LC_ALL</code>からそのロケールを引き継ぐ場合の両方が勧告にあります。Windowsでは、ANSIコードページが2バイト文字のもの（932、936、949、950）が条件になります。</p>
+<p>判定：PHPとシェルの両方がCまたはUTF-8のロケールなら、実証された経路では「該当しない」。日本語環境で注意が要るのは、シェル側が<code>ja_JP.sjis</code>などのShift_JIS系ロケールを継いでいる場合と、Windowsのコードページ932です。<code>locale</code>コマンドと、PHP-FPMのプール設定やsystemdの環境変数で<code>LANG</code>等を確認します。更新までの緩和は、PHPとシェルの両方をCまたはUTF-8のロケールにそろえることと、<code>mail()</code>の第5引数にリクエスト由来のデータを渡さないことです。<code>mail.force_extra_parameters</code>に管理者が決めた固定値を設定すると、その入力経路自体を閉じられます。</p>
+</section>
+
+<section aria-labelledby="commands">
+<h2 id="commands">4. 見るべきコマンドは、インストール済みの版と稼働中の版を分けて確認します</h2>
+<figure>
+<svg viewBox="0 0 640 160" role="img" aria-label="確認の順序図。php --iniで設定ファイルの場所を知り、php -vとphp-fpmの版で稼働中を確認し、パッケージの版と照合し、更新後に同じコマンドで再確認する">
+<rect x="10" y="50" width="140" height="56" fill="#eef1f6"/><text x="24" y="74" font-size="13">1. 設定の場所</text><text x="24" y="94" font-size="13">php --ini</text>
+<path d="M155 78 H215" stroke="#333" stroke-width="2"/>
+<rect x="220" y="50" width="150" height="56" fill="#fdf3e3"/><text x="234" y="74" font-size="13">2. 稼働中の版</text><text x="234" y="94" font-size="13">php -v / FPMの版</text>
+<path d="M375 78 H435" stroke="#333" stroke-width="2"/>
+<rect x="440" y="50" width="190" height="56" fill="#e9f6ec"/><text x="454" y="74" font-size="13">3. パッケージと照合し</text><text x="454" y="94" font-size="13">更新後に同じ手順で再確認</text>
+<text x="24" y="140" font-size="13">パッケージを更新しても、再起動していないワーカーは古い版のまま動きます</text>
+</svg>
+<figcaption>版の確認は「入れた版」と「動いている版」の2回に分けて行います。</figcaption>
+</figure>
+<p>すべて読み取り専用の確認です。WebサーバーやPHP-FPMのプロセスから見た版と、シェルで見るCLIの版は別物の場合があるため、両方を確認します。</p>
+<h3>共通：版と実行形態</h3>
+<pre><code>php -v
+php --ini
+php -i | grep -E 'Server API|opcache.jit|Loaded Configuration'
+php-fpm -v
+php-fpm8.4 -v</code></pre>
+<p><code>php -v</code>はCLIの版です。<code>Server API</code>が<code>FPM/FastCGI</code>か<code>Apache 2.0 Handler</code>かで、Apacheの2件の該当が分かれます。ただし<code>php -i</code>のCLI実行はCLI用の設定を読むため、FPMやmod_phpの実効値とは限りません。Web側の実効値は、対象サーバー上で一時的に<code>phpinfo()</code>を出すページを作って確認し、確認後に必ず削除します。公開中のサイトに<code>phpinfo()</code>を置いたままにしないでください。レスポンスヘッダの<code>X-Powered-By</code>は、<code>expose_php</code>が有効な場合だけ版を含み、無い場合は版が分からないという意味にすぎません。</p>
+<h3>Debian / Ubuntu</h3>
+<pre><code>dpkg -l | grep -E '^ii\s+php'
+apt-cache policy php8.4-fpm php8.4-cli
+apt-cache changelog php8.4-fpm | grep -i -E 'CVE-2026-151|CVE-2026-128988|CVE-2024-8928'</code></pre>
+<p>ディストリビューションのパッケージは、上流の版番号が据え置きでもセキュリティ修正を取り込む（バックポート）ことがあります。パッケージの版だけで判断せず、changelogで今回のCVE番号が入っているかを確認します。今回の15件について、DebianとUbuntuの配布開始とchangelogへの反映は、2026年12月17日23時時点で未確認です。</p>
+<h3>RHEL系 / Amazon Linux</h3>
+<pre><code>rpm -q php php-fpm
+rpm -q --changelog php | grep -i -E 'CVE-2026-151|CVE-2026-128988|CVE-2024-8928' | head</code></pre>
+<p>Amazon Linux 2のExtrasなど、提供元ごとにパッケージ名と提供系列が異なります。使っている提供元の案内で、修正版の提供開始を確認してください。提供開始は2026年12月17日23時時点で未確認です。</p>
+<h3>Docker</h3>
+<pre><code>docker compose exec php php -v
+docker compose images</code></pre>
+<p>公式<code>php</code>イメージの新しいタグや再ビルドの提供状況は、2026年12月17日23時時点で未確認です。イメージを作り直しても、動いているコンテナを再作成しなければ稼働中の版は変わりません。</p>
+<h3>更新後の再確認</h3>
+<p>更新と再起動のあとに、更新前と同じコマンドをもう一度実行します。FPMならサービスの再起動、mod_phpならApacheの再起動が済んでから、Web経由の実効値で修正版になっていることを確認します。CLIだけが新しくなっていても、Web側が古いままの場合があります。</p>
+</section>
+
+<section aria-labelledby="config-files">
+<h2 id="config-files">5. 見るべき設定ファイルは、php --iniで場所を確定してから開きます</h2>
+<figure>
+<svg viewBox="0 0 640 180" role="img" aria-label="設定ファイルの階層図。php.iniがPHP全体、FPMのプール設定がワーカーと状態ページ、Webサーバーの設定が実行形態とErrorDocumentを決める">
+<rect x="200" y="8" width="240" height="36" fill="#eef1f6"/><text x="232" y="32" font-size="14">Webサーバー設定（実行形態）</text>
+<rect x="200" y="58" width="240" height="36" fill="#fdf3e3"/><text x="222" y="82" font-size="14">FPMプール設定（ワーカー）</text>
+<rect x="200" y="108" width="240" height="36" fill="#e9f6ec"/><text x="246" y="132" font-size="14">php.ini（PHPの実効値）</text>
+<path d="M320 44 V58 M320 94 V108" stroke="#333" stroke-width="2"/>
+<text x="60" y="172" font-size="13">設定ファイルに書かれていない項目には、PHPの既定値が効いています</text>
+</svg>
+<figcaption>どのファイルのどの項目が条件に関わるかを、層ごとに分けます。</figcaption>
+</figure>
+<p>php.iniの場所は環境で異なります。<code>php --ini</code>で、その実行形態が読む設定ファイルと追加のiniの場所を確定してから開きます。Debian系の代表的な配置は<code>/etc/php/8.4/fpm/php.ini</code>、<code>/etc/php/8.4/cli/php.ini</code>、<code>/etc/php/8.4/apache2/php.ini</code>で、単一ファイルの配置では<code>/etc/php.ini</code>が使われます。FPM用、CLI用、Apache用でファイルが分かれているため、直す対象の実行形態のファイルを必ず見ます。</p>
+<table class="php-table"><caption>今回の条件に関わる設定項目。コメントアウトされている行や、行自体が無い場合は、既定値が効いています。</caption>
+<thead><tr><th scope="col">設定</th><th scope="col">既定値</th><th scope="col">関係するCVEと見方</th></tr></thead>
+<tbody>
+<tr><td><code>opcache.jit_buffer_size</code> / <code>opcache.jit</code></td><td><code>0</code> / <code>disable</code>（8.5以降）</td><td>CVE-2026-150691。実効値が有効側ならJITの件が要確認</td></tr>
+<tr><td><code>file_uploads</code></td><td>有効（<code>On</code>）</td><td>CVE-2024-8928。アップロードを受けないサイトでは無効化が緩和になる</td></tr>
+<tr><td><code>upload_tmp_dir</code> / <code>sys_temp_dir</code></td><td>未設定（システムの一時領域）</td><td>CVE-2024-8928。一時ファイルを専用の領域に分けると影響を限定できる</td></tr>
+<tr><td><code>memory_limit</code> / <code>post_max_size</code></td><td><code>128M</code> / <code>8M</code></td><td>CVE-2024-8928。<code>post_max_size</code>とWebサーバーの本文上限を<code>memory_limit</code>より十分小さく保つことが緩和になる</td></tr>
+<tr><td><code>session.save_handler</code> / <code>session.use_strict_mode</code></td><td><code>files</code> / 無効（<code>0</code>）</td><td>CVE-2026-150728。両方がそろう場合だけ該当する</td></tr>
+<tr><td><code>session.save_path</code></td><td>配置による</td><td>CVE-2026-150728。filesハンドラの保存先を確認する</td></tr>
+<tr><td><code>mail.force_extra_parameters</code></td><td>未設定</td><td>CVE-2026-128988。固定値を設定するとmail()第5引数の経路を閉じられる</td></tr>
+<tr><td><code>sendmail_path</code></td><td>配置による</td><td>CVE-2026-128988。シェル経由のsendmail呼び出しがあるかを見る</td></tr>
+<tr><td><code>expose_php</code></td><td>有効（<code>On</code>）</td><td>版の露出そのものは脆弱性ではないが、外部から版を推測されにくくする設定として確認する</td></tr>
+</tbody></table>
+<h3>PHP-FPMのプール設定</h3>
+<p><code>/etc/php/8.4/fpm/pool.d/www.conf</code>などで、次の項目を見ます。</p>
+<pre><code>grep -nE 'pm\.status_path|request_terminate_timeout|php_admin_value|php_value' /etc/php/8.4/fpm/pool.d/www.conf</code></pre>
+<ul>
+<li><code>pm.status_path</code>：状態ページの経路です。CVE-2026-150387は、状態ページそのものではなく、同梱の<code>status.html</code>をWebサーバーに配置して運用者が開く場合の問題です。配置した<code>status.html</code>はPHPを更新しても自動では差し替わらないため、修正版のものへ入れ替えるか、使用を止めます。</li>
+<li><code>request_terminate_timeout</code>：既定は未設定（無効）です。設定している場合、CVE-2026-150691でワーカーがコンパイル中に終了させられる経路の1つになります。</li>
+<li><code>php_admin_value[...]</code>と<code>php_value[...]</code>：プール単位でphp.iniを上書きします。上の表の項目がここで有効側に変わっていないかも合わせて見ます。</li>
+</ul>
+<h3>Webサーバー側の設定</h3>
+<ul>
+<li>nginx：<code>fastcgi_pass</code>でFPMへ渡している構成はmod_phpではないため、Apacheの2件は対象外です。状態ページの経路をnginx側で公開していないかも合わせて確認します。</li>
+<li>Apache：<code>LoadModule php_module</code>や<code>SetHandler application/x-httpd-php</code>がある構成がmod_phpです。<code>ErrorDocument</code>の飛び先、SSIの有効化（<code>Options Includes</code>や<code>XBitHack</code>）がApacheの2件の条件に関わります。</li>
+</ul>
+</section>
+
+<section aria-labelledby="self-check">
+<h2 id="self-check">6. 自己判定は、コマンドの出力と設定の値で「該当しない」を言い切れる形にします</h2>
+<figure>
+<svg viewBox="0 0 640 150" role="img" aria-label="判定の3区分図。出力や値が条件に当たらなければ該当しない、当たれば要確認または該当する前提で対処し、実効値が取れなければ要確認のままにする">
+<rect x="10" y="40" width="190" height="60" fill="#e9f6ec"/><text x="24" y="66" font-size="14">該当しない</text><text x="24" y="88" font-size="13">条件の値になっていない</text>
+<rect x="225" y="40" width="190" height="60" fill="#fdf3e3"/><text x="239" y="66" font-size="14">要確認</text><text x="239" y="88" font-size="13">実効値が取れない・経路が不明</text>
+<rect x="440" y="40" width="190" height="60" fill="#fdecec"/><text x="454" y="66" font-size="14">該当する前提で対処</text><text x="454" y="88" font-size="13">条件と利用がそろっている</text>
+<text x="120" y="130" font-size="13">設定ファイルに書かれていない項目は、既定値で判定します</text>
+</svg>
+<figcaption>「書かれていない」は「分からない」ではなく、既定値が効いているという判定材料です。</figcaption>
+</figure>
+<table class="php-table judge"><caption>条件が絡むCVEごとの判定表。実効値は<code>php -i</code>の対象実行形態の値、またはWeb側の<code>phpinfo()</code>で取ります。</caption>
+<thead><tr><th scope="col">CVE</th><th scope="col">見るもの</th><th scope="col">こうなら「該当しない」</th><th scope="col">こうなら「要確認・対処」</th></tr></thead>
+<tbody>
+<tr><td>151113</td><td><code>Server API</code>とApacheの<code>ErrorDocument</code></td><td>FPMまたはCGIで実行している。またはmod_phpでもエラー応答が静的・既定</td><td>mod_phpで、PHPが処理するローカルのErrorDocumentがある</td></tr>
+<tr><td>150630</td><td>コード内の<code>virtual(</code>とSSI設定</td><td>FPM実行。またはmod_phpでもvirtual()とSSIの経路が無い</td><td>mod_phpでvirtual()やSSIによるPHPの取り込みがある</td></tr>
+<tr><td>151070</td><td>DB接続の文字コード</td><td>接続がutf8mb4などgb18030以外で、設定にもコードにもgb18030が無い</td><td>接続がgb18030で、escapingかエミュレートされたプリペアドステートメントを使っている</td></tr>
+<tr><td>150691</td><td><code>opcache.jit_buffer_size</code>と<code>opcache.jit</code>の実効値</td><td><code>0</code>または<code>disable</code>（行が無ければ既定でこちら）</td><td>JITが有効で、FPMやmod_phpの共有構成</td></tr>
+<tr><td>128988</td><td><code>locale</code>の出力、FPMやsystemdの<code>LANG</code>等、mail()の使い方</td><td>PHPとシェルの両方がCまたはUTF-8で、mail()第5引数に外部データを渡していない</td><td>GBK・Big5・Shift_JIS系等のロケールがどちらかにあり、mail()第5引数やescapeshellcmd()に外部データが届く</td></tr>
+<tr><td>2024-8928</td><td><code>file_uploads</code>と到達できるPHPのURL</td><td>file_uploadsが無効で、アップロードも大きな本文も受けない</td><td>file_uploadsが有効（行が無ければ既定で有効）で、外部から到達できる</td></tr>
+<tr><td>150728</td><td><code>session.save_handler</code>と<code>session.use_strict_mode</code>の実効値</td><td>strict modeが<code>0</code>（行が無ければ既定でこちら）、またはfiles以外のハンドラ</td><td>filesハンドラでstrict modeが<code>1</code></td></tr>
+<tr><td>150387</td><td>Webサーバーに配置した<code>status.html</code>の有無</td><td>同梱のstatus.htmlを配置していない</td><td>配置していて、運用者がそのページで状態を見ている</td></tr>
+<tr><td>150739</td><td>アプリの<code>getTransitions</code>呼び出し</td><td>引数なし、または自前で計算した値だけを渡している。対象がUTCやAsia/Tokyoなど夏時間のないタイムゾーンだけ</td><td>リクエスト由来のタイムスタンプを、夏時間のあるタイムゾーンで渡している</td></tr>
+<tr><td>151055・151056</td><td>SOAPのWSDLの出所</td><td>外部のWSDLを読み込まない、または自前で管理するWSDLだけ</td><td>利用者や外部から渡されたWSDLをSoapClientやSoapServerで読み込む</td></tr>
+</tbody></table>
+<p>実効値が取れない場合は「該当しない」ではなく「要確認」です。特にFPMとCLIで設定ファイルが分かれる環境では、CLIの<code>php -i</code>だけでWeb側を判定しないでください。</p>
+</section>
+
+<section aria-labelledby="update">
+<h2 id="update">7. 更新は上流・配布元・稼働中の3段階で確認します</h2>
+<figure>
+<svg viewBox="0 0 640 170" role="img" aria-label="更新の流れ図。上流の修正版の公開、配布元からの入手、インストール、サービスの再起動、稼働中の版の再確認という順序">
+<rect x="10" y="55" width="110" height="56" fill="#eef1f6"/><text x="24" y="80" font-size="13">上流の修正版</text><text x="24" y="100" font-size="13">12月17日公開済み</text>
+<path d="M125 83 H165" stroke="#333" stroke-width="2"/>
+<rect x="170" y="55" width="110" height="56" fill="#fdf3e3"/><text x="184" y="80" font-size="13">配布元から入手</text><text x="184" y="100" font-size="13">OS・Dockerは未確認</text>
+<path d="M285 83 H325" stroke="#333" stroke-width="2"/>
+<rect x="330" y="55" width="130" height="56" fill="#fdf3e3"/><text x="344" y="80" font-size="13">入れて再起動する</text><text x="344" y="100" font-size="13">FPM・Apacheを再起動</text>
+<path d="M465 83 H505" stroke="#333" stroke-width="2"/>
+<rect x="510" y="55" width="120" height="56" fill="#e9f6ec"/><text x="524" y="80" font-size="13">稼働中を再確認</text><text x="524" y="100" font-size="13">Web側の実効値</text>
+<text x="90" y="145" font-size="13">代表的な1台で先に確認し、問題がなければ残りへ広げます</text>
+</svg>
+<figcaption>「入れた」と「動いている」は別です。再起動と再確認までが更新です。</figcaption>
+</figure>
+<ol>
+<li>ソースから入れる場合は、PHP公式のダウンロードから使っている系列の修正版を取得します。</li>
+<li>OSのパッケージで入れる場合は、配布元の提供開始を待ち、changelogで今回のCVE番号を確認してから更新します。版番号が上流と違っても、バックポートで直っている場合があります。2026年12月17日23時時点で、Debian、Ubuntu、RHEL系、Amazon Linux、公式Dockerイメージの提供開始は未確認です。</li>
+<li>更新後にPHP-FPMまたはApacheを再起動します。再起動しないワーカーは古いコードのまま動き続けます。</li>
+<li>第4節のコマンドをもう一度実行し、Web側の実効値が修正版になっていること、古い系列のPHPが残っていないことを確認します。複数台ある場合は代表的な1台で先に確認し、同じ手順を残りへ広げます。</li>
+</ol>
+<p>実環境での悪用確認と、CISAの既知悪用カタログへの掲載は、2026年12月17日23時時点で確認した範囲では未確認です。未確認は「悪用なし」という意味ではありません。</p>
+</section>
+
+<section aria-labelledby="not-applicable">
+<h2 id="not-applicable">8. 対応が不要・対象外になる場合もあります</h2>
+<figure>
+<svg viewBox="0 0 640 140" role="img" aria-label="対象外の例の図。PHPを使っていない、すでに修正版以上である、対象の機能を使っていない場合は、その項目の対応は不要になる">
+<rect x="10" y="40" width="190" height="56" fill="#eef1f6"/><text x="24" y="64" font-size="13">PHPを使っていない</text><text x="24" y="84" font-size="13">この更新の対象外</text>
+<rect x="225" y="40" width="190" height="56" fill="#eef1f6"/><text x="239" y="64" font-size="13">すでに修正版以上</text><text x="239" y="84" font-size="13">稼働中の版で確認する</text>
+<rect x="440" y="40" width="190" height="56" fill="#eef1f6"/><text x="454" y="64" font-size="13">対象機能を使わない</text><text x="454" y="84" font-size="13">そのCVEは該当しない</text>
+<text x="90" y="125" font-size="13">ただしPHP 8.1以前は、対象外ではなくサポート終了です</text>
+</svg>
+<figcaption>対象外とサポート終了は違います。8.1以前は移行が必要です。</figcaption>
+</figure>
+<ul>
+<li>PHPを使っていないサーバーや、静的サイトだけの環境は対象外です。</li>
+<li>稼働中の版がすでに修正版以上なら、今回の15件についての更新は不要です。インストール済みの版ではなく稼働中の版で判断します。</li>
+<li>SOAP、PDO Firebird、MySQLを使わないアプリは、それぞれの機能のCVEは該当しません。ただし使う機能のCVEと、系列全体の更新は別に判断します。</li>
+<li>PHP 8.1以前は「対象外」ではなく、PHPプロジェクトのサポートが終わっている状態です。今回の修正版は出ないため、サポート中の系列への移行が対処になります。OSの提供元が独自にサポートしている場合は、その提供元の案内が優先です。</li>
+</ul>
+<p>自分の環境が条件に当たらないと分かった場合でも、使っている系列の修正版への更新は残ります。逆に、Criticalの条件に当たる場合は、ほかの予定より先に更新し、更新までの間は各節の緩和策（接続文字コードの変更、JITの無効化、ロケールをCまたはUTF-8にそろえる、PHPが処理するErrorDocumentを静的応答へ変える）を使います。条件に当たらず、稼働中の版も確認できたなら、その記録を残して通常の更新間隔で進めて構いません。</p>
+</section>
+
+<section data-article-section="sources" aria-labelledby="sources">
+<h2 id="sources">出典と確認範囲</h2>
+<ul>
+<li>PHP公式の発表「PHP 8.2.37, PHP 8.3.38, PHP 8.4.29, PHP 8.5.14, and PHP 8.6.1 Released!」（2026年12月17日）：<a href="https://www.php.net/archive/2026.php">https://www.php.net/archive/2026.php</a></li>
+<li>PHP公式の事前発表「Upcoming Critical PHP Security Release」（2026年12月16日）：同じ発表一覧に掲載。Criticalが既定以外の設定や一般的でない構成を要するという説明の出典です。</li>
+<li>PHP公式の変更履歴：<a href="https://www.php.net/ChangeLog-8.php">https://www.php.net/ChangeLog-8.php</a>（各修正版の節で、修正されたGHSAとCVEの対応を確認）</li>
+<li>PHP公式のセキュリティ勧告（GitHub php/php-src）：CVEごとに深刻度、CVSS v4.0、成立条件、緩和策を確認しました。例：<a href="https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph">GHSA-2pc2-jj6q-5rph（CVE-2026-151070）</a>、<a href="https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q">GHSA-6mvj-rw88-vq2q（CVE-2026-151113）</a>、<a href="https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m">GHSA-72xx-jh52-448m（CVE-2026-150691）</a>、<a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">GHSA-8w5p-3fr7-83xp（CVE-2026-128988）</a>。ほかの11件も同じ勧告一覧で確認しています。</li>
+<li>サポート対象の系列と終了日：<a href="https://www.php.net/supported-versions.php">https://www.php.net/supported-versions.php</a></li>
+</ul>
+<p>確認範囲：2026年12月17日23時20分ごろ（日本時間）に、上の一次資料で公開内容を確認しました。OSのパッケージ（Debian、Ubuntu、RHEL系、Amazon Linux）と公式Dockerイメージの配布状況、実環境での悪用確認、CISAの既知悪用カタログへの掲載は未確認です。スマホ幅での表示の目視確認は未実施で、本番ページの取得確認とは分けて扱います。</p>
+</section>
+</main>
+</div></body>
+</html>
