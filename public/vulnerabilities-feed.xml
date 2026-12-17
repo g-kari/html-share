@@ -12,14 +12,24 @@
     </image>
     <atom:link href="https://share.0g0.xyz/vulnerabilities-feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 16 Dec 2026 00:24:37 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:16:24 GMT</lastBuildDate>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
       <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新：ONLYOFFICE Workspaceの実悪用と、自前GitLab・ExifToolの臨時更新を追加。配備の種類と対処を区別。</description>
-      <pubDate>Wed, 16 Dec 2026 00:24:37 GMT</pubDate>
-      <dcterms:modified>2026-12-16T00:24:37.000Z</dcterms:modified>
+      <description>最新の更新：Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加。構成の違いと、同日公表の別のSSL VPN 4件まで対処する場合の修正版の違いを整理。</description>
+      <pubDate>Thu, 17 Dec 2026 00:16:24 GMT</pubDate>
+      <dcterms:modified>2026-12-17T00:16:24.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
+    <item>
+      <title>Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="false">https://share.0g0.xyz/vulnerabilities-feed.xml#9bbafb2657c05236fd781588a2aa5d1208d4d3a2b2d5a36860988c707ffcb671</guid>
+      <description>Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加。構成の違いと、同日公表の別のSSL VPN 4件まで対処する場合の修正版の違いを整理。</description>
+      <pubDate>Thu, 17 Dec 2026 00:16:24 GMT</pubDate>
+      <dcterms:created>2026-12-17T00:16:24.000Z</dcterms:created>
       <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>

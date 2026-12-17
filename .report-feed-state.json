@@ -82,6 +82,7 @@
         "chrome-webgl": "75328e936e24a3657f8bae0cee8b954b7bddabf810e8bbe3e131b9ee7a1c5ec8",
         "chrome-xml-use-after-free-125350": "8079a2d23bca1b9830c9600f864069387d0f4c588d69933645e4f1f6ea3d72c1",
         "cisco-asa-ftd-secondary-auth-vpn-dos-76418": "6bf6e84c46482310467ba996afc03bb917612824e221c45107d6b4429a05f373",
+        "cisco-asa-ftd-vpn-131524": "a13c8e758b7a4c4443a993bc9520f662886107b351d5c0e62994bb8db2c92eec",
         "cisco-broadworks-oci-xxe-20320": "f012470582b898e14b7307487f15fa7d1d46e8e36982c39792cccb028aa51899",
         "cisco-expressway-cluster-static-cookie-rce-76466": "04051831dc8a1ccf3826309598daf9e0743d77ea6678fe17185d26b22701c477",
         "cisco-fmc-exploited-authentication-root": "5b94f05d52c4c9d7577fdbb882711f27a41a41f440863a8a6c623ffba3ef4316",
@@ -1154,6 +1155,14 @@
             "onlyoffice-workspace-mono-142119"
           ],
           "date": "2026-12-16"
+        },
+        {
+          "signature": "c57dc9b0e5e89e29e05ab1f81db692fbc1b1345c30e815644bfbaff3a38c9c0d",
+          "summary": "Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加。構成の違いと、同日公表の別のSSL VPN 4件まで対処する場合の修正版の違いを整理。",
+          "ids": [
+            "cisco-asa-ftd-vpn-131524"
+          ],
+          "date": "2026-12-17"
         }
       ],
       "items": [
@@ -2422,9 +2431,25 @@
           ],
           "published": "2026-12-16T00:24:37.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "9bbafb2657c05236fd781588a2aa5d1208d4d3a2b2d5a36860988c707ffcb671",
+          "summary": "Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加。構成の違いと、同日公表の別のSSL VPN 4件まで対処する場合の修正版の違いを整理。",
+          "journal": [
+            {
+              "signature": "c57dc9b0e5e89e29e05ab1f81db692fbc1b1345c30e815644bfbaff3a38c9c0d",
+              "summary": "Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加。構成の違いと、同日公表の別のSSL VPN 4件まで対処する場合の修正版の違いを整理。",
+              "ids": [
+                "cisco-asa-ftd-vpn-131524"
+              ],
+              "date": "2026-12-17"
+            }
+          ],
+          "published": "2026-12-17T00:16:24.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "e0ec3fb70d11f0aeb5188ed81302c316d5d98018"
+      "cursor": "6f7d7ede726135f0bb26d84e8606446b26078d1c"
     },
     "security-incidents": {
       "records": {
