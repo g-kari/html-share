@@ -1931,6 +1931,33 @@
    "description": "AWSが管理する請求・使用量の明細データを、リソース別や時間単位などで分析するための機能です。",
    "id": "aws-billing-data-hub",
    "term": "AWS Billing and Cost Management Data Hub"
+  },
+  {
+   "aliases": [
+    "middleware"
+   ],
+   "category": "土台の技術",
+   "description": "アプリ本体の処理の前後で、リクエストの受け付けや認可チェックなどの共通処理を担う層。フレームワークによっては、ここでの判定結果が後段の処理の前提になる。",
+   "id": "middleware",
+   "term": "ミドルウェア"
+  },
+  {
+   "aliases": [
+    "ECI"
+   ],
+   "category": "保護の仕組み",
+   "description": "Docker Desktop でコンテナの分離を強化する機能。VM 内でのデバイスやリソースへのアクセス制限に関わる。",
+   "id": "enhanced-container-isolation",
+   "term": "Enhanced Container Isolation"
+  },
+  {
+   "aliases": [
+    "OCI artifact"
+   ],
+   "category": "土台の技術",
+   "description": "OCI の形式で配布される成果物。コンテナイメージのほか、Compose の定義のような関連ファイルもアーティファクトとしてレジストリから配布されることがある。",
+   "id": "oci-artifact",
+   "term": "OCIアーティファクト"
   }
  ],
  "version": 1
