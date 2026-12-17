@@ -412,9 +412,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "dfa477d6bf1db20e81a9ae030f09e60f7070cfd6392a4b55911042189eb57d22",
+      "fingerprint": "e4aff5168fac5cd1d0d26816aabcb9b8d7a696bc187cdad9763856c6addf499a",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-17T01:39:46.000Z"
+      "updated": "2026-12-17T07:04:20.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
@@ -450,6 +450,11 @@
       "fingerprint": "39ec87d78008d09c54b5c28187a70113a37e40f301045d80fd4184acb2cbe5cf",
       "published": "2026-11-18T07:18:51.000Z",
       "updated": "2026-11-18T07:18:51.000Z"
+    },
+    "jfrog-gguf-agent-takeout.html": {
+      "fingerprint": "67a11eb0ee5e1b7c25b92846ce164ca49e1e202a6ae7a2d9aa5c84365da93c71",
+      "published": "2026-12-17T10:00:20.000Z",
+      "updated": "2026-12-17T10:00:20.000Z"
     },
     "joint-statement-post-quantum-cryptography.html": {
       "fingerprint": "398f3d9aa08f6dc2614a74662d4ebcee325a88783fbbe9afabc4faae7b21aa00",
