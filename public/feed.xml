@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 17 Dec 2026 01:37:01 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 06:58:38 GMT</lastBuildDate>
+    <item>
+      <title>ARTEXのCyberGym 89.7%で何が分かる？</title>
+      <link>https://share.0g0.xyz/artex-cybergym-89</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/artex-cybergym-89</guid>
+      <description>改造版ARTEXの実験報告と、Webアプリの診断で測るべきものを分けて読む。</description>
+      <pubDate>Thu, 17 Dec 2026 06:58:38 GMT</pubDate>
+      <dcterms:created>2026-12-17T06:58:38.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T06:58:38.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Thu, 17 Dec 2026 01:39:46 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T01:39:46.000Z</dcterms:modified>
+    </item>
     <item>
       <title>S3 FilesをECSにマウントするといくら？ 東京料金とEFSとの違い</title>
       <link>https://share.0g0.xyz/s3-files-ecs</link>
@@ -16,15 +34,6 @@
       <pubDate>Thu, 17 Dec 2026 01:37:01 GMT</pubDate>
       <dcterms:created>2026-12-17T01:37:01.000Z</dcterms:created>
       <dcterms:modified>2026-12-17T01:37:01.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 17 Dec 2026 00:59:34 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-17T00:59:34.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第14号（2026年12月17日）：Next.js の認可回避（CVSS 9.1）が CISA KEV 掲載、Docker Compose のファイル上書き（8.9）と Docker Desktop の ECI 問題（7.3）</title>
