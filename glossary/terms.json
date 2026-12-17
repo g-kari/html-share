@@ -1984,6 +1984,38 @@
    "description": "OCI の形式で配布される成果物。コンテナイメージのほか、Compose の定義のような関連ファイルもアーティファクトとしてレジストリから配布されることがある。",
    "id": "oci-artifact",
    "term": "OCIアーティファクト"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "ローカルで大規模言語モデルを動かすためのファイル形式。モデルの重みに加えて、チャットテンプレートなどのメタデータも1つのファイルに格納できる。",
+   "id": "gguf",
+   "term": "GGUF"
+  },
+  {
+   "aliases": [
+    "chat template"
+   ],
+   "category": "AI基盤",
+   "description": "会話の履歴を、モデルへの入力文の形に整形するためのテンプレート。GGUFではJinja2で書かれ、推論の前に毎回適用される。",
+   "id": "chat-template",
+   "term": "チャットテンプレート"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "Ollamaでモデルの作り方を記述するファイル。土台のモデルやシステムプロンプト、テンプレートなどを指定する。",
+   "id": "modelfile",
+   "term": "Modelfile"
+  },
+  {
+   "aliases": [
+    "Prompt Injection"
+   ],
+   "category": "セキュリティ",
+   "description": "モデルへの入力や付属データに指示を紛れ込ませ、AIエージェントに本来と異なる行動を取らせる攻撃。直接入力する形と、外部データを経由する間接的な形がある。",
+   "id": "prompt-injection",
+   "term": "プロンプトインジェクション"
   }
  ],
  "version": 1
