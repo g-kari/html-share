@@ -406,15 +406,20 @@
       "published": "2026-11-25T14:15:04.000Z",
       "updated": "2026-11-25T14:15:04.000Z"
     },
+    "gemini-titanium-pentest.html": {
+      "fingerprint": "86b23134c14392db3a9759cc130cc656adaa1f332a529372ea944e33823faace",
+      "published": "2026-12-17T10:02:37.000Z",
+      "updated": "2026-12-17T10:02:37.000Z"
+    },
     "github-team-security-risk-assessments.html": {
       "fingerprint": "a190cdb46c4123123bee4ebdf92d8532ef81fa93864d3b9c4e92b39ebb3e1a06",
       "published": "2026-11-19T17:36:57.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "e4aff5168fac5cd1d0d26816aabcb9b8d7a696bc187cdad9763856c6addf499a",
+      "fingerprint": "1933b2f4e153d8415c5b5462f37cd77dd1794c1a502cd680ea20752abef32a0e",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-17T07:04:20.000Z"
+      "updated": "2026-12-17T10:04:59.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
