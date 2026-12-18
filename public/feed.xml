@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Fri, 18 Dec 2026 00:29:23 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:56:04 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第15号（2026年12月18日）：PHP の SQL インジェクション（CVSS 9.3）など新規8件、Node.js 26系の JSON.parse（9.8）、WordPress の再浮上4件</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-18</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-18</guid>
+      <description>2026年12月17日に公表された PHP の新規8件（最大は mysqlnd の gb18030 エスケープ回避による SQL インジェクション CVE-2026-151070、CVSS 9.3。修正は 8.2.37／8.3.38／8.4.29／8.5.14／8.6.1）と、Node.js 26系の JSON.parse のメモリ破壊（CVE-2026-143945、9.8、修正 26.15.1）、PoC 公開で再浮上した WordPress の4件を、対象版・修正版・成立条件つきで整理した第15号。</description>
+      <pubDate>Fri, 18 Dec 2026 00:56:04 GMT</pubDate>
+      <dcterms:created>2026-12-18T00:54:06.000Z</dcterms:created>
+      <dcterms:modified>2026-12-18T00:56:04.000Z</dcterms:modified>
+    </item>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
