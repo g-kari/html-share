@@ -270,6 +270,7 @@
         "nginx-ui-2026-107804-107813": "a007dfd7169272d4804dc362f7ccab05b07265c8b392df17496db4aa4d24faef",
         "nix-lix-october-store-sandbox-installer-boundaries": "35504814accfa97c75f757f51c7779ab536dd9d8d52f06d1e436bb189f353df9",
         "nodejs-december-2026-four-high": "d1967b8ff80862b93f126e6ba36ffee36a8966496ff0eb837d9f11c977c2e38f",
+        "nodejs-json-parse-143945": "2b9a8c001c04ec73bb5d5a64194adfe67fe9c5b0662a5d41a2ef4e7bf97c1339",
         "nodejs-october-2026-security-release": "b2f13cd8d53bdbd7c9ef7a1ae6869781569d234003f4431dac6ece37e63bfc02",
         "npm-css-jptvix-polyfill-malware": "c6f42d03229a0d0b38f6f2efb85be87095f396d09d0c1ade3310cbd69ee7af64",
         "npm-proxyaddr-trust-subnet-spoofing": "323d3a44e8a40098435c6974bef0b5221ea82d9fcbae5cc05acdce71de5cba95",
@@ -1163,6 +1164,14 @@
             "cisco-asa-ftd-vpn-131524"
           ],
           "date": "2026-12-17"
+        },
+        {
+          "signature": "7158b0244b90115d91467da97e7c2a66908cb88d26bdcbd2e37f50fc06ae9ae7",
+          "summary": "Node.jsのCVE-2026-143945を追加。26系の修正版26.15.1、対象外の22系・24系、開発版の修正境界、修正提供日と公表日の違いを整理。",
+          "ids": [
+            "nodejs-json-parse-143945"
+          ],
+          "date": "2026-12-18"
         }
       ],
       "items": [
@@ -2447,9 +2456,25 @@
           ],
           "published": "2026-12-17T00:16:24.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "bdfc021edb748bd78793e8fb558428c64c57603a180bdec8e7988dc83738289d",
+          "summary": "Node.jsのCVE-2026-143945を追加。26系の修正版26.15.1、対象外の22系・24系、開発版の修正境界、修正提供日と公表日の違いを整理。",
+          "journal": [
+            {
+              "signature": "7158b0244b90115d91467da97e7c2a66908cb88d26bdcbd2e37f50fc06ae9ae7",
+              "summary": "Node.jsのCVE-2026-143945を追加。26系の修正版26.15.1、対象外の22系・24系、開発版の修正境界、修正提供日と公表日の違いを整理。",
+              "ids": [
+                "nodejs-json-parse-143945"
+              ],
+              "date": "2026-12-18"
+            }
+          ],
+          "published": "2026-12-18T00:29:23.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "e828adcc1390022611681d997b0f1415cf564584"
+      "cursor": "89f28d7da878049fdde971baa3a498f283919d54"
     },
     "security-incidents": {
       "records": {
