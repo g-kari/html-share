@@ -104,7 +104,7 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 <tr><td>CVE-2026-151070</td><td>mysqlnd：gb18030接続で文字列の escaping が崩れ、SQL injectionにつながる</td><td>Critical 9.3</td><td>接続文字コードがgb18030</td></tr>
 <tr><td>CVE-2026-151113</td><td>Apacheモジュール：内部リダイレクト中の use-after-free</td><td>Critical 9.2</td><td>mod_php＋PHPが処理するErrorDocument等</td></tr>
 <tr><td>CVE-2026-150630</td><td>Apacheモジュール：virtual()やSSIのinclude中断後のメモリ破壊</td><td>Critical 9.2</td><td>mod_php＋virtual()やSSIの経路</td></tr>
-<tr><td>CVE-2026-128988</td><td>シェル escaping：マルチバイト文字コードでメタ文字が素通りし、コマンド実行につながる</td><td>Critical 9.2</td><td>GBK等のロケール＋mail()第5引数やescapeshellcmd()</td></tr>
+<tr><td>CVE-2026-128988</td><td>シェル escaping：マルチバイト文字コードでメタ文字が素通りし、コマンド実行につながる</td><td>Critical 9.2</td><td>GBK等の<a class="gloss" href="/glossary#term-locale" title="プログラムが使う言語や文字コードなどの地域設定。文字の解釈が変わるため、エスケープ処理の結果にも影響することがある。">ロケール</a>＋mail()第5引数やescapeshellcmd()</td></tr>
 <tr><td>CVE-2026-150691</td><td>OPcache JIT：コンパイル中のプロセス終了で共有メモリに古いポインタが残る</td><td>Critical 9.2</td><td>JIT有効化（既定は無効）＋複数プロセス共有</td></tr>
 <tr><td>CVE-2024-8928</td><td>CGI・FPM・LiteSpeed：一時ファイルが残り続け、ディスクを埋める</td><td>High 8.7</td><td>file_uploads有効（既定で有効）等</td></tr>
 <tr><td>CVE-2026-150185</td><td>シェル escaping：ZTSビルドでマルチバイト状態が残り、リクエストが止まる</td><td>High 8.7</td><td>スレッドセーフ（ZTS）ビルド</td></tr>
@@ -140,7 +140,7 @@ pre{overflow-x:auto;padding:.8rem;border:1px solid #808080}
 <p>判定：実行形態がPHP-FPMなら2件とも「該当しない」。mod_phpなら「要確認」で、上の設定とコードを確認します。</p>
 
 <h3>mysqlndのgb18030（CVE-2026-151070、Critical 9.3）</h3>
-<p>MySQL接続の文字コードが<strong>gb18030</strong>のときだけ、<code>mysqli_real_escape_string()</code>、<code>PDO::quote()</code>、そしてPDOのエミュレートされたプリペアドステートメント（PDO_MySQLの既定）で、文字列の escaping が崩れます。テーブル側の文字コードは関係なく、接続の文字コードだけが条件です。utf8mb4などgb18030以外の接続は該当しません。サーバー側で本物のプリペアドステートメントを使う場合（PDOで<code>PDO::ATTR_EMULATE_PREPARES</code>を無効にする、<code>mysqli_prepare()</code>を使う）も、影響を受ける escaping を通りません。</p>
+<p>MySQL接続の文字コードが<strong>gb18030</strong>のときだけ、<code>mysqli_real_escape_string()</code>、<code>PDO::quote()</code>、そしてPDOの<a class="gloss" href="/glossary#term-emulated-prepared-statement" title="データベースへ送る前に、クライアント側でパラメータをエスケープしてSQL文へ埋め込む方式。本来のサーバー側プリペアドステートメントと違い、エスケープの不備がそのまま注入につながる。">エミュレートされたプリペアドステートメント</a>（PDO_MySQLの既定）で、文字列の escaping が崩れます。テーブル側の文字コードは関係なく、接続の文字コードだけが条件です。utf8mb4などgb18030以外の接続は該当しません。サーバー側で本物のプリペアドステートメントを使う場合（PDOで<code>PDO::ATTR_EMULATE_PREPARES</code>を無効にする、<code>mysqli_prepare()</code>を使う）も、影響を受ける escaping を通りません。</p>
 <p>見る場所は、アプリの接続設定です。<code>mysqli_set_charset()</code>の引数、PDOのDSNの<code>charset=</code>、フレームワークのDB設定ファイルで、gb18030を指定していないかを確認します。何も指定していない場合はサーバーの既定の文字コードを引き継ぐため、MySQL側で<code>SHOW VARIABLES LIKE 'character_set_connection';</code>を接続後に確認するか、アプリの接続直後に<code>mysqli_character_set_name()</code>やPDOの接続文字コードを確認します。</p>
 <p>判定：接続文字コードがutf8mb4などで、コードにも設定にもgb18030がなければ「該当しない」。gb18030の接続があり、escapingやエミュレートされたプリペアドステートメントでリクエスト由来の文字列をSQLに入れているなら「該当する」前提で、更新までの間は接続文字コードをutf8mb4へ変えるか、本物のプリペアドステートメントへ切り替えます。これはPHP公式勧告が示す緩和策です。</p>
 
