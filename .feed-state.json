@@ -422,9 +422,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "3974942319bb5416384d4fc5ac87dc45b52a16d48f9d676b1812f53982b8bc06",
+      "fingerprint": "5b5c8e1d4b7b1a5ff1917ea6eef1200d6987035eb6fe49c73cd4d5a4ffb8c330",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-17T15:11:39.000Z"
+      "updated": "2026-12-18T01:01:48.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
@@ -490,6 +490,11 @@
       "fingerprint": "4d721b58119cced1e42d8ca1864870021b062952186259f4f6161e117542aea5",
       "published": "2026-11-19T15:12:40.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
+    },
+    "llm-autopt-benchmark.html": {
+      "fingerprint": "5547a5d662e31f0e93836ee3be6bf2ac6e95ada3c0cd06289223cadbab90906e",
+      "published": "2026-12-18T10:44:20.000Z",
+      "updated": "2026-12-18T10:44:20.000Z"
     },
     "mcp-skills-tasks.html": {
       "fingerprint": "abb14e0be3705b2414e53e223a192ce3f97a29d9f8f3d40a3abeddafd8f0a316",

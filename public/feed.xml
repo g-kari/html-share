@@ -7,7 +7,25 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Fri, 18 Dec 2026 00:56:04 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 10:44:20 GMT</lastBuildDate>
+    <item>
+      <title>LLM自動ペンテストの勝敗は攻撃面で逆転する。20フレームワーク横断評価と7つのFindingsを読む | HTML Share</title>
+      <link>https://share.0g0.xyz/llm-autopt-benchmark</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/llm-autopt-benchmark</guid>
+      <description>LLMベース自動ペンテスト（AutoPT）の20フレームワークと4ベースラインを、Web・多段ホスト・AD・クラウドの4攻撃面で統一評価した論文（arXiv:2612.28153）を整理する。勝敗を分けた状態の引き継ぎと、5,500件超のログ監査から抽出された7つのFindingsが中心。</description>
+      <pubDate>Fri, 18 Dec 2026 10:44:20 GMT</pubDate>
+      <dcterms:created>2026-12-18T10:44:20.000Z</dcterms:created>
+      <dcterms:modified>2026-12-18T10:44:20.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Fri, 18 Dec 2026 01:01:48 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-18T01:01:48.000Z</dcterms:modified>
+    </item>
     <item>
       <title>CVE監視 第15号（2026年12月18日）：PHP の SQL インジェクション（CVSS 9.3）など新規8件、Node.js 26系の JSON.parse（9.8）、WordPress の再浮上4件</title>
       <link>https://share.0g0.xyz/cve-watch-2026-12-18</link>
@@ -45,15 +63,6 @@
       <pubDate>Thu, 17 Dec 2026 16:50:24 GMT</pubDate>
       <dcterms:created>2026-12-17T14:41:18.000Z</dcterms:created>
       <dcterms:modified>2026-12-17T16:50:24.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Thu, 17 Dec 2026 15:11:39 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-17T15:11:39.000Z</dcterms:modified>
     </item>
     <item>
       <title>Gemini Titaniumはペンテストをどこまで進めたか。WizとGoogleの公表値を読む | HTML Share</title>
