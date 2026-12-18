@@ -2100,6 +2100,35 @@
    "description": "ブラウザ側のJavaScriptが、検証していないデータをページのDOMへ書き込むことで起きるクロスサイトスクリプティング。サーバー側の応答ではなく、ブラウザ内の処理が入口になる。",
    "id": "dom-based-xss",
    "term": "DOMベースXSS"
+  },
+  {
+   "aliases": [
+    "自動ペネトレーションテスト",
+    "LLM-Based Automated Penetration Testing"
+   ],
+   "category": "セキュリティ",
+   "description": "LLMエージェントが偵察から攻撃経路の構築までを自律的に進める、ペネトレーションテストの自動化。フレームワークごとに設計と評価環境が異なり、横断比較には統一ベンチマークが要る。",
+   "id": "autopt",
+   "term": "AutoPT"
+  },
+  {
+   "aliases": [
+    "検索拡張生成",
+    "Retrieval-Augmented Generation"
+   ],
+   "category": "AI基盤",
+   "description": "外部の知識ベースから関連情報を検索し、LLMの文脈に加えて回答や行動を決める仕組み。検索された知識が対象環境に合わないと、判断を誤らせることもある。",
+   "id": "rag",
+   "term": "RAG"
+  },
+  {
+   "aliases": [
+    "AD"
+   ],
+   "category": "土台の技術",
+   "description": "Microsoftのディレクトリサービス。組織のユーザー、端末、権限を集中管理し、認証と認可の基盤になる。侵害されるとドメイン全体へ影響が広がるため、ペンテストの主要な対象になる。",
+   "id": "active-directory",
+   "term": "Active Directory"
   }
  ],
  "version": 1
