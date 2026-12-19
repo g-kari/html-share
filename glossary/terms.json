@@ -2129,6 +2129,24 @@
    "description": "Microsoftのディレクトリサービス。組織のユーザー、端末、権限を集中管理し、認証と認可の基盤になる。侵害されるとドメイン全体へ影響が広がるため、ペンテストの主要な対象になる。",
    "id": "active-directory",
    "term": "Active Directory"
+  },
+  {
+   "aliases": [
+    "国際化"
+   ],
+   "category": "土台の技術",
+   "description": "internationalization の略で、アプリを複数の言語や地域向けに切り替えられるようにする仕組み。Webフレームワークでは、ロケールごとの経路や表示を扱う設定を指す。",
+   "id": "i18n",
+   "term": "i18n"
+  },
+  {
+   "aliases": [
+    "parallel layer fetch"
+   ],
+   "category": "土台の技術",
+   "description": "コンテナイメージを構成するレイヤーを、1つずつではなく並行して取得する方式。取得は速くなるが、レジストリ応答の処理経路が増える。",
+   "id": "parallel-layer-fetch",
+   "term": "並列レイヤーフェッチ"
   }
  ],
  "version": 1
