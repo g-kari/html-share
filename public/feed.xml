@@ -20,6 +20,15 @@
       <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
     <item>
+      <title>CVE監視 第16号（2026年12月19日）：Next.js の i18n 認可回避（CVSS 7.5）と containerd の並列フェッチでのデーモン停止（7.5）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-19</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-19</guid>
+      <description>Next.js の Pages Router と i18n とミドルウェア認可がそろう構成で保護ページの SSR 用 JSON を取得できる CVE-2026-44573（CVSS 7.5、修正 15.5.16／16.2.5）と、並列レイヤーフェッチを有効にした containerd が信頼できないレジストリの応答で停止する CVE-2026-154490（CVSS 7.5、修正 2.2.10／2.3.7／2.4.2）を、対象版・修正版・成立条件つきで整理した第16号。</description>
+      <pubDate>Sat, 19 Dec 2026 00:54:27 GMT</pubDate>
+      <dcterms:created>2026-12-19T00:51:42.000Z</dcterms:created>
+      <dcterms:modified>2026-12-19T00:54:27.000Z</dcterms:modified>
+    </item>
+    <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
