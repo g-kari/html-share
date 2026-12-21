@@ -12,14 +12,24 @@
     </image>
     <atom:link href="https://share.0g0.xyz/vulnerabilities-feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Fri, 18 Dec 2026 00:29:23 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 01:08:32 GMT</lastBuildDate>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
       <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新：Node.jsのCVE-2026-143945を追加。26系の修正版26.15.1、対象外の22系・24系、開発版の修正境界、修正提供日と公表日の違いを整理。</description>
-      <pubDate>Fri, 18 Dec 2026 00:29:23 GMT</pubDate>
-      <dcterms:modified>2026-12-18T00:29:23.000Z</dcterms:modified>
+      <description>最新の更新：Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加。デスクトップ Stable、Extended Stable、Android、ChromeOS で異なる修正版と確認先を整理。</description>
+      <pubDate>Mon, 21 Dec 2026 01:08:32 GMT</pubDate>
+      <dcterms:modified>2026-12-21T01:08:32.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
+    <item>
+      <title>Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="false">https://share.0g0.xyz/vulnerabilities-feed.xml#0653ec9d91baf0ad8945fc36a5f9566d9db032bb224e2fa2c989995dc87694b2</guid>
+      <description>Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加。デスクトップ Stable、Extended Stable、Android、ChromeOS で異なる修正版と確認先を整理。</description>
+      <pubDate>Mon, 21 Dec 2026 01:08:32 GMT</pubDate>
+      <dcterms:created>2026-12-21T01:08:32.000Z</dcterms:created>
       <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>
