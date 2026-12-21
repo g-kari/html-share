@@ -74,6 +74,7 @@
         "checkpoint-vpn-exploited-certificate-rce": "061d31fd8854be97ecdcaae792d0269b248c75426512f6efd23bd18176419559",
         "chrome-156-october-critical-six": "ea3d37850f2fc2a55b4e738082fb28046f20df2ed802c81b553abb9ff978f4a3",
         "chrome-157-november-three-critical-seven": "51476e937f7a5c9db86646c0c4de663dfe6f4d6de6539e83fee1824faf7437cf",
+        "chrome-fileapi-155242": "dc4c3ea48d8b3023896809e61d7c12f2351c2ebc33d179a885ac2f08f6aa8096",
         "chrome-october-29-mediastream-critical-fix": "5d289247c383ddb6418736a078043e3a2c02f1a6c2db4c429fd2be3b2c9f8fd5",
         "chrome-october-fifteen-prerender-critical-fixes": "385a3034f1ef55430e3637e73c9a4815da5a78958b0328e0f956542b5b89106d",
         "chrome-october-six-critical-use-after-free": "48931811b31e8cf4fc362330457e29a1b4c6f8fc33a8b9326352b28a15971a48",
@@ -1172,6 +1173,14 @@
             "nodejs-json-parse-143945"
           ],
           "date": "2026-12-18"
+        },
+        {
+          "signature": "c0917c20021b8ca22e758ca721051116a00439a5a14becd9ca7903ea1a823ae5",
+          "summary": "Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加。デスクトップ Stable、Extended Stable、Android、ChromeOS で異なる修正版と確認先を整理。",
+          "ids": [
+            "chrome-fileapi-155242"
+          ],
+          "date": "2026-12-21"
         }
       ],
       "items": [
@@ -2472,9 +2481,25 @@
           ],
           "published": "2026-12-18T00:29:23.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "0653ec9d91baf0ad8945fc36a5f9566d9db032bb224e2fa2c989995dc87694b2",
+          "summary": "Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加。デスクトップ Stable、Extended Stable、Android、ChromeOS で異なる修正版と確認先を整理。",
+          "journal": [
+            {
+              "signature": "c0917c20021b8ca22e758ca721051116a00439a5a14becd9ca7903ea1a823ae5",
+              "summary": "Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加。デスクトップ Stable、Extended Stable、Android、ChromeOS で異なる修正版と確認先を整理。",
+              "ids": [
+                "chrome-fileapi-155242"
+              ],
+              "date": "2026-12-21"
+            }
+          ],
+          "published": "2026-12-21T01:08:32.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "894bbfbf2a40d0a2d75a9207957d45501af5cc08"
+      "cursor": "8219e9b579643da00c5093b7014d5312d6c9bf89"
     },
     "security-incidents": {
       "records": {

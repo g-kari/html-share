@@ -7,7 +7,18 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Mon, 21 Dec 2026 00:30:11 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 01:08:32 GMT</lastBuildDate>
+    <item>
+      <title>脆弱性レポート | 実悪用・修正版・対処</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
+      <description>最新の更新（2026年12月21日）：Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加。デスクトップ Stable、Extended Stable、Android、ChromeOS で異なる修正版と確認先を整理。 前回（2026年12月18日）：Node.jsのCVE-2026-143945を追加。26系の修正版26.15.1、対象外の22系・24系、開発版の修正境界、修正提供日と公表日の違いを整理。 前々回（2026年12月17日）：Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加。構成の違いと、同日公表の別のSSL VPN 4件まで対処する場合の修正版の違いを整理。</description>
+      <pubDate>Mon, 21 Dec 2026 01:08:32 GMT</pubDate>
+      <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
+      <dcterms:modified>2026-12-21T01:08:32.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ（2026年12月8日時点）：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
@@ -54,17 +65,6 @@
       <pubDate>Fri, 18 Dec 2026 00:56:04 GMT</pubDate>
       <dcterms:created>2026-12-18T00:54:06.000Z</dcterms:created>
       <dcterms:modified>2026-12-18T00:56:04.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>脆弱性レポート | 実悪用・修正版・対処</title>
-      <link>https://share.0g0.xyz/vulnerabilities</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新（2026年12月18日）：Node.jsのCVE-2026-143945を追加。26系の修正版26.15.1、対象外の22系・24系、開発版の修正境界、修正提供日と公表日の違いを整理。 前回（2026年12月17日）：Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加。構成の違いと、同日公表の別のSSL VPN 4件まで対処する場合の修正版の違いを整理。 前々回（2026年12月16日）：ONLYOFFICE Workspaceの実悪用と、自前GitLab・ExifToolの臨時更新を追加。配備の種類と対処を区別。</description>
-      <pubDate>Fri, 18 Dec 2026 00:29:23 GMT</pubDate>
-      <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
-      <dcterms:modified>2026-12-18T00:29:23.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>
     <item>
       <title>重要技術アップデート｜AI・開発ツール・MCP</title>
