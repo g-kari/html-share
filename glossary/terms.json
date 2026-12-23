@@ -766,61 +766,61 @@
    "term": "PostHog"
   },
   {
-   "id": "fact-check",
-   "term": "ファクトチェック",
    "aliases": [
     "fact-check",
     "factcheck"
    ],
    "category": "情報の検証",
-   "description": "主張や報道が事実かどうかを、一次資料や複数の出典と照合して確かめる作業。要素ごとに確認済み・未確認・否定できるなどに切り分けて示す。"
+   "description": "主張や報道が事実かどうかを、一次資料や複数の出典と照合して確かめる作業。要素ごとに確認済み・未確認・否定できるなどに切り分けて示す。",
+   "id": "fact-check",
+   "term": "ファクトチェック"
   },
   {
-   "id": "argument-injection",
-   "term": "引数インジェクション",
    "aliases": [
     "Argument Injection"
    ],
    "category": "セキュリティ",
-   "description": "プログラムへ渡す引数として解釈される値を外部から注入し、本来想定していないオプションや動作を引き起こす攻撃手法。"
+   "description": "プログラムへ渡す引数として解釈される値を外部から注入し、本来想定していないオプションや動作を引き起こす攻撃手法。",
+   "id": "argument-injection",
+   "term": "引数インジェクション"
   },
   {
-   "id": "code-page",
-   "term": "コードページ",
    "aliases": [
     "Code Page"
    ],
    "category": "土台の技術",
-   "description": "文字コードと文字の対応を定めた表。Windowsでは地域設定によって使うコードページが切り替わり、文字の変換規則も変わる。"
+   "description": "文字コードと文字の対応を定めた表。Windowsでは地域設定によって使うコードページが切り替わり、文字の変換規則も変わる。",
+   "id": "code-page",
+   "term": "コードページ"
   },
   {
-   "id": "infinite-loop",
-   "term": "無限ループ",
    "aliases": [
     "Infinite Loop"
    ],
    "category": "土台の技術",
-   "description": "終了条件を満たさずに同じ処理を繰り返し続ける状態。その処理を行うプロセスが応答しなくなり、サービス停止につながることがある。"
+   "description": "終了条件を満たさずに同じ処理を繰り返し続ける状態。その処理を行うプロセスが応答しなくなり、サービス停止につながることがある。",
+   "id": "infinite-loop",
+   "term": "無限ループ"
   },
   {
-   "id": "heap-buffer-overflow",
-   "term": "ヒープバッファオーバーフロー",
    "aliases": [
     "Heap Buffer Overflow",
     "ヒープオーバーフロー"
    ],
    "category": "セキュリティ",
-   "description": "ヒープ領域に確保したバッファの範囲を超えてデータを書き込む不具合。メモリが壊れ、プロセスの停止やコード実行につながることがある。"
+   "description": "ヒープ領域に確保したバッファの範囲を超えてデータを書き込む不具合。メモリが壊れ、プロセスの停止やコード実行につながることがある。",
+   "id": "heap-buffer-overflow",
+   "term": "ヒープバッファオーバーフロー"
   },
   {
-   "id": "named-capture",
-   "term": "名前付きキャプチャ",
    "aliases": [
     "Named Capture",
     "名前付きグループ"
    ],
    "category": "土台の技術",
-   "description": "正規表現のキャプチャグループに名前を付ける書き方。番号ではなく名前で、一致した部分を参照できる。"
+   "description": "正規表現のキャプチャグループに名前を付ける書き方。番号ではなく名前で、一致した部分を参照できる。",
+   "id": "named-capture",
+   "term": "名前付きキャプチャ"
   },
   {
    "aliases": [
@@ -871,39 +871,39 @@
    "term": "Encrypted Client Hello"
   },
   {
-   "id": "ego-lite",
-   "term": "ego lite",
    "aliases": [
     "ego(lite)",
     "エゴライト"
    ],
    "category": "開発ツール",
-   "description": "人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザ。エージェントはタスクごとの専用Spaceで動き、人間のタブを奪わない。開発はCitro Labs。"
+   "description": "人間とAIエージェントが同じブラウザを同時に使う前提で作られたChromiumブラウザ。エージェントはタスクごとの専用Spaceで動き、人間のタブを奪わない。開発はCitro Labs。",
+   "id": "ego-lite",
+   "term": "ego lite"
   },
   {
-   "id": "ego-browser",
-   "term": "ego-browser",
    "aliases": [],
    "category": "開発ツール",
-   "description": "ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。"
+   "description": "ego liteをAIエージェントから操作するためのスキル兼CLI。エージェントが書いたJavaScriptのスクリプトを、複数操作まとめて1回でブラウザ側に実行させる。",
+   "id": "ego-browser",
+   "term": "ego-browser"
   },
   {
-   "id": "cua-driver",
-   "term": "Cua Driver",
    "aliases": [
     "Cua"
    ],
    "category": "開発ツール",
-   "description": "AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。"
+   "description": "AIエージェントがPC上のアプリを操作するためのUIレイヤー。OSのアクセシビリティツリーで画面を観測し、ウィンドウを前面に出さずに要素単位で操作する。",
+   "id": "cua-driver",
+   "term": "Cua Driver"
   },
   {
-   "id": "accessibility-tree",
-   "term": "アクセシビリティツリー",
    "aliases": [
     "アクセシビリティ ツリー"
    ],
    "category": "土台の技術",
-   "description": "OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。"
+   "description": "OSが支援技術向けに公開する、画面上のUI部品の構造情報。役割やラベルつきで部品が並ぶため、画像認識なしに操作対象を特定できる。",
+   "id": "accessibility-tree",
+   "term": "アクセシビリティツリー"
   },
   {
    "aliases": [
@@ -1067,29 +1067,29 @@
    "term": "Workers互換性日付"
   },
   {
-   "id": "mcp",
-   "term": "MCP",
    "aliases": [
     "Model Context Protocol"
    ],
    "category": "AI基盤",
-   "description": "AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。"
+   "description": "AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。",
+   "id": "mcp",
+   "term": "MCP"
   },
   {
-   "id": "bind-mount",
-   "term": "バインドマウント",
    "aliases": [
     "bind mount"
    ],
    "category": "土台の技術",
-   "description": "ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。"
+   "description": "ホスト側のファイルやディレクトリを、コンテナ内のパスへそのまま割り当てるマウント方式。割り当てたパスへの読み書きはホスト側へ直接届く。",
+   "id": "bind-mount",
+   "term": "バインドマウント"
   },
   {
-   "id": "signature-verification",
-   "term": "署名検証",
    "aliases": [],
    "category": "保護の仕組み",
-   "description": "配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。"
+   "description": "配布物に付けられたデジタル署名を確かめ、発行元が正当で内容が改変されていないかを確認する仕組み。コンテナイメージやソフトウェアの配布で使われる。",
+   "id": "signature-verification",
+   "term": "署名検証"
   },
   {
    "aliases": [],
@@ -2147,6 +2147,22 @@
    "description": "コンテナイメージを構成するレイヤーを、1つずつではなく並行して取得する方式。取得は速くなるが、レジストリ応答の処理経路が増える。",
    "id": "parallel-layer-fetch",
    "term": "並列レイヤーフェッチ"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "証明書に IP アドレスや自律システム番号などのリソースを結びつけるための拡張の形式を定めた仕様。証明書の検証では、この拡張が正規の形かどうかも確認される。",
+   "id": "rfc-3779",
+   "term": "RFC 3779"
+  },
+  {
+   "aliases": [
+    "IPAddrBlocks"
+   ],
+   "category": "土台の技術",
+   "description": "RFC 3779 で定める証明書拡張で、証明書が扱う IP アドレスの範囲を示す。正規の形でない拡張は検証エラーになる。",
+   "id": "ipaddrblocks-extension",
+   "term": "IPAddrBlocks拡張"
   }
  ],
  "version": 1
