@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 23 Dec 2026 00:31:19 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:53:58 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第17号（2026年12月23日）：OpenSSL の RFC 3779 検証でのサービス拒否（CVSS 7.5、修正版は2027年1月26日リリース予定）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-23</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-23</guid>
+      <description>検証コールバックがすべての検証エラーを受理するアプリで、不正な RFC 3779 IPAddrBlocks拡張つき証明書チェーンの検証に最大で約1分の CPU 時間を使う OpenSSL CVE-2026-120664（CVSS 7.5、OpenSSL 評価 Low、修正 4.1.2／4.0.5／3.5.11／3.0.25／1.1.1zl／1.0.2zu、リリースは2027年1月26日予定）を、対象版・修正版・成立条件つきで整理した第17号。</description>
+      <pubDate>Wed, 23 Dec 2026 00:53:58 GMT</pubDate>
+      <dcterms:created>2026-12-23T00:53:58.000Z</dcterms:created>
+      <dcterms:modified>2026-12-23T00:53:58.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>

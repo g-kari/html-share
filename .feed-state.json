@@ -336,6 +336,11 @@
       "published": "2026-12-19T00:51:42.000Z",
       "updated": "2026-12-19T00:54:27.000Z"
     },
+    "cve-watch-2026-12-23.html": {
+      "fingerprint": "3eebdb2cf4e4abf8f22869b7fc2110635eb9795d7a86fe3cd4bc8433ee3bfd2d",
+      "published": "2026-12-23T00:53:58.000Z",
+      "updated": "2026-12-23T00:53:58.000Z"
+    },
     "devin-security-takumi.html": {
       "fingerprint": "833413b4cfa3a059f7edc339fdde7f11f7fc37cc7bb4e5a536d2b23dd2fbd7ae",
       "published": "2026-12-15T13:08:33.000Z",
