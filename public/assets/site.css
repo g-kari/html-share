@@ -221,6 +221,9 @@ footer a:hover { color: var(--accent); }
 .hs-backtop:hover { border-color: var(--accent); color: var(--accent); }
 
 @media (max-width: 560px) {
+  /* Wide inline diagrams keep their drawn size: scroll inside the
+     figure instead of overflowing the page or shrinking the text. */
+  figure { overflow-x: auto; }
   body { font-size: 16px; }
   h1 { font-size: 1.55rem; }
   .wrap { padding: 20px 16px 72px; }
