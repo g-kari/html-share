@@ -2163,6 +2163,93 @@
    "description": "RFC 3779 で定める証明書拡張で、証明書が扱う IP アドレスの範囲を示す。正規の形でない拡張は検証エラーになる。",
    "id": "ipaddrblocks-extension",
    "term": "IPAddrBlocks拡張"
+  },
+  {
+   "aliases": [
+    "NodeJS"
+   ],
+   "category": "開発・運用",
+   "description": "JavaScriptをブラウザー以外で実行するためのランタイム。Webサーバーや開発ツールなどで利用されます。",
+   "id": "nodejs",
+   "term": "Node.js"
+  },
+  {
+   "aliases": [
+    "V8エンジン"
+   ],
+   "category": "土台の技術",
+   "description": "JavaScriptやWebAssemblyを実行するエンジン。ChromeやNode.jsなどに組み込まれています。",
+   "id": "v8",
+   "term": "V8"
+  },
+  {
+   "aliases": [
+    "JavaScript Object Notation"
+   ],
+   "category": "土台の技術",
+   "description": "キーと値などでデータを表すテキスト形式。Web APIのデータの送受信などに利用されます。",
+   "id": "json",
+   "term": "JSON"
+  },
+  {
+   "aliases": [
+    "Node Package Manager"
+   ],
+   "category": "開発ツール",
+   "description": "Node.jsのパッケージを管理するためのツールとレジストリ。アプリの依存関係を導入・更新します。",
+   "id": "npm",
+   "term": "npm"
+  },
+  {
+   "aliases": [],
+   "category": "開発・運用",
+   "description": "アプリとその実行に必要なファイルをコンテナイメージにまとめ、コンテナとして起動できる仕組み。",
+   "id": "docker",
+   "term": "Docker"
+  },
+  {
+   "aliases": [
+    "ECS",
+    "Elastic Container Service"
+   ],
+   "category": "コンピュート",
+   "description": "AWSでコンテナ化したアプリを配置し、稼働状態や台数を管理するサービス。",
+   "id": "amazon-ecs",
+   "term": "Amazon ECS"
+  },
+  {
+   "aliases": [
+    "Lambda"
+   ],
+   "category": "コンピュート",
+   "description": "AWSが提供する、サーバーを自分で管理せず関数を実行できるサービス。管理ランタイムとコンテナイメージなどの配布方法があります。",
+   "id": "aws-lambda",
+   "term": "AWS Lambda"
+  },
+  {
+   "aliases": [
+    "Google Cloud Run"
+   ],
+   "category": "コンピュート",
+   "description": "Google Cloudでコンテナ化したアプリやジョブを実行するマネージドサービス。",
+   "id": "google-cloud-run",
+   "term": "Cloud Run"
+  },
+  {
+   "aliases": [
+    "K8s"
+   ],
+   "category": "コンピュート",
+   "description": "コンテナ化したアプリの配置、稼働状態、更新などを管理する仕組み。",
+   "id": "kubernetes",
+   "term": "Kubernetes"
+  },
+  {
+   "aliases": [],
+   "category": "コンピュート",
+   "description": "AWSが提供するLinuxディストリビューション。OSや同梱パッケージは系統ごとの提供元の告知を確認します。",
+   "id": "amazon-linux",
+   "term": "Amazon Linux"
   }
  ],
  "version": 1
