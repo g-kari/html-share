@@ -2186,6 +2186,47 @@
    "description": "OCI仕様に沿ってコンテナを実行する標準的なランタイム。名前空間とcgroupsでプロセスを区切り、カーネルはホストと共有します。",
    "id": "runc",
    "term": "runC"
+  },
+  {
+   "aliases": [
+    "MiniMax H3"
+   ],
+   "category": "AI基盤",
+   "description": "動画とステレオ音声を同時に生成するオープンなAIモデル。テキストや画像などの入力から、映像と音声を1回の生成で作ります。",
+   "id": "minimax-h3",
+   "term": "MiniMax-H3"
+  },
+  {
+   "aliases": [],
+   "category": "AI基盤",
+   "description": "Tencentが公開するニューラルネットワークの推論フレームワーク。軽量で、モバイルや組み込みでも使われ、VulkanによるGPU加速に対応します。",
+   "id": "ncnn",
+   "term": "ncnn"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "GPUを制御するための標準API。Windows、Linux、macOS、Androidなどで使え、グラフィックスと計算の両方を扱います。",
+   "id": "vulkan",
+   "term": "Vulkan"
+  },
+  {
+   "aliases": [
+    "Low-Rank Adaptation"
+   ],
+   "category": "AI基盤",
+   "description": "学習済みのモデルに、小さな追加パラメータだけを学習させる手法。生成モデルでは、画風や要素を足す小さな追加ファイルとして配られることがあります。",
+   "id": "lora",
+   "term": "LoRA"
+  },
+  {
+   "aliases": [
+    "bfloat16"
+   ],
+   "category": "AI基盤",
+   "description": "機械学習で使う16ビットの浮動小数点形式。FP32に近い値の範囲を保ちながら、メモリの使用量を半分にできます。",
+   "id": "bf16",
+   "term": "BF16"
   }
  ],
  "version": 1
