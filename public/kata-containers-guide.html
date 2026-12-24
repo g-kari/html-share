@@ -40,14 +40,23 @@
 .kata-table.kata-wide{min-inline-size:34rem}
 .kata-article pre{max-inline-size:100%;overflow-x:auto;padding:.8rem;border:1px solid #808080}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:url" content="https://share.0g0.xyz/kata-containers-guide">
+  <meta name="twitter:title" content="Kata Containersの仕組みとAI基盤が採用する理由">
+  <meta name="twitter:description" content="コンテナの操作感で動く軽量VM。runC・gVisorとの違いと、AI基盤の採用事例を公式資料で確認しました。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body><div class="wrap">
 <nav class="sitebar" aria-label="サイト内"><a href="/">html-share</a> <a href="/">記事一覧</a> <a href="/feed.xml">RSS</a></nav>
 <main class="kata-article">
 <header>
 <h1 id="top">Kata Containersの仕組みとAI基盤が採用する理由</h1>
-<p>Kata Containers はコンテナと同じ操作感で使える、軽量な仮想マシン（VM）の実行環境です。コンテナ（Kubernetes では Pod）を専用の軽量VMの中で動かし、ホストのカーネルからハードウェア仮想化で切り離します。</p>
-<p>この記事では Kata Containers の仕組みと、通常のコンテナ（runC）や gVisor との違い、AIプラットフォームが採用する理由を整理します。確認日は2026年12月24日で、根拠は公式サイトと各社の公式ドキュメントです。実機での計測はしていません。きっかけになった X の投稿の主張のうち、公式資料で確認できなかったものは、末尾の「出典と確認範囲」に分けて書きます。</p>
+<p><a class="gloss" href="/glossary#term-kata-containers" title="コンテナを軽量な仮想マシンの中で動かすオープンソースのコンテナランタイム。Podごとに専用のゲストカーネルを持ち、ホストのカーネルからハードウェア仮想化で隔離します。">Kata Containers</a> はコンテナと同じ操作感で使える、軽量な仮想マシン（VM）の実行環境です。コンテナ（Kubernetes では Pod）を専用の軽量VMの中で動かし、ホストのカーネルからハードウェア仮想化で切り離します。</p>
+<p>この記事では Kata Containers の仕組みと、通常のコンテナ（<a class="gloss" href="/glossary#term-runc" title="OCI仕様に沿ってコンテナを実行する標準的なランタイム。名前空間とcgroupsでプロセスを区切り、カーネルはホストと共有します。">runC</a>）や <a class="gloss" href="/glossary#term-gvisor" title="Googleが開発した、ユーザー空間でLinuxカーネルのAPIを再実装するサンドボックス技術。コンテナからのシステムコールを横取りして処理し、ホストカーネルへの直接のアクセスを絞ります。">gVisor</a> との違い、AIプラットフォームが採用する理由を整理します。確認日は2026年12月24日で、根拠は公式サイトと各社の公式ドキュメントです。実機での計測はしていません。きっかけになった X の投稿の主張のうち、公式資料で確認できなかったものは、末尾の「出典と確認範囲」に分けて書きます。</p>
 <nav class="kata-jump" aria-label="目的別に読む">
 <a href="#conclusion">結論</a><a href="#mechanism">仕組み</a><a href="#gvisor">gVisorとの違い</a><a href="#ai">AI基盤が採用する理由</a><a href="#adoption">採用事例</a><a href="#judge">自分の環境での判断</a>
 </nav>
@@ -59,7 +68,7 @@
 <svg viewBox="0 0 680 218" role="img" aria-label="Kata Containers の要点。OCI互換でイメージとマニフェストはそのまま。Podごとに軽量VMとゲストカーネル。切り替えは RuntimeClass の指定だけ" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="218" fill="#fff"/><path d="M24 20H64" stroke="#c8102e" stroke-width="5"/><text x="24" y="52" fill="#171717" font-size="19" font-weight="700">Kata Containers の要点は3つ</text><rect x="24" y="72" width="632" height="38" fill="#f4f4f4"/><text x="40" y="97" fill="#171717" font-size="15"><tspan font-weight="700" fill="#c8102e">OCI互換</tspan>　コンテナイメージとマニフェストはそのまま使える</text><rect x="24" y="118" width="632" height="38" fill="#f4f4f4"/><text x="40" y="143" fill="#171717" font-size="15"><tspan font-weight="700" fill="#c8102e">軽量VM</tspan>　Podごとに専用のVMとゲストカーネルで隔離する</text><rect x="24" y="164" width="632" height="38" fill="#f4f4f4"/><text x="40" y="189" fill="#171717" font-size="15"><tspan font-weight="700" fill="#c8102e">切り替え</tspan>　Kubernetes では RuntimeClass の指定だけで切り替える</text></svg>
 <figcaption>使い方はコンテナのまま、隔離の実体はVMです。</figcaption>
 </figure>
-<p>Kata Containers は OCI 互換のコンテナランタイムです。コンテナイメージや Kubernetes のマニフェストはそのまま使え、切り替えは RuntimeClass の指定で行います。隔離の実体は Pod ごとに立てる軽量VMと、その中だけのゲストカーネルです。通常のコンテナと違い、ホストのカーネルを共有しません。代償として、VM 分の起動時間とリソースを使います。信頼できないコードを動らす場所では、その代償を払ってでも隔離を強める判断が増えています。</p>
+<p>Kata Containers は OCI 互換のコンテナ<a class="gloss" href="/glossary#term-runtime" title="プログラムを実行する土台となるソフトウェアや実行環境のこと。">ランタイム</a>です。コンテナイメージや Kubernetes のマニフェストはそのまま使え、切り替えは RuntimeClass の指定で行います。隔離の実体は Pod ごとに立てる軽量VMと、その中だけのゲストカーネルです。通常のコンテナと違い、ホストのカーネルを共有しません。代償として、VM 分の起動時間とリソースを使います。信頼できないコードを動らす場所では、その代償を払ってでも隔離を強める判断が増えています。</p>
 </section>
 
 <section aria-labelledby="mechanism">
@@ -68,7 +77,7 @@
 <svg viewBox="0 0 680 300" role="img" aria-label="通常のコンテナと Kata Containers の層の違い。通常のコンテナは名前空間と cgroups で区切りホストカーネルを共有する。Kata Containers は Pod ごとに軽量VMとゲストカーネルを持ち、境界は VM にある" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="300" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">通常のコンテナ（runC）</text><text x="356" y="34" fill="#c8102e" font-size="16" font-weight="700">Kata Containers</text><rect x="24" y="48" width="300" height="40" fill="#f4f4f4"/><text x="40" y="74" fill="#171717" font-size="14">コンテナ（アプリ）</text><rect x="24" y="94" width="300" height="40" fill="#f4f4f4"/><text x="40" y="120" fill="#171717" font-size="14">名前空間 ＋ cgroups</text><rect x="24" y="140" width="300" height="52" fill="#e8e8e8"/><text x="40" y="172" fill="#171717" font-size="14" font-weight="700">ホストカーネル（全コンテナで共有）</text><text x="24" y="222" fill="#171717" font-size="13">境界はカーネルの中。抜けるとホストへ届く</text><rect x="356" y="48" width="300" height="40" fill="#f4f4f4"/><text x="372" y="74" fill="#171717" font-size="14">コンテナ（アプリ）</text><rect x="356" y="94" width="300" height="40" fill="#fbeeee"/><text x="372" y="120" fill="#171717" font-size="14">ゲストカーネル（Pod専用）</text><rect x="356" y="140" width="300" height="52" fill="#fbeeee"/><text x="372" y="172" fill="#171717" font-size="14" font-weight="700">軽量VM（ハードウェア仮想化）</text><rect x="356" y="198" width="300" height="34" fill="#e8e8e8"/><text x="372" y="221" fill="#171717" font-size="14">ホスト</text><text x="356" y="262" fill="#171717" font-size="13">境界はVM。抜けても次はVMの壁</text></svg>
 <figcaption>通常のコンテナはカーネルを共有し、Kata Containers はPodごとにカーネルごと分けます。</figcaption>
 </figure>
-<p>通常のコンテナは名前空間と cgroups でプロセスを区切りますが、カーネルはホストと共有します。カーネルの脆弱性や設定の不備を突かれると、攻撃がコンテナの外へ出て、同じホストのほかのコンテナやホスト自体に届く余地があります。Kata Containers は Pod ごとに軽量VMを立て、その中のゲストカーネルでコンテナを動らします。攻撃がコンテナを抜けても、次にぶつかるのは VM の境界です。Kata Containers の公式サイトはこの構造を「ハードウェア仮想化を第二の防御層にする」と説明しています。対応するハイパーバイザは QEMU、Cloud Hypervisor、Firecracker で、コンテナ基盤側では containerd と連携します。プロジェクトは Open Infrastructure Foundation が支え、ライセンスは Apache 2.0 です（<a href="https://katacontainers.io/">Kata Containers 公式サイト</a>）。</p>
+<p>通常のコンテナは<a class="gloss" href="/glossary#term-namespace" title="Kubernetesでリソースを論理的に分ける単位。テナントや用途ごとに分け、権限の境界として使われます。">名前空間</a>と cgroups でプロセスを区切りますが、カーネルはホストと共有します。カーネルの脆弱性や設定の不備を突かれると、攻撃がコンテナの外へ出て、同じホストのほかのコンテナやホスト自体に届く余地があります。Kata Containers は Pod ごとに軽量VMを立て、その中のゲストカーネルでコンテナを動らします。攻撃がコンテナを抜けても、次にぶつかるのは VM の境界です。Kata Containers の公式サイトはこの構造を「ハードウェア仮想化を第二の防御層にする」と説明しています。対応するハイパーバイザは QEMU、Cloud Hypervisor、Firecracker で、コンテナ基盤側では containerd と連携します。プロジェクトは Open Infrastructure Foundation が支え、ライセンスは Apache 2.0 です（<a href="https://katacontainers.io/">Kata Containers 公式サイト</a>）。</p>
 </section>
 
 <section aria-labelledby="flow">
@@ -115,7 +124,7 @@
 <svg viewBox="0 0 680 200" role="img" aria-label="採用事例の確認方法。元投稿のリスト6件を各社と Kata 公式の資料で照合し、6件とも確認できた。ただし Alibaba は現行が自社の runV、Baidu は2019年の資料が中心という注記付き" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="200" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">投稿のリストを、公式資料で1件ずつ照合しました</text><g font-size="13.5" fill="#171717"><rect x="24" y="56" width="150" height="52" fill="#f4f4f4"/><text x="40" y="80">元投稿のリスト</text><text x="40" y="99">6件（2026-12-23）</text><rect x="238" y="56" width="170" height="52" fill="#f4f4f4"/><text x="254" y="80">各社・Kata公式の</text><text x="254" y="99">資料で照合</text><rect x="472" y="56" width="184" height="52" fill="#fbeeee"/><text x="488" y="80">6件とも確認</text><text x="488" y="99" font-size="11.5">うち2件は注記付き</text></g><g stroke="#c8102e" stroke-width="2"><path d="M174 82h64"/><path d="M408 82h64"/></g><text x="24" y="146" fill="#171717" font-size="13.5">注記：Alibaba の現行ランタイムは Kata そのものではなく自社の runV です。</text><text x="24" y="170" fill="#171717" font-size="13.5">Baidu の主な資料は2019年のホワイトペーパーです。</text></svg>
 <figcaption>採用の有無だけでなく、現在の形まで見ると投稿のリストとは少し違う姿になります。</figcaption>
 </figure>
-<p>Microsoft Azure の AKS Pod Sandboxing は Kata Containers を採用し、RuntimeClass の kata-vm-isolation が正式提供されています。Google Cloud は GKE Sandbox の microVM に Kata Containers と Cloud Hypervisor を使い、Agent Sandbox では gVisor、microVM、自前で入れる Kata Containers を選べます。IBM は Cloud Shell と CI/CD パイプラインの隔離に Kata Containers を使っていると、Kata 公式の事例記事が伝えています。Alibaba Cloud の ACK は Kata コミュニティと協力してサンドボックス型コンテナを提供してきました。現行の V2 は Kata そのものではなく、Kata と比較される自社の runV です。Baidu は AI Cloud の関数コンピューティングやコンテナインスタンスなどへの適用を2019年のホワイトペーパーにまとめています。Huawei はサーバーレスの CCI と CCE Turbo で Kata Containers を本番運用していると、Kata 公式の利用者ページと Huawei 公式の FAQ が述べています。</p>
+<p>Microsoft Azure の AKS Pod Sandboxing は Kata Containers を採用し、RuntimeClass の kata-vm-isolation が正式提供されています。Google Cloud は GKE Sandbox の microVM に Kata Containers と Cloud Hypervisor を使い、Agent Sandbox では gVisor、microVM、自前で入れる Kata Containers を選べます。IBM は Cloud Shell と CI/CD パイプラインの隔離に Kata Containers を使っていると、Kata 公式の事例記事が伝えています。Alibaba Cloud の ACK は Kata コミュニティと協力して<a class="gloss" href="/glossary#term-software-sandbox" title="プログラムを隔離し、ファイルやネットワークへのアクセスを制限する仕組み。制限の対象や許可方法は製品・設定によって異なります。">サンドボックス</a>型コンテナを提供してきました。現行の V2 は Kata そのものではなく、Kata と比較される自社の runV です。Baidu は AI Cloud の関数コンピューティングやコンテナインスタンスなどへの適用を2019年のホワイトペーパーにまとめています。Huawei はサーバーレスの CCI と CCE Turbo で Kata Containers を本番運用していると、Kata 公式の利用者ページと Huawei 公式の FAQ が述べています。</p>
 <div class="kata-scroll" tabindex="0" role="region" aria-label="採用事例の一覧">
 <table class="kata-table kata-wide"><caption>公式資料で確認できた採用事例。確認日は2026年12月24日です。</caption>
 <thead><tr><th scope="col">提供元</th><th scope="col">形</th><th scope="col">確認した出典</th></tr></thead>
