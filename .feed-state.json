@@ -337,9 +337,9 @@
       "updated": "2026-12-19T00:54:27.000Z"
     },
     "cve-watch-2026-12-23.html": {
-      "fingerprint": "3eebdb2cf4e4abf8f22869b7fc2110635eb9795d7a86fe3cd4bc8433ee3bfd2d",
+      "fingerprint": "35b06205141470748c77627a1f01efe801f4451e5db78d48f46300dc082ca82c",
       "published": "2026-12-23T00:53:58.000Z",
-      "updated": "2026-12-23T00:53:58.000Z"
+      "updated": "2026-12-24T04:42:32.000Z"
     },
     "devin-security-takumi.html": {
       "fingerprint": "833413b4cfa3a059f7edc339fdde7f11f7fc37cc7bb4e5a536d2b23dd2fbd7ae",
@@ -432,9 +432,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "1ddecd88bb1d9b51c7e8946269f428872c990fa0a3f0b2bb0b71b1c465f254b2",
+      "fingerprint": "538777f6abcc1f4404d35082c7a305b9be4ad002309a22c8381bf45c3b6080d5",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-23T00:59:55.000Z"
+      "updated": "2026-12-24T04:30:39.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
