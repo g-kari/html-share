@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMax-H3を自分のPCで動かす：ncnn Vulkan版の条件と、残る壁</title>
+<meta name="description" content="動画とステレオ音声を同時に生成するMiniMax-H3を、ncnnとVulkanで自分のPCで動かす実装h3-ncnn-vulkanを解説します。READMEの実測値から、必要なVRAM、約128GBのモデル容量、1本あたりの生成時間を整理し、試せるPCの条件を判断できるようにします。">
+<link rel="canonical" href="https://share.0g0.xyz/minimax-h3-ncnn-vulkan">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MiniMax-H3を自分のPCで動かす：ncnn Vulkan版の条件と、残る壁">
+<meta property="og:description" content="VRAM 1,280MiBから動く設計。それでも残る128GBの置き場所と生成時間を、READMEの実測値で整理しました。">
+<meta property="og:image" content="https://share.0g0.xyz/assets/minimax-h3-ncnn-ogp-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MiniMax-H3とncnn Vulkanの解説。AI動画生成を自分のPCで動かすための条件と壁">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://share.0g0.xyz/assets/minimax-h3-ncnn-ogp-v1.png">
+<meta name="twitter:image:alt" content="MiniMax-H3とncnn Vulkanの解説。AI動画生成を自分のPCで動かすための条件と壁">
+<style>
+.h3n-article{--h3n-rule:color-mix(in srgb,currentColor 26%,transparent)}
+.h3n-article header p,.h3n-article section>p,.h3n-article section>ul,.h3n-article section>ol{max-inline-size:75ch;line-height:1.8}
+.h3n-article header>p.h3n-scope{border-inline-start:3px solid currentColor;padding-inline-start:.85rem}
+.h3n-article section{margin-block:2.6rem;padding-block-start:1rem;border-block-start:1px solid var(--h3n-rule)}
+.h3n-article h2{max-inline-size:42ch;line-height:1.4}
+.h3n-article h3{line-height:1.5;margin-block-start:1.8rem}
+.h3n-jump{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin-block:1.25rem;padding-block:.7rem;border-block:1px solid var(--h3n-rule)}
+.h3n-jump a{display:inline-flex;align-items:center;min-block-size:2.25rem;text-underline-offset:.2em}
+.h3n-article figure{max-inline-size:680px;margin:1.15rem 0 1.4rem}
+.h3n-article figure :is(svg,img){display:block;width:100%;height:auto}
+.h3n-article figcaption{margin-block-start:.4rem;line-height:1.65}
+.h3n-scroll{max-inline-size:100%;overflow:auto;margin-block:1rem}
+.h3n-scroll:focus-visible,.h3n-jump a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.h3n-table{border-collapse:collapse;width:100%;margin:1rem 0}
+.h3n-table caption{text-align:left;line-height:1.65;margin-block-end:.65rem}
+.h3n-table :is(td,th){padding:.45rem .6rem;border-bottom:1px solid #808080;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.h3n-table thead th{border-block-end:2px solid currentColor}
+.h3n-table tbody tr:nth-child(even){background:color-mix(in srgb,currentColor 4%,transparent)}
+.h3n-table.h3n-wide{min-inline-size:34rem}
+.h3n-article pre{max-inline-size:100%;overflow-x:auto;padding:.8rem;border:1px solid #808080}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="sitebar" aria-label="サイト内"><a href="/">html-share</a> <a href="/">記事一覧</a> <a href="/feed.xml">RSS</a></nav>
+<main class="h3n-article">
+<header>
+<h1 id="top">MiniMax-H3を自分のPCで動かす：ncnn Vulkan版の条件と、残る壁</h1>
+<p>MiniMax-H3は動画とステレオ音声を同時に生成するオープンなAIモデルです。その推論をふつうのPCのGPUで動かすための実装「h3-ncnn-vulkan」が公開され、量子化なしのモデルを追加の開発環境なしで動かせる範囲が広がりました。</p>
+<p>この記事では、きっかけになったXの投稿の主張と、リポジトリのREADMEに載る実測値を照らし合わせ、自分のPCで試せるかを判断する材料を整理します。ローカルでAI動画生成を試したい人が対象です。</p>
+<p class="h3n-scope">確認日は2026年12月24日です。根拠はGitHubリポジトリのREADMEとリリース情報で、こちらで実機は動かしていません。生成物の画質や、実機での所要時間は未確認です。</p>
+<nav class="h3n-jump" aria-label="目的別に読む">
+<a href="#conclusion">結論</a><a href="#mechanism">仕組み</a><a href="#flow">処理の流れ</a><a href="#memory">メモリの数字</a><a href="#speed">速度の数字</a><a href="#try">試す手順</a><a href="#judge">自分のPCでの判断</a>
+</nav>
+</header>
+
+<section aria-labelledby="conclusion">
+<h2 id="conclusion">1. 結論：下がったのは必要なメモリで、残った壁はディスクと時間です</h2>
+<figure>
+<svg viewBox="0 0 680 218" role="img" aria-label="結論の要点。下がった壁は必要なメモリで、最小構成ではVRAM 1,280MiBの予算。残った壁はディスク約128GBからの置き場所と、5.17秒の生成にDiTだけで約14分から34分かかる時間" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="218" fill="#fff"/><path d="M24 20H64" stroke="#c8102e" stroke-width="5"/><text x="24" y="52" fill="#171717" font-size="19" font-weight="700">変わった壁と、残った壁</text><rect x="24" y="72" width="632" height="38" fill="#f4f4f4"/><text x="40" y="97" fill="#171717" font-size="15"><tspan font-weight="700" fill="#c8102e">下がった</tspan>　必要なメモリ。最小構成では VRAM 1,280MiB の予算で動く設計</text><rect x="24" y="118" width="632" height="38" fill="#f4f4f4"/><text x="40" y="143" fill="#171717" font-size="15"><tspan font-weight="700" fill="#c8102e">残った壁1</tspan>　ディスク。モデルファイルは約128GBから、全部入りで約206GB</text><rect x="24" y="164" width="632" height="38" fill="#f4f4f4"/><text x="40" y="189" fill="#171717" font-size="15"><tspan font-weight="700" fill="#c8102e">残った壁2</tspan>　時間。5.17秒の生成に、DiTだけで約14分から約34分</text></svg>
+<figcaption>動くかどうかではなく、置けるかと待てるかが判断の中心になります。</figcaption>
+</figure>
+<p>Xの投稿（<a href="https://x.com/Linwzot/status/2135665466702008400">@Linwzot</a>、2026年12月23日）は、「4GBのメモリと6GBのVRAMで、非量子化版のMiniMax-H3が本機で動く」と紹介し、話題になりました。</p>
+<p>READMEの実測表では最小の構成（640×352、56フレーム、2.33秒）で、RAM 1,408MiB、VRAM 1,280MiBの予算で動く設計です。投稿の数字よりさらに低い値です。ただしこの予算はモデルの重みをディスクから読み込みながら計算する、ストリーミング前提の数字です。</p>
+<p>引き換えに、モデルファイルはテキストから動画を作るセットだけで約128GBあります。生成時間は5.17秒のクリップで、後述するDiTの計算だけで約14分から約34分かかります（GPUによって変わります）。</p>
+<p>つまり、「動くかどうか」の壁は大きく下がりました。代わりに、「128GBを置けるか」と「生成を待てるか」が、新しい壁になっています。</p>
+</section>
+
+<section aria-labelledby="mechanism">
+<h2 id="mechanism">2. 仕組み：依存関係を取り除いたのは、ncnnとVulkanの組み合わせです</h2>
+<figure>
+<svg viewBox="0 0 680 300" role="img" aria-label="動かし方の層の違い。従来は生成モデルの下にPyTorch、CUDA、NVIDIAのGPUが要った。h3-ncnn-vulkanはモデルの下がncnnと単体の実行ファイル、Vulkanになり、GPUはNVIDIA、AMD、Intel、Appleが対象" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="300" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">従来の動かし方</text><text x="356" y="34" fill="#c8102e" font-size="16" font-weight="700">h3-ncnn-vulkan</text><rect x="24" y="48" width="300" height="40" fill="#f4f4f4"/><text x="40" y="74" fill="#171717" font-size="14">生成モデル</text><rect x="24" y="94" width="300" height="40" fill="#f4f4f4"/><text x="40" y="120" fill="#171717" font-size="14">Python ＋ PyTorch</text><rect x="24" y="140" width="300" height="40" fill="#f4f4f4"/><text x="40" y="166" fill="#171717" font-size="14">CUDA</text><rect x="24" y="186" width="300" height="40" fill="#e8e8e8"/><text x="40" y="212" fill="#171717" font-size="14" font-weight="700">NVIDIA の GPU</text><text x="24" y="256" fill="#171717" font-size="13">環境の用意が最初の壁になりやすい</text><rect x="356" y="48" width="300" height="40" fill="#f4f4f4"/><text x="372" y="74" fill="#171717" font-size="14">MiniMax-H3</text><rect x="356" y="94" width="300" height="40" fill="#fbeeee"/><text x="372" y="120" fill="#171717" font-size="14">ncnn（単体の実行ファイル）</text><rect x="356" y="140" width="300" height="40" fill="#fbeeee"/><text x="372" y="166" fill="#171717" font-size="14">Vulkan</text><rect x="356" y="186" width="300" height="40" fill="#e8e8e8"/><text x="372" y="212" fill="#171717" font-size="14" font-weight="700">NVIDIA・AMD・Intel・Apple の GPU</text><text x="356" y="256" fill="#171717" font-size="13">追加の開発環境なしで実行できる</text></svg>
+<figcaption>土台をncnnとVulkanに替えたことで、要るものと使えるGPUが変わりました。</figcaption>
+</figure>
+<p>生成モデルを自分のPCで動かす従来の方法は、PythonとPyTorchを用意し、NVIDIAのGPU向けのCUDAで計算する形が典型的でした。環境の用意そのものが最初の壁になっていました。</p>
+<p>h3-ncnn-vulkanは推論フレームワークのncnnの上にMiniMax-H3を実装し、GPUの計算にはVulkanを使います。配布物は単体の実行ファイルで、CUDA、PyTorch、Python、FFmpegは要りません（<a href="https://github.com/nihui/h3-ncnn-vulkan">GitHub：nihui/h3-ncnn-vulkan</a>）。</p>
+<p>VulkanはWindows、Linux、macOSで使えるGPUの標準APIです。そのためGPUはNVIDIAだけでなく、AMD、Intel、Appleも対象になります。計算の精度はテキストエンコーダとDiTがBF16、画像と音声のVAEがFP32です。量子化で精度を落として軽くする方式とは違います。</p>
+<p>リポジトリはnihuiが2026年11月19日に公開し、コードのライセンスはApache-2.0です。2026年12月24日時点で、スターは約2,950、リリースは5件あります。</p>
+</section>
+
+<section aria-labelledby="flow">
+<h2 id="flow">3. 処理の流れ：重みを読み込みながら、映像と音声を別々に取り出します</h2>
+<figure>
+<svg viewBox="0 0 680 246" role="img" aria-label="生成の流れ。プロンプトをテキストエンコーダが読み取り、DiTが50ステップを繰り返して潜在表現を作り、VAEが映像を、音声VAEが音声を取り出してWebMまたはMatroskaに書き出す。モデルの重みはディスクから読み込みながら計算する" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="246" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">プロンプトからファイルまで</text><g font-size="13.5" fill="#171717"><rect x="24" y="56" width="104" height="52" fill="#f4f4f4"/><text x="40" y="88">プロンプト</text><rect x="160" y="56" width="128" height="52" fill="#f4f4f4"/><text x="176" y="80">テキスト</text><text x="176" y="99">エンコーダ（BF16）</text><rect x="320" y="56" width="128" height="52" fill="#fbeeee"/><text x="336" y="80">DiT</text><text x="336" y="99" font-size="11.5">50ステップを反復</text><rect x="480" y="56" width="80" height="52" fill="#f4f4f4"/><text x="496" y="80">VAE</text><text x="496" y="99" font-size="11.5">映像＋音声</text><rect x="584" y="56" width="72" height="52" fill="#f4f4f4"/><text x="596" y="80">WebM</text><text x="596" y="99" font-size="11.5">Matroska</text></g><g stroke="#c8102e" stroke-width="2"><path d="M128 82h32"/><path d="M288 82h32"/><path d="M448 82h32"/><path d="M560 82h24"/></g><rect x="24" y="140" width="632" height="44" fill="#e8e8e8"/><text x="40" y="167" fill="#171717" font-size="13.5">ディスク上のモデルの重み ── 必要な分だけ読み込みながら計算する（ストリーミング）</text><path d="M340 140v-18" stroke="#c8102e" stroke-width="2"/><text x="24" y="216" fill="#171717" font-size="13.5">重みを全部メモリに載せないことが、小さいメモリ予算で動く理由です。</text></svg>
+<figcaption>時間の中心はDiTの反復で、メモリを抑える工夫は重みの読み込み方にあります。</figcaption>
+</figure>
+<p>入力したプロンプトはまずテキストエンコーダ（BF16）が読み取り、DiTが決められたステップ数を繰り返して、映像と音声のもとになる潜在表現を作ります。最後に、映像はVAEが、音声は音声VAEが、それぞれ実際のデータに戻し、WebMまたはMatroskaのファイルに書き出します。</p>
+<p>メモリの予算が小さい理由は、重みの扱いにあります。モデルの重みをすべてメモリに載せず、必要な分をディスクから読み込みながら計算します。映像のVAEでも、画面をタイルに分けて処理します。</p>
+<p>生成時間を決める中心はDiTのステップ数です。既定は50ステップで、ステップ数がそのまま計算の繰り返し回数になります。</p>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">4. できること：入力は3形式あり、LoRAと高速化も使えます</h2>
+<figure>
+<svg viewBox="0 0 680 216" role="img" aria-label="入力の3形式。T2VAはテキストから動画と音声を作る。FL2VAは最初と最後のフレームを指定して間を生成する。Ref2VAは画像、動画、音声を参照として渡す。下段にLoRA対応、pi-H3の2ステップと4ステップ、中間キーフレームによる長尺化" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="216" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">入力の渡し方は3つ</text><g font-size="13.5" fill="#171717"><rect x="24" y="56" width="197" height="64" fill="#f4f4f4"/><text x="40" y="82" font-weight="700" fill="#c8102e">T2VA</text><text x="40" y="104">テキスト → 動画＋音声</text><rect x="241" y="56" width="197" height="64" fill="#f4f4f4"/><text x="257" y="82" font-weight="700" fill="#c8102e">FL2VA</text><text x="257" y="104">最初と最後の画像 → 間を生成</text><rect x="458" y="56" width="198" height="64" fill="#f4f4f4"/><text x="474" y="82" font-weight="700" fill="#c8102e">Ref2VA</text><text x="474" y="104">画像・動画・音声を参照</text></g><rect x="24" y="140" width="632" height="44" fill="#fbeeee"/><text x="40" y="167" fill="#171717" font-size="13.5">LoRA対応 ／ pi-H3で2・4ステップ生成 ／ 中間キーフレームで長尺化</text></svg>
+<figcaption>テキストだけが入口ではなく、画像や音声を渡す使い方もそろっています。</figcaption>
+</figure>
+<p>入力の形式は3つあります。T2VAはテキストから動画と音声を作ります。FL2VAは最初と最後のフレーム画像を指定し、その間を生成します。中間のキーフレームを足すと、長い動画も作れます。Ref2VAは画像、動画、音声を参照として渡し、それに沿って生成します。</p>
+<p>追加の仕組みとして、LoRAに対応します。高速化にはpi-H3があり、2ステップまたは4ステップで生成する使い方も選べます。出力は容量を抑えたWebMと、無劣化のMatroskaから選べます。</p>
+<p>ただし、形式によっては追加のモデルファイルが要ります。置き場所の見積もりは次の節の容量と合わせて見てください。</p>
+</section>
+
+<section aria-labelledby="memory">
+<h2 id="memory">5. 数字の読み方（メモリ）：予算は解像度とフレーム数で決まります</h2>
+<figure>
+<svg viewBox="0 0 680 226" role="img" aria-label="解像度とフレーム数で変わるVRAM予算。640×352で56フレームでは1,280MiB、832×480で124フレームでは2,944MiB、1920×1088で243フレームでは17,408MiB。READMEの実測表の値" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="226" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">VRAM予算は構成で大きく変わる（READMEの実測表）</text><text x="24" y="70" fill="#171717" font-size="13.5">640×352・56フレーム（2.33秒）</text><rect x="24" y="80" width="46" height="22" fill="#c8102e"/><text x="82" y="97" fill="#171717" font-size="13.5" font-weight="700">1,280 MiB</text><text x="24" y="128" fill="#171717" font-size="13.5">832×480・124フレーム（5.17秒）</text><rect x="24" y="138" width="106" height="22" fill="#c8102e"/><text x="142" y="155" fill="#171717" font-size="13.5" font-weight="700">2,944 MiB</text><text x="24" y="186" fill="#171717" font-size="13.5">1920×1088・243フレーム（10.13秒）</text><rect x="24" y="196" width="620" height="22" fill="#808080"/><text x="40" y="212" fill="#ffffff" font-size="13.5" font-weight="700">17,408 MiB</text></svg>
+<figcaption>小さい構成の数字を、そのまま大きな構成の目安にはできません。</figcaption>
+</figure>
+<p>READMEの実測表から、代表的な構成の予算を抜き出します。640×352で56フレーム（2.33秒）なら、RAM 1,408MiB、VRAM 1,280MiBです。同じ解像度で124フレーム（5.17秒）にすると、VRAMは1,792MiBになります。832×480で124フレームではVRAM 2,944MiB、1920×1088で243フレーム（10.13秒）ではVRAM 17,408MiBまで増えます。</p>
+<div class="h3n-scroll" tabindex="0" role="region" aria-label="構成ごとのメモリ予算">
+<table class="h3n-table h3n-wide"><caption>READMEの実測表に基づくメモリ予算。重みをディスクから読み込むストリーミング前提の値です。</caption>
+<thead><tr><th scope="col">解像度</th><th scope="col">フレーム数</th><th scope="col">長さ</th><th scope="col">RAM予算</th><th scope="col">VRAM予算</th></tr></thead>
+<tbody>
+<tr><td>640×352</td><td>56</td><td>2.33秒</td><td>1,408 MiB</td><td>1,280 MiB</td></tr>
+<tr><td>640×352</td><td>124</td><td>5.17秒</td><td>1,408 MiB</td><td>1,792 MiB</td></tr>
+<tr><td>832×480</td><td>124</td><td>5.17秒</td><td>1,408 MiB</td><td>2,944 MiB</td></tr>
+<tr><td>1280×736</td><td>124</td><td>5.17秒</td><td>1,664 MiB</td><td>4,608 MiB</td></tr>
+<tr><td>1920×1088</td><td>243</td><td>10.13秒</td><td>3,200 MiB</td><td>17,408 MiB</td></tr>
+</tbody>
+</table>
+</div>
+<p>この予算は「この範囲に収まるよう計算を計画する」という設計の値です。READMEは実際の使用量はプロンプトや参照入力でも変わること、ストリーミング用にディスク側の空きも要ることを注意書きしています。</p>
+<p>投稿の「4GBのメモリと6GBのVRAM」は、この表のどの行とも一致しません。最小の行よりは大きい数字ですが、公式の最小スペックとして示された値ではありません。</p>
+</section>
+
+<section aria-labelledby="speed">
+<h2 id="speed">6. 数字の読み方（速度）：速くなりましたが、1本は分単位です</h2>
+<figure>
+<svg viewBox="0 0 680 300" role="img" aria-label="DiTの1ステップにかかる時間の比較。832×480、124フレーム、RX 9060 XT。h3-ncnn-vulkanが16.52秒、stable-diffusion.cppが19.12秒、ComfyUIが23.02秒、DiffSynth-Studioが25.17秒。短いほど速い。READMEの実測表の値" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="300" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">DiT 1ステップの時間（RX 9060 XT、短いほど速い）</text><text x="24" y="70" fill="#171717" font-size="13.5">h3-ncnn-vulkan</text><rect x="24" y="80" width="299" height="22" fill="#c8102e"/><text x="335" y="97" fill="#171717" font-size="13.5" font-weight="700">16.52秒</text><text x="24" y="126" fill="#171717" font-size="13.5">stable-diffusion.cpp</text><rect x="24" y="136" width="347" height="22" fill="#808080"/><text x="383" y="153" fill="#171717" font-size="13.5">19.12秒</text><text x="24" y="182" fill="#171717" font-size="13.5">ComfyUI</text><rect x="24" y="192" width="417" height="22" fill="#808080"/><text x="453" y="209" fill="#171717" font-size="13.5">23.02秒</text><text x="24" y="238" fill="#171717" font-size="13.5">DiffSynth-Studio</text><rect x="24" y="248" width="456" height="22" fill="#808080"/><text x="492" y="265" fill="#171717" font-size="13.5">25.17秒</text></svg>
+<figcaption>同じ条件の比較では速い部類です。それでも50ステップ分を合計すると分単位になります。</figcaption>
+</figure>
+<p>READMEは832×480、124フレームの条件で、DiTの1ステップにかかる時間をほかの実装と比べています。RX 9060 XTではh3-ncnn-vulkanが16.52秒、stable-diffusion.cppが19.12秒、ComfyUIが23.02秒、DiffSynth-Studioが25.17秒でした。RTX 3060ではh3-ncnn-vulkanが40.40秒、ComfyUIが41.32秒でした。同じ条件では、この実装が速い部類に入ります。</p>
+<div class="h3n-scroll" tabindex="0" role="region" aria-label="実装ごとのステップ時間">
+<table class="h3n-table h3n-wide"><caption>READMEの実測表に基づく、DiTの1ステップあたりの時間（832×480、124フレーム）。</caption>
+<thead><tr><th scope="col">実装</th><th scope="col">RX 9060 XT</th><th scope="col">RTX 3060</th></tr></thead>
+<tbody>
+<tr><th scope="row">h3-ncnn-vulkan</th><td>16.52秒</td><td>40.40秒</td></tr>
+<tr><th scope="row">stable-diffusion.cpp（Vulkan）</th><td>19.12秒</td><td>41.49秒</td></tr>
+<tr><th scope="row">ComfyUI</th><td>23.02秒</td><td>41.32秒</td></tr>
+<tr><th scope="row">DiffSynth-Studio</th><td>25.17秒</td><td>45.87秒</td></tr>
+</tbody>
+</table>
+</div>
+<p>ただし、既定の50ステップで計算すると、DiTだけでRX 9060 XTでは約14分、RTX 3060では約34分かかります。映像と音声を取り出す処理は、この時間とは別です。pi-H3の2ステップや4ステップを使えば短くなりますが、画質への影響は未確認です。</p>
+<p>「動く」ことと「実用の速さで回せる」ことは別の話として読む必要があります。</p>
+</section>
+
+<section aria-labelledby="try">
+<h2 id="try">7. 小さく試す手順：最初はテキスト生成のセットと最小構成から</h2>
+<figure>
+<svg viewBox="0 0 680 190" role="img" aria-label="試す手順。空き容量の確保、実行ファイルの取得、モデルファイルをmodels/h3に配置、最小構成で実行、の4段階" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="190" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">始める順序</text><g font-size="13.5" fill="#171717"><rect x="24" y="56" width="140" height="52" fill="#f4f4f4"/><text x="40" y="80">1. 空き容量</text><text x="40" y="99" font-size="11.5">約128GBを用意</text><rect x="196" y="56" width="140" height="52" fill="#f4f4f4"/><text x="212" y="80">2. 実行ファイル</text><text x="212" y="99" font-size="11.5">Releasesから取得</text><rect x="368" y="56" width="140" height="52" fill="#f4f4f4"/><text x="384" y="80">3. モデルの配置</text><text x="384" y="99" font-size="11.5">models/h3 に置く</text><rect x="540" y="56" width="116" height="52" fill="#fbeeee"/><text x="556" y="80">4. 実行</text><text x="556" y="99" font-size="11.5">最小構成から</text></g><g stroke="#c8102e" stroke-width="2"><path d="M164 82h32"/><path d="M336 82h32"/><path d="M508 82h32"/></g><text x="24" y="146" fill="#171717" font-size="13.5">最初はT2VAのセットだけに絞り、解像度とフレーム数を小さくして始めます。</text><text x="24" y="170" fill="#171717" font-size="13.5">動いたら、少しずつ大きくします。</text></svg>
+<figcaption>容量の用意が先で、設定を上げるのは動いてからです。</figcaption>
+</figure>
+<p>最初に、ディスクの空きを用意します。テキストから動画と音声を作るT2VAのセットだけで約128GBあります。最初と最後のフレームを使うFL2VAは約2.9GBの追加、参照を使うRef2VAは約70GBの追加で、全部入りでは約206GBです。最初はT2VAだけに絞るのが現実的です。</p>
+<p>次に、GitHubのReleasesから自分のOS向けの実行ファイルをダウンロードします。モデルファイルはHugging Faceのnihui-szyl/h3-ncnn、またはModelScopeから取得し、実行ファイルのそばのmodels/h3に置きます。</p>
+<p>実行は解像度とフレーム数を小さくして始めます。READMEの例は640×352、124フレームでoutput.webmに書き出す形です。</p>
+<pre><code>h3-ncnn-vulkan -p "プロンプト" -s 640,352 -f 124 -o output.webm</code></pre>
+<p>動いたら、解像度とフレーム数を少しずつ上げます。READMEには先にメモリの見積もりだけを出す使い方も載っています。</p>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">8. 合わない用途：始められない環境と、待てない用途があります</h2>
+<figure>
+<svg viewBox="0 0 680 190" role="img" aria-label="合わない条件の3つ。ディスクに約128GBの空きがない環境では始められない。待ち時間の短さが要る用途はクラウド向き。Vulkanに対応しないGPUでは動かない" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="190" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">先に確かめる3つの条件</text><g font-size="13.5" fill="#171717"><rect x="24" y="56" width="197" height="64" fill="#f4f4f4"/><text x="40" y="82">ディスクの空き不足</text><text x="40" y="104" font-size="12">約128GBないと始められない</text><rect x="241" y="56" width="197" height="64" fill="#f4f4f4"/><text x="257" y="82">待ち時間が要る用途</text><text x="257" y="104" font-size="12">その場で何本も作るなら不向き</text><rect x="458" y="56" width="198" height="64" fill="#f4f4f4"/><text x="474" y="82">Vulkan非対応のGPU</text><text x="474" y="104" font-size="12">ドライバを含め対応が前提</text></g><text x="24" y="156" fill="#171717" font-size="13.5">この3つのどれかに当たると、メモリの予算以前に進めません。</text></svg>
+<figcaption>合わない条件は、性能の前に置き場所と対応の有無で決まります。</figcaption>
+</figure>
+<p>ディスクに約128GBの空きがない環境では、そもそも始められません。モデルファイルの置き場所が最初の問題になります。</p>
+<p>その場で何本も作るような、待ち時間の短さが要る用途にも向きません。速さが要るなら、クラウドの生成サービスの方が向いています。</p>
+<p>GPUやドライバがVulkanに対応していない環境では動きません。古いGPUではまず対応の有無を確認してください。</p>
+<p>権利の面では、コードはApache-2.0ですが、モデルファイルには別のLICENSEが同梱されます。その内容は未確認です。生成物を公開や商用に使う前に、モデル側の条件を確認してください。画質と音質が公式の実装と同等かどうかも、未確認です。</p>
+</section>
+
+<section aria-labelledby="judge">
+<h2 id="judge">9. 自分のPCでの判断</h2>
+<figure>
+<svg viewBox="0 0 680 216" role="img" aria-label="判断の分かれ目。Vulkan対応のGPU、130GB前後の空き、数十分待てる、の3つがそろえば試す価値がある。空きがない、待ちたくない、画質だけ確かめたい場合は、先にクラウドの生成サービスやサンプル動画で確かめる" xmlns="http://www.w3.org/2000/svg"><rect width="680" height="216" fill="#fff"/><text x="24" y="34" fill="#171717" font-size="16" font-weight="700">分かれ目は3つの条件がそろうか</text><rect x="24" y="56" width="300" height="56" fill="#f4f4f4"/><text x="40" y="80" fill="#171717" font-size="13.5">Vulkan対応GPU／130GB前後の</text><text x="40" y="100" fill="#171717" font-size="13.5">空き／数十分待てる</text><rect x="356" y="56" width="300" height="56" fill="#fbeeee"/><text x="372" y="80" fill="#171717" font-size="13.5" font-weight="700">試す価値がある</text><text x="372" y="100" fill="#171717" font-size="13.5">小さい構成から始める</text><rect x="24" y="128" width="300" height="56" fill="#f4f4f4"/><text x="40" y="152" fill="#171717" font-size="13.5">空きがない／待ちたくない／</text><text x="40" y="172" fill="#171717" font-size="13.5">画質だけ確かめたい</text><rect x="356" y="128" width="300" height="56" fill="#e8e8e8"/><text x="372" y="152" fill="#171717" font-size="13.5" font-weight="700">先にクラウドで確認</text><text x="372" y="172" fill="#171717" font-size="13.5">生成サービスやサンプル動画</text><g stroke="#c8102e" stroke-width="2"><path d="M324 84h32"/><path d="M324 156h32"/></g></svg>
+<figcaption>メモリの少なさだけで決めず、置き場所と待ち時間まで含めて判断します。</figcaption>
+</figure>
+<p>Vulkanに対応するGPUがあり、ディスクに130GB前後の空きがあり、1本の生成に数十分待てるなら、試す価値があります。とくに、量子化していないモデルを自分のPCで動かすこと自体に価値を見る人に向いています。</p>
+<p>VRAMが少ないPCでも、解像度とフレーム数を落とせば予算の中に収まります。その分、生成には時間がかかります。</p>
+<p>逆に、空き容量がない、待ちたくない、画質だけを確かめたいなら、先にクラウドの生成サービスや、公開されているサンプル動画で確かめる方が早いです。</p>
+</section>
+
+<section data-article-section="sources" aria-labelledby="sources">
+<h2 id="sources">出典と確認範囲</h2>
+<p>きっかけは@LinwzotのX投稿（2026年12月23日）です。投稿は「4GBのメモリと6GBのVRAMで動く」と紹介しましたが、この数字の根拠はREADMEでは確認できませんでした。本文の数値はすべてリポジトリのREADMEに基づきます。</p>
+<ul class="sources">
+<li><a href="https://x.com/Linwzot/status/2135665466702008400">元投稿：@LinwzotのX投稿（2026年12月23日）</a></li>
+<li><a href="https://github.com/nihui/h3-ncnn-vulkan">GitHub：nihui/h3-ncnn-vulkan</a></li>
+<li><a href="https://huggingface.co/nihui-szyl/h3-ncnn">モデルファイルの配布：Hugging Faceのnihui-szyl/h3-ncnn</a>（ModelScopeでも配布）</li>
+</ul>
+<p>確認範囲：本文の事実は上記のREADMEとリポジトリの情報に基づきます。実機での生成、画質と音質の比較、モデル側のLICENSEの内容確認はしていません。速度の「約14分」「約34分」はREADMEの1ステップあたりの実測値に、既定の50ステップを掛けた計算です。</p>
+</section>
+</main>
+<footer>
+<p>公開：html-share（share.0g0.xyz）。この記事は2026年12月24日に確認した内容です。</p>
+</footer>
+</div>
+<script type="module" src="/assets/site.js"></script>
+</body>
+</html>
