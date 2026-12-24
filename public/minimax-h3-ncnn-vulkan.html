@@ -40,13 +40,22 @@
 .h3n-table.h3n-wide{min-inline-size:34rem}
 .h3n-article pre{max-inline-size:100%;overflow-x:auto;padding:.8rem;border:1px solid #808080}
 </style>
+  <!-- html-share: social metadata -->
+  <meta property="og:site_name" content="HTML Share">
+  <meta property="og:url" content="https://share.0g0.xyz/minimax-h3-ncnn-vulkan">
+  <meta name="twitter:title" content="MiniMax-H3を自分のPCで動かす：ncnn Vulkan版の条件と、残る壁">
+  <meta name="twitter:description" content="VRAM 1,280MiBから動く設計。それでも残る128GBの置き場所と生成時間を、READMEの実測値で整理しました。">
+  <!-- /html-share: social metadata -->
+  <!-- html-share: rss discovery -->
+  <link rel="alternate" type="application/rss+xml" title="HTML Share RSS" href="https://share.0g0.xyz/feed.xml">
+  <!-- /html-share: rss discovery -->
 </head>
 <body><div class="wrap">
 <nav class="sitebar" aria-label="サイト内"><a href="/">html-share</a> <a href="/">記事一覧</a> <a href="/feed.xml">RSS</a></nav>
 <main class="h3n-article">
 <header>
 <h1 id="top">MiniMax-H3を自分のPCで動かす：ncnn Vulkan版の条件と、残る壁</h1>
-<p>MiniMax-H3は動画とステレオ音声を同時に生成するオープンなAIモデルです。その推論をふつうのPCのGPUで動かすための実装「h3-ncnn-vulkan」が公開され、量子化なしのモデルを追加の開発環境なしで動かせる範囲が広がりました。</p>
+<p><a class="gloss" href="/glossary#term-minimax-h3" title="動画とステレオ音声を同時に生成するオープンなAIモデル。テキストや画像などの入力から、映像と音声を1回の生成で作ります。">MiniMax-H3</a>は動画とステレオ音声を同時に生成するオープンなAIモデルです。その推論をふつうのPCのGPUで動かすための実装「h3-<a class="gloss" href="/glossary#term-ncnn" title="Tencentが公開するニューラルネットワークの推論フレームワーク。軽量で、モバイルや組み込みでも使われ、VulkanによるGPU加速に対応します。">ncnn</a>-vulkan」が公開され、<a class="gloss" href="/glossary#term-llm-quantization" title="モデル内部の数値を少ないビットで表して、保存容量や実行時の負荷を抑える方法。精度への影響は方式や用途によって変わります。">量子化</a>なしのモデルを追加の開発環境なしで動かせる範囲が広がりました。</p>
 <p>この記事では、きっかけになったXの投稿の主張と、リポジトリのREADMEに載る実測値を照らし合わせ、自分のPCで試せるかを判断する材料を整理します。ローカルでAI動画生成を試したい人が対象です。</p>
 <p class="h3n-scope">確認日は2026年12月24日です。根拠はGitHubリポジトリのREADMEとリリース情報で、こちらで実機は動かしていません。生成物の画質や、実機での所要時間は未確認です。</p>
 <nav class="h3n-jump" aria-label="目的別に読む">
@@ -73,8 +82,8 @@
 <figcaption>土台をncnnとVulkanに替えたことで、要るものと使えるGPUが変わりました。</figcaption>
 </figure>
 <p>生成モデルを自分のPCで動かす従来の方法は、PythonとPyTorchを用意し、NVIDIAのGPU向けのCUDAで計算する形が典型的でした。環境の用意そのものが最初の壁になっていました。</p>
-<p>h3-ncnn-vulkanは推論フレームワークのncnnの上にMiniMax-H3を実装し、GPUの計算にはVulkanを使います。配布物は単体の実行ファイルで、CUDA、PyTorch、Python、FFmpegは要りません（<a href="https://github.com/nihui/h3-ncnn-vulkan">GitHub：nihui/h3-ncnn-vulkan</a>）。</p>
-<p>VulkanはWindows、Linux、macOSで使えるGPUの標準APIです。そのためGPUはNVIDIAだけでなく、AMD、Intel、Appleも対象になります。計算の精度はテキストエンコーダとDiTがBF16、画像と音声のVAEがFP32です。量子化で精度を落として軽くする方式とは違います。</p>
+<p>h3-ncnn-vulkanは推論フレームワークのncnnの上にMiniMax-H3を実装し、GPUの計算には<a class="gloss" href="/glossary#term-vulkan" title="GPUを制御するための標準API。Windows、Linux、macOS、Androidなどで使え、グラフィックスと計算の両方を扱います。">Vulkan</a>を使います。配布物は単体の実行ファイルで、CUDA、PyTorch、Python、FFmpegは要りません（<a href="https://github.com/nihui/h3-ncnn-vulkan">GitHub：nihui/h3-ncnn-vulkan</a>）。</p>
+<p>VulkanはWindows、Linux、macOSで使えるGPUの標準APIです。そのためGPUはNVIDIAだけでなく、AMD、Intel、Appleも対象になります。計算の精度はテキストエンコーダとDiTが<a class="gloss" href="/glossary#term-bf16" title="機械学習で使う16ビットの浮動小数点形式。FP32に近い値の範囲を保ちながら、メモリの使用量を半分にできます。">BF16</a>、画像と音声のVAEがFP32です。量子化で精度を落として軽くする方式とは違います。</p>
 <p>リポジトリはnihuiが2026年11月19日に公開し、コードのライセンスはApache-2.0です。2026年12月24日時点で、スターは約2,950、リリースは5件あります。</p>
 </section>
 
@@ -96,7 +105,7 @@
 <figcaption>テキストだけが入口ではなく、画像や音声を渡す使い方もそろっています。</figcaption>
 </figure>
 <p>入力の形式は3つあります。T2VAはテキストから動画と音声を作ります。FL2VAは最初と最後のフレーム画像を指定し、その間を生成します。中間のキーフレームを足すと、長い動画も作れます。Ref2VAは画像、動画、音声を参照として渡し、それに沿って生成します。</p>
-<p>追加の仕組みとして、LoRAに対応します。高速化にはpi-H3があり、2ステップまたは4ステップで生成する使い方も選べます。出力は容量を抑えたWebMと、無劣化のMatroskaから選べます。</p>
+<p>追加の仕組みとして、<a class="gloss" href="/glossary#term-lora" title="学習済みのモデルに、小さな追加パラメータだけを学習させる手法。生成モデルでは、画風や要素を足す小さな追加ファイルとして配られることがあります。">LoRA</a>に対応します。高速化にはpi-H3があり、2ステップまたは4ステップで生成する使い方も選べます。出力は容量を抑えたWebMと、無劣化のMatroskaから選べます。</p>
 <p>ただし、形式によっては追加のモデルファイルが要ります。置き場所の見積もりは次の節の容量と合わせて見てください。</p>
 </section>
 
