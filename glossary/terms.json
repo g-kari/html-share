@@ -2163,6 +2163,29 @@
    "description": "RFC 3779 で定める証明書拡張で、証明書が扱う IP アドレスの範囲を示す。正規の形でない拡張は検証エラーになる。",
    "id": "ipaddrblocks-extension",
    "term": "IPAddrBlocks拡張"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "Googleが開発した、ユーザー空間でLinuxカーネルのAPIを再実装するサンドボックス技術。コンテナからのシステムコールを横取りして処理し、ホストカーネルへの直接のアクセスを絞ります。",
+   "id": "gvisor",
+   "term": "gVisor"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "コンテナを軽量な仮想マシンの中で動かすオープンソースのコンテナランタイム。Podごとに専用のゲストカーネルを持ち、ホストのカーネルからハードウェア仮想化で隔離します。",
+   "id": "kata-containers",
+   "term": "Kata Containers"
+  },
+  {
+   "aliases": [
+    "runc"
+   ],
+   "category": "土台の技術",
+   "description": "OCI仕様に沿ってコンテナを実行する標準的なランタイム。名前空間とcgroupsでプロセスを区切り、カーネルはホストと共有します。",
+   "id": "runc",
+   "term": "runC"
   }
  ],
  "version": 1
