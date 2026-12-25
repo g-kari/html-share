@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Fri, 25 Dec 2026 00:32:33 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:51:22 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第18号（2026年12月25日）：Node.js 24.x の HashDoS（CVE-2025-27209、CVSS 7.5、修正 24.4.1）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-25</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-25</guid>
+      <description>Node.js v24.0.0 で V8 の文字列ハッシュ計算が rapidhash に変わり再導入された HashDoS、CVE-2025-27209（CVSS 7.5、対象は 24.0.0以上 24.4.1より前のみ、修正 24.4.1 は2025年7月15日リリース済み）を、対象版・修正版・成立条件つきで整理した第18号。2026年12月24日の PoC 記録で再浮上した既報分。</description>
+      <pubDate>Fri, 25 Dec 2026 00:51:22 GMT</pubDate>
+      <dcterms:created>2026-12-25T00:51:22.000Z</dcterms:created>
+      <dcterms:modified>2026-12-25T00:51:22.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
