@@ -2227,6 +2227,33 @@
    "description": "機械学習で使う16ビットの浮動小数点形式。FP32に近い値の範囲を保ちながら、メモリの使用量を半分にできます。",
    "id": "bf16",
    "term": "BF16"
+  },
+  {
+   "aliases": [
+    "HashDoS",
+    "hash flooding",
+    "ハッシュフラッディング"
+   ],
+   "category": "セキュリティ",
+   "description": "ハッシュ値が衝突する入力を大量に送り、ハッシュ表の処理を極端に遅くしてサービスを止める攻撃。ハッシュ計算の実装やシードの知り方によって成立のしやすさが変わります。",
+   "id": "hashdos",
+   "term": "HashDoS"
+  },
+  {
+   "aliases": [
+    "hash collision"
+   ],
+   "category": "セキュリティ",
+   "description": "異なる入力から同じハッシュ値が得られること。衝突を意図的に大量に作られると、ハッシュ表の探索や挿入が遅くなり、サービス拒否につながる場合があります。",
+   "id": "hash-collision",
+   "term": "ハッシュ衝突"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "文字列などのデータからハッシュ値を高速に計算するためのアルゴリズム。Node.js 24.x に含まれる V8 が文字列ハッシュ計算に採用し、HashDoS が再導入される原因になりました。",
+   "id": "rapidhash",
+   "term": "rapidhash"
   }
  ],
  "version": 1
