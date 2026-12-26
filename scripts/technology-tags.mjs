@@ -61,6 +61,12 @@ const cloudflareContext = (text, urls) => /\bcloudflare\b/.test(text) || someSou
 // The regex boundaries exclude English substring collisions, while allowing
 // Japanese particles directly after a Latin product name and version suffixes.
 const PRODUCTS = [
+  { key: "haas", label: "Haas", names: /\bhaas-ja(?:-v[0-9.]+)?(?=$|[^a-z0-9])/g,
+    source: officialPath(["huggingface.co"], /^\/third-intelligence\/haas-ja-v1\.5(?:-onnx)?(?:\/|$)/) },
+  { key: "kanaria", label: "Kanaria", names: /\bkanaria(?=$|[^a-z0-9])/g,
+    source: officialPath(["huggingface.co"], /^\/parakeet-inc\/kanaria(?:\/|$)/) },
+  { key: "speech-cpp", label: "speech.cpp", names: /\bspeech\.cpp(?=$|[^a-z0-9])/g,
+    source: repository("nyosegawa", "speech.cpp") },
   { key: "cloudflare-access", label: "Cloudflare Access", names: /\bcloudflare[\s-]+access(?=$|[^a-z0-9])/g,
     source: officialPath(["developers.cloudflare.com"], /^\/changelog\/post\/2026-12-09-access-public-path-overrides\/?$/) },
   { key: "agentcore-payments", label: "AgentCore payments", names: /\bagentcore[\s-]+payments(?=$|[^a-z0-9])/g,
@@ -132,6 +138,10 @@ const PRODUCTS = [
   { key: "workers-oauth-provider", label: "Workers OAuth Provider", names: /\bworkers[\s-]+oauth[\s-]+provider(?=$|[^a-z0-9])/g,
     source: (url) => repository("cloudflare", "workers-oauth-provider")(url)
       || officialPath(["developers.cloudflare.com"], /^\/changelog\/post\/\d{4}-\d{2}-\d{2}-workers-oauth-provider-[^/]+\/?$/)(url) },
+  { key: "cloudflare-rules", label: "Cloudflare Rules", names: /\bcloudflare[\s-]+rules(?=$|[^a-z0-9])/g,
+    source: officialPath(["developers.cloudflare.com"], /^\/(?:changelog\/post\/2026-12-22-tls-origin-key-exchange-group\/?$|ruleset-engine\/rules-language\/fields\/reference\/cf\.tls_origin_key_exchange_group\/?$)/) },
+  { key: "cloudflare-observability", label: "Cloudflare Observability", names: /\bcloudflare[\s-]+observability(?=$|[^a-z0-9])/g,
+    source: officialPath(["developers.cloudflare.com"], /^\/changelog\/post\/2026-12-22-faster-observability-queries\/?$/) },
   { key: "cloudflare-workers", label: "Cloudflare Workers", names: /\bcloudflare[\s-]+workers(?=$|[^a-z0-9])/g,
     source: officialPath(["developers.cloudflare.com"], /^\/workers(?:\/|$)/) },
 ];
