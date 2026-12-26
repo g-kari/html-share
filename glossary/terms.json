@@ -2254,6 +2254,41 @@
    "description": "文字列などのデータからハッシュ値を高速に計算するためのアルゴリズム。Node.js 24.x に含まれる V8 が文字列ハッシュ計算に採用し、HashDoS が再導入される原因になりました。",
    "id": "rapidhash",
    "term": "rapidhash"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "CMS（Cryptographic Message Syntax）で、認証付き暗号を使って内容を暗号化し改変を検出できるようにしたコンテナの形式。暗号方式やタグ長の指定が処理側で検証されることが前提になります。",
+   "id": "authenvelopeddata",
+   "term": "AuthEnvelopedData"
+  },
+  {
+   "aliases": [
+    "Authenticated Encryption with Associated Data",
+    "認証付き暗号"
+   ],
+   "category": "土台の技術",
+   "description": "暗号化と改変の検出をあわせて行う方式の総称。復号時にタグを照合し、改変された暗号文は拒否されることが前提になります。",
+   "id": "aead",
+   "term": "AEAD"
+  },
+  {
+   "aliases": [
+    "decryption oracle"
+   ],
+   "category": "セキュリティ",
+   "description": "復号の成否など、暗号処理の結果を攻撃者が観測できる状態。攻撃者は結果を手がかりに試行を重ね、鍵そのものを使わずに鍵と同等の機能を得る場合があります。",
+   "id": "decryption-oracle",
+   "term": "復号オラクル"
+  },
+  {
+   "aliases": [
+    "Cryptographic Message Syntax"
+   ],
+   "category": "土台の技術",
+   "description": "署名や暗号化したメッセージの形式を定めた仕組み。S/MIME などで使われ、内容の暗号化や署名の容器となる構造を提供します。",
+   "id": "cms",
+   "term": "CMS"
   }
  ],
  "version": 1
