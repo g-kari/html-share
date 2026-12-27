@@ -2289,6 +2289,32 @@
    "description": "署名や暗号化したメッセージの形式を定めた仕組み。S/MIME などで使われ、内容の暗号化や署名の容器となる構造を提供します。",
    "id": "cms",
    "term": "CMS"
+  },
+  {
+   "aliases": [
+    "loopback address"
+   ],
+   "category": "土台の技術",
+   "description": "その端末自身を指すIPアドレスの範囲。IPv4では127.0.0.0/8、IPv6では::1が代表で、通信はネットワークへ出ず端末内で完結します。",
+   "id": "loopback-address",
+   "term": "ループバックアドレス"
+  },
+  {
+   "aliases": [],
+   "category": "土台の技術",
+   "description": "Docker Engineの設定項目で、証明書検証なしのHTTP接続を許すレジストリの範囲を指定します。項目が空でも、Engineはループバック範囲を自動で安全でないものとして扱います。",
+   "id": "insecure-registries",
+   "term": "insecure-registries"
+  },
+  {
+   "aliases": [
+    "digest",
+    "イメージダイジェスト"
+   ],
+   "category": "土台の技術",
+   "description": "コンテナイメージの内容から計算される固定の識別子。可変のタグと違い、同じダイジェストは同じ内容を指すため、置き換えの検出に使えます。",
+   "id": "image-digest",
+   "term": "ダイジェスト参照"
   }
  ],
  "version": 1
