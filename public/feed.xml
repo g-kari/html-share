@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Sun, 27 Dec 2026 06:31:36 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 06:40:46 GMT</lastBuildDate>
+    <item>
+      <title>年末年始のサービス計画停止まとめ（2026–2027）</title>
+      <link>https://share.0g0.xyz/year-end-maintenance-2026</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/year-end-maintenance-2026</guid>
+      <description>セキュリティ対策で年末年始に利用できなくなるサービスの公式告知を整理。停止範囲、期間、利用者が事前に確認することをまとめます。</description>
+      <pubDate>Sun, 27 Dec 2026 06:40:46 GMT</pubDate>
+      <dcterms:created>2026-12-27T06:40:46.000Z</dcterms:created>
+      <dcterms:modified>2026-12-27T06:40:46.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
