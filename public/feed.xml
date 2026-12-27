@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Sun, 27 Dec 2026 00:31:17 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:51:20 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第20号（2026年12月27日）：Docker Engine レジストリ接続の証明書検証回避（CVE-2026-92543、CVSS 7.6、修正 29.8.2）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-27</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-27</guid>
+      <description>Docker Engine がレジストリのホスト名を insecure と誤判定し証明書検証が外れる CVE-2026-92543（CNA の CVSS 7.6、対象は 29.8.2 より前、修正は 29.8.2、Moby は v2.0.0-beta.25）を、対象版・修正版・成立条件と回避策の限界つきで整理した第20号。2026年12月26日の PoC 記録で再浮上した既報分。</description>
+      <pubDate>Sun, 27 Dec 2026 00:51:20 GMT</pubDate>
+      <dcterms:created>2026-12-27T00:51:20.000Z</dcterms:created>
+      <dcterms:modified>2026-12-27T00:51:20.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
