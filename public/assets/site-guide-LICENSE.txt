@@ -1,4 +1,4 @@
-@animate-ui/react 2.5.1
+@animate-ui/react 2.5.2
 MIT + Commons Clause License Condition
 
 Copyright (c) 2025 Elliot Sutton
@@ -28,7 +28,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-accordion 1.3.5
+@radix-ui/react-accordion 1.3.7
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -54,7 +54,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-collapsible 1.2.5
+@radix-ui/react-collapsible 1.2.7
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -80,7 +80,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-collection 1.2.3
+@radix-ui/react-collection 1.2.5
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -184,7 +184,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-id 1.1.7
+@radix-ui/react-id 1.1.8
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -210,7 +210,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-presence 1.1.14
+@radix-ui/react-presence 1.1.16
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -236,7 +236,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-primitive 2.2.3
+@radix-ui/react-primitive 2.2.5
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -262,7 +262,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-slot 1.5.3
+@radix-ui/react-slot 1.5.5
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -288,7 +288,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-use-controllable-state 1.3.3
+@radix-ui/react-use-controllable-state 1.3.5
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -314,7 +314,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-use-effect-event 0.0.7
+@radix-ui/react-use-effect-event 0.0.8
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -340,7 +340,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/react-use-layout-effect 1.1.6
+@radix-ui/react-use-layout-effect 1.1.7
 MIT License
 
 Copyright (c) 2022 WorkOS
@@ -366,7 +366,7 @@ SOFTWARE.
 
 ========================================
 
-@radix-ui/utils 0.0.5
+@radix-ui/utils 0.0.7
 MIT License
 
 Copyright (c) 2022 WorkOS
