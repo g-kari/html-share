@@ -144,7 +144,7 @@ ps -eo pid,comm,args</code></pre>
               <tr><th scope="row">OS標準パッケージの一覧</th><td>Syft / Trivy rootfs、rpm・dpkg</td><td>パッケージDBの検出範囲と権限に依存する。</td></tr>
               <tr><th scope="row">nginx・PHPの導入版</th><td>SBOMとパッケージDB</td><td>導入済みでも稼働中とは限らない。</td></tr>
               <tr><th scope="row">nginx・PHP-FPMの稼働版</th><td>プロセス・サービス設定・実行バイナリ</td><td><code>nginx -v</code> や <code>php -v</code> の結果だけでは実プロセスとの一致を保証しない。</td></tr>
-              <tr><th scope="row">Dockerのソフトウェア</th><td>イメージごとにSyft / Trivy</td><td>ホストのSBOMだけで各コンテナ内部を網羅したとは扱わない。イメージのdigestを記録する。</td></tr>
+              <tr><th scope="row">Dockerのソフトウェア</th><td>イメージごとにSyft / Trivy</td><td>ホストのSBOMだけで各コンテナ内部を網羅したとは扱わない。イメージの<a class="gloss" href="/glossary#term-image-digest" title="コンテナイメージの内容から計算される固定の識別子。可変のタグと違い、同じダイジェストは同じ内容を指すため、置き換えの検出に使えます。">digest</a>を記録する。</td></tr>
               <tr><th scope="row">手動ビルド・独自配置</th><td>ファイル検出 + 実行バイナリ確認</td><td>パッケージ管理情報がない場合、名称や正確な版を検出できないことがある。</td></tr>
             </tbody>
           </table>

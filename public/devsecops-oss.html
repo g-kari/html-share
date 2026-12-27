@@ -188,7 +188,7 @@ html{font-size:112.5%}body{font-size:1rem}
 <ol class="checklist">
 <li><strong>同じ結果を2回送っても増殖しない。</strong>同じasset・scanner・scopeのreportを再投入し、active findingの件数と識別子が維持される。</li>
 <li><strong>追加→修正→再発が履歴でつながる。</strong>1件増やし、修正を確認し、再び戻したreportで、新規・解消・再発の時刻と件数が期待どおりになる。Dependabotのdismissや、秘密情報の文字列除去だけを修正完了にしない。</li>
-<li><strong>別の対象を閉じない。</strong>repo、branch、manifest、image digest、scannerのscopeを分離し、一部のscanやseverity絞り込みで他のfindingが誤closeされない。</li>
+<li><strong>別の対象を閉じない。</strong>repo、branch、manifest、image <a class="gloss" href="/glossary#term-image-digest" title="コンテナイメージの内容から計算される固定の識別子。可変のタグと違い、同じダイジェストは同じ内容を指すため、置き換えの検出に使えます。">digest</a>、scannerのscopeを分離し、一部のscanやseverity絞り込みで他のfindingが誤closeされない。</li>
 <li><strong>形式の違いを検出できる。</strong>採用版のTrivy CLI/OperatorとDependabot exportを使う。RESTからGraphQL parser形式への変換、pagination、CVEなしの入力を確認する。cross-toolの同一CVEも、OSSの実際の表示と件数で評価する。</li>
 <li><strong>失敗・未完了を解消と判定しない。</strong>空の正常report、scan失敗、認証エラー、取得途中、upload受付だけ、非同期解析失敗を区別する。SBOMは解析完了まで確認する。</li>
 <li><strong>承認・merge・解消を別々に追える。</strong>自動merge予約の成功だけで解消にしない。例外には理由・承認者・期限を残し、誰が何を変えたかを後から確認できる。</li>

@@ -154,7 +154,7 @@ figure.diagram figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem}
 <p>通過しなかった61件（未実行26件を含む）は、次の5種類に分類できました。実ブラウザ側の不具合ではなく、テストの前提と実ブラウザの環境の食い違いが中心です。</p>
 
 <h3>1. Node API 前提のモックは実ブラウザに届かない（大）</h3>
-<p>hash-lifecycle（2/28）は、<code>node:crypto</code> の webcrypto と <code>node:util</code> の TextEncoder を import し、<code>subtle.digest</code> を段階制御できるモックに差し替える設計でした。ブラウザのグローバル crypto とは別物のため、アプリ側の digest 呼び出しがモックに届かず、26件が失敗しました。この型はモックの再設計が必要です。</p>
+<p>hash-lifecycle（2/28）は、<code>node:crypto</code> の webcrypto と <code>node:util</code> の TextEncoder を import し、<code>subtle.digest</code> を段階制御できるモックに差し替える設計でした。ブラウザのグローバル crypto とは別物のため、アプリ側の <a class="gloss" href="/glossary#term-image-digest" title="コンテナイメージの内容から計算される固定の識別子。可変のタグと違い、同じダイジェストは同じ内容を指すため、置き換えの検出に使えます。">digest</a> 呼び出しがモックに届かず、26件が失敗しました。この型はモックの再設計が必要です。</p>
 
 <h3>2. ホストのタイムゾーン切替は実ブラウザで成立しない（中）</h3>
 <p>world-clock-hydration（2/8）は、SSR とクライアントでホストのタイムゾーンをテスト内に切り替える前提でした。実ブラウザのタイムゾーンはインスタンス固定で（この環境では UTC）、6件が失敗しました。Playwright の context の <code>timezoneId</code> をシナリオ別に分ける再構成が必要です。</p>
