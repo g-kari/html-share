@@ -7,7 +7,18 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Mon, 28 Dec 2026 23:27:47 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:11:41 GMT</lastBuildDate>
+    <item>
+      <title>2026年 不正アクセス・情報漏えいウォッチ｜原因・出典・続報</title>
+      <link>https://share.0g0.xyz/security-incidents</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/security-incidents</guid>
+      <description>最新の更新（2026年12月29日）：デジタル庁の電子申請等、ジェトロ調査の委託先、クレディセゾンの内部向けシステムの3事案を追加。デジタル庁の約30万人は漏えい可能性、ジェトロの29,122人分と6,358社分は確認済みの別単位、セゾンはログ取得を確認し個人情報は調査中。チームスピリットは総28,824件不変、要配慮個人情報35件から28件に訂正し12月25日最終報告。旧12月3日候補を保持して計280件。 前回（2026年12月3日）：manaableとミズノの2事案を新規掲載。エプソンのNotion関連公表とオートバックスセブンのKARTE調査結果は、既存の提供元事案に追記。件数・影響の範囲は合算しない。 前々回（2026年11月27日）：Twist（Doist）の本番システムへの不正アクセス事案を新規掲載。公式原文を直接開いて照合し、盗まれた認証情報による従業員アカウント乗っ取りの経緯、連携トークン約3,600人分（約3,080件でプロフィール照会、約10アカウントでコンテンツ閲覧・検索）、パスワードハッシュ12件、標的ワークスペース1件、GitHub連携の記録と暗号化鍵の読み取り、対応と利用者への案内を整理。原文に公開日表示がないため初回公表はTodoist記事のリンク追加日2026-11-25として扱い、その旨を明記。既存274件を保持し計275件。</description>
+      <pubDate>Tue, 29 Dec 2026 00:11:41 GMT</pubDate>
+      <dcterms:created>2026-10-02T06:08:44.000Z</dcterms:created>
+      <dcterms:modified>2026-12-29T00:11:41.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/security-incidents-dates-evidence-v1.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/security-incidents-dates-evidence-v1.png"/>
+    </item>
     <item>
       <title>年末年始のサービス計画停止まとめ（2026–2027）</title>
       <link>https://share.0g0.xyz/year-end-maintenance-2026</link>
@@ -533,17 +544,6 @@
       <pubDate>Sat, 28 Nov 2026 00:55:06 GMT</pubDate>
       <dcterms:created>2026-11-28T00:55:06.000Z</dcterms:created>
       <dcterms:modified>2026-11-28T00:55:06.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>2026年 不正アクセス・情報漏えいウォッチ｜原因・出典・続報</title>
-      <link>https://share.0g0.xyz/security-incidents</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/security-incidents</guid>
-      <description>最新の更新（2026年11月27日）：Twist（Doist）の本番システムへの不正アクセス事案を新規掲載。公式原文を直接開いて照合し、盗まれた認証情報による従業員アカウント乗っ取りの経緯、連携トークン約3,600人分（約3,080件でプロフィール照会、約10アカウントでコンテンツ閲覧・検索）、パスワードハッシュ12件、標的ワークスペース1件、GitHub連携の記録と暗号化鍵の読み取り、対応と利用者への案内を整理。原文に公開日表示がないため初回公表はTodoist記事のリンク追加日2026-11-25として扱い、その旨を明記。既存274件を保持し計275件。 前回（2026年11月27日）：Todoist（Doist）の本番システムへの不正アクセス事案を新規掲載。公式原文（2026-11-24公表、2026-11-25更新）を直接開いて照合し、盗まれた認証情報によるワークフロー改変と従業員アカウント乗っ取りの経緯、影響の4区分（約6％の旧パスワードハッシュ等、約0.003％のトークン、約0.001％のコンテンツ内認証情報、約0.001％のOutlook経由のメール情報。重なりは最小限で絶対人数は未公表）、対応と利用者への案内を整理。最初の認証情報の入手方法は未確定のため断定していない。Twist分は別記事の対象として含めていない。既存273件を保持し計275件。 前々回（2026年11月27日）：インフォネットのinfoCMS共用サーバーへの不正アクセス事案を新規掲載。公式原文の第一報（2026-11-22）と第3報（2026-11-26）を直接開いて照合し、2026年11月19日の調査着手を発端とする経緯、一部の環境で外部流出を示す記録を確認したこと、流出のおそれがある情報の項目、警視庁への通報と個人情報保護委員会への速報提出を整理。第2報本文の逐語照合は未達のため第2報固有の内容は書いていない。影響人数・対象サイト数と方法・経路は公式原文に記載がない。既存272件を保持し計275件。</description>
-      <pubDate>Fri, 27 Nov 2026 04:16:09 GMT</pubDate>
-      <dcterms:created>2026-10-02T06:08:44.000Z</dcterms:created>
-      <dcterms:modified>2026-11-27T04:16:09.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/security-incidents-dates-evidence-v1.png" type="image/png" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/security-incidents-dates-evidence-v1.png"/>
     </item>
     <item>
       <title>AVerMedia公式サイトの不正転送：原因として公式が発表したことと、まだ分からないこと</title>

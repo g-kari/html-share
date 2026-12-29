@@ -2560,6 +2560,7 @@
         "denmark-cpr-202609": "09530cda566c311efec57744d4aac7f0b639d60adec60ba71becf9f6e77af99a",
         "digital-gss-20260625": "cc80960f66e57c16c31434b188bc63b70a51ddc777c374564f6462a08863a5f0",
         "digital-gss-file-share-20261120": "bcd97524dfa0d3ee1aaa1c3c8a4d5bc57110853572d71ce5497cdc6689238498",
+        "digital-mynaportal-application-20261219": "c402a5d035a0f41d0622584bc682fd6669b039bc5a38a20267a9507b08128bbe",
         "divd-zammad-20260921": "d2ed878c758362ae76bd4939b2fcf4e8d0598bc5d2dcbdcf2af782ac87ebd48e",
         "docomo-online-mydocomo-20261104": "8c350b01c336200d3251fe9e775e30f2a7cc155e51f8aea1a3c4085792c8545f",
         "dorsata-metabase-20260810": "08413f451d3cee673080e8e81803fb0ec511b50aa6550ff46ea1200fba7987ee",
@@ -2581,7 +2582,7 @@
         "evergreen-mail-20260626": "cddbc0247b50925cc204b08e8563ad3eda59663219ec8cbfa47913ab21c69148",
         "evotez-choisir2027-bots-20261009": "53c5990f0026bdc9d0b408e036989648037a0d415ba2e6bece24621f6ac5dcbe",
         "fines-reservation-20260922": "a06cf490adcf9315e09d023a9c139c9d1394b1e007a4a0e859b3abb29481a26e",
-        "fireworks-ai-credentials-20261006": "83e47aab00851f89cdd34f75939b141a070b507e2bb78e78f21e4a0d5e47ffbe",
+        "fireworks-ai-credentials-20261006": "c6abe6f26c0f81b48bdedb0da871d334aa2280ef9163a470cd9b7baaf7bdf208",
         "fivot-idare-20260810": "2aca31ddceded7f3e6deb19564e5d2ccd824ea65a99cc3a071ca8a598b7c6e58",
         "frontline-education-202608": "8a0b42fcf90da9ccb59c81c0e9e9cbffe00b10826254b4020b9870efc6034d49",
         "gdo-servers-20261013": "1c5262962387099725d5c42acda5bd381a21742a7ac7f10d281b5486db2df058",
@@ -2618,6 +2619,7 @@
         "japan-shogi-web-202605": "a67b2ad1cb40f5964c04a9b38bd9a4423c4b53bc914104751d3390e5ee5be8eb",
         "japanpost-app-20260925": "04a0467b654f04b5668d7c04f8b575611716765a87def492e04002c0857023c8",
         "japantimes-group-server-20261002": "9cd0f89c53f04fcce8133ba0c446e81fcc27f3fef18002f381890d11d3b4a5bc",
+        "jetro-survey-vendor-20261220": "b04c94fd4d255fef657cfa10f1783176e2e2b4baabf257de2264610d4618f9b1",
         "jmty-dev-environment-2026-update": "994423908854e7d9bc9e4e414462e518a6250e115b2bd9cd993a20c46e683f9f",
         "jnsa-literacy-check-20261030": "855b069b804c6d102ddeecfd6deef28ea595a599661358924351eb077f566017",
         "jogmec-20260909": "079987d631aaa6075f8a43436fcf8411ac802652450f33c4e6b49157daf3cec3",
@@ -2646,6 +2648,7 @@
         "luminis-health-cyber-2026": "73a328a412c7bc2c60df581f59e6b7a8e0a6ca0cc23bbab62a3b3a6342dbfc31",
         "lycorp-20230914": "09d1ad9f63ba870a1616e164edef3f9c19091827e5668c73be18c21fe17e1227",
         "maersk-legacy-system-20261111": "e92b4e64bd4c92173fd5270e21d4149d55390f1f611cb9f99f2982c1ab873193",
+        "manaable-training-platform-20261125": "3abc1c1415e3552a6abc8a08ce1a6e18c2d3102a21dbc715bd5000d0458e98bb",
         "manage-my-health-202512": "744d4fa236324ce62fb2fe1661ddc693f6ea9ca7732b8cfe149e348837159d3f",
         "manulife-manulink-permissions-20261025": "73fceaf07a9dbf67aef98af33d4c27dc53ee3024e728d5dd69ff052fa06e06d9",
         "mazda-warehouse-2026": "06d9ca5d8d084bb80d6d41ad3466e35bea4c59b500b610f88f19d3f8ddbb9adc",
@@ -2657,6 +2660,7 @@
         "mercor-litellm-202603": "c8ca789b983a3bd3087df6c7637546860e044118afd838b4f7639eebc1e0310d",
         "mhlw-pharma-supply-system-20261118": "62fd10622f058c4b3dd72b0efd9a5ef1c353fea7ef8a039dd12513185514067f",
         "mitsui-fudosan-shopping-park-app-20261119": "efda4a4a8d33f39fa58726710d40654c3c1e43b8cbfdff058686c0643df55006",
+        "mizuno-biz-manager-20261125": "e2b4b2796d97682303112b4e802bfb154a5dcac61f71f8810a7329fff1e68855",
         "moneyforward-2026": "33cbcbaccbb94cc411955fd3704627f0de88ba38802f4790e204757c7711ede5",
         "monogatari-king-app-20261002": "c9c3108e37c9847a29891e18d6a5f2cbcf53eac1050384410ae23746475d4f46",
         "mrmax-app-store-20261003": "fbb37747173b6537f7f3375a33639c022aef61fc4ba976e9e5bf99bf3d1817f1",
@@ -2697,7 +2701,7 @@
         "phala-inference-cvm-20261021": "cfa18145685c0b444da4ed1328bc508b283ba71322f9500b8649af1c5e56f211",
         "photon-health-metabase-202608": "558c59e446aba4aaa7f9c384e4db33a324ecaf83bfbddca3b1055702a71f8ce1",
         "phrase-account-takeover-202608": "4c2e64d44236f04cca1f8dac774006325d17d85f6d6663e82921d83a0f50d4c6",
-        "plaid-karte-20261113": "3f45d95faa3ae673ea8bf5e2fefed6c96d8fc3b0481d78495728af4580d271fe",
+        "plaid-karte-20261113": "d387d5c2a76ebb18923611faa86f35b9b61df0a86f3f643d4ab13d7ad8edb4f1",
         "prestige-pcs-20261029": "f86319dcb1b1b6e0fc8fb8957e907105c6c10de5e2bf4fd935409c012d453246",
         "publica-software-provider-202609": "f8c0a91a379f319f6ace6bf377b9ca77628cf4ef3615c27c0d32700d71eeaa6d",
         "railway-environment-variables-20261020": "2f2fadd6a42c680e47b7237f92f83042108e11d4edadf8ae24709a09d671e56a",
@@ -2714,6 +2718,7 @@
         "ryohin-muji-app-store-20261030": "057050459754914142796ed9168e60fc9274f123c7ec99a9280a495558725bcc",
         "saga-nas-20260924": "8294f062197e99320ddc4a0c3fd02cbfb521131872279375fa7f6b5040b3a3f5",
         "sagawa-tracking-20260930": "97be632283d7993b02ea7f6417efa34b73398b7c774ecda70d5802200096f980",
+        "saison-internal-system-20261224": "67671e0e9db8b206c8d9f7cc192fa5d874e12e2e8009ee7fc2f5e597b6a9257d",
         "saison-smart-realestate-member-platform-20261029": "5cd72547f259aa350f753458118c1a75d4a95b0c2f0c384a3b5ef19e902b7889",
         "saitama-shibusawa-mix-20261006": "edc0c30757b9585959f3ebc0a77feceaf09b32a5ed92599571e840cd68d368db",
         "sakura-systems-20260809": "8f9baf1572b86f2bfefa7d75aedd2fa659298187a7623f99661147631718554f",
@@ -2740,7 +2745,7 @@
         "suzukiworld-form-20260729": "6e1a19fbfc402c7b8fc024cc0f2c3c37c25dec6ab619e7eadbe744ccc184a5fe",
         "synnovis-cyber-202406": "67020ec420f09e223a206a2319f1ebf7490a033d7d6feb7fc406d28d985d36b5",
         "takarakuji-account-login-202611": "6cc35d743885ac362053b56a98e2503db5e878cc9d0933a8db0e68d6e9167c08",
-        "teamspirit-development-cloud-20261027": "577759034af9562ab77c401969e5f0a31bdcfe70b2c95f1e1df6bf40646d1553",
+        "teamspirit-development-cloud-20261027": "e1f0e554d6bbf452a6317ef4c73e5b4ea22c90055245b466a5f023b8629763df",
         "teket-ticket-platform-20261108": "13d3c773cc9da1ef7a0bc2ee2ef23dd4d706a28e4abac7a814da7d59c402c837",
         "temairazu-202609": "86b662cdba269ee234cb7e1c7c3bd148eb729927682b8b26cb145890d471565f",
         "thinca-web-20260824": "aacaf2422340a1553ea29abfd02d694c8df53784192faacbbcf37fdb2510bb54",
@@ -4133,6 +4138,28 @@
             "twist-production-systems-20261123"
           ],
           "date": "2026-11-27"
+        },
+        {
+          "signature": "2918d3327984c62beae1b77ea4ab64f45278831f33c9999dcbb9e49fe1c3adcb",
+          "summary": "manaableとミズノの2事案を新規掲載。エプソンのNotion関連公表とオートバックスセブンのKARTE調査結果は、既存の提供元事案に追記。件数・影響の範囲は合算しない。",
+          "ids": [
+            "fireworks-ai-credentials-20261006",
+            "manaable-training-platform-20261125",
+            "mizuno-biz-manager-20261125",
+            "plaid-karte-20261113"
+          ],
+          "date": "2026-12-03"
+        },
+        {
+          "signature": "cd22c6bbbf90d065fa3b42c70e41d2026999803e9251345dbab3097a65ad9875",
+          "summary": "デジタル庁の電子申請等、ジェトロ調査の委託先、クレディセゾンの内部向けシステムの3事案を追加。デジタル庁の約30万人は漏えい可能性、ジェトロの29,122人分と6,358社分は確認済みの別単位、セゾンはログ取得を確認し個人情報は調査中。チームスピリットは総28,824件不変、要配慮個人情報35件から28件に訂正し12月25日最終報告。旧12月3日候補を保持して計280件。",
+          "ids": [
+            "digital-mynaportal-application-20261219",
+            "jetro-survey-vendor-20261220",
+            "saison-internal-system-20261224",
+            "teamspirit-development-cloud-20261027"
+          ],
+          "date": "2026-12-29"
         }
       ],
       "items": [
@@ -6175,9 +6202,39 @@
           ],
           "published": "2026-11-27T04:16:09.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "87cf116a49a5db0f47eb835faeb2de09badd7f39cd1e989cdef1c8a0822f4430",
+          "summary": "manaableとミズノの2事案を新規掲載。エプソンのNotion関連公表とオートバックスセブンのKARTE調査結果は、既存の提供元事案に追記。件数・影響の範囲は合算しない。 デジタル庁の電子申請等、ジェトロ調査の委託先、クレディセゾンの内部向けシステムの3事案を追加。デジタル庁の約30万人は漏えい可能性、ジェトロの29,122人分と6,358社分は確認済みの別単位、セゾンはログ取得を確認し個人情報は調査中。チームスピリットは総28,824件不変、要配慮個人情報35件から28件に訂正し12月25日最終報告。旧12月3日候補を保持して計280件。",
+          "journal": [
+            {
+              "signature": "2918d3327984c62beae1b77ea4ab64f45278831f33c9999dcbb9e49fe1c3adcb",
+              "summary": "manaableとミズノの2事案を新規掲載。エプソンのNotion関連公表とオートバックスセブンのKARTE調査結果は、既存の提供元事案に追記。件数・影響の範囲は合算しない。",
+              "ids": [
+                "fireworks-ai-credentials-20261006",
+                "manaable-training-platform-20261125",
+                "mizuno-biz-manager-20261125",
+                "plaid-karte-20261113"
+              ],
+              "date": "2026-12-03"
+            },
+            {
+              "signature": "cd22c6bbbf90d065fa3b42c70e41d2026999803e9251345dbab3097a65ad9875",
+              "summary": "デジタル庁の電子申請等、ジェトロ調査の委託先、クレディセゾンの内部向けシステムの3事案を追加。デジタル庁の約30万人は漏えい可能性、ジェトロの29,122人分と6,358社分は確認済みの別単位、セゾンはログ取得を確認し個人情報は調査中。チームスピリットは総28,824件不変、要配慮個人情報35件から28件に訂正し12月25日最終報告。旧12月3日候補を保持して計280件。",
+              "ids": [
+                "digital-mynaportal-application-20261219",
+                "jetro-survey-vendor-20261220",
+                "saison-internal-system-20261224",
+                "teamspirit-development-cloud-20261027"
+              ],
+              "date": "2026-12-29"
+            }
+          ],
+          "published": "2026-12-29T00:11:41.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "d3a76aca405e4053bf58f2fabc51f6f023d51e83"
+      "cursor": "c09317514870b3f7b2a804dad59c120ed2dc7f78"
     }
   }
 }
