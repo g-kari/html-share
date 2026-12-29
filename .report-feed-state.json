@@ -20,8 +20,11 @@
         "apache-impala-trusted-jar-path-traversal": "0df867eafedc2543d9f742f4748b2f3e73284ee7cd201f83dee11d33fc931ac2",
         "apache-roller-xmlrpc-deserialization-rce-129448": "2e5ac52d9dc674a48bf0b8fdeba7d66840c8799ef699750a6bcfcd9995dee42a",
         "apple-coregraphics-exploited-file-rce": "d3ef514ed3f433382d8b85be586d4fc476be15018bc5d56448181250c00c65f8",
+        "apple-mobilebackup-145459": "cb819cd799f7afbd869726413261e2765a2ed46d285b97438c235a67af799dfa",
         "apple-webkit-pointer-auth-27834": "b84cb1cf337dc0ad6e2e76e8352110f40c427ed2e7d8403a3b10ba5ab5c91081",
         "apprise-cross-origin-redirect-auth-headers": "7f4cdb0eb7c0ad525fa5ab5337f85a0c8d0397511df854241d84afac3df16e7d",
+        "argo-cd-kustomize-helm-159564": "7c794019b6e067677487e15fc835c50d392b7d792cd71858b7e9d90adfa7d111",
+        "argo-cd-repository-boundary-159562": "866e52e20875bcb4eb4751d4c62e1fb9e3981f7193d518fbc285f43d5f6523d6",
         "argo-cd-ssh-repository-proxy-command-injection": "ea55bb8381d4686243d85771641001ec6395705b951612f8522cd89738013957",
         "arista-cloudvision-sensor-high-privilege-path-traversal": "531c278e385bbb224d376b70ece034a7e9b91d51bcafdd7ef94d30be86523fb9",
         "arista-cloudvision-sso-auth-material-redirect": "d31258374dcf77370548183515587933c4ff051e390411e9e6f4a63b11b56fd8",
@@ -201,6 +204,7 @@
         "ivanti-connect-secure-auth-bypass-104935": "772c66f5e4d812dbf55565679c4347329953a8ea3f15aac4e331a7f48544aa64",
         "ivanti-connect-secure-chained-file-write-lpe": "2b7da420f5c682f07cf477d52626cbc3d54faeb428b32b53c5406422620f3808",
         "jetbrains-exposed-string-sql-function-injection": "4cd317d9bfcf3c62e3d64218fed6412cbfc160d68a061a20f6da3d3b759a970b",
+        "jpki-android-157056": "6b01c602269c02b0592bed0d16097d8461a69e57983e423513fcb9ccb9b8148b",
         "jtl-shop-consent-statistics-stored-xss": "b12dac1cafd212d60bbe8bf5999b9809632afd13e8dc4cea78ff129d59fbeae2",
         "jtl-shop-unauthenticated-plugin-safe-mode-toggle": "da87cbc4c635229ad93918fc31d53db4144504067c1ef49d2a14519a744555b2",
         "juniper-101954": "bbbc8ab0ec6aac7c01d99b178625419b21d73ff8507cd6d47e079801c725ff94",
@@ -257,7 +261,11 @@
         "misp-sachertortephp-download-filename-stored-xss": "93b0a38c345eb61ffb6e64468aac30dd41449271912cdf83a6cd19b07bf91b44",
         "mlflow-multipart-cross-user-artifact-poisoning": "ff129d6d084b9d9c886ac10d44f2f7a283bae321bea8bbc4103757522f93e136",
         "monai-label-datastore-path-traversal-rce-133968": "a90b906d934f779480402f2154bd849c70c0dcc6dc3e6ad3bbacc9c79ca3c72b",
+        "mongodb-mcp-export-159017": "e6f56149998b2c3082a3949b194eda8848a1db9c1122f311ee93c5822c1a99f8",
+        "mongodb-ops-manager-password-reset-155101": "68ad67d445b3c33f583cc631f1f4f642104a468c83764b4e251190a8fb02e619",
         "mooncake-store-unauthenticated-rest-rpc": "171a7f0caab7c88784a8b00541a03d963b7d075e41c0c6123543b8fc95e5628b",
+        "movable-type-december-22-four-cves": "39a204ed9fabc250bb05af7afc6511b68371b1cc8b654e84eac9718cc06981fb",
+        "movable-type-install-wizard-125615-kev": "06032d4f473a04403016970da0a8a162bf09989cb7899574e4a48f35eb7328ab",
         "movabletype-upgrade-code-injection-and-search-sql-injection": "0707d5e19204a611411b0e1fc836fa1dfb4ad923464268a6b9bfa2af4ceb20ef",
         "msquic-openssl-hostname-validation": "3e6a94fcc3783038d3daa07639add691a11df4e54a45635780e247e26a0d2337",
         "n-able-mailassure-ldap-sync-ssrf-134624": "bddcb4990bbf130a6bc7e552e75775622f7734c2d5c67c5e9533921bc6163414",
@@ -270,6 +278,7 @@
         "nginx-october-alias-script-http3-tickets-aio": "d7f43596ca93b872b5bb7a32fa41798ab4b054cfb7042d5932716b27c0df9dd5",
         "nginx-ui-2026-107804-107813": "a007dfd7169272d4804dc362f7ccab05b07265c8b392df17496db4aa4d24faef",
         "nix-lix-october-store-sandbox-installer-boundaries": "35504814accfa97c75f757f51c7779ab536dd9d8d52f06d1e436bb189f353df9",
+        "node-forge-tls-161286-161283": "ecf4aecb958c8196ff37e7495d5bf5fc5c82927e6cc7aa4e33a9657dc1dfe014",
         "nodejs-december-2026-four-high": "d1967b8ff80862b93f126e6ba36ffee36a8966496ff0eb837d9f11c977c2e38f",
         "nodejs-json-parse-143945": "2b9a8c001c04ec73bb5d5a64194adfe67fe9c5b0662a5d41a2ef4e7bf97c1339",
         "nodejs-october-2026-security-release": "b2f13cd8d53bdbd7c9ef7a1ae6869781569d234003f4431dac6ece37e63bfc02",
@@ -336,6 +345,7 @@
         "planka-totp-bruteforce": "336ec8f5f57298328f8541660a026ede451f768e694f63505031c7795805c4d1",
         "pleasanter-ldap-auth-bypass-113438": "04ab85581447fd1e5e7bd4623ea8124da5667622c67c5d2123716f4fed83d6bc",
         "plex-server-october-exploited-chain": "8b5c08fac7ebe2e35c6be3905ca2c91b7e2c63289586a9bb22e05ed87dd0c301",
+        "pnpm-install-workspace-trust-20261222": "558723496f0e4be0025e8c8b52c06779bb9fcd049946cc61e7caf0c83a136295",
         "powercms-jvn47533099-125615": "a65673b98b343a958159fa7f0d3287ddd95da6d0ee31079e629977fb49dd2f33",
         "powerdns-recursor-october-dnssec-dos": "6e9f9420d2fbcf9ea1cde67ef2fc4a683d6618000ae1c11a6a8b6155870a5f58",
         "praisonai-agentmail-webhook-signature-boundary": "b1ad779b94bb2f78e50d7e7ef3a4afee26a71e7af828da3a7bb420580b3e3c82",
@@ -347,6 +357,7 @@
         "pypi-anthropic-sdk-malware": "31ad5fe130d79ee48a2ce9fe0ed03b6e098996af9ad73c877b2d30da00e9d083",
         "python-hostname-verification": "e1c81ab568e146ff1d1a7e8d3a854830612d4f85b86f565a5315f679cf4eca3f",
         "python-ssl-uaf": "6d631b0549159b56eddc431982fd1ebbbc03fb5322d958915246f9aa71ec2eea",
+        "quantum-catdv-server-156441-156442": "c27c652cd98c5eb367fdddb56570720a75c93dacc825f433816925200a1e347c",
         "quasar-ssr-meta-xss-user-agent-dos": "4ec50fde11f17b0a4e3d68dae1104e96d2af467f049f478de2a169b5fa31bcae",
         "react-server-components-formdata-dos": "cf35ff5a5098fc223628b109192b2e891bea254c702632ebc73c3d08e52d89c2",
         "redcap-survey-passthrough-data-import-rce-90817": "afd8fd6b24d0fd08d02658db47791f5ecf951979babaf6066b58bc9a8e3d5b3f",
@@ -356,13 +367,16 @@
         "riot-sixlowpan-and-nanocoap-read-assertion-boundaries": "8c5215e145f9f7822dadc6363bbdbb4a568dca4172fcea77b39cbb5b01718963",
         "rundeck-windows-job-option-command-injection": "1548ad49cb2da99fa37a95e4d5664a5c107db83a613608e39eaae2afded215bc",
         "sagemaker-distribution-project-startup-command-injection": "2f2fbd7c0c30e9cac8c1f5fbb9c048989c1beac62ad70e955609bd49f0e946f7",
+        "samba-memory-disclosure-125632": "6a58a3108c82ee6e92e7cb0bc764b92b60033a5bd40fee7efb7ae259db0dacd3",
         "sap-netweaver-enterprise-portal-jndi-injection-42884": "5478c9aa41dc7e4c0fdc8ebff3feffecda2c3cae6dafa7a922524b7814c58a79",
+        "servicenow-ai-platform-138442": "2bc7334b766c0b1a4f07682187c082d8853cf3088abdbb687bf27f6e19a5f782",
         "sharepoint-exploited-authenticated-code-injection": "474a959d4cb9e863dcec1ee5b6714dd865d2ddc5544d333d7710fb9da0227b6e",
         "siemens-software-center-dll-exploited": "37904306471d22469b308d24f3e716740fafa0c78f2b47c63e1e9bc0c506639d",
         "sipay-pos-opencart-prestashop-signature-validation": "e64e2745ef891107dbf5fd309d2e4e93f31358c3ccf51e2937e3d0ab58c8b022",
         "siteguard-server-statistics-exploited-command-injection": "ca1b0298a5c508271938160886448df8bbbbfedf77efb33da8b19a9787cc14a5",
         "smartermail-volume-script-jwt-demotion-and-mutation-xss": "c939fffdc9ddf5b5f17f57109000bcd5b4fa00cc83788d12eca1793335dcbb24",
         "smarty-inheritance-cache-rce": "a6cf35adbfcaeda249d4d096c8237b9dee785fa20c3ab23b841fc4adf2130de4",
+        "smb-signing-samba-windows-126983": "a9662320c281f6b069683832a222787ce8fcb9c8995c5f57f1a0cedd5149c9d8",
         "sonicos-saml-sslvpn-auth-enforcement-19868": "cd2b6cdb15b168f628d35f5cce376eaa1f5aced1c030db5d35a7f852f4fac6c7",
         "sonicwall-sma1000-october-boundaries": "fe157a4e6b4cffadc3ce0b221d7cf762bc4513635a7c2e67e3b99381eef992be",
         "spip-october-core-crayons-simplog": "df57a5e9024df782c4173b2f38670524a2b782d4503e18cd10bab209bcdd70d6",
@@ -381,6 +395,7 @@
         "typo3-form-framework-upload-disclosure-125160": "d2a6d663279c6a76fbb67e1253e2d0c0ca536b8f5056c78d83870cc402f8a2f6",
         "unbound-doq-multithread-uaf-97206": "619ce3806df6bfd1a66f97d60f5871b292dbf90bb65c94500990e77c2ed6be7a",
         "unifi-protect-ai-key-command-and-access-boundaries": "4074a31aed6d1212fbedd07fc73f7507f08d7fdd2221aa2743267e451c24bcae",
+        "unity-editor-openjdk-114938": "d7f02db806f26f1b54aa3e5bc96fa4aa62d2cf809e5dbaa47619d14eccab4251",
         "unitytls-emudhra-ca-trust": "08fb4d7e7e0a80560e547526e8d7878415017c7a9a3da4ad5b128fbe473afb88",
         "unrealircd-labeled-response-privilege-escalation-114713": "f2d5774b12c61410eb184902eb888258906d9164a712040a0f18f5e057a76836",
         "uptime-kuma-public-ping-badge-resource-dos": "5f271286bda5e8194576686034cedf77818a6a6040414a4603e0ce87d75192d1",
@@ -406,6 +421,7 @@
         "x64dbg-mcp-unauthenticated-debugger-and-preauth-dos": "987775ce90da146831ba6b66cfbdb49fe5e1a57d5d954358f7c26f8b13e8d643",
         "yamaha-nwr100-os-command-config-disclosure": "ecd142065cdf1140d03148615c213dbc86f54690f8bf8b0009ebdfa776ee24f3",
         "zammad-exploited-chain": "c06f7dfb1a18efcd827f3701847396b27773d8cb395fada4c90c78178ed1e6ab",
+        "zeep-ws-security-async-20261228": "8b36207d0777883c5dd4a43eacaa3ae2557ef78d6c35961557e8432baf7dafa1",
         "zephyr-bluetooth-mesh-solicitation-stack-overflow": "8a2f09f4543eb7131ac4d61acdfe4dba73e3ff0d3c6b1db8a858770fad5fd630",
         "zephyr-userspace-dynamic-kernel-object-size-overflow": "025ca09525f7683fbd36bd0a8f9c787c9c01b54f05ec62e5c43f97fd52be3694",
         "zimbra-exploited-snmp-smtp-command-injection": "7fd79bf9f4708c6e550cc041c903670a77e25c482cd42174c3077729b31ab5b4",
@@ -1181,6 +1197,43 @@
             "chrome-fileapi-155242"
           ],
           "date": "2026-12-21"
+        },
+        {
+          "signature": "973aea9cf66f3be9aea3a343cf11817b0d9142d845d66a54dad12ce7d6efe971",
+          "summary": "CatDV Server、ServiceNow、Movable Type、Appleの実悪用・KEV続報とSMBの署名に関する公式勧告を追加。Movable Typeの旧CVEと12月22日の別件、SambaとWindowsの修正を区別。 Unity EditorのAndroid開発用JDKと配布済みゲームの違いも補完。",
+          "ids": [
+            "apple-mobilebackup-145459",
+            "movable-type-december-22-four-cves",
+            "movable-type-install-wizard-125615-kev",
+            "quantum-catdv-server-156441-156442",
+            "servicenow-ai-platform-138442",
+            "smb-signing-samba-windows-126983",
+            "unity-editor-openjdk-114938"
+          ],
+          "date": "2026-12-25"
+        },
+        {
+          "signature": "9f45c990b236b85bf88225b71ce1adcace3e6f6d8f7616ba8d2493090059813b",
+          "summary": "Samba、MongoDB Ops ManagerとMCP Server、Argo CD 2件、AndroidのJPKI利用者ソフトを6項目・6 CVE収録補完。元公表とCVE登録日、Ops Managerの版表差、修正提供と配布状況、PoCと実悪用を区別。",
+          "ids": [
+            "argo-cd-kustomize-helm-159564",
+            "argo-cd-repository-boundary-159562",
+            "jpki-android-157056",
+            "mongodb-mcp-export-159017",
+            "mongodb-ops-manager-password-reset-155101",
+            "samba-memory-disclosure-125632"
+          ],
+          "date": "2026-12-26"
+        },
+        {
+          "signature": "c46590c3c275c833fba59c20866135edcb71f8b09227458eb794f552a715fd20",
+          "summary": "未公開だった12月25日・26日の13項目を収録し、pnpm・node-forge・Python Zeepの6件の公式通知を3項目として追加。pnpmの版表と本文の差・修正版の提供時期、ForgeのCVSSの版、Zeepの影響条件を区別。新たに収録する3 CVEを含む計423項目・674 CVE。",
+          "ids": [
+            "node-forge-tls-161286-161283",
+            "pnpm-install-workspace-trust-20261222",
+            "zeep-ws-security-async-20261228"
+          ],
+          "date": "2026-12-29"
         }
       ],
       "items": [
@@ -2497,9 +2550,54 @@
           ],
           "published": "2026-12-21T01:08:32.000Z",
           "precision": "second"
+        },
+        {
+          "fingerprint": "7ee6f6deb348600109f38c82e58fa8cca69ee3c0593c0f6eca3fd0b35a1b7b76",
+          "summary": "CatDV Server、ServiceNow、Movable Type、Appleの実悪用・KEV続報とSMBの署名に関する公式勧告を追加。Movable Typeの旧CVEと12月22日の別件、SambaとWindowsの修正を区別。 Unity EditorのAndroid開発用JDKと配布済みゲームの違いも補完。 Samba、MongoDB Ops ManagerとMCP Server、Argo CD 2件、AndroidのJPKI利用者ソフトを6項目・6 CVE収録補完。元公表とCVE登録日、Ops Managerの版表差、修正提供と配布状況、PoCと実悪用を区別。 未公開だった12月25日・26日の13項目を収録し、pnpm・node-forge・Python Zeepの6件の公式通知を3項目として追加。pnpmの版表と本文の差・修正版の提供時期、ForgeのCVSSの版、Zeepの影響条件を区別。新たに収録する3 CVEを含む計423項目・674 CVE。",
+          "journal": [
+            {
+              "signature": "973aea9cf66f3be9aea3a343cf11817b0d9142d845d66a54dad12ce7d6efe971",
+              "summary": "CatDV Server、ServiceNow、Movable Type、Appleの実悪用・KEV続報とSMBの署名に関する公式勧告を追加。Movable Typeの旧CVEと12月22日の別件、SambaとWindowsの修正を区別。 Unity EditorのAndroid開発用JDKと配布済みゲームの違いも補完。",
+              "ids": [
+                "apple-mobilebackup-145459",
+                "movable-type-december-22-four-cves",
+                "movable-type-install-wizard-125615-kev",
+                "quantum-catdv-server-156441-156442",
+                "servicenow-ai-platform-138442",
+                "smb-signing-samba-windows-126983",
+                "unity-editor-openjdk-114938"
+              ],
+              "date": "2026-12-25"
+            },
+            {
+              "signature": "9f45c990b236b85bf88225b71ce1adcace3e6f6d8f7616ba8d2493090059813b",
+              "summary": "Samba、MongoDB Ops ManagerとMCP Server、Argo CD 2件、AndroidのJPKI利用者ソフトを6項目・6 CVE収録補完。元公表とCVE登録日、Ops Managerの版表差、修正提供と配布状況、PoCと実悪用を区別。",
+              "ids": [
+                "argo-cd-kustomize-helm-159564",
+                "argo-cd-repository-boundary-159562",
+                "jpki-android-157056",
+                "mongodb-mcp-export-159017",
+                "mongodb-ops-manager-password-reset-155101",
+                "samba-memory-disclosure-125632"
+              ],
+              "date": "2026-12-26"
+            },
+            {
+              "signature": "c46590c3c275c833fba59c20866135edcb71f8b09227458eb794f552a715fd20",
+              "summary": "未公開だった12月25日・26日の13項目を収録し、pnpm・node-forge・Python Zeepの6件の公式通知を3項目として追加。pnpmの版表と本文の差・修正版の提供時期、ForgeのCVSSの版、Zeepの影響条件を区別。新たに収録する3 CVEを含む計423項目・674 CVE。",
+              "ids": [
+                "node-forge-tls-161286-161283",
+                "pnpm-install-workspace-trust-20261222",
+                "zeep-ws-security-async-20261228"
+              ],
+              "date": "2026-12-29"
+            }
+          ],
+          "published": "2026-12-29T00:58:39.000Z",
+          "precision": "second"
         }
       ],
-      "cursor": "f59aba4925d117174aad376fe680a5dbd6e58995"
+      "cursor": "a3fad726a1ca8d28b6fcba01db7908ea21216fdf"
     },
     "security-incidents": {
       "records": {

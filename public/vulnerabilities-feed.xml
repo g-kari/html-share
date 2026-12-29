@@ -12,14 +12,24 @@
     </image>
     <atom:link href="https://share.0g0.xyz/vulnerabilities-feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Mon, 21 Dec 2026 01:08:32 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:58:39 GMT</lastBuildDate>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
       <link>https://share.0g0.xyz/vulnerabilities</link>
       <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新：Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加。デスクトップ Stable、Extended Stable、Android、ChromeOS で異なる修正版と確認先を整理。</description>
-      <pubDate>Mon, 21 Dec 2026 01:08:32 GMT</pubDate>
-      <dcterms:modified>2026-12-21T01:08:32.000Z</dcterms:modified>
+      <description>最新の更新：CatDV Server、ServiceNow、Movable Type、Appleの実悪用・KEV続報とSMBの署名に関する公式勧告を追加。Movable Typeの旧CVEと12月22日の別件、SambaとWindowsの修正を区別。 Unity EditorのAndroid開発用JDKと配布済みゲームの違いも補完。 Samba、MongoDB Ops ManagerとMCP Server、Argo CD 2件、AndroidのJPKI利用者ソフトを6項目・6 CVE収録補完。元公表とCVE登録日、Ops Managerの版表差、修正提供と配布状況、PoCと実悪用を区別。 未公開だった12月25日・26日の13項目を収録し、pnpm・node-forge・Python Zeepの6件の公式通知を3項目として追加。pnpmの版表と本文の差・修正版の提供時期、ForgeのCVSSの版、Zeepの影響条件を区別。新たに収録する3 CVEを含む計423項目・674 CVE。</description>
+      <pubDate>Tue, 29 Dec 2026 00:58:39 GMT</pubDate>
+      <dcterms:modified>2026-12-29T00:58:39.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
+    <item>
+      <title>CatDV Server、ServiceNow、Movable Type、Appleの実悪用・KEV続報とSMBの署名に関する公式勧告を追加</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="false">https://share.0g0.xyz/vulnerabilities-feed.xml#7ee6f6deb348600109f38c82e58fa8cca69ee3c0593c0f6eca3fd0b35a1b7b76</guid>
+      <description>CatDV Server、ServiceNow、Movable Type、Appleの実悪用・KEV続報とSMBの署名に関する公式勧告を追加。Movable Typeの旧CVEと12月22日の別件、SambaとWindowsの修正を区別。 Unity EditorのAndroid開発用JDKと配布済みゲームの違いも補完。 Samba、MongoDB Ops ManagerとMCP Server、Argo CD 2件、AndroidのJPKI利用者ソフトを6項目・6 CVE収録補完。元公表とCVE登録日、Ops Managerの版表差、修正提供と配布状況、PoCと実悪用を区別。 未公開だった12月25日・26日の13項目を収録し、pnpm・node-forge・Python Zeepの6件の公式通知を3項目として追加。pnpmの版表と本文の差・修正版の提供時期、ForgeのCVSSの版、Zeepの影響条件を区別。新たに収録する3 CVEを含む計423項目・674 CVE。</description>
+      <pubDate>Tue, 29 Dec 2026 00:58:39 GMT</pubDate>
+      <dcterms:created>2026-12-29T00:58:39.000Z</dcterms:created>
       <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
       <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>
