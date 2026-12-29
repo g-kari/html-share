@@ -13,8 +13,8 @@ test('November 17 change summary identifies each unique added and updated record
  assert.equal(new Set(change.incident_ids).size,change.incident_ids.length);
  assert.deepEqual(new Set(change.incident_ids),new Set([...change.added_ids,...change.updated_ids]));
  assert.equal(change.added_ids.filter(id=>change.updated_ids.includes(id)).length,0);
- for(const id of change.incident_ids){const r=byId.get(id);assert.ok(r);assert.equal(r.last_content_change,(id==='openlogi-shipping-20261108'||id==='fireworks-ai-credentials-20261006')?'2026-11-27':'2026-11-17');assert.ok(r.sources.every(s=>s.type==='official'));}
- assert.equal(register.changes.length,125);
+ for(const id of change.incident_ids){const r=byId.get(id);assert.ok(r);const last=register.changes.filter(c=>c.incident_ids?.includes(id)).at(-1);assert.equal(r.last_content_change,last.date,`${id} latest tracked change`);assert.ok(r.sources.every(s=>s.type==='official'));}
+ assert.equal(register.changes.filter(c=>c.date<='2026-11-27').length,125,'historical changes preserved');
 });
 test('rendered derived totals agree with the register, including overlapping causes',()=>{
  const multiple=register.incidents.filter(i=>i.cause_types.length>1).length;
