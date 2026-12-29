@@ -28,15 +28,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f0f0f;
-    --paper: #141414;
+    --bg: #1e1e20;
+    --paper: #252528;
     --ink: #f2f2f2;
     --muted: #a3a3a3;
     --accent: var(--accent-dark);
-    --line: #2c2c2c;
-    --panel: #1a1a1a;
-    --code-bg: #222222;
-    --pre-bg: #050505;
+    --line: #3f3f46;
+    --panel: #27272b;
+    --code-bg: #2d2d32;
+    --pre-bg: #26262a;
   }
 }
 
@@ -221,6 +221,9 @@ footer a:hover { color: var(--accent); }
 .hs-backtop:hover { border-color: var(--accent); color: var(--accent); }
 
 @media (max-width: 560px) {
+  /* Wide inline diagrams keep their drawn size: scroll inside the
+     figure instead of overflowing the page or shrinking the text. */
+  figure { overflow-x: auto; }
   body { font-size: 16px; }
   h1 { font-size: 1.55rem; }
   .wrap { padding: 20px 16px 72px; }

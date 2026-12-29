@@ -59,7 +59,7 @@ table.aws-table td.svc{white-space:nowrap}
 </nav>
 
 <h2 id="about">概要</h2>
-<p>Amazon Inspectorは、ワークロードを自動で発見し、ソフトウェアの脆弱性と意図しないネットワーク露出を継続的にスキャンする脆弱性管理サービスです。対象はEC2インスタンス、ECRのコンテナイメージ、Lambda関数などで、検出結果（finding）には、その環境に合わせてNVDのCVSS基本値を調整したInspectorスコアが付きます。</p>
+<p>Amazon Inspectorは、ワークロードを自動で発見し、ソフトウェアの脆弱性と意図しないネットワーク露出を継続的にスキャンする脆弱性管理サービスです。対象はEC2インスタンス、ECRのコンテナイメージ、Lambda関数などで、検出結果（finding）には、その環境に合わせてNVDの<a class="gloss" href="/glossary#term-cvss" title="脆弱性の深刻さを0から10の数値で表す共通の物差し。攻撃のしやすさと影響の大きさから計算され、版（v3.1やv4.0）と付けた組織をあわせて読みます。">CVSS</a>基本値を調整したInspectorスコアが付きます。</p>
 <p>2026年11月のInspector関連の発表は4件です。スキャン対象にAMIが加わり（11月2日）、検出結果の優先付けに<a class="gloss" href="/glossary#term-runtime" title="プログラムを実行する土台となるソフトウェアや実行環境のこと。">ランタイム</a>到達性が入り（11月23日）、コード側のCode SecurityがGitHub Enterprise Serverとプライベート接続に対応し（11月19日）、管理面ではSecurity Hubの監視対象がGoogle Cloud Platformへ広がりました（11月17日）。分野別のまとめでは、AMIスキャンと到達性分析は<a href="/aws-compute-storage-november-2026">コンピュート・ストレージ記事</a>、残りの2件は<a href="/aws-security-november-2026">セキュリティ記事</a>に分かれて載っていたため、この記事に4件を集約し、公式ドキュメントで補って詳しくします。</p>
 <figure class="fig"><img src="/assets/aws-inspector-overview-v1.png" width="1600" height="900" loading="lazy" alt="Amazon Inspectorのスキャン対象。EC2インスタンス、ECRコンテナイメージ、Lambda関数、コードリポジトリに、11月2日からAMIが加わった"><figcaption>図：Inspectorのスキャン対象と11月の拡張。対象の追加、優先付け、管理面の3方向に広がりました。</figcaption></figure>
 
@@ -67,7 +67,7 @@ table.aws-table td.svc{white-space:nowrap}
 <p><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-amis-scanned-through-inspector/">公式発表</a>。Inspectorの脆弱性スキャンがEC2のAMI（マシンイメージ）へ広がりました。インスタンスを起動しなくても、追加のソフトウェアを入れなくても、AMIの段階でソフトウェアの脆弱性を見つけられます。脆弱なイメージからインスタンスを大量に起動する前に、元側で直すための仕組みです。</p>
 <p>仕組みはイメージを裏付けるEBSスナップショットを読む形です。Inspectorは対象イメージのすべてのEBSスナップショットからソフトウェアインベントリを集め、50以上のデータフィードから得た脆弱性データと照合します。検出結果はPackage Vulnerability型で、リソース種別は <code>MACHINE_IMAGE</code> になります。</p>
 <p>使い方には2つの方式があります。</p>
-<p><strong>継続スキャン（既定）</strong>：アカウント単位、または組織全体でAMIスキャンを有効化します。Security Hubの利用者は、アドオンとして組織全体へ有効化でき、検出結果はSecurity Hubにも届きます。有効化すると、対象のイメージを作成・コピー・登録・有効化するたびにスキャンし、そのイメージに関係する新しいCVEがInspectorのデータベースに加わると再スキャンします。範囲はタグで制御でき、除外するイメージにタグを付ける除外モードが既定で、対象にするイメージだけにタグを付ける対象指定モード（inclusion mode）も選べます。</p>
+<p><strong>継続スキャン（既定）</strong>：アカウント単位、または組織全体でAMIスキャンを有効化します。Security Hubの利用者は、アドオンとして組織全体へ有効化でき、検出結果はSecurity Hubにも届きます。有効化すると、対象のイメージを作成・コピー・登録・有効化するたびにスキャンし、そのイメージに関係する新しい<a class="gloss" href="/glossary#term-cve" title="公開された脆弱性の情報を区別する識別番号。製品の影響や対処は番号そのものではなく、対応する注意情報で確認します。">CVE</a>がInspectorのデータベースに加わると再スキャンします。範囲はタグで制御でき、除外するイメージにタグを付ける除外モードが既定で、対象にするイメージだけにタグを付ける対象指定モード（inclusion mode）も選べます。</p>
 <p><strong>オンデマンドスキャン</strong>：EC2コンソールから特定のAMIを指定する単発のスキャンです。Inspectorを有効化していなくても実行でき、同時に進められるのは20件までです。結果の受け取りはEventBridgeだけで、InspectorのコンソールやListFindings APIには出ません。要約と詳細はEC2コンソールのAMIのSecurityタブで見ます。APIでは、要約が <code>describe-images</code> の <code>ScanResults</code>、詳細が <code>get-image-findings</code> で返ります。AMIを共有するとスキャン結果も共有先で見られ、AMIをコピーすると要約と上位50件の検出結果がコピー先へ引き継がれます。</p>
 <p>スキャンの対象になるのは、自アカウントが所有するイメージだけです。条件は、裏付けのEBSスナップショットも自アカウントが所有すること、EBS backedで状態が <code>available</code> であること、対応OSであること、単一のOSで構成されること、スナップショットのファイルシステムがext3／ext4／ntfs／xfsのいずれかであることです。LVMを使ったイメージはスキャンできず、状態は <code>UNSUPPORTED_OS</code> になります。共有イメージや公開イメージを調べたい場合は、先に自アカウントへコピーします。</p>
 <p>スキャン結果は起動の制御にも使えます。Allowed AMIsの設定にスキャン結果の条件（<code>ScanResultCondition</code>）を入れると、セキュリティ基準を満たすAMIだけをアカウントで使えるようにでき、この設定は宣言型ポリシー（Declarative Policies）で組織全体へ強制できます。AMIを作る側では、EC2 Image Builderのパイプラインにスキャンを組み込み、基準を満たさないAMIの配布を止めることもできます。</p>

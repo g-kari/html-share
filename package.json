@@ -12,16 +12,16 @@
     "build:deploy": "node scripts/prepare-deploy-history.mjs && npm run build"
   },
   "dependencies": {
-    "@animate-ui/react": "2.4.6",
+    "@animate-ui/react": "2.5.2",
     "entities": "9.0.0",
     "esbuild": "0.28.2",
     "motion": "14.14.0",
-    "radix-ui": "1.8.1",
+    "radix-ui": "1.10.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "terser": "5.51.4"
   },
   "devDependencies": {
-    "jsdom": "31.0.1"
+    "jsdom": "31.3.0"
   }
 }

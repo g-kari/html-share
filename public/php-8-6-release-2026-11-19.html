@@ -99,7 +99,7 @@ table.php86 :is(td,th){padding:.45rem .6rem;border-bottom:1px solid #808080;text
 <li>ストリームのエラー処理：ストリーム操作の失敗を警告ではなく <code>StreamException</code> として投げる設定ができ、失敗の内容は <code>stream_last_errors()</code> でも取得できます。</li>
 <li>リフレクションの追加：引数ごとのドキュメントコメントを読む <code>ReflectionParameter::getDocComment()</code> と、プロパティの読み書き可否を返す <code>ReflectionProperty::isReadable()</code>、<code>isWritable()</code>。</li>
 <li>URI の組み立て：<code>Uri\Rfc3986\UriBuilder</code> と <code>Uri\WhatWg\UrlBuilder</code>。</li>
-<li>Sodium 拡張に、耐量子計算機の鍵カプセル化（X-Wing、ML-KEM-768）などが追加されました。</li>
+<li>Sodium 拡張に、耐<a class="gloss" href="/glossary#term-quantum-computer" title="量子力学の性質を使って計算するコンピュータ。十分に大規模なものが実現すると、RSA暗号など現在の公開鍵暗号を短い時間で解読できる恐れがある。">量子計算機</a>の鍵カプセル化（X-Wing、<a class="gloss" href="/glossary#term-ml-kem" title="NISTの耐量子計算機暗号標準の1つで、鍵カプセル化（鍵交換）の仕組み。連邦情報処理標準FIPS 203として公開され、格子暗号に基づく。">ML-KEM</a>-768）などが追加されました。</li>
 </ul>
 
 <h2 id="session">セッション既定値の厳格化</h2>

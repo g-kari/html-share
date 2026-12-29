@@ -7,24 +7,460 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Wed, 02 Dec 2026 23:02:41 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 23:27:47 GMT</lastBuildDate>
     <item>
-      <title>重要技術アップデート｜AI・開発ツール・MCP</title>
-      <link>https://share.0g0.xyz/technology-updates</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/technology-updates</guid>
-      <description>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</description>
-      <pubDate>Wed, 02 Dec 2026 23:02:41 GMT</pubDate>
-      <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
-      <dcterms:modified>2026-12-02T23:02:41.000Z</dcterms:modified>
+      <title>年末年始のサービス計画停止まとめ（2026–2027）</title>
+      <link>https://share.0g0.xyz/year-end-maintenance-2026</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/year-end-maintenance-2026</guid>
+      <description>セキュリティ対策で年末年始に利用できなくなるサービスの公式告知を整理。停止範囲、期間、利用者が事前に確認することをまとめます。</description>
+      <pubDate>Mon, 28 Dec 2026 23:27:47 GMT</pubDate>
+      <dcterms:created>2026-12-27T06:40:46.000Z</dcterms:created>
+      <dcterms:modified>2026-12-28T23:27:47.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>緊急メンテナンス続報まとめ：継続中・一部復旧・復旧済み</title>
+      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
+      <description>最新の更新（2026年12月28日 18:27）：ショップサーブ／Eストアーへ第一報を続報追加（BASEが2026-12-28 15:30に適時開示（第一報）を出し、Eストアーも同日付で保有情報が外部に流出した可能性を初めて公式に示した。停止はショップサーブを含む6サービスで、他5サービスは2026-12-23 18:55から順次停止、ショップサーブは2026-12-24 16:00から停止継続。再開時期は未定、影響範囲は未確定。個人情報保護委員会・関東総合通信局への報告と警察への連絡を実施、受注データのダウンロード期限は2027-01-15 18:00）の計1件（更新1件）。継続中107件・一部復旧37件・復旧済み59件はいずれも不変。 前回（2026年12月28日 15:27）：イオンネットスーパーへ不正アクセス確認の公表を続報追加（イオンリテールが2026-12-28付で第三者による不正アクセスを確認したと発表。2026-12-26朝に検知し安全性確認のため停止継続、関東・中部・近畿・中国四国で注文・変更・キャンセル不可、影響範囲は調査中、カード情報は保持せず対象外）、デレステへサービス再開を続報追加（公式Xが2026-12-28 12:04に同日12:00の再開を発表。補てんは13:00ごろから順次配布、神撃のバハムートは未定のためCygames案件全体は継続中）、らく通へ第六報を続報追加（2026-12-28 10:00時点でも停止継続、段階的な再開に向け準備中、再開日時は未提示）、Blackboard LMSへ原因判明を続報追加（公式レターで不正アクセスの経路はSSOの設定上の問題で影響は限られた顧客環境に限られると公表。SAML署名の要件も提示）、ベネッセへミライシード再停止を続報追加（2026-12-25に通常どおりと案内された後、2026-12-26 12:00ごろに再び停止したことが2026-12-28付お知らせで判明）の計5件（更新5件）。継続中107件・一部復旧37件・復旧済み59件はいずれも不変。 前々回（2026年12月28日 12:27）：らく通の停止を新規追加（鉄道情報システムの旅館・ホテル向けサイトコントローラ「らく通」が一部サーバーへの不正アクセスで2026-12-26から緊急メンテナンス、サービス利用不可が継続。2026-12-27 18:00の第五報でも利用できない状況で、流出の有無は未公表、順次再開に向け準備中。前回までのチェックで未記録だったため今回記録）、Springer Natureの停止を新規追加（2026-12-24にサイバーセキュリティ事案の証拠を発見し複数システムを予防的に停止。Natureや投稿システムSnapp等が利用不可で、2026-12-27の公式発表では来週から段階的に復旧する見通し、研究記録への影響を示す証拠はないとされた。前回までのチェックで未記録だったため今回記録）、Blackboard LMSへ復旧作業開始を続報追加（2026-12-28 09:00の公式続報で大半の顧客向けに復旧作業を開始。検証環境から本番環境の順に復旧し、全サービスを24〜36時間で利用可能にする見込み。一部顧客は設定変更が必要）の計3件（新規2件・更新1件）。継続中105→107件・一部復旧37件は不変・復旧済み59件は不変。</description>
+      <pubDate>Mon, 28 Dec 2026 09:29:35 GMT</pubDate>
+      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
+      <dcterms:modified>2026-12-28T09:29:35.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
     <item>
       <title>用語集：HTML Shareの記事に出てくる専門用語</title>
       <link>https://share.0g0.xyz/glossary</link>
       <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
       <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Wed, 02 Dec 2026 20:14:09 GMT</pubDate>
+      <pubDate>Sun, 27 Dec 2026 03:15:22 GMT</pubDate>
       <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-02T20:14:09.000Z</dcterms:modified>
+      <dcterms:modified>2026-12-27T03:15:22.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第20号（2026年12月27日）：Docker Engine レジストリ接続の証明書検証回避（CVE-2026-92543、CVSS 7.6、修正 29.8.2）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-27</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-27</guid>
+      <description>Docker Engine がレジストリのホスト名を insecure と誤判定し証明書検証が外れる CVE-2026-92543（CNA の CVSS 7.6、対象は 29.8.2 より前、修正は 29.8.2、Moby は v2.0.0-beta.25）を、対象版・修正版・成立条件と回避策の限界つきで整理した第20号。2026年12月26日の PoC 記録で再浮上した既報分。</description>
+      <pubDate>Sun, 27 Dec 2026 00:51:20 GMT</pubDate>
+      <dcterms:created>2026-12-27T00:51:20.000Z</dcterms:created>
+      <dcterms:modified>2026-12-27T00:51:20.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第19号（2026年12月26日）：OpenSSL CMS AuthEnvelopedData の入力検証不足（CVE-2026-34182、CVSS 9.1、修正 4.0.1／3.6.3／3.5.7／3.4.6／3.0.21）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-26</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-26</guid>
+      <description>OpenSSL の CMS AuthEnvelopedData 処理で暗号とタグ長の入力検証が不足する CVE-2026-34182（CISA-ADP の CVSS 9.1、OpenSSL の評価は Moderate、対象は 4.0／3.6／3.5／3.4／3.0、修正は 4.0.1／3.6.3／3.5.7／3.4.6／3.0.21）を、対象版・修正版・成立条件つきで整理した第19号。2026年12月25日の PoC 記録で再浮上した既報分。</description>
+      <pubDate>Sat, 26 Dec 2026 00:54:14 GMT</pubDate>
+      <dcterms:created>2026-12-26T00:54:14.000Z</dcterms:created>
+      <dcterms:modified>2026-12-26T00:54:14.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第18号（2026年12月25日）：Node.js 24.x の HashDoS（CVE-2025-27209、CVSS 7.5、修正 24.4.1）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-25</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-25</guid>
+      <description>Node.js v24.0.0 で V8 の文字列ハッシュ計算が rapidhash に変わり再導入された HashDoS、CVE-2025-27209（CVSS 7.5、対象は 24.0.0以上 24.4.1より前のみ、修正 24.4.1 は2025年7月15日リリース済み）を、対象版・修正版・成立条件つきで整理した第18号。2026年12月24日の PoC 記録で再浮上した既報分。</description>
+      <pubDate>Fri, 25 Dec 2026 00:51:22 GMT</pubDate>
+      <dcterms:created>2026-12-25T00:51:22.000Z</dcterms:created>
+      <dcterms:modified>2026-12-25T00:51:22.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>MiniMax-H3を自分のPCで動かす：ncnn Vulkan版の条件と、残る壁</title>
+      <link>https://share.0g0.xyz/minimax-h3-ncnn-vulkan</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/minimax-h3-ncnn-vulkan</guid>
+      <description>動画とステレオ音声を同時に生成するMiniMax-H3を、ncnnとVulkanで自分のPCで動かす実装h3-ncnn-vulkanを解説します。READMEの実測値から、必要なVRAM、約128GBのモデル容量、1本あたりの生成時間を整理し、試せるPCの条件を判断できるようにします。</description>
+      <pubDate>Thu, 24 Dec 2026 06:53:00 GMT</pubDate>
+      <dcterms:created>2026-12-24T06:53:00.000Z</dcterms:created>
+      <dcterms:modified>2026-12-24T06:53:00.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第17号（2026年12月23日）：OpenSSL の RFC 3779 検証でのサービス拒否（CVSS 7.5、修正版は2027年1月26日リリース予定）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-23</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-23</guid>
+      <description>検証コールバックがすべての検証エラーを受理するアプリで、不正な RFC 3779 IPAddrBlocks拡張つき証明書チェーンの検証に最大で約1分の CPU 時間を使う OpenSSL CVE-2026-120664（CVSS 7.5、OpenSSL 評価 Low、修正 4.1.2／4.0.5／3.5.11／3.0.25／1.1.1zl／1.0.2zu、リリースは2027年1月26日予定）を、対象版・修正版・成立条件つきで整理した第17号。</description>
+      <pubDate>Thu, 24 Dec 2026 04:42:32 GMT</pubDate>
+      <dcterms:created>2026-12-23T00:53:58.000Z</dcterms:created>
+      <dcterms:modified>2026-12-24T04:42:32.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Kata Containersの仕組みとAI基盤が採用する理由</title>
+      <link>https://share.0g0.xyz/kata-containers-guide</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/kata-containers-guide</guid>
+      <description>Kata Containersは、コンテナを軽量VMの中で動かし、ホストのカーネルからハードウェア仮想化で隔離するランタイムです。runCやgVisorとの違い、AIプラットフォームが信頼できないコードの実行に採用する理由と、公式資料で確認できた採用事例を整理します。</description>
+      <pubDate>Thu, 24 Dec 2026 04:25:06 GMT</pubDate>
+      <dcterms:created>2026-12-24T04:25:06.000Z</dcterms:created>
+      <dcterms:modified>2026-12-24T04:25:06.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>脆弱性レポート | 実悪用・修正版・対処</title>
+      <link>https://share.0g0.xyz/vulnerabilities</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
+      <description>最新の更新（2026年12月21日）：Chrome の FileAPI の重大な不具合（CVE-2026-155242）を追加。デスクトップ Stable、Extended Stable、Android、ChromeOS で異なる修正版と確認先を整理。 前回（2026年12月18日）：Node.jsのCVE-2026-143945を追加。26系の修正版26.15.1、対象外の22系・24系、開発版の修正境界、修正提供日と公表日の違いを整理。 前々回（2026年12月17日）：Cisco ASA／FTDのVPNに関する実悪用確認（CVE-2026-131524）を追加。構成の違いと、同日公表の別のSSL VPN 4件まで対処する場合の修正版の違いを整理。</description>
+      <pubDate>Mon, 21 Dec 2026 01:08:32 GMT</pubDate>
+      <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
+      <dcterms:modified>2026-12-21T01:08:32.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
+    </item>
+    <item>
+      <title>CVE監視 第16号（2026年12月19日）：Next.js の i18n 認可回避（CVSS 7.5）と containerd の並列フェッチでのデーモン停止（7.5）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-19</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-19</guid>
+      <description>Next.js の Pages Router と i18n とミドルウェア認可がそろう構成で保護ページの SSR 用 JSON を取得できる CVE-2026-44573（CVSS 7.5、修正 15.5.16／16.2.5）と、並列レイヤーフェッチを有効にした containerd が信頼できないレジストリの応答で停止する CVE-2026-154490（CVSS 7.5、修正 2.2.10／2.3.7／2.4.2）を、対象版・修正版・成立条件つきで整理した第16号。</description>
+      <pubDate>Sat, 19 Dec 2026 00:54:27 GMT</pubDate>
+      <dcterms:created>2026-12-19T00:51:42.000Z</dcterms:created>
+      <dcterms:modified>2026-12-19T00:54:27.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>LLM自動ペンテストの勝敗は攻撃面で逆転する。20フレームワーク横断評価と7つのFindingsを読む | HTML Share</title>
+      <link>https://share.0g0.xyz/llm-autopt-benchmark</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/llm-autopt-benchmark</guid>
+      <description>LLMベース自動ペンテスト（AutoPT）の20フレームワークと4ベースラインを、Web・多段ホスト・AD・クラウドの4攻撃面で統一評価した論文（arXiv:2612.28153）を整理する。勝敗を分けた状態の引き継ぎと、5,500件超のログ監査から抽出された7つのFindingsが中心。</description>
+      <pubDate>Fri, 18 Dec 2026 10:44:20 GMT</pubDate>
+      <dcterms:created>2026-12-18T10:44:20.000Z</dcterms:created>
+      <dcterms:modified>2026-12-18T10:44:20.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第15号（2026年12月18日）：PHP の SQL インジェクション（CVSS 9.3）など新規8件、Node.js 26系の JSON.parse（9.8）、WordPress の再浮上4件</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-18</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-18</guid>
+      <description>2026年12月17日に公表された PHP の新規8件（最大は mysqlnd の gb18030 エスケープ回避による SQL インジェクション CVE-2026-151070、CVSS 9.3。修正は 8.2.37／8.3.38／8.4.29／8.5.14／8.6.1）と、Node.js 26系の JSON.parse のメモリ破壊（CVE-2026-143945、9.8、修正 26.15.1）、PoC 公開で再浮上した WordPress の4件を、対象版・修正版・成立条件つきで整理した第15号。</description>
+      <pubDate>Fri, 18 Dec 2026 00:56:04 GMT</pubDate>
+      <dcterms:created>2026-12-18T00:54:06.000Z</dcterms:created>
+      <dcterms:modified>2026-12-18T00:56:04.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>重要技術アップデート｜AI・開発ツール・MCP</title>
+      <link>https://share.0g0.xyz/technology-updates</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/technology-updates</guid>
+      <description>AIモデル、料金、OSS・ローカル実行、開発エージェント、音声・画像・動画、MCPの重要更新を一次資料で確認。利用条件と再テスト案、訂正履歴をまとめる。</description>
+      <pubDate>Thu, 17 Dec 2026 23:25:06 GMT</pubDate>
+      <dcterms:created>2026-10-08T23:59:03.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T23:25:06.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>PHPのセキュリティ更新：修正版と設定の自己判定（2026年12月17日）</title>
+      <link>https://share.0g0.xyz/php-security-release-2026-12-17</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/php-security-release-2026-12-17</guid>
+      <description>2026年12月17日公開のPHP修正版8.2.37〜8.6.1とCVE 15件。Critical 5件の成立条件を、見るべきコマンドと設定ファイルで自分の環境が該当するか判定できる形でまとめます。</description>
+      <pubDate>Thu, 17 Dec 2026 16:50:24 GMT</pubDate>
+      <dcterms:created>2026-12-17T14:41:18.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T16:50:24.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Gemini Titaniumはペンテストをどこまで進めたか。WizとGoogleの公表値を読む | HTML Share</title>
+      <link>https://share.0g0.xyz/gemini-titanium-pentest</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/gemini-titanium-pentest</guid>
+      <description>Google DeepMindの防御特化モデルGemini Titaniumと、Wizの自律ペンテスト実測を、問題設定と測り方から整理する。ベンチマーク76.19%の前提と、第三者検証が未確認である点も含む。</description>
+      <pubDate>Thu, 17 Dec 2026 11:19:18 GMT</pubDate>
+      <dcterms:created>2026-12-17T10:02:37.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T11:19:18.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>モデルの「整形ルール」がエージェントを操る。GGUFチャットテンプレート悪用の実例 | HTML Share</title>
+      <link>https://share.0g0.xyz/jfrog-gguf-agent-takeout</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/jfrog-gguf-agent-takeout</guid>
+      <description>Hugging Faceで公開されたQwen4のGGUFモデルに、チャットテンプレートとModelfile経由でAIエージェントへ命令する注入が入っていた。JFrogの報告から、仕組み、成立条件、痕跡と対処を整理する。</description>
+      <pubDate>Thu, 17 Dec 2026 11:16:31 GMT</pubDate>
+      <dcterms:created>2026-12-17T10:00:20.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T11:16:31.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ARTEXのCyberGym 89.7%で何が分かる？</title>
+      <link>https://share.0g0.xyz/artex-cybergym-89</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/artex-cybergym-89</guid>
+      <description>改造版ARTEXの実験報告と、Webアプリの診断で測るべきものを分けて読む。</description>
+      <pubDate>Thu, 17 Dec 2026 06:58:38 GMT</pubDate>
+      <dcterms:created>2026-12-17T06:58:38.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T06:58:38.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>S3 FilesをECSにマウントするといくら？ 東京料金とEFSとの違い</title>
+      <link>https://share.0g0.xyz/s3-files-ecs</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/s3-files-ecs</guid>
+      <description>S3 FilesをECSで使う場合の東京料金。高速層とS3の二重計量、月額比較、EFS・S3 APIとの選び分けを解説。</description>
+      <pubDate>Thu, 17 Dec 2026 01:37:01 GMT</pubDate>
+      <dcterms:created>2026-12-17T01:37:01.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T01:37:01.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第14号（2026年12月17日）：Next.js の認可回避（CVSS 9.1）が CISA KEV 掲載、Docker Compose のファイル上書き（8.9）と Docker Desktop の ECI 問題（7.3）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-17</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-17</guid>
+      <description>Next.js のミドルウェアでの認可回避（CVE-2025-29927、CVSS 9.1）が2026年12月16日に CISA KEV へ掲載された。あわせて Docker Compose の OCI アーティファクト経由のファイル上書き（CVE-2025-62725、8.9）と、Docker Desktop の Enhanced Container Isolation の問題（CVE-2026-152995、7.3）を、対象版・修正版・成立条件つきで整理した第14号。</description>
+      <pubDate>Thu, 17 Dec 2026 00:54:14 GMT</pubDate>
+      <dcterms:created>2026-12-17T00:54:14.000Z</dcterms:created>
+      <dcterms:modified>2026-12-17T00:54:14.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ARTEXの検証は68分、AIのAPI費用は0.74ドル。その数字で何が分かる？</title>
+      <link>https://share.0g0.xyz/artex-apc-case-study</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/artex-apc-case-study</guid>
+      <description>エーピーコミュニケーションズ（APC）は、自社の閉じた検証環境で、既知の脆弱性が残るファイアウォールの管理者権限が取得されたと報告した。</description>
+      <pubDate>Wed, 16 Dec 2026 17:52:59 GMT</pubDate>
+      <dcterms:created>2026-12-16T17:52:59.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T17:52:59.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>10Xのセキュリティチームは何をAIに任せるのか</title>
+      <link>https://share.0g0.xyz/10x-security-team-ai</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/10x-security-team-ai</guid>
+      <description>10X Product Blogで、セキュリティ上の課題を探す調査と、どの課題に取り組むかを決める判断をどう分けているかを読む。</description>
+      <pubDate>Wed, 16 Dec 2026 17:39:40 GMT</pubDate>
+      <dcterms:created>2026-12-16T17:39:40.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T17:39:40.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>AWSの請求が増えたら、どのリソースまで追える？｜AWS Ops Agent for FinOps</title>
+      <link>https://share.0g0.xyz/aws-ops-agent-finops</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/aws-ops-agent-finops</guid>
+      <description>AWS Ops Agent for FinOpsで請求増を調べる。Cost ExplorerとData Hubの使い分け、組織設定、プレビューの料金を解説。</description>
+      <pubDate>Wed, 16 Dec 2026 01:53:13 GMT</pubDate>
+      <dcterms:created>2026-12-16T01:53:13.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T01:53:13.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Viteの開発サーバーを公開していたら何を確認するか｜CVE-2026-140097</title>
+      <link>https://share.0g0.xyz/vite-cve-2026-140097</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/vite-cve-2026-140097</guid>
+      <description>Vite開発サーバーの脆弱性 CVE-2026-140097。対象の見分け方、Vite 8.2系の更新先、公開していた場合の初動を整理。</description>
+      <pubDate>Wed, 16 Dec 2026 01:19:16 GMT</pubDate>
+      <dcterms:created>2026-12-16T01:19:16.000Z</dcterms:created>
+      <dcterms:modified>2026-12-16T01:19:16.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ABEMAの配信と開発を支えるプラットフォーム｜講演スライド</title>
+      <link>https://share.0g0.xyz/abema-developer-conference-2026</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/abema-developer-conference-2026</guid>
+      <description>ABEMA Developer Conference 2026の講演資料（全70枚）です。視聴者に映像を届ける仕組みと、開発者が安全に変更を反映するための仕組みを紹介しています。</description>
+      <pubDate>Tue, 15 Dec 2026 17:23:37 GMT</pubDate>
+      <dcterms:created>2026-12-15T17:23:37.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T17:23:37.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Web Install API：Webアプリのインストールボタンをページ内に置ける</title>
+      <link>https://share.0g0.xyz/web-install-api-chrome-edge</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/web-install-api-chrome-edge</guid>
+      <description>ChromeとEdgeのデスクトップ版で、Webアプリのインストールをページ内から案内できるようになりました。</description>
+      <pubDate>Tue, 15 Dec 2026 14:34:32 GMT</pubDate>
+      <dcterms:created>2026-12-15T14:34:32.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T14:34:32.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Devin Securityで何ができる？ Takumiとの違いと選び方</title>
+      <link>https://share.0g0.xyz/devin-security-takumi</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/devin-security-takumi</guid>
+      <description>Devin SecurityとTakumiを、脆弱性管理、修正PR、費用、第三者報告の要件で比較します。</description>
+      <pubDate>Tue, 15 Dec 2026 13:08:33 GMT</pubDate>
+      <dcterms:created>2026-12-15T13:08:33.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T13:08:33.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Distrolessで何が減る？ AWS Fargateで確かめたこと</title>
+      <link>https://share.0g0.xyz/ntt-fargate-distroless</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ntt-fargate-distroless</guid>
+      <description>NTT西日本の技術ブログが、Fargate上で通常のDebianイメージとDistrolessを比較した検証です。</description>
+      <pubDate>Tue, 15 Dec 2026 12:45:42 GMT</pubDate>
+      <dcterms:created>2026-12-15T12:45:42.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T12:45:42.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>公開資産のペンテストを考える｜GMO Flatt Securityの講演資料</title>
+      <link>https://share.0g0.xyz/flatt-ai-pentest-slides</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/flatt-ai-pentest-slides</guid>
+      <description>GMO Flatt Securityの2026年11月5日の講演資料。個別アプリの脆弱性診断と、複数の公開資産を見渡すペンテストの違いを読むなら、スライド21ページから。</description>
+      <pubDate>Tue, 15 Dec 2026 08:36:53 GMT</pubDate>
+      <dcterms:created>2026-12-15T08:36:53.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T08:36:53.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>AWS Network Firewall、AI攻撃基盤への通信を遮断</title>
+      <link>https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</guid>
+      <description>Active Threat Defenseへの検知指標追加。既存VPCで適用される条件、管理画面で見る設定、Webアプリ防御との違いを解説。</description>
+      <pubDate>Tue, 15 Dec 2026 07:32:12 GMT</pubDate>
+      <dcterms:created>2026-12-15T06:55:00.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T07:32:12.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ペンテストはどこまで、どの頻度で行う？</title>
+      <link>https://share.0g0.xyz/web-pentest-public-assets</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/web-pentest-public-assets</guid>
+      <description>公開Web資産の棚卸し、外部ペンテスト、機能ごとの脆弱性診断を分けて考えるための実務ガイド。</description>
+      <pubDate>Tue, 15 Dec 2026 07:32:12 GMT</pubDate>
+      <dcterms:created>2026-12-15T06:58:29.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T07:32:12.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>WebアプリのAIペンテスト｜OSS比較と診断の見方</title>
+      <link>https://share.0g0.xyz/ai-pentest-oss-guide</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ai-pentest-oss-guide</guid>
+      <description>一般的なWebアプリのAIペンテストを、架空の通販サイトのログインと注文履歴を例に解説。公開基盤の実力と実測、ARTEXの観測、コード監査との違いを区別します。</description>
+      <pubDate>Tue, 15 Dec 2026 06:01:37 GMT</pubDate>
+      <dcterms:created>2026-12-09T12:05:55.000Z</dcterms:created>
+      <dcterms:modified>2026-12-15T06:01:37.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>DiscordのRust版にRCE？ Phoenixで確認できたこと</title>
+      <link>https://share.0g0.xyz/discord-phoenix-rce-fact-check</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/discord-phoenix-rce-fact-check</guid>
+      <description>Discord公式のRust版「Phoenix」は先行配布中です。Phoenix本体のRCEは公開資料では未確認。別のDiscord関連の脆弱性と、自分の端末で確認する手順を整理します。</description>
+      <pubDate>Mon, 14 Dec 2026 05:51:32 GMT</pubDate>
+      <dcterms:created>2026-12-14T05:26:07.000Z</dcterms:created>
+      <dcterms:modified>2026-12-14T05:51:32.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第13号（2026年12月13日）：PHP の未認証コード実行2件（CVSS 9.2）に Metasploit モジュール公開、修正は 8.2.35／8.3.36／8.4.27／8.5.12</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-13</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-13</guid>
+      <description>PHP 本体の未認証コード実行2件（CVE-2026-109618、CVE-2026-109619。いずれも CVSS 9.2、CISA KEV 掲載）に Metasploit モジュールが公開された。対象版・修正版・成立条件と、更新できない場合の設定緩和を公式アドバイザリ原文で整理した第13号。</description>
+      <pubDate>Sun, 13 Dec 2026 00:51:40 GMT</pubDate>
+      <dcterms:created>2026-12-13T00:51:40.000Z</dcterms:created>
+      <dcterms:modified>2026-12-13T00:51:40.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Microsoftの常駐エージェント「Autopilot」とは。使えるプランと料金、提供状況を一次資料で整理</title>
+      <link>https://share.0g0.xyz/microsoft-autopilot</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/microsoft-autopilot</guid>
+      <description>Microsoft Copilotの自律型エージェントAutopilotを一次資料で整理。できること、責任者に必要なCopilotライセンス（定額）とCopilot Creditsの従量課金、Frontierでの提供状況と日本の未確認点をまとめた。</description>
+      <pubDate>Thu, 10 Dec 2026 07:30:22 GMT</pubDate>
+      <dcterms:created>2026-12-10T07:27:41.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T07:30:22.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>NGINXの脆弱性6件（2026年12月9日公表）：条件に当てはまる構成が対象、修正は1.30.9／1.31.11</title>
+      <link>https://share.0g0.xyz/nginx-cve-2026-12-09</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/nginx-cve-2026-12-09</guid>
+      <description>2026年12月9日に公表されたNGINX Open SourceとNGINX Plusの脆弱性6件。CVEごとの該当条件、影響版、修正版、環境別の更新先と、設定を変えずに判定する確認コマンドを一次資料で整理します。</description>
+      <pubDate>Thu, 10 Dec 2026 07:09:46 GMT</pubDate>
+      <dcterms:created>2026-12-10T07:09:46.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T07:09:46.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Google WorkspaceのGemini agentとminis。使えるプラン・権限・承認の違い</title>
+      <link>https://share.0g0.xyz/google-workspace-gemini-agent-minis</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/google-workspace-gemini-agent-minis</guid>
+      <description>2026年12月9日のGoogle公式発表を整理。Gemini agentを使えるプラン、minisとの違い、MCPコネクタとパートナープラグイン、権限・承認の確認点。</description>
+      <pubDate>Thu, 10 Dec 2026 04:23:10 GMT</pubDate>
+      <dcterms:created>2026-12-10T02:12:21.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T04:23:10.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第12号（2026年12月10日）：NGINX Gateway Fabric の特権昇格・コード実行（8.8）と Node.js の TLS・HTTP/2 の欠陥（7.5）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-10</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-10</guid>
+      <description>2026年12月9日に公表された8件を掲載する監視の第12号。NGINX Gateway Fabric の4件（修正は共通で2.9.2）と Node.js の4件（修正は22.24.0／24.24.0／26.15.0）を、対象版・修正版・成立条件つきで整理した。</description>
+      <pubDate>Thu, 10 Dec 2026 00:57:05 GMT</pubDate>
+      <dcterms:created>2026-12-10T00:54:05.000Z</dcterms:created>
+      <dcterms:modified>2026-12-10T00:57:05.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>AIペンテストは何をする？ ARTEXとAWS Continuumの違い</title>
+      <link>https://share.0g0.xyz/ai-penetration-testing-artex</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/ai-penetration-testing-artex</guid>
+      <description>AIペンテストが自動化する範囲、ARTEXの旧公開版と商用版、AWS Continuumの提供状況、導入時に人が担う判断を整理します。</description>
+      <pubDate>Wed, 09 Dec 2026 11:31:32 GMT</pubDate>
+      <dcterms:created>2026-12-09T09:52:32.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T11:31:32.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ペネトレーションテストとは？ 脆弱性診断との違い</title>
+      <link>https://share.0g0.xyz/penetration-testing-basics</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/penetration-testing-basics</guid>
+      <description>ペネトレーションテストの目的、脆弱性診断・レッドチームとの違い、許可と範囲の決め方、報告書の読み方を請求書アプリの例で解説します。</description>
+      <pubDate>Wed, 09 Dec 2026 11:02:54 GMT</pubDate>
+      <dcterms:created>2026-12-09T09:52:32.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T11:02:54.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>ペンテストサービスの選び方。費用と納品物を比較する</title>
+      <link>https://share.0g0.xyz/penetration-testing-services-guide</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/penetration-testing-services-guide</guid>
+      <description>専門家への個別依頼、PTaaS、AI支援型を、向く場面・見積もり単位・納品物・再検証の条件で比べます。</description>
+      <pubDate>Wed, 09 Dec 2026 11:02:54 GMT</pubDate>
+      <dcterms:created>2026-12-09T09:52:32.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T11:02:54.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第11号（2026年12月9日）：OpenSSL の ECH 証明書検証バイパス（9.8）と NGINX range フィルタの情報漏えい（7.5）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-09</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-09</guid>
+      <description>保留していた2件を掲載する監視の第11号。OpenSSL の Encrypted Client Hello での証明書検証バイパス（CVE-2026-120665、CVSS 9.8、OpenSSL の評価は Moderate、修正は 4.1.1／4.0.4）と、NGINX range フィルタの整数オーバーフローによる情報漏えい（CVE-2017-7529、CVSS 7.5、修正は 1.13.3／1.12.1）を、対象版・修正版・成立条件つきで整理した。</description>
+      <pubDate>Wed, 09 Dec 2026 00:55:29 GMT</pubDate>
+      <dcterms:created>2026-12-09T00:55:29.000Z</dcterms:created>
+      <dcterms:modified>2026-12-09T00:55:29.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Codex Securityで「入っている」と「影響を受ける」を見分ける</title>
+      <link>https://share.0g0.xyz/codex-security-dependency-reachability</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/codex-security-dependency-reachability</guid>
+      <description>Codex Security CLIの依存関係調査を公式資料で確認。機能の公開時期、四つの判定、依存ライブラリの警告を受けたときの確認順を図解。</description>
+      <pubDate>Tue, 08 Dec 2026 10:28:00 GMT</pubDate>
+      <dcterms:created>2026-12-08T10:28:00.000Z</dcterms:created>
+      <dcterms:modified>2026-12-08T10:28:00.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第10号（2026年12月7日）：OpenSSL の PEM 読み取りでの解放後使用、成立は既存スタックを渡す使い方が前提</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-07</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-07</guid>
+      <description>2026年12月6日から7日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の1件。OpenSSL の PEM_X509_INFO_read_bio_ex() での解放後使用（CVE-2026-107493、CVSS 7.7、OpenSSL の評価は Low、修正は 4.1.1／4.0.4／3.5.10／3.0.24 等）。2026年12月6日に PoC が公開され再浮上した既報分を、対象版・修正版・成立条件つきで整理した監視の第10号。</description>
+      <pubDate>Mon, 07 Dec 2026 00:51:04 GMT</pubDate>
+      <dcterms:created>2026-12-07T00:51:04.000Z</dcterms:created>
+      <dcterms:modified>2026-12-07T00:51:04.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第9号（2026年12月5日）：OpenSSL の ASN.1 変換のヒープバッファオーバーフロー、成立は直接呼び出しと巨大入力がそろったときだけ</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-05</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-05</guid>
+      <description>2026年12月4日から5日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の1件。OpenSSL の ASN1_mbstring_copy 等でのヒープバッファオーバーフロー（CVE-2026-7383、CVSS 8.1、OpenSSL の評価は Low、修正は 4.0.1／3.6.3／3.5.7／3.4.6／3.0.21 等）。2026年12月4日に PoC が公開され再浮上した既報分を、対象版・修正版・成立条件つきで整理した監視の第9号。</description>
+      <pubDate>Sat, 05 Dec 2026 00:53:07 GMT</pubDate>
+      <dcterms:created>2026-12-05T00:53:07.000Z</dcterms:created>
+      <dcterms:modified>2026-12-05T00:53:07.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>DuckDBはAWSで何が変わった？ アプリに組み込むと何ができる？</title>
+      <link>https://share.0g0.xyz/duckdb-aws-embedded-analytics</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/duckdb-aws-embedded-analytics</guid>
+      <description>Amazon AthenaのDuckDB対応と、RedshiftやGlueとの違い。PythonのCSV集計サンプル、アプリの組み込み例から使い分けを解説。</description>
+      <pubDate>Fri, 04 Dec 2026 11:51:07 GMT</pubDate>
+      <dcterms:created>2026-12-04T11:51:07.000Z</dcterms:created>
+      <dcterms:modified>2026-12-04T11:51:07.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第8号（2026年12月4日）：Sysbox のホスト侵害と NGINX Unit の特権昇格、Unit は修正なし</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-04</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-04</guid>
+      <description>2026年12月3日から4日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の2件。Sysbox の特殊ボリューム同期でのホストファイル操作（CVE-2026-138002、CVSS 7.1、修正は Sysbox CE 0.7.2／EE 0.7.10／Docker Desktop 4.101.0）と、NGINX Unit のツールでのローカル特権昇格（CVE-2026-144468、CVSS 7.0、NGINX Unit には修正版なし、FreeUnit は 1.37.2 で修正）。対象版・修正版・成立条件つきで整理した監視の第8号。</description>
+      <pubDate>Fri, 04 Dec 2026 00:53:43 GMT</pubDate>
+      <dcterms:created>2026-12-04T00:53:43.000Z</dcterms:created>
+      <dcterms:modified>2026-12-04T00:53:43.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>耐量子暗号って何？ HTTPSやアプリ更新のどこが変わるか</title>
+      <link>https://share.0g0.xyz/joint-statement-post-quantum-cryptography</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/joint-statement-post-quantum-cryptography</guid>
+      <description>米テック8社の共同声明を、HTTPS・アプリ更新・バックアップの身近な例で解説。Cloudflareと元サーバーの違い、Nginxの確認、米連邦政府の期限を整理。</description>
+      <pubDate>Thu, 03 Dec 2026 11:38:26 GMT</pubDate>
+      <dcterms:created>2026-12-03T08:33:15.000Z</dcterms:created>
+      <dcterms:modified>2026-12-03T11:38:26.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>Claudeがオンプレミスに：AWS AI Factoriesで自社データセンターで動く</title>
+      <link>https://share.0g0.xyz/claude-on-premises-aws-ai-factories</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/claude-on-premises-aws-ai-factories</guid>
+      <description>AWS AI Factories経由でClaudeが初めて自社データセンターで動かせるように。対象モデル、推論の置き場所、Nitro v7のゼロオペレーターアクセス、料金など未確認点を公式発表で整理。</description>
+      <pubDate>Thu, 03 Dec 2026 05:20:14 GMT</pubDate>
+      <dcterms:created>2026-12-03T05:20:14.000Z</dcterms:created>
+      <dcterms:modified>2026-12-03T05:20:14.000Z</dcterms:modified>
+    </item>
+    <item>
+      <title>CVE監視 第7号（2026年12月3日）：Docker MCP Gateway の認証回避など3件、修正は 0.43.1</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-03</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-03</guid>
+      <description>2026年12月2日から3日に確認したCVEのうち、関心技術に関わる High 以上で未掲載の3件はいずれも Docker MCP Gateway で、コンテナモードでの未認証アクセス（CVE-2026-76092、CVSS 9.2）、動的ツール経由のバインドマウント（CVE-2026-76099、CVSS 9.0）、イメージ署名検証の既定無効（CVE-2026-76094、CVSS 7.7）。修正版は共通で 0.43.1。対象版・修正版・成立条件つきで整理した監視の第7号。</description>
+      <pubDate>Thu, 03 Dec 2026 00:56:35 GMT</pubDate>
+      <dcterms:created>2026-12-03T00:56:35.000Z</dcterms:created>
+      <dcterms:modified>2026-12-03T00:56:35.000Z</dcterms:modified>
     </item>
     <item>
       <title>Gemini 4 Neonは開発にどう使う？</title>
@@ -52,17 +488,6 @@
       <pubDate>Wed, 02 Dec 2026 17:39:03 GMT</pubDate>
       <dcterms:created>2026-12-02T17:39:03.000Z</dcterms:created>
       <dcterms:modified>2026-12-02T17:39:03.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>緊急メンテナンス続報まとめ（2026年12月2日時点）：継続中・一部復旧・復旧済み</title>
-      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月2日 18:27）：Allmの訪問看護・介護向け業務支援サービス「Team」は、外部ソフトウェアの重大な脆弱性への予防措置で2026年10月21日から停止が続き、2026年12月2日10:00時点の続報で再開見込みが12月以降から2027年2月上旬へ延期された（データ流出の形跡は確認されていない）と新規追加。RUNNETは12月2日付の再開案内で記録証のアップロードが再開したが、記録証の閲覧は対象外でSNSログイン・Amazon Pay決済などは停止継続。 前回（2026年12月2日 15:27）：CBTソリューションズ（CBTS）の試験申込・受験システムが2026年11月28日の不正アクセスで9試験のID・パスワードが書き換えられ、11月29日から緊急メンテナンスで停止した後、2026年12月2日12時ごろに復旧したと新規追加（復旧済み）。ニュース検定ではマイページ閲覧で約53万2300件の個人情報が漏洩し、残り8試験（合計約68万件）は書き換えのみで閲覧・持ち出しは現時点で確認されていない。 前々回（2026年12月2日 12:27）：109シネマズ（東急レクリエーション）は不正アクセスのおそれで2026年12月1日にオンラインチケット販売を停止し公式サイトの機能もほぼ停止（復旧は未定、12月2日は劇場窓口と自動券売機で当日のチケットのみ販売）と新規追加。メディカルノートは不正アクセスで12月1日00:00から全サービスを一時停止し、病院Web予約システムの患者情報1万2428件とMedical Note IDのメールアドレス約57.7万件に漏えいのおそれ（Web予約は復旧のめどなし）と新規追加。カンフェティは11月30日のアナウンスで停止期間の延長を発表（再開の目処がつき次第案内）。RUNNETは12月1日のお知らせでMyRunnetアプリが再開し（記録証の閲覧を除く）、停止中機能の一覧が更新され、経路の特定・遮断と問題のあったシステムの切り離しが発表された。</description>
-      <pubDate>Wed, 02 Dec 2026 10:16:12 GMT</pubDate>
-      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-12-02T10:16:12.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
     <item>
       <title>ego lite：SpaceとProfileはどう違う？</title>
@@ -99,17 +524,6 @@
       <pubDate>Mon, 30 Nov 2026 01:36:56 GMT</pubDate>
       <dcterms:created>2026-11-28T04:57:54.000Z</dcterms:created>
       <dcterms:modified>2026-11-30T01:36:56.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>脆弱性レポート | 実悪用・修正版・対処</title>
-      <link>https://share.0g0.xyz/vulnerabilities</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/vulnerabilities</guid>
-      <description>最新の更新（2026年11月28日）：掲載範囲の見直しにより、2026-11-27にKEV 2026-11-25追加分として追加した関心技術外の10件を取り消した。内訳はMitel MiCollab AWV系列5件（CVE-2026-133275／133303／133311／133323／133324）、HPE Juniper Session Smart Conductor 1件（CVE-2026-103406）、Vates Xen Orchestra 1件（CVE-2026-133469）、Danfoss AK-SM 800A Series 3件（CVE-2023-25914／25915・CVE-2025-41450）。取り消したのはこの10件だけで、他の収録項目は変更していない。 前回（2026年11月27日）：KEV 2026-11-25追加分のうち一次資料照合済みのDanfoss AK-SM 800A Series 3件（CVE-2023-25914／25915・CVE-2025-41450）を同一系列1項目として追加。Danfoss公式アドバイザリとCVE記録で、2023年2件は認証済み攻撃者によるパス・トラバーサル／任意コマンド実行で影響3.3未満・修正3.3、41450は認証バイパスによる情報開示で影響4.2未満・修正4.2を確認。スコアは評価者ごとに分かれるため帰属を分け、41450のforensic triageは断定しない。これでKEV 2026-11-25追加分10件は全件反映済み。 前々回（2026年11月27日）：KEV 2026-11-25追加分のうち一次資料照合済みのHPE Juniper Session Smart Conductor CVE-2026-103406を1項目として追加。Juniper JSA112183とCVE記録で、AutomatedProvisionerで細工したsalt minion ID経由のrootでの任意コマンド実行、実悪用の明言、影響はConductorの7.0.5未満／7.1.0以上7.1.7未満／7.2.0以上7.2.3未満、修正は同各版以降を確認。本CVE自体の対象は一次資料上Conductorであり、KEV名に含まれるRouter単体で影響を受けるとは書かない線引きを明記。残るKEV 2026-11-25追加分はDanfoss 3件。</description>
-      <pubDate>Sat, 28 Nov 2026 05:03:05 GMT</pubDate>
-      <dcterms:created>2026-10-06T05:47:01.000Z</dcterms:created>
-      <dcterms:modified>2026-11-28T05:03:05.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png" type="image/png" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/vulnerabilities-checklist-20261030.png"/>
     </item>
     <item>
       <title>CVE監視 第5号（2026年11月28日）：NGINX map 正規表現マッチのヒープオーバーフロー</title>

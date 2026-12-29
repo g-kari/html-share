@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://share.0g0.xyz/</loc></url>
+  <url><loc>https://share.0g0.xyz/10x-security-team-ai</loc></url>
+  <url><loc>https://share.0g0.xyz/abema-developer-conference-2026</loc></url>
   <url><loc>https://share.0g0.xyz/ai-bot-agents-2026</loc></url>
   <url><loc>https://share.0g0.xyz/ai-harness-shinbun</loc></url>
   <url><loc>https://share.0g0.xyz/ai-memory-business-guide</loc></url>
+  <url><loc>https://share.0g0.xyz/ai-penetration-testing-artex</loc></url>
   <url><loc>https://share.0g0.xyz/ai-pentest-orchestrators-cloudflare</loc></url>
+  <url><loc>https://share.0g0.xyz/ai-pentest-oss-guide</loc></url>
   <url><loc>https://share.0g0.xyz/all-code-is-slop</loc></url>
   <url><loc>https://share.0g0.xyz/amazon-connect-november-2026</loc></url>
   <url><loc>https://share.0g0.xyz/animation-skills-research</loc></url>
+  <url><loc>https://share.0g0.xyz/artex-apc-case-study</loc></url>
+  <url><loc>https://share.0g0.xyz/artex-cybergym-89</loc></url>
   <url><loc>https://share.0g0.xyz/avermedia-redirect-attack-2026-11</loc></url>
   <url><loc>https://share.0g0.xyz/aws-agentcore-november-2026</loc></url>
   <url><loc>https://share.0g0.xyz/aws-ai-november-2026</loc></url>
@@ -24,9 +30,11 @@
   <url><loc>https://share.0g0.xyz/aws-lambda-go-cold-start</loc></url>
   <url><loc>https://share.0g0.xyz/aws-lambda-november-2026</loc></url>
   <url><loc>https://share.0g0.xyz/aws-lambda-web-functions</loc></url>
+  <url><loc>https://share.0g0.xyz/aws-network-firewall-agentic-threat-defense</loc></url>
   <url><loc>https://share.0g0.xyz/aws-network-november-2026</loc></url>
   <url><loc>https://share.0g0.xyz/aws-november-2026</loc></url>
   <url><loc>https://share.0g0.xyz/aws-operations-november-2026</loc></url>
+  <url><loc>https://share.0g0.xyz/aws-ops-agent-finops</loc></url>
   <url><loc>https://share.0g0.xyz/aws-reinvent-2026-ergo</loc></url>
   <url><loc>https://share.0g0.xyz/aws-security-november-2026</loc></url>
   <url><loc>https://share.0g0.xyz/aws-ssm-ec2-software-patching</loc></url>
@@ -36,8 +44,10 @@
   <url><loc>https://share.0g0.xyz/brotli-security-explained</loc></url>
   <url><loc>https://share.0g0.xyz/cephfs-cve-2026-99304</loc></url>
   <url><loc>https://share.0g0.xyz/chatgpt-sites-pricing</loc></url>
+  <url><loc>https://share.0g0.xyz/claude-on-premises-aws-ai-factories</loc></url>
   <url><loc>https://share.0g0.xyz/cloudflare-code-mode-mcp</loc></url>
   <url><loc>https://share.0g0.xyz/cloudfront-protobuf-maintenance</loc></url>
+  <url><loc>https://share.0g0.xyz/codex-security-dependency-reachability</loc></url>
   <url><loc>https://share.0g0.xyz/comment-prototype</loc></url>
   <url><loc>https://share.0g0.xyz/conversational-ai-history</loc></url>
   <url><loc>https://share.0g0.xyz/cve-2026-97631</loc></url>
@@ -48,8 +58,25 @@
   <url><loc>https://share.0g0.xyz/cve-watch-2026-11-26</loc></url>
   <url><loc>https://share.0g0.xyz/cve-watch-2026-11-28</loc></url>
   <url><loc>https://share.0g0.xyz/cve-watch-2026-12-02</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-03</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-04</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-05</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-07</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-09</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-10</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-13</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-17</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-18</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-19</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-23</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-25</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-26</loc></url>
+  <url><loc>https://share.0g0.xyz/cve-watch-2026-12-27</loc></url>
+  <url><loc>https://share.0g0.xyz/devin-security-takumi</loc></url>
   <url><loc>https://share.0g0.xyz/devsecops-oss</loc></url>
+  <url><loc>https://share.0g0.xyz/discord-phoenix-rce-fact-check</loc></url>
   <url><loc>https://share.0g0.xyz/dsh-ollama-cloud</loc></url>
+  <url><loc>https://share.0g0.xyz/duckdb-aws-embedded-analytics</loc></url>
   <url><loc>https://share.0g0.xyz/e2e-spec-first-review-2026-10-30</loc></url>
   <url><loc>https://share.0g0.xyz/ego-lite</loc></url>
   <url><loc>https://share.0g0.xyz/elasticache-redis-valkey-endpoint</loc></url>
@@ -57,41 +84,56 @@
   <url><loc>https://share.0g0.xyz/emergency-maintenance-2026-11</loc></url>
   <url><loc>https://share.0g0.xyz/emudhra-browser-check</loc></url>
   <url><loc>https://share.0g0.xyz/emudhra-ca</loc></url>
+  <url><loc>https://share.0g0.xyz/flatt-ai-pentest-slides</loc></url>
   <url><loc>https://share.0g0.xyz/gemini-4-neon-coding</loc></url>
   <url><loc>https://share.0g0.xyz/gemini-agent-2026-10</loc></url>
   <url><loc>https://share.0g0.xyz/gemini-helium-fact-check</loc></url>
+  <url><loc>https://share.0g0.xyz/gemini-titanium-pentest</loc></url>
   <url><loc>https://share.0g0.xyz/github-team-security-risk-assessments</loc></url>
   <url><loc>https://share.0g0.xyz/glossary</loc></url>
   <url><loc>https://share.0g0.xyz/go-code-verification</loc></url>
+  <url><loc>https://share.0g0.xyz/google-workspace-gemini-agent-minis</loc></url>
   <url><loc>https://share.0g0.xyz/google-workspace-uem-guide</loc></url>
   <url><loc>https://share.0g0.xyz/gpt-6-2-prompting-ja</loc></url>
   <url><loc>https://share.0g0.xyz/hermes-agent-comparison</loc></url>
   <url><loc>https://share.0g0.xyz/html-form-history</loc></url>
   <url><loc>https://share.0g0.xyz/java4shell-beginners</loc></url>
+  <url><loc>https://share.0g0.xyz/jfrog-gguf-agent-takeout</loc></url>
+  <url><loc>https://share.0g0.xyz/joint-statement-post-quantum-cryptography</loc></url>
+  <url><loc>https://share.0g0.xyz/kata-containers-guide</loc></url>
   <url><loc>https://share.0g0.xyz/lambda-zip-to-image</loc></url>
   <url><loc>https://share.0g0.xyz/linear-effort-guide</loc></url>
   <url><loc>https://share.0g0.xyz/linux-host-sbom-inventory</loc></url>
   <url><loc>https://share.0g0.xyz/linux-kernel-cve-roundup-2026-11-19</loc></url>
+  <url><loc>https://share.0g0.xyz/llm-autopt-benchmark</loc></url>
   <url><loc>https://share.0g0.xyz/mcp-skills-tasks</loc></url>
   <url><loc>https://share.0g0.xyz/microsoft-ai-video-recreation</loc></url>
+  <url><loc>https://share.0g0.xyz/microsoft-autopilot</loc></url>
   <url><loc>https://share.0g0.xyz/minecraft-mod-server-guide</loc></url>
+  <url><loc>https://share.0g0.xyz/minimax-h3-ncnn-vulkan</loc></url>
   <url><loc>https://share.0g0.xyz/multi-tenant-site-hosting</loc></url>
   <url><loc>https://share.0g0.xyz/next-go-routes-cloudflare-workers</loc></url>
+  <url><loc>https://share.0g0.xyz/nginx-cve-2026-12-09</loc></url>
   <url><loc>https://share.0g0.xyz/nginx2shell</loc></url>
   <url><loc>https://share.0g0.xyz/notion-storage-limits</loc></url>
+  <url><loc>https://share.0g0.xyz/ntt-fargate-distroless</loc></url>
   <url><loc>https://share.0g0.xyz/openai-claude-enterprise</loc></url>
   <url><loc>https://share.0g0.xyz/openai-devday-tokyo-2026</loc></url>
   <url><loc>https://share.0g0.xyz/openai-gpt62-cyber-aws</loc></url>
   <url><loc>https://share.0g0.xyz/orca</loc></url>
+  <url><loc>https://share.0g0.xyz/penetration-testing-basics</loc></url>
+  <url><loc>https://share.0g0.xyz/penetration-testing-services-guide</loc></url>
   <url><loc>https://share.0g0.xyz/personal-ai-agent-comparison</loc></url>
   <url><loc>https://share.0g0.xyz/php-8-6-release-2026-11-19</loc></url>
   <url><loc>https://share.0g0.xyz/php-emergency-maintenance</loc></url>
   <url><loc>https://share.0g0.xyz/php-security-os-response</loc></url>
   <url><loc>https://share.0g0.xyz/php-security-release-2026-11-19</loc></url>
+  <url><loc>https://share.0g0.xyz/php-security-release-2026-12-17</loc></url>
   <url><loc>https://share.0g0.xyz/php2shell-patch-status</loc></url>
   <url><loc>https://share.0g0.xyz/pi-durable</loc></url>
   <url><loc>https://share.0g0.xyz/proton-suite-comparison</loc></url>
   <url><loc>https://share.0g0.xyz/rivet-actors-guide</loc></url>
+  <url><loc>https://share.0g0.xyz/s3-files-ecs</loc></url>
   <url><loc>https://share.0g0.xyz/sam-altman-stanford-cs153</loc></url>
   <url><loc>https://share.0g0.xyz/secure-mcp-tunnel-unity-blender</loc></url>
   <url><loc>https://share.0g0.xyz/security-incidents</loc></url>
@@ -115,9 +157,11 @@
   <url><loc>https://share.0g0.xyz/technology-updates/archive/2026-11-2</loc></url>
   <url><loc>https://share.0g0.xyz/technology-updates/archive/2026-11-3</loc></url>
   <url><loc>https://share.0g0.xyz/technology-updates/archive/2026-12</loc></url>
+  <url><loc>https://share.0g0.xyz/technology-updates/archive/2026-12-2</loc></url>
   <url><loc>https://share.0g0.xyz/technology-updates/history</loc></url>
   <url><loc>https://share.0g0.xyz/technology-updates/history/page-2</loc></url>
   <url><loc>https://share.0g0.xyz/test</loc></url>
+  <url><loc>https://share.0g0.xyz/vite-cve-2026-140097</loc></url>
   <url><loc>https://share.0g0.xyz/vitest-browser-mode-pilot</loc></url>
   <url><loc>https://share.0g0.xyz/vrchat-avatar-skills</loc></url>
   <url><loc>https://share.0g0.xyz/vulnerabilities</loc></url>
@@ -134,6 +178,7 @@
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-19</loc></url>
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-2</loc></url>
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-20</loc></url>
+  <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-21</loc></url>
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-3</loc></url>
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-4</loc></url>
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-5</loc></url>
@@ -141,7 +186,10 @@
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-7</loc></url>
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-8</loc></url>
   <url><loc>https://share.0g0.xyz/vulnerabilities/archive/page-9</loc></url>
+  <url><loc>https://share.0g0.xyz/web-install-api-chrome-edge</loc></url>
+  <url><loc>https://share.0g0.xyz/web-pentest-public-assets</loc></url>
   <url><loc>https://share.0g0.xyz/windows-hybrid-extra</loc></url>
   <url><loc>https://share.0g0.xyz/wiz-codex-integration</loc></url>
+  <url><loc>https://share.0g0.xyz/year-end-maintenance-2026</loc></url>
   <url><loc>https://share.0g0.xyz/zam</loc></url>
 </urlset>

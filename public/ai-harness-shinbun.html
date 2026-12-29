@@ -534,7 +534,7 @@ figcaption { display: flex; justify-content: space-between; align-items: start; 
         </div>
         <div class="column">
           <h2>プロンプトの外にある設計</h2>
-          <p>コンテキスト圧縮、セッション履歴、Sandbox、ツールの権限、進捗イベント、サブエージェント、検証。これらを組み合わせると、同じモデルでも仕事の進め方が大きく変わる。</p>
+          <p>コンテキスト圧縮、セッション履歴、Sandbox、ツールの権限、進捗イベント、<a class="gloss" href="/glossary#term-ai-subagent" title="メインのAIエージェントから作業の一部を任される補助エージェント。委譲先の数や使える機能は、製品や設定によって異なります。">サブエージェント</a>、検証。これらを組み合わせると、同じモデルでも仕事の進め方が大きく変わる。</p>
           <p>つまり「どのAIが賢いか」だけを比べる時代から、<strong>「どの環境なら、その賢さを安全に発揮できるか」</strong>を問う時代へ移っている。</p>
         </div>
         <div class="column dark-quote">
@@ -596,7 +596,7 @@ figcaption { display: flex; justify-content: space-between; align-items: start; 
           <h3>Hermes <em>Agent</em></h3>
           <p class="profile-origin">NOUS RESEARCH / OPEN SOURCE</p>
           <p class="profile-thesis">「記憶し、技能を蓄積し、会話の外でも働く」</p>
-          <p>持続的なメモリ、Skills、MCP、メッセージング連携、Cron、バックグラウンド作業、サブエージェントを備える。CLIやDiscordなどから扱える<strong>パーソナルエージェント基盤</strong>という位置づけ。</p>
+          <p>持続的なメモリ、Skills、<a class="gloss" href="/glossary#term-mcp" title="AIモデルやエージェントが外部のツールやデータへ接続するための共通規約。サーバーがツールを公開し、クライアントがそれを呼び出す形で連携する。">MCP</a>、メッセージング連携、Cron、バックグラウンド作業、サブエージェントを備える。CLIやDiscordなどから扱える<strong>パーソナルエージェント基盤</strong>という位置づけ。</p>
           <div class="profile-facts"><p><b>軸</b><span>継続運用 / 記憶 / チャット連携</span></p><p><b>注意</b><span>ローカルShellは既定で実行ホスト上。隔離バックエンドは別途選択する。</span></p><p><b>向く</b><span>常駐する個人アシスタント、通知・日常業務</span></p></div>
           <a class="source-link" href="https://hermes-agent.nousresearch.com/ai-agent-platform" target="_blank" rel="noopener noreferrer">公式解説を読む ↗</a>
         </article>
@@ -627,7 +627,7 @@ figcaption { display: flex; justify-content: space-between; align-items: start; 
         <tr><th scope="row">Claude Code</th><td>ツールを使うコード作業</td><td>リポジトリ中心の開発</td><td>権限設定、Hooks、実行場所</td></tr>
         <tr><th scope="row">OpenCode</th><td>多モデル・拡張可能な開発</td><td>プロバイダー選択と統合</td><td>モデル・ツール対応差</td></tr>
         <tr><th scope="row">Pi</th><td>小さな拡張可能コア</td><td>自前のエージェント構築</td><td>追加実装する機能の範囲</td></tr>
-        <tr><th scope="row">OpenClaw</th><td>Gatewayとマルチチャネル</td><td>常駐・自動化・メッセージ</td><td>Gateway運用・アクセス制御</td></tr>
+        <tr><th scope="row"><a class="gloss" href="/glossary#term-openclaw" title="オープンソースのエージェント技術。常時稼働する個人エージェントの基盤として知られ、Microsoft Scout（後のAutopilot）の基盤にも採用された。">OpenClaw</a></th><td>Gatewayとマルチチャネル</td><td>常駐・自動化・メッセージ</td><td>Gateway運用・アクセス制御</td></tr>
       </tbody></table></div>
       <div class="page-footer"><span>THE HARNESS TIMES · 7系統比較</span><span>003</span></div>
     </section>

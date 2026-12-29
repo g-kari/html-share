@@ -15,6 +15,24 @@ const keys = (record, kind) => automaticTags(record).filter((item) => item.kind 
 const record = (title, lead = "", category = "agent", extra = {}) => ({ title, lead, category, ...extra });
 
 const existingProducts = {
+  "aws-payment-threshold-20261217": ["aws-billing"],
+  "aws-waf-ip-reputation-20261217": ["aws-waf"],
+  "vrchat-sdk-build-estimates-20261217": ["vrchat"],
+  "cloudflare-workers-federated-credentials-20261216": ["cloudflare-workers"],
+  "cloudflare-workers-pq-key-exchange-20261215": ["cloudflare-workers"],
+  "openai-self-serve-fine-tuning-20261215": ["other"],
+  "aws-service-sunset-20261215": ["other"],
+  "workers-ai-deepseek-flash-1214-20261214": ["other"],
+  "cloudflare-access-public-paths-20261209": ["cloudflare-access"],
+  "claude-managed-agents-custom-tool-approval-20261209": ["claude-managed-agents"],
+  "aws-agentcore-commerce-buyer-approval-20261209": ["agentcore-payments"],
+  "cohere-transcribe-2-japanese-20261207": ["cohere-transcribe"],
+  "claude-code-21349-network-subagents": ["claude-code"],
+  "claude-code-21340-managed-mcp": ["claude-code"],
+  "cloudflare-cf-cli-1-ga-20261208": ["cloudflare-cli"],
+  "vrchat-202642p2-notifications-arm-control": ["vrchat"],
+  "claude-code-21337-loop-fork": ["claude-code"],
+  "codex-01740-exec-approvals": ["codex"],
   "codex-01730-required-hooks": ["codex"],
   "workers-fetch-redirect-error-20261128": ["cloudflare-workers"],
   "claude-code-21325-bash-permission-defaults": ["claude-code"],
@@ -91,7 +109,7 @@ const existingProducts = {
   "cloudflare-workers-builds-default-tooling": ["cloudflare-workers"],
   "cloudflare-stream-webrtc-ga-billing": ["other"],
   "cloudflare-ai-search-cjk-trigram": ["other"],
-  "cloudflare-cli-beta16-breaking-docs-search": ["other"],
+  "cloudflare-cli-beta16-breaking-docs-search": ["cloudflare-cli"],
   "codex-cli-01630": ["codex"],
   "ollama-0406-windows-runner": ["ollama"],
   "modular-avatar-119-alpha2": ["other"],
@@ -158,6 +176,24 @@ test("all authored records have deterministic product/domain/change dimensions",
 
 test("current change tags distinguish pricing, fixes, public weights, GA, beta and correction", () => {
   const expected = {
+    "aws-payment-threshold-20261217": ["pricing"],
+    "aws-waf-ip-reputation-20261217": ["feature", "security"],
+    "vrchat-sdk-build-estimates-20261217": ["update"],
+    "cloudflare-workers-federated-credentials-20261216": ["preview","security"],
+    "cloudflare-workers-pq-key-exchange-20261215": ["update"],
+    "openai-self-serve-fine-tuning-20261215": ["deprecation"],
+    "aws-service-sunset-20261215": ["lifecycle", "deprecation"],
+    "workers-ai-deepseek-flash-1214-20261214": ["release"],
+    "claude-code-21349-network-subagents": ["update"],
+    "claude-code-21340-managed-mcp": ["update"],
+    "cloudflare-cf-cli-1-ga-20261208": ["release", "ga", "compatibility"],
+    "cloudflare-access-public-paths-20261209": ["release","security"],
+    "claude-managed-agents-custom-tool-approval-20261209": ["update"],
+    "aws-agentcore-commerce-buyer-approval-20261209": ["release"],
+    "cohere-transcribe-2-japanese-20261207": ["release"],
+    "vrchat-202642p2-notifications-arm-control": ["fix"],
+    "claude-code-21337-loop-fork": ["fix"],
+    "codex-01740-exec-approvals": ["fix"],
     "codex-01730-required-hooks": ["update"],
     "workers-fetch-redirect-error-20261128": ["compatibility", "security"],
     "claude-code-21325-bash-permission-defaults": ["fix", "security"],
@@ -494,4 +530,12 @@ test('November 10 late history keeps the earlier same-day follow-up separate', (
     assert.equal(data.records.filter(item=>item.id===id).length,1);
     assert.ok(html.includes(`id="${id}"`));
   }
+});
+
+
+test("Cloudflare CLI recognizes the full name and its official docs without treating bare cf as a product", () => {
+  assert.deepEqual(keys(record("Cloudflare CLI 1.0", "", "cloud"), "product"), ["cloudflare-cli"]);
+  assert.deepEqual(keys(record("移行の手順", "", "cloud", { sources: [["guide", "https://developers.cloudflare.com/cf/wrangler/migrate/"]] }), "product"), ["cloudflare-cli"]);
+  assert.deepEqual(keys(record("cf", "", "cloud"), "product"), ["other"]);
+  assert.deepEqual(keys(record("cf", "", "cloud", { sources: [["fake", "https://developers.cloudflare.com.example.org/cf/wrangler/migrate/"]] }), "product"), ["other"]);
 });

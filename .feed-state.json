@@ -1,6 +1,16 @@
 {
   "version": 1,
   "pages": {
+    "10x-security-team-ai.html": {
+      "fingerprint": "403fa755673eeb8b8c91bf0889e3f1bee021c5163f1887f2d56a1e5c3c169c3b",
+      "published": "2026-12-16T17:39:40.000Z",
+      "updated": "2026-12-16T17:39:40.000Z"
+    },
+    "abema-developer-conference-2026.html": {
+      "fingerprint": "64a023ccd62411ea9accfd3f4a027ffe23c9fc9d24eca7c9519eb17044b9b8c8",
+      "published": "2026-12-15T17:23:37.000Z",
+      "updated": "2026-12-15T17:23:37.000Z"
+    },
     "ai-bot-agents-2026.html": {
       "fingerprint": "2e654b4fe69bc46828ffe6346d36cadad5d75c680cb6744914d22122d5d7ac4b",
       "published": "2026-11-24T22:58:28.000Z",
@@ -16,10 +26,20 @@
       "published": "2026-11-28T04:57:54.000Z",
       "updated": "2026-11-30T01:36:56.000Z"
     },
+    "ai-penetration-testing-artex.html": {
+      "fingerprint": "5de13f7b2730586ba5634032a56cfe8e13d43e07627d0a7ccefcde9e1bd194ad",
+      "published": "2026-12-09T09:52:32.000Z",
+      "updated": "2026-12-09T11:31:32.000Z"
+    },
     "ai-pentest-orchestrators-cloudflare.html": {
       "fingerprint": "f37383d486ac4941701ead6b6fc2bbf04be7dd51f39e8cc7fe3e39478f24c3de",
       "published": "2026-11-15T15:37:27.000Z",
       "updated": "2026-11-15T18:17:07.000Z"
+    },
+    "ai-pentest-oss-guide.html": {
+      "fingerprint": "4056226a9612d34909e6d08503df7be87365da3b28a578bdc3eb1f23db44c3d3",
+      "published": "2026-12-09T12:05:55.000Z",
+      "updated": "2026-12-15T06:01:37.000Z"
     },
     "all-code-is-slop.html": {
       "fingerprint": "0ebb803435420d3d8b4786cc84676d75f94b98d615afe73c9c40067b2a6230e3",
@@ -35,6 +55,16 @@
       "fingerprint": "cad7f20a534129cac6d0e324c73af6c499e1306aaaee1bec38a26aeb98b5cf75",
       "published": "2026-10-08T13:44:50.000Z",
       "updated": "2026-10-08T13:44:50.000Z"
+    },
+    "artex-apc-case-study.html": {
+      "fingerprint": "4b6214ca1216398f71b6d2fe957d9f0e53e915a93553f6cba84c8406b4f28bf9",
+      "published": "2026-12-16T17:52:59.000Z",
+      "updated": "2026-12-16T17:52:59.000Z"
+    },
+    "artex-cybergym-89.html": {
+      "fingerprint": "0dc296da95c6b7fa1726f71399bead8e88eee5d8d8812065cce096820f1b1ca3",
+      "published": "2026-12-17T06:58:38.000Z",
+      "updated": "2026-12-17T06:58:38.000Z"
     },
     "avermedia-redirect-attack-2026-11.html": {
       "fingerprint": "2014099f3743ffeb551d9af781312bb2373f9b98b30102d8ac8e9eb8e23c399d",
@@ -116,6 +146,11 @@
       "published": "2026-10-13T06:12:48.000Z",
       "updated": "2026-10-14T02:32:43.000Z"
     },
+    "aws-network-firewall-agentic-threat-defense.html": {
+      "fingerprint": "e478d413d4ab90bd772f162f6f65abb9c7bea156f5914406cc10b16e8a1a377a",
+      "published": "2026-12-15T06:55:00.000Z",
+      "updated": "2026-12-15T07:32:12.000Z"
+    },
     "aws-network-november-2026.html": {
       "fingerprint": "a0937aeca7994c05574ab9d75b895c45da9587ae5bcbec04adf9670a88f07c73",
       "published": "2026-11-24T11:47:34.000Z",
@@ -130,6 +165,11 @@
       "fingerprint": "dc501d463dd89c0c4a285aeabeb43b252acf81f77b2e4626ee675121629bd197",
       "published": "2026-11-24T11:47:34.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
+    },
+    "aws-ops-agent-finops.html": {
+      "fingerprint": "e439cf0f1881da62795df6a54903d8e78a22499798f291cb523e7d501a3edccf",
+      "published": "2026-12-16T01:53:13.000Z",
+      "updated": "2026-12-16T01:53:13.000Z"
     },
     "aws-reinvent-2026-ergo.html": {
       "fingerprint": "ea649033bf0c2fff91982bb1ce94884cbe94cb259212c6bab2bdca6ef48e31fc",
@@ -176,6 +216,11 @@
       "published": "2026-11-24T05:09:52.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "claude-on-premises-aws-ai-factories.html": {
+      "fingerprint": "89f63b31a1b064500caade0973b169becb606b6dab8417889e615eba1007e56b",
+      "published": "2026-12-03T05:20:14.000Z",
+      "updated": "2026-12-03T05:20:14.000Z"
+    },
     "cloudflare-code-mode-mcp.html": {
       "fingerprint": "85d04fd3d815760c6818f7f007edde42af3c3374f995e5ac343746f5b553fb31",
       "published": "2026-11-24T23:27:41.000Z",
@@ -185,6 +230,11 @@
       "fingerprint": "3ac82cf61b10d53fa300c9ba5c09c2fc6f1395e9abc8cc079309fd56c7d7508e",
       "published": "2026-10-07T16:24:47.000Z",
       "updated": "2026-10-08T03:08:19.000Z"
+    },
+    "codex-security-dependency-reachability.html": {
+      "fingerprint": "7bed700f8e82f2937823bddae7970b39c8db84e07a92d5ddb4e937f62f140bd9",
+      "published": "2026-12-08T10:28:00.000Z",
+      "updated": "2026-12-08T10:28:00.000Z"
     },
     "comment-prototype.html": {
       "fingerprint": "e9e36384be5e40a55b9041f4aae85c5315d3278ac4852464867e56832fa34505",
@@ -236,15 +286,100 @@
       "published": "2026-12-02T00:53:42.000Z",
       "updated": "2026-12-02T00:53:42.000Z"
     },
+    "cve-watch-2026-12-03.html": {
+      "fingerprint": "c19f472fdfeac5fb13b14eb0b8dcd2df9c5b92b663ccb16d6ba06952f06628d0",
+      "published": "2026-12-03T00:56:35.000Z",
+      "updated": "2026-12-03T00:56:35.000Z"
+    },
+    "cve-watch-2026-12-04.html": {
+      "fingerprint": "07f1045316cd6d8e6da915f796d6df90d53ed30aef62172b69a429a904fda063",
+      "published": "2026-12-04T00:53:43.000Z",
+      "updated": "2026-12-04T00:53:43.000Z"
+    },
+    "cve-watch-2026-12-05.html": {
+      "fingerprint": "5abb5354a4777e8d295a819ae096905628febbbdaa1794cdd8305d632d99251c",
+      "published": "2026-12-05T00:53:07.000Z",
+      "updated": "2026-12-05T00:53:07.000Z"
+    },
+    "cve-watch-2026-12-07.html": {
+      "fingerprint": "d369f4284d61b333506da18861bb3e82459cdc1a77d85fe706cd22b4c0356c08",
+      "published": "2026-12-07T00:51:04.000Z",
+      "updated": "2026-12-07T00:51:04.000Z"
+    },
+    "cve-watch-2026-12-09.html": {
+      "fingerprint": "ef209dfe02d2781646cf071e589d85adbaebd705bd69e6bdbd0cad546b3298ef",
+      "published": "2026-12-09T00:55:29.000Z",
+      "updated": "2026-12-09T00:55:29.000Z"
+    },
+    "cve-watch-2026-12-10.html": {
+      "fingerprint": "c40a9aba1e10fed2247f25c2d3f827648426746488f576af80f1e10203901d1e",
+      "published": "2026-12-10T00:54:05.000Z",
+      "updated": "2026-12-10T00:57:05.000Z"
+    },
+    "cve-watch-2026-12-13.html": {
+      "fingerprint": "77732d918037d9813b62a45f27afe260446c7100b4ceb25953d710f366b0a91e",
+      "published": "2026-12-13T00:51:40.000Z",
+      "updated": "2026-12-13T00:51:40.000Z"
+    },
+    "cve-watch-2026-12-17.html": {
+      "fingerprint": "0579bb20ec8113ff2f159085e23c1570af9d3d050d489c453e897f99ef7fa5c2",
+      "published": "2026-12-17T00:54:14.000Z",
+      "updated": "2026-12-17T00:54:14.000Z"
+    },
+    "cve-watch-2026-12-18.html": {
+      "fingerprint": "265b973d5c2f297712fb447a87210b8f52c301950533558d98c4e98bce51bf7c",
+      "published": "2026-12-18T00:54:06.000Z",
+      "updated": "2026-12-18T00:56:04.000Z"
+    },
+    "cve-watch-2026-12-19.html": {
+      "fingerprint": "43e089845cc498bbe2c0a05922bf83f04242f9954d32e8b1d110670da29b2ea4",
+      "published": "2026-12-19T00:51:42.000Z",
+      "updated": "2026-12-19T00:54:27.000Z"
+    },
+    "cve-watch-2026-12-23.html": {
+      "fingerprint": "35b06205141470748c77627a1f01efe801f4451e5db78d48f46300dc082ca82c",
+      "published": "2026-12-23T00:53:58.000Z",
+      "updated": "2026-12-24T04:42:32.000Z"
+    },
+    "cve-watch-2026-12-25.html": {
+      "fingerprint": "89492ea88e4bb67d7b147e1e6ecc363f5e2acf33d35820ffe1b49b9920e61145",
+      "published": "2026-12-25T00:51:22.000Z",
+      "updated": "2026-12-25T00:51:22.000Z"
+    },
+    "cve-watch-2026-12-26.html": {
+      "fingerprint": "a9c76dc2b6b6454f52e9c6b9ac04add380c704ab2969fe210ea03ec7671dbbc3",
+      "published": "2026-12-26T00:54:14.000Z",
+      "updated": "2026-12-26T00:54:14.000Z"
+    },
+    "cve-watch-2026-12-27.html": {
+      "fingerprint": "cb4b54f1a57a0af29508bc3664c904111ca08913c823f17a4d86036af54cd6b0",
+      "published": "2026-12-27T00:51:20.000Z",
+      "updated": "2026-12-27T00:51:20.000Z"
+    },
+    "devin-security-takumi.html": {
+      "fingerprint": "833413b4cfa3a059f7edc339fdde7f11f7fc37cc7bb4e5a536d2b23dd2fbd7ae",
+      "published": "2026-12-15T13:08:33.000Z",
+      "updated": "2026-12-15T13:08:33.000Z"
+    },
     "devsecops-oss.html": {
       "fingerprint": "7f317107f631f85865de795313404d4abc4cdce28fd3fea2dc40f7832d835d9e",
       "published": "2026-11-05T03:13:34.000Z",
       "updated": "2026-11-05T05:54:35.000Z"
     },
+    "discord-phoenix-rce-fact-check.html": {
+      "fingerprint": "87511e9779f6e3dd7e4f0d08f73cdf12418e324a5c54ee39617d9d861fc70b99",
+      "published": "2026-12-14T05:26:07.000Z",
+      "updated": "2026-12-14T05:51:32.000Z"
+    },
     "dsh-ollama-cloud.html": {
       "fingerprint": "3983f85f4dcd9c0003b95314b5cf3f61cb575448be472d6acd3c4db40f4351ae",
       "published": "2026-10-06T06:15:49.000Z",
       "updated": "2026-10-06T06:15:49.000Z"
+    },
+    "duckdb-aws-embedded-analytics.html": {
+      "fingerprint": "1f9637c1a74e958193a6703977126d0a9e8511c7f02173d403175803a8f9c97a",
+      "published": "2026-12-04T11:51:07.000Z",
+      "updated": "2026-12-04T11:51:07.000Z"
     },
     "e2e-spec-first-review-2026-10-30.html": {
       "fingerprint": "6f6b52f513f6c1a16cacfd4606fa50406b1b671d0528883a57b4969a538d1528",
@@ -267,9 +402,9 @@
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "emergency-maintenance-2026-11.html": {
-      "fingerprint": "609d31052d6fdaa3799ce85da49cdf1d5967c7049b577d796c06732fdb51a6e3",
+      "fingerprint": "affc810f6d12b99edfe3606cabb19eb481b854ee53756890f1098c8e5fbc78ad",
       "published": "2026-11-25T00:55:12.000Z",
-      "updated": "2026-12-02T10:16:12.000Z"
+      "updated": "2026-12-28T09:29:35.000Z"
     },
     "emudhra-browser-check.html": {
       "fingerprint": "0c3c395b7da515991164968b292c2785672fe25ed70638cc8ab8526489926d0e",
@@ -280,6 +415,11 @@
       "fingerprint": "6da16a032910e3ed82eeb9aece73fb44751d482c448bb5172d2e704f2f8cee70",
       "published": "2026-10-21T10:03:01.000Z",
       "updated": "2026-10-27T08:59:28.000Z"
+    },
+    "flatt-ai-pentest-slides.html": {
+      "fingerprint": "11d02a1579c79a070f8d9508aa53fbeb66d47915bc2d9bcaccb4e748d315cb4e",
+      "published": "2026-12-15T08:36:53.000Z",
+      "updated": "2026-12-15T08:36:53.000Z"
     },
     "gemini-4-neon-coding.html": {
       "fingerprint": "3dd7aa05f1a23be14b8098c4f717452300ea6200e1573792fd26c5f53043db58",
@@ -296,20 +436,30 @@
       "published": "2026-11-25T14:15:04.000Z",
       "updated": "2026-11-25T14:15:04.000Z"
     },
+    "gemini-titanium-pentest.html": {
+      "fingerprint": "04c0222e304f7be2f65a1aa6072994090747daabbb1a0590d5701dda5ffbab27",
+      "published": "2026-12-17T10:02:37.000Z",
+      "updated": "2026-12-17T11:19:18.000Z"
+    },
     "github-team-security-risk-assessments.html": {
       "fingerprint": "a190cdb46c4123123bee4ebdf92d8532ef81fa93864d3b9c4e92b39ebb3e1a06",
       "published": "2026-11-19T17:36:57.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
     "glossary.html": {
-      "fingerprint": "4a7a1e4ec1a8ee13bf8bc6c9e8b3b703f6057537ed2326c142a518430c1e4331",
+      "fingerprint": "3fa04bb6a0df75fbcad9592198abd3a42d6de97b9ba1cdfdf30207bf0ed576f1",
       "published": "2026-11-24T01:37:31.000Z",
-      "updated": "2026-12-02T20:14:09.000Z"
+      "updated": "2026-12-27T03:15:22.000Z"
     },
     "go-code-verification.html": {
       "fingerprint": "add16dcf6c555dc85cb859063495bf903ab5151b47f9de01db2dbaede2cc0162",
       "published": "2026-11-10T05:56:03.000Z",
       "updated": "2026-11-10T05:56:03.000Z"
+    },
+    "google-workspace-gemini-agent-minis.html": {
+      "fingerprint": "6005e1b89a544540f649de560705e099a930c757d7692a6994a4e3d6c32c8675",
+      "published": "2026-12-10T02:12:21.000Z",
+      "updated": "2026-12-10T04:23:10.000Z"
     },
     "google-workspace-uem-guide.html": {
       "fingerprint": "fb416e46d92e3cd732bd8a33143e0c07e3bc9f75578e4a5de12098cce9b6067f",
@@ -336,6 +486,21 @@
       "published": "2026-11-18T07:18:51.000Z",
       "updated": "2026-11-18T07:18:51.000Z"
     },
+    "jfrog-gguf-agent-takeout.html": {
+      "fingerprint": "de13a603a9fc84fd853358625d15ee8381b78cdd5f3b9ceae362f6487a29a811",
+      "published": "2026-12-17T10:00:20.000Z",
+      "updated": "2026-12-17T11:16:31.000Z"
+    },
+    "joint-statement-post-quantum-cryptography.html": {
+      "fingerprint": "398f3d9aa08f6dc2614a74662d4ebcee325a88783fbbe9afabc4faae7b21aa00",
+      "published": "2026-12-03T08:33:15.000Z",
+      "updated": "2026-12-03T11:38:26.000Z"
+    },
+    "kata-containers-guide.html": {
+      "fingerprint": "47a10e2636576f28241d2a867d17eaca30e25067950e22d2f6a6b8fb2794e8af",
+      "published": "2026-12-24T04:25:06.000Z",
+      "updated": "2026-12-24T04:25:06.000Z"
+    },
     "lambda-zip-to-image.html": {
       "fingerprint": "17f4285fb5558ae49b67e52a0844b76fc691ca34464a2bf2e61bf286c2d964fa",
       "published": "2026-10-22T13:52:37.000Z",
@@ -356,6 +521,11 @@
       "published": "2026-11-19T15:12:40.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "llm-autopt-benchmark.html": {
+      "fingerprint": "5547a5d662e31f0e93836ee3be6bf2ac6e95ada3c0cd06289223cadbab90906e",
+      "published": "2026-12-18T10:44:20.000Z",
+      "updated": "2026-12-18T10:44:20.000Z"
+    },
     "mcp-skills-tasks.html": {
       "fingerprint": "abb14e0be3705b2414e53e223a192ce3f97a29d9f8f3d40a3abeddafd8f0a316",
       "published": "2026-11-25T01:07:47.000Z",
@@ -366,10 +536,20 @@
       "published": "2026-10-08T16:56:45.000Z",
       "updated": "2026-10-08T16:56:45.000Z"
     },
+    "microsoft-autopilot.html": {
+      "fingerprint": "d1e06e979c2fc4e3b0dc534d2d6441e20823e531871181c2cd6a8ee2e6a5bc21",
+      "published": "2026-12-10T07:27:41.000Z",
+      "updated": "2026-12-10T07:30:22.000Z"
+    },
     "minecraft-mod-server-guide.html": {
       "fingerprint": "8db8ae4419b111762281284dcc414c61932add87077c1069997222dd99471314",
       "published": "2026-09-30T18:28:11.000Z",
       "updated": "2026-09-30T18:28:11.000Z"
+    },
+    "minimax-h3-ncnn-vulkan.html": {
+      "fingerprint": "e0a19d04304057ce7ce6a6fcb675844909332dbaece7be32349cd43ee7b4fff9",
+      "published": "2026-12-24T06:53:00.000Z",
+      "updated": "2026-12-24T06:53:00.000Z"
     },
     "multi-tenant-site-hosting.html": {
       "fingerprint": "38515659dc838a3b98c99dc2fa41cb7927372985c7eeb42f23ed764c696f44ef",
@@ -381,6 +561,11 @@
       "published": "2026-12-02T17:39:03.000Z",
       "updated": "2026-12-02T17:39:03.000Z"
     },
+    "nginx-cve-2026-12-09.html": {
+      "fingerprint": "77116ba1dcb3a1ed1c502542b68b1754e0f4cc04dc758b3d7f09ae5cf4720a4f",
+      "published": "2026-12-10T07:09:46.000Z",
+      "updated": "2026-12-10T07:09:46.000Z"
+    },
     "nginx2shell.html": {
       "fingerprint": "f9bf34110dce8e04bcd5df61e22fb89b020edc0fad3c938afcdf089537a7c228",
       "published": "2026-11-18T17:45:48.000Z",
@@ -390,6 +575,11 @@
       "fingerprint": "11f360881e19bccb962e3ffae94b1d0a71c3a37c6d44829959f92cd2387598d7",
       "published": "2026-11-24T23:40:59.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
+    },
+    "ntt-fargate-distroless.html": {
+      "fingerprint": "f655a6fd806bf18018062694b8d931d98b3267ec23eada16df7d90e943e92324",
+      "published": "2026-12-15T12:45:42.000Z",
+      "updated": "2026-12-15T12:45:42.000Z"
     },
     "openai-claude-enterprise.html": {
       "fingerprint": "ea0efa79a910ec22c07678fa428c824b5667a1336f1b847f7e8ffd26f28c78b0",
@@ -410,6 +600,16 @@
       "fingerprint": "290a528714cc0d96cc6659c9f0739374b731f8e9c611a15dcf9d76e915f30cdb",
       "published": "2026-11-24T09:51:47.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
+    },
+    "penetration-testing-basics.html": {
+      "fingerprint": "c45c7b6423da24c35efc1dae1e6356f428934f90dfe86336412d7bc20c9b8186",
+      "published": "2026-12-09T09:52:32.000Z",
+      "updated": "2026-12-09T11:02:54.000Z"
+    },
+    "penetration-testing-services-guide.html": {
+      "fingerprint": "f641c0a3f25af0b306fd10e4898302a07874336e8b30f25ec6f51ae7d5d2491f",
+      "published": "2026-12-09T09:52:32.000Z",
+      "updated": "2026-12-09T11:02:54.000Z"
     },
     "personal-ai-agent-comparison.html": {
       "fingerprint": "38d27970076784ce47169889bf1b23a74f086b73d32a36b4c899e9b0ac45202f",
@@ -436,6 +636,11 @@
       "published": "2026-11-19T14:16:03.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
     },
+    "php-security-release-2026-12-17.html": {
+      "fingerprint": "02acc46477dddf27cf596b80d3928518e8458fd2abcbcf79d359c53a0557b4cc",
+      "published": "2026-12-17T14:41:18.000Z",
+      "updated": "2026-12-17T16:50:24.000Z"
+    },
     "php2shell-patch-status.html": {
       "fingerprint": "abd9f40dcd8c55bd9834e790552aedcbb37cd879fbc34bccbf5e20aecadd56b8",
       "published": "2026-10-22T09:26:00.000Z",
@@ -455,6 +660,11 @@
       "fingerprint": "0a2e58f37d4b68df2f5c019a6e7b65fc82b3062e5e56ea9aebaa7925060f1d95",
       "published": "2026-10-28T16:12:54.000Z",
       "updated": "2026-10-28T16:12:54.000Z"
+    },
+    "s3-files-ecs.html": {
+      "fingerprint": "3c1ca665e01687018fae45ff2af01636265881d7b0884c785ce70cceae744f38",
+      "published": "2026-12-17T01:37:01.000Z",
+      "updated": "2026-12-17T01:37:01.000Z"
     },
     "sam-altman-stanford-cs153.html": {
       "fingerprint": "00a8ce98864ae6213602d93402e56a6e751a1350029e49647266c33bbeac4b39",
@@ -497,14 +707,19 @@
       "updated": "2026-11-25T13:39:04.000Z"
     },
     "technology-updates.html": {
-      "fingerprint": "e18012f5c3c18862ea66cee1bf3c84266af6f6cc821a1871100c346dd8105a5b",
+      "fingerprint": "b811cb45cc357b6926fb89c48864ef0dd62191ac59e208ad7eb77ce114a79d78",
       "published": "2026-10-08T23:59:03.000Z",
-      "updated": "2026-12-02T23:02:41.000Z"
+      "updated": "2026-12-17T23:25:06.000Z"
     },
     "test.html": {
       "fingerprint": "b6bb2885a5f424938319c4aa6ba0365eb7426845eb4d9a731315b4a29964aad0",
       "published": "2026-09-28T15:03:36.000Z",
       "updated": "2026-09-28T15:38:43.000Z"
+    },
+    "vite-cve-2026-140097.html": {
+      "fingerprint": "357380ede957ec5441d41be0890624d6fc16a9129d093f04c6524662b2f12c5c",
+      "published": "2026-12-16T01:19:16.000Z",
+      "updated": "2026-12-16T01:19:16.000Z"
     },
     "vitest-browser-mode-pilot.html": {
       "fingerprint": "975f0db2f20cbe97de0d77fc76e5ead07865e367c948730f08b98e2c68a9b39b",
@@ -517,9 +732,19 @@
       "updated": "2026-10-23T11:04:00.000Z"
     },
     "vulnerabilities.html": {
-      "fingerprint": "45af8f7de5c6ae8b02326467dc02e7f74ff8b1b7a47675289932aced4a38e4d2",
+      "fingerprint": "43efad824d2625f48675837bc83c944d0c6498f6fea0e728bdd72879f6a3d0d6",
       "published": "2026-10-06T05:47:01.000Z",
-      "updated": "2026-11-28T05:03:05.000Z"
+      "updated": "2026-12-21T01:08:32.000Z"
+    },
+    "web-install-api-chrome-edge.html": {
+      "fingerprint": "a4785f20d970dfc447f1105b4409c1e3f141da199a3ecf464e8693ccf918051c",
+      "published": "2026-12-15T14:34:32.000Z",
+      "updated": "2026-12-15T14:34:32.000Z"
+    },
+    "web-pentest-public-assets.html": {
+      "fingerprint": "01fb63fe611809c547b0794d512e3f7c7462b955d5f2856135f259f93f070f60",
+      "published": "2026-12-15T06:58:29.000Z",
+      "updated": "2026-12-15T07:32:12.000Z"
     },
     "windows-hybrid-extra.html": {
       "fingerprint": "babaaa4192fb553d24f0eac3e856d674eb9d30866bd9a9c0162611af1c2906f0",
@@ -530,6 +755,11 @@
       "fingerprint": "d2f7dbb4c1bc49d638ad52623b844d41dbdaf41f7b129b33d2f91a78d9e0fb70",
       "published": "2026-11-25T12:38:43.000Z",
       "updated": "2026-11-25T13:35:01.000Z"
+    },
+    "year-end-maintenance-2026.html": {
+      "fingerprint": "611e1cfbebf6b158810653ae222a21d11afdbd68e8eba3530c2a6bf2a4fa5126",
+      "published": "2026-12-27T06:40:46.000Z",
+      "updated": "2026-12-28T23:27:47.000Z"
     },
     "zam.html": {
       "fingerprint": "b91d4290d7ef2826c88af9f8805d01df787ade93fb1ec770b7fad57e73d45983",

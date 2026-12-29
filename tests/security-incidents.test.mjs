@@ -392,3 +392,35 @@ test('December 3 distinguishes new incidents from linked customer follow-ups', (
   assert.match(html, /option value="2026-12"/);
   assert.match(html, /security-incidents-evidence-20261203-v1\.png/);
 });
+
+test('December 29 added three distinct series and one bounded correction', () => {
+  const c=register.changes.find(x=>x.kind==='official_20261229_new_and_correction');
+  assert.deepEqual(c.added_ids,['jetro-survey-vendor-20261220','saison-internal-system-20261224','digital-mynaportal-application-20261219']);
+  assert.deepEqual(c.updated_ids,['teamspirit-development-cloud-20261027']);
+  assert.equal(new Set(c.incident_ids).size,4);
+  assert.equal(register.incidents.length,280);
+  assert.equal(register.content_updated_at,'2026-12-29');
+  assert.equal(register.changes.length,127);
+  const [jetro,saison,digital]=c.added_ids.map(id=>byId.get(id));
+  const ts=byId.get(c.updated_ids[0]);
+  assert.match(jetro.count,/29,122人分.*6,358社分.*別単位/);
+  assert.match(jetro.impact_status,/漏えいを確認/);
+  assert.match(saison.count,/1,562名分.*5,919件.*合算しない/);
+  assert.match(saison.impact_status,/取得を確認.*個人情報.*可能性/);
+  assert.match(saison.response,/Netアンサー、SAISON ID、公式LINE.*その他の内部情報すべての無効化を意味しない/);
+  assert.match(digital.count,/可能性.*約30万人.*約9千人.*約1.1万人.*内数.*合算しない/);
+  assert.match(digital.response,/順次通知予定.*2027年1月.*確定日ではない/);
+  assert.match(ts.count,/28,824件.*35件.*28件.*最終報告/);
+  assert.match(ts.response,/12月23日.*点検.*完了.*12月25日.*確報.*継続/);
+  assert.match(ts.response,/11月16日.*FAQ Q5.*不適切.*訂正/);
+  for (const id of c.incident_ids) {
+    const r=byId.get(id); const card=decodeHTML(html.match(new RegExp(`<article class="card" id="${id}"[\\s\\S]*?<\\/article>`))[0]);
+    for(const k of ['name','brief','count','impact','response','relevance']) assert.ok(card.includes(r[k]),`${id} ${k}`);
+    for(const src of r.sources){assert.ok(card.includes(src.url));assert.ok(card.includes(src.title));}
+  }
+  for(const [m,count] of Object.entries(Object.groupBy(register.incidents.filter(r=>r.scope==='2026'),r=>r.catalog_month))){
+    assert.match(html,new RegExp(`data-month-shortcut="${m}">\\d+月 <span>${count.length}</span>`));
+    assert.match(html,new RegExp(`option value="${m}">2026年\\d+月（${count.length}件）`));
+  }
+  for(const t of types) assert.match(html,new RegExp(`<option value="${t}">[^<]*（${register.cause_taxonomy.counts[t]}件）`));
+});
