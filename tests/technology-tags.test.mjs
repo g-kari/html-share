@@ -15,6 +15,12 @@ const keys = (record, kind) => automaticTags(record).filter((item) => item.kind 
 const record = (title, lead = "", category = "agent", extra = {}) => ({ title, lead, category, ...extra });
 
 const existingProducts = {
+  "haas-ja-v15-speechcpp-20261219": ["haas", "speech-cpp"],
+  "kanaria-cpu-20261216": ["kanaria"],
+  "cloudflare-agents-pi-111-20261222": ["cloudflare-agents-sdk"],
+  "cloudflare-durable-objects-sqlite-export-20261222": ["cloudflare-durable-objects"],
+  "cloudflare-origin-tls-key-exchange-20261222": ["cloudflare-rules"],
+  "cloudflare-observability-query-speed-20261222": ["cloudflare-observability"],
   "aws-payment-threshold-20261217": ["aws-billing"],
   "aws-waf-ip-reputation-20261217": ["aws-waf"],
   "vrchat-sdk-build-estimates-20261217": ["vrchat"],
@@ -176,6 +182,12 @@ test("all authored records have deterministic product/domain/change dimensions",
 
 test("current change tags distinguish pricing, fixes, public weights, GA, beta and correction", () => {
   const expected = {
+    "haas-ja-v15-speechcpp-20261219": ["release"],
+    "kanaria-cpu-20261216": ["release"],
+    "cloudflare-agents-pi-111-20261222": ["release"],
+    "cloudflare-durable-objects-sqlite-export-20261222": ["release"],
+    "cloudflare-origin-tls-key-exchange-20261222": ["update"],
+    "cloudflare-observability-query-speed-20261222": ["update"],
     "aws-payment-threshold-20261217": ["pricing"],
     "aws-waf-ip-reputation-20261217": ["feature", "security"],
     "vrchat-sdk-build-estimates-20261217": ["update"],
