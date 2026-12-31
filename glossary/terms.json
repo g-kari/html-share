@@ -2315,6 +2315,34 @@
    "description": "コンテナイメージの内容から計算される固定の識別子。可変のタグと違い、同じダイジェストは同じ内容を指すため、置き換えの検出に使えます。",
    "id": "image-digest",
    "term": "ダイジェスト参照"
+  },
+  {
+   "aliases": [
+    "Counter with CBC-MAC",
+    "CCMモード"
+   ],
+   "category": "セキュリティ",
+   "description": "認証付き暗号の一種で、Counter モードの暗号化と CBC-MAC による認証を組み合わせた方式。nonce の長さはパラメータ L で決まります。",
+   "id": "ccm",
+   "term": "CCM"
+  },
+  {
+   "aliases": [
+    "ナンス"
+   ],
+   "category": "セキュリティ",
+   "description": "同じ鍵で二度使わないことを前提とする、暗号処理ごとに変える値。鍵と nonce の組が再利用されると、暗号文同士から平文が漏れることがあります。",
+   "id": "nonce",
+   "term": "nonce"
+  },
+  {
+   "aliases": [
+    "ツータイムパッド"
+   ],
+   "category": "セキュリティ",
+   "description": "同じ鍵ストリームを2つの平文に使い回した状態。一方の平文が分かると、暗号文同士の関係から他方の平文を回復できます。",
+   "id": "two-time-pad",
+   "term": "two-time pad"
   }
  ],
  "version": 1
