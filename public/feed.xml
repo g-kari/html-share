@@ -7,7 +7,16 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 31 Dec 2026 00:30:47 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:52:29 GMT</lastBuildDate>
+    <item>
+      <title>CVE監視 第21号（2026年12月31日）：OpenSSL Provider CCM の nonce 切り捨てによる平文回復（CVSS 7.5、修正版は2027年1月26日リリース予定）</title>
+      <link>https://share.0g0.xyz/cve-watch-2026-12-31</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/cve-watch-2026-12-31</guid>
+      <description>鍵を入れた後に CCM のパラメータを変更するアプリで nonce が切り捨てられ平文を回復できる OpenSSL CVE-2026-72896（CVSS 7.5、OpenSSL 評価 Low、修正 4.1.2／4.0.5／3.5.11／3.0.25、リリースは2027年1月26日予定）を、対象版・修正版・成立条件つきで整理した第21号。</description>
+      <pubDate>Thu, 31 Dec 2026 00:52:29 GMT</pubDate>
+      <dcterms:created>2026-12-31T00:52:29.000Z</dcterms:created>
+      <dcterms:modified>2026-12-31T00:52:29.000Z</dcterms:modified>
+    </item>
     <item>
       <title>緊急メンテナンス続報まとめ：継続中・一部復旧・復旧済み</title>
       <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
