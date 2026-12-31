@@ -92,7 +92,7 @@ sudo dnf --releasever=2023.12.20261119.0 upgrade \
 <section id="baseline"><h2>5. 定期更新の場合：Patch Manager</h2>
 <dl class="split"><div><dt><code>Operation=Scan</code></dt><dd>ベースラインに沿って不足パッチを確認する。インストールは行わない。</dd></div><div><dt><code>Operation=Install</code></dt><dd>承認パッチを適用。対象OSとベースラインの内容を先に確認する。</dd></div><div><dt><code>RebootOption=NoReboot</code></dt><dd>Patch ManagerによるOS再起動を抑える。パッケージ更新時のサービス再起動は別。</dd></div><div><dt><code>Snapshot-ID</code></dt><dd>メンテナンスウィンドウ外の複数台適用では、同じ作業回に同じUUIDを指定することをAWSが推奨。</dd></div></dl>
 <p>カーネルは新しいRPMが入っても、起動中のカーネルは切り替わりません。承認済みの再起動手順を設け、更新前後の <code>uname -r</code> を比較します。再起動を後回しにした状態を「対処完了」にしません。</p>
-<p>パッケージの範囲を限定したい場合は、専用ベースラインか、利用条件を確認したうえで <code>InstallOverrideList</code> を使います。Linuxではリストで指定したもののうち、既に導入済みで有効なリポジトリから取得できるものを更新します。依存パッケージの影響は確認してください。定期実行にはメンテナンスウィンドウを使えます。</p>
+<p>パッケージの範囲を限定したい場合は、専用ベースラインか、利用条件を確認したうえで <code>InstallOverrideList</code> を使います。Linuxではリストで指定したもののうち、既に導入済みで有効なリポジトリから取得できるものを更新します。依存パッケージの影響は確認してください。定期実行にはメンテ<a class="gloss" href="/glossary#term-nonce" title="同じ鍵で二度使わないことを前提とする、暗号処理ごとに変える値。鍵と nonce の組が再利用されると、暗号文同士から平文が漏れることがあります。">ナンス</a>ウィンドウを使えます。</p>
 </section>
 <section id="verify"><h2>6. 稼働中のプロセスとサービスを確認する</h2>
 <div class="table" tabindex="0" role="region" aria-label="更新後の確認方法"><table><caption>インストール済みの版だけでは判断しない</caption><thead><tr><th scope="col">対象</th><th scope="col">確認するもの</th></tr></thead><tbody>
