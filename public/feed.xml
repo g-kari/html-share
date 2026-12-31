@@ -7,7 +7,27 @@
     <language>ja</language>
     <atom:link href="https://share.0g0.xyz/feed.xml" rel="self" type="application/rss+xml"/>
     <ttl>5</ttl>
-    <lastBuildDate>Thu, 31 Dec 2026 00:52:29 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 03:30:10 GMT</lastBuildDate>
+    <item>
+      <title>緊急メンテナンス続報まとめ：継続中・一部復旧・復旧済み</title>
+      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
+      <description>最新の更新（2026年12月31日 12:27）：東京電力パワーグリッド Web申込システムを新規追加（2026-12-28 19:00から、不正アクセスが疑われる事象を検知しWeb申込システムをネットワークから切り離して停止。ログイン・新増設の申込み・申込情報の検索／参照が不可。漏えいの有無は示されず、復旧時期は未定。年末年始の計画停止とは別件。継続中として追加）、アイオーデータ（I-O DATA）公式サイトを新規追加（2026-12-24に第三者による不正アクセスを確認し安全性確保のため公式サイトの公開を一時停止。ドライバー等のダウンロードや取扱説明書の閲覧ができず、NASの外出先利用の初期登録も不可。2026-12-30時点で停止7日目で再開発表なし。継続中として追加）、らく通へ続報追加（2026-12-30 15:00時点の第十報で同日14:50頃からさらに一部サービスを再開。全サービスの再開には至らず、再開した機能と漏えいの有無は示されていない。一部復旧のまま）の計3件（新規2件・更新1件）。継続中は107件から109件へ、一部復旧40件・復旧済み62件は不変。 前回（2026年12月31日 09:27）：小学館IDを新規追加（2026-12-25に不審なアクセスを確認し小学館IDと一部関連サービスを停止。管理者の認証情報が悪用され複数の関連システムへ不正アクセス、メールアドレス・氏名等と一部サービスの購入・配送情報に漏えいのおそれ、影響の可能性は推計約228万人で概算。カード情報の漏えいはなし。小学館IDは安全確認のうえ再開済み、eコミックストアは2026-12-29 13:00頃復旧。復旧済みとして追加）、WebARENA SuiteX／SuiteSへ続報追加（2026-12-30 00:28にdc37.etius.jpで不正アクセスを確認し01:40に緊急停止、同日12:00に全サーバーを停止。全顧客でWeb・メール・管理ツールが利用不可、再開未定。継続中のまま）、ベネッセコーポレーションへ続報追加（2026-12-30の第三報で18:30時点の稼働状況を公表。まなびルーム、チャレンジタッチ、中学準備講座、ミライシードのドリルパーク・オクリンクプラス・カルテ等が再開済み、中学講座・高校講座・Classi等は停止継続で再開時期は未定。継続中のまま）の計3件（新規1件・更新2件）。継続中107件・一部復旧40件は不変、復旧済みは61件から62件へ。 前々回（2026年12月30日 18:27）：ベネッセコーポレーションへ続報追加（ミライシード公式が2026-12-30 14:30更新で「ドリルパーク」の再開を発表。安全確認が完了し同日14:30ごろ再開。他の小中学校向けサービスは確認作業中で全サービスの再開ではない。管理者機能「クラス設定」の不具合も公表。小中学校向けサービスで漏えいは未確認。継続中のまま）の計1件（更新1件）。継続中107件・一部復旧40件・復旧済み61件はいずれも不変。</description>
+      <pubDate>Thu, 31 Dec 2026 03:30:10 GMT</pubDate>
+      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
+      <dcterms:modified>2026-12-31T03:30:10.000Z</dcterms:modified>
+      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
+      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
+    </item>
+    <item>
+      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
+      <link>https://share.0g0.xyz/glossary</link>
+      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
+      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
+      <pubDate>Thu, 31 Dec 2026 00:58:10 GMT</pubDate>
+      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
+      <dcterms:modified>2026-12-31T00:58:10.000Z</dcterms:modified>
+    </item>
     <item>
       <title>CVE監視 第21号（2026年12月31日）：OpenSSL Provider CCM の nonce 切り捨てによる平文回復（CVSS 7.5、修正版は2027年1月26日リリース予定）</title>
       <link>https://share.0g0.xyz/cve-watch-2026-12-31</link>
@@ -16,17 +36,6 @@
       <pubDate>Thu, 31 Dec 2026 00:52:29 GMT</pubDate>
       <dcterms:created>2026-12-31T00:52:29.000Z</dcterms:created>
       <dcterms:modified>2026-12-31T00:52:29.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>緊急メンテナンス続報まとめ：継続中・一部復旧・復旧済み</title>
-      <link>https://share.0g0.xyz/emergency-maintenance-2026-11</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/emergency-maintenance-2026-11</guid>
-      <description>最新の更新（2026年12月31日 09:27）：小学館IDを新規追加（2026-12-25に不審なアクセスを確認し小学館IDと一部関連サービスを停止。管理者の認証情報が悪用され複数の関連システムへ不正アクセス、メールアドレス・氏名等と一部サービスの購入・配送情報に漏えいのおそれ、影響の可能性は推計約228万人で概算。カード情報の漏えいはなし。小学館IDは安全確認のうえ再開済み、eコミックストアは2026-12-29 13:00頃復旧。復旧済みとして追加）、WebARENA SuiteX／SuiteSへ続報追加（2026-12-30 00:28にdc37.etius.jpで不正アクセスを確認し01:40に緊急停止、同日12:00に全サーバーを停止。全顧客でWeb・メール・管理ツールが利用不可、再開未定。継続中のまま）、ベネッセコーポレーションへ続報追加（2026-12-30の第三報で18:30時点の稼働状況を公表。まなびルーム、チャレンジタッチ、中学準備講座、ミライシードのドリルパーク・オクリンクプラス・カルテ等が再開済み、中学講座・高校講座・Classi等は停止継続で再開時期は未定。継続中のまま）の計3件（新規1件・更新2件）。継続中107件・一部復旧40件は不変、復旧済みは61件から62件へ。 前回（2026年12月30日 18:27）：ベネッセコーポレーションへ続報追加（ミライシード公式が2026-12-30 14:30更新で「ドリルパーク」の再開を発表。安全確認が完了し同日14:30ごろ再開。他の小中学校向けサービスは確認作業中で全サービスの再開ではない。管理者機能「クラス設定」の不具合も公表。小中学校向けサービスで漏えいは未確認。継続中のまま）の計1件（更新1件）。継続中107件・一部復旧40件・復旧済み61件はいずれも不変。 前々回（2026年12月30日 15:27）：ショップサーブへ続報追加（2026-12-30 10:30の公式更新で新たなシステム環境を再構築中と公表。再開は管理画面、カート機能、店舗サイトの順に段階的で、管理画面は年内再開を目標とするが再開時期は未確定。具体的な日時は見通しが立ち次第案内。継続中のまま）、WebARENA SuiteX／SuiteSへ続報追加（サイトマネージャーのプログラムに脆弱性を含むコードが確認され、2026-12-29 23:00以降サイトマネージャー、メールマネージャー、Webマネージャー、phpMyAdminを停止。再開は未定。各種マネージャーが再び停止したため復旧済みから継続中へ戻す）の計2件（更新2件）。継続中は106件から107件へ、一部復旧40件は不変、復旧済みは62件から61件へ。</description>
-      <pubDate>Thu, 31 Dec 2026 00:30:47 GMT</pubDate>
-      <dcterms:created>2026-11-25T00:55:12.000Z</dcterms:created>
-      <dcterms:modified>2026-12-31T00:30:47.000Z</dcterms:modified>
-      <media:content url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg" type="image/jpeg" medium="image"/>
-      <media:thumbnail url="https://share.0g0.xyz/assets/emergency-maintenance-2026-11-ogp-v1.jpg"/>
     </item>
     <item>
       <title>脆弱性レポート | 実悪用・修正版・対処</title>
@@ -58,15 +67,6 @@
       <pubDate>Mon, 28 Dec 2026 23:27:47 GMT</pubDate>
       <dcterms:created>2026-12-27T06:40:46.000Z</dcterms:created>
       <dcterms:modified>2026-12-28T23:27:47.000Z</dcterms:modified>
-    </item>
-    <item>
-      <title>用語集：HTML Shareの記事に出てくる専門用語</title>
-      <link>https://share.0g0.xyz/glossary</link>
-      <guid isPermaLink="true">https://share.0g0.xyz/glossary</guid>
-      <description>HTML Shareの記事に出てくる専門用語の短い説明の一覧です。記事本文では、辞書に登録された用語の初出が自動でこの用語集へリンクされます。</description>
-      <pubDate>Sun, 27 Dec 2026 03:15:22 GMT</pubDate>
-      <dcterms:created>2026-11-24T01:37:31.000Z</dcterms:created>
-      <dcterms:modified>2026-12-27T03:15:22.000Z</dcterms:modified>
     </item>
     <item>
       <title>CVE監視 第20号（2026年12月27日）：Docker Engine レジストリ接続の証明書検証回避（CVE-2026-92543、CVSS 7.6、修正 29.8.2）</title>
